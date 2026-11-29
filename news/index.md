@@ -2,6 +2,8 @@
 
 ## simFastBOIN 2.3.0
 
+CRAN release: 2026-11-28
+
 This version adds designs to the single-agent BOIN design: the iBOIN
 design of Zhou et al. (2021), which brings prior information on the DLT
 probability of every dose into the decision boundaries, the gBOIN design
