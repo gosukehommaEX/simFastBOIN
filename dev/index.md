@@ -2,7 +2,13 @@
 
 Simulation tools for Bayesian optimal interval (BOIN) designs in phase I
 dose-finding trials. The documentation, with the seven vignettes, is
-also available at <https://gosukehommaex.github.io/simFastBOIN/>.
+also available at <https://gosukehommaex.github.io/simFastBOIN/>, with a
+[cheat
+sheet](https://gosukehommaex.github.io/simFastBOIN/cheatsheet/simFastBOIN_cheatsheet.html)
+of the functions and articles on [how the package is
+checked](https://gosukehommaex.github.io/simFastBOIN/articles/simFastBOIN-validation.html)
+and on its [computation
+time](https://gosukehommaex.github.io/simFastBOIN/articles/simFastBOIN-speed.html).
 
 ## Overview
 
@@ -77,11 +83,10 @@ two drugs into subtrials along which the toxicity increases, runs
 BOIN-ET in each of them and selects the optimal dose combination by a
 utility, in the three versions of the article.
 
-The development version (2.2.0.9000) adds two extensions of the
-single-agent design. The iBOIN design of Zhou et al. (2021) brings prior
-information, a skeleton of prior DLT probabilities and a prior effective
-sample size, into the decision boundaries, which then depend on the
-dose;
+Version 2.3.0 adds six designs. Two extend the single-agent design: the
+iBOIN design of Zhou et al. (2021) brings prior information, a skeleton
+of prior DLT probabilities and a prior effective sample size, into the
+decision boundaries, which then depend on the dose;
 [`iboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.md)
 reproduces Table 1 of the article, and without prior information the
 trials are those of
@@ -277,7 +282,7 @@ sim_comb_boin(
 | [`boin_isotonic()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_isotonic.md) | Isotonic estimates of the dose-toxicity curve |
 | [`boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_select_mtd.md) | MTD selection from completed trials |
 
-**Prior information (iBOIN, development version)**
+**Prior information (iBOIN)**
 
 | Function | Purpose |
 |----|----|
@@ -287,7 +292,7 @@ sim_comb_boin(
 | [`iboin_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_simulate.md) | Raw trial data from the engine |
 | [`iboin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_select_mtd.md) | MTD selection with or without the prior information |
 
-**Toxicity grades (gBOIN, development version)**
+**Toxicity grades (gBOIN)**
 
 | Function | Purpose |
 |----|----|
@@ -326,7 +331,7 @@ sim_comb_boin(
 | [`comb_boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_select_mtd.md) | MTD combination selection from completed trials |
 | [`comb_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_next.md) | Combination for the next cohort of a trial in progress, with [`print()`](https://rdrr.io/r/base/print.html) and [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods |
 
-**MTD contour of a drug combination (waterfall, development version)**
+**MTD contour of a drug combination (waterfall)**
 
 | Function | Purpose |
 |----|----|
@@ -351,8 +356,7 @@ sim_comb_boin(
 | [`sim_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et.md) | Operating characteristics of the backfill BF-BOIN-ET design |
 | [`sim_bf_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et_multi.md) | The same across scenarios |
 
-**Optimal biological dose from grades (gBOIN-ET and TITE-gBOIN-ET,
-development version)**
+**Optimal biological dose from grades (gBOIN-ET and TITE-gBOIN-ET)**
 
 | Function | Purpose |
 |----|----|
@@ -364,8 +368,7 @@ development version)**
 | [`sim_tite_gboin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_gboin_et_multi.md) | The same across scenarios |
 | [`tite_gboin_et_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_gboin_et_simulate.md) | Raw trial data from the TITE-gBOIN-ET engine |
 
-**Optimal biological dose by the utility of the joint outcome (U-BOIN,
-development version)**
+**Optimal biological dose by the utility of the joint outcome (U-BOIN)**
 
 | Function | Purpose |
 |----|----|
@@ -523,8 +526,10 @@ How the implementation is checked:
 
 - `inst/reproduce/reproduce_Mu2019.R` reproduces the 14 boundaries of
   Table 2 of Mu et al. (2019) and sets the simulations beside its Table
-  5: 101 of the 120 cells lie within simulation error, two hold
-  misprints, and 17 do not agree for a reason that was not found.
+  5: 101 of the 120 cells lie within simulation error, three hold
+  misprints, and 16 do not agree for a reason that was not found; 13 of
+  these also lie outside the allowance when they are compared with the
+  values of the ‘UnifiedDoseFinding’ package.
 - With `elim_rule = "count"`, all 130 values of
   `inst/validation/compare-with-UnifiedDoseFinding.R` agree with that
   package within simulation error.
@@ -699,7 +704,7 @@ matrix into subtrials run with the single-agent BOIN design.
 follows
 [`BOIN::get.oc.comb()`](https://rdrr.io/pkg/BOIN/man/get.oc.comb.html)
 with `mtd.contour = TRUE`, the implementation of the authors in the BOIN
-package, including three rules that the article does not describe and
+package, including four rules that the article does not describe and
 that the help page lists.
 
 ``` r
@@ -824,7 +829,9 @@ How the implementation is checked:
   Table 2 of Takeda et al. (2020), whose simulations did not wait for
   finished assessments (`min_completed_share = 0`), and
   `inst/reproduce/reproduce_Takeda2025.R` for Tables 1 and 2 of Takeda
-  et al. (2025).
+  et al. (2025). In scenario 11 of the 2018 and 2020 articles the tables
+  print a response rate of 0.55 at the lowest dose and Figure 2 shows
+  0.05; the published results agree with 0.05, which the scripts use.
 - The tests compare the boundaries with
   [`boinet::gridoptim()`](https://rdrr.io/pkg/boinet/man/gridoptim.html)
   and the OBD of simulated trials with
@@ -904,7 +911,10 @@ with the two changes described above for BOIN-ET;
 `boinet_compatible = TRUE` drops them. The selection of the optimal dose
 of Takeda et al. (2022), the linear fractional polynomial among the
 doses with at least six patients, is `est_method = "fp_linear"` with
-`min_obd_sample = 6`.
+`min_obd_sample = 6`. A dose is excluded for its efficacy by the rule of
+‘boinet’ by default; the rule of Section 2.2 of the article is
+`p_eli_resp = target_resp / 2` with `cutoff_eli_resp = 0.50` (see
+[`?gboin_et_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_simulate.md)).
 
 How the implementation is checked:
 
@@ -1091,17 +1101,17 @@ all.equal(ours$percent_no_mtd, reference$percentstop)
 
 The simulation engines are written in C++. Measured on one Windows
 laptop with the settings and the numbers of trials of the comparisons in
-`inst/validation/`, the package ran the ten designs that have a
-reference implementation in another R package between about 6 and 11,000
-times faster than that package. For the setting of the previous section,
-10,000 trials took 0.044 seconds with
+`inst/validation/` and `inst/reproduce/`, the package ran the eleven
+designs that were compared with a reference implementation, in another R
+package or in the code of their authors, between about 8 and 11,000
+times faster than the reference. For the setting of the previous
+section, 10,000 trials took 0.031 seconds with
 [`sim_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin.md)
-and 12 seconds with
-[`BOIN::get.oc()`](https://rdrr.io/pkg/BOIN/man/get.oc.html). The
-designs without a reference implementation ran 10,000 trials in less
-than a second, except Comb-BOIN12 and TITE-Comb-BOIN12, which take about
-a minute and a half with their default logistic estimate of the response
-rates. The article [Computation
+and 8 seconds with
+[`BOIN::get.oc()`](https://rdrr.io/pkg/BOIN/man/get.oc.html). The other
+designs ran 10,000 trials in less than a second, except Comb-BOIN12 and
+TITE-Comb-BOIN12, which take about 80 seconds with their default
+logistic estimate of the response rates. The article [Computation
 time](https://gosukehommaex.github.io/simFastBOIN/articles/simFastBOIN-speed.html)
 gives the times of every design, and `inst/benchmark/benchmark.R`
 measures them on your own machine.

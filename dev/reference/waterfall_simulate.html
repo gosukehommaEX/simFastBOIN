@@ -15,7 +15,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">simFastBOIN</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.2.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.3.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,12 +26,12 @@
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-tite.html">Late-onset toxicity with the TITE-BOIN design</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-backfill.html">Backfilling with the BF-BOIN and BE-BOIN designs</a></li>
-    <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN design</a></li>
+    <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN and waterfall designs</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin-et.html">Optimal dose finding with the BOIN-ET family</a></li>
-    <li><a class="dropdown-item" href="../articles/simFastBOIN-boin12.html">Utility-based dose finding: BOIN12 and its extensions</a></li>
+    <li><a class="dropdown-item" href="../articles/simFastBOIN-boin12.html">Utility-based dose finding: BOIN12, its extensions and U-BOIN</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-comparison.html">Comparing designs and scenarios</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-validation.html">How the package is checked</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-speed.html">Computation time</a></li>
@@ -219,7 +219,7 @@ is restored on exit. Defaults to 123.</p></dd>
   implementation by the authors of the article. Random variates are drawn
   one per patient in enrollment order, as that function draws them, so with
   <code>boin_compatible = TRUE</code>, the same seed and matching arguments the
-  two give the same trials. Three rules of that function are not in the
+  two give the same trials. Four rules of that function are not in the
   article:</p><ul><li><p>When the candidate MTD of the first subtrial lies in the first
       column below the highest level of drug A, the rows above it are
       excluded, and when the data at the candidate would lead to an
@@ -228,6 +228,9 @@ is restored on exit. Defaults to 123.</p></dd>
       excluded from the selection of the MTD contour.</p></li>
 <li><p>The trial ends when a subtrial ends without a candidate MTD; the
       rows below are then not explored.</p></li>
+<li><p>When the MTD of a row is not to the right of the MTD of the row
+      above it, it is moved to the column of that MTD, a combination that
+      need not have been treated (see <code><a href="waterfall_select_mtd.html">waterfall_select_mtd</a></code>).</p></li>
 </ul><p>With <code>extrasafe = TRUE</code>, that function evaluates the safety rule with
   a <code>Beta(y + 0.05, n - y + 0.1)</code> distribution during a subtrial and
   with a <code>Beta(y + 1, n - y + 1)</code> distribution when it chooses the

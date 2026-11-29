@@ -133,7 +133,8 @@ sim_iboin(target = 0.30, p_true = c(0.08, 0.15, 0.31, 0.45, 0.55),
 selects the MTD from the data alone.
 
 **gBOIN** decides from the toxicity grades, by the normalized score of
-each patient: a matrix with one row per grade and one column per dose.
+each patient; the probabilities of the grades are a matrix with one row
+per grade and one column per dose.
 
 ``` r
 p_grade <- rbind(
@@ -211,9 +212,8 @@ plot(nxt)
 ```
 
 ![Matrix of three levels of drug A by four of drug B with the number of
-DLTs and of patients in every cell, the current combination A2B2, the
-combination for the next cohort and the eliminated combinations
-marked.](figures/comb_next.png)
+DLTs and of patients in every cell, the current combination A2B2 and the
+combination for the next cohort, A1B2, marked.](figures/comb_next.png)
 
 `plot(nxt)`: DLTs and patients at every combination, the current one,
 the next one and those eliminated.
@@ -275,8 +275,7 @@ again.
 
 ``` r
 scenarios <- list("Scenario 1" = c(0.05, 0.10, 0.20, 0.30, 0.45),
-                  "Scenario 2" = c(0.10, 0.30, 0.45, 0.55, 0.65),
-                  "Scenario 3" = c(0.02, 0.05, 0.08, 0.15, 0.30))
+                  "Scenario 2" = c(0.10, 0.30, 0.45, 0.55, 0.65))
 truth <- oc_scenarios(scenarios, target = 0.30)
 
 design <- list(target = 0.30, scenarios = scenarios, n_cohort = 10,

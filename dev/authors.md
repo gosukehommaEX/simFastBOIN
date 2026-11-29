@@ -12,12 +12,12 @@ Source:
 
 Homma G (2026). *simFastBOIN: Fast Simulation of Bayesian Optimal
 Interval Designs for Phase I and Phase I/II Trials*. R package version
-2.2.0.9000, <https://gosukehommaex.github.io/simFastBOIN/>.
+2.3.0.9000, <https://gosukehommaex.github.io/simFastBOIN/>.
 
     @Manual{,
       title = {simFastBOIN: Fast Simulation of Bayesian Optimal Interval Designs for Phase I and Phase I/II Trials},
       author = {Gosuke Homma},
       year = {2026},
-      note = {R package version 2.2.0.9000},
+      note = {R package version 2.3.0.9000},
       url = {https://gosukehommaex.github.io/simFastBOIN/},
     }
