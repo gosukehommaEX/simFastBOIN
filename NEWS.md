@@ -1,3 +1,5 @@
+# simFastBOIN (development version)
+
 # simFastBOIN 2.3.0
 
 This version adds designs to the single-agent BOIN design: the
