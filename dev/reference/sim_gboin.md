@@ -210,6 +210,7 @@ Statistical Society: Series C, 68, 289-308.
 
 ## See also
 
+[`gboin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md),
 [`gboin_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_simulate.md),
 [`gboin_select_mtd`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_select_mtd.md),
 [`sim_gboin_multi`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_multi.md),

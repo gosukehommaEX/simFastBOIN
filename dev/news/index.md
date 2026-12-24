@@ -8,8 +8,42 @@ the iBOIN-ET design of Zhao, Liu and Takeda (2023), which brings prior
 information into BOIN-ET; PKBOIN-12 and TITE-PKBOIN-12 of Sun and Tu
 (2025), which add pharmacokinetic outcomes to BOIN12 and TITE-BOIN12;
 and the seamless two-stage design of Takeda, Zhu, Yimer and Hirakawa
-(2026), which compares two doses in a second stage after BF-BOIN-ET.
-Existing functions keep their results.
+(2026), which compares two doses in a second stage after BF-BOIN-ET. It
+also adds figures of the decision rules of the designs. Existing
+functions keep their results.
+
+### Figures of the decision rules
+
+- The decision tables and boundaries of the other designs now have
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods like
+  that of
+  [`boin_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_decision_table.md):
+  [`boin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_decision_table.md),
+  [`boin_et_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_boundary.md),
+  [`iboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.md),
+  [`iboin_et_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_boundary.md),
+  [`boin12_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin12_decision_table.md),
+  [`uboin_utility_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_utility_table.md)
+  and
+  [`two_stage_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.md).
+  They return a ‘ggplot2’ object. Every cell or bar carries its decision
+  or its value, so that the figures do not rely on color alone.
+
+- [`gboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md)
+  tabulates the boundaries of the gBOIN design for the total toxicity
+  score of the patients at a dose, with
+  [`print()`](https://rdrr.io/r/base/print.html) and
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
+  Among 192,000 simulated trials, no dose move of
+  [`gboin_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_simulate.md)
+  departs from them.
+
+- [`uboin_utility_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_utility_table.md)
+  returns a data frame of class `"uboin_utility_table"`. It prints as
+  before and can be used like any other data frame.
+
+- The decisions in the figures were compared with a separate calculation
+  in Python and with the tables of the articles, with no difference.
 
 ### BOIN-CS and BOIN-CE
 

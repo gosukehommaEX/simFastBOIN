@@ -28,7 +28,8 @@ The object `x`, invisibly.
 
 ## See also
 
-[`boin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_decision_table.md)
+[`boin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_decision_table.md),
+[`plot.boin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin_et_decision_table.md)
 
 ## Examples
 

@@ -30,6 +30,16 @@ seed agree to the last trial.
 
   Safety stopping boundary as a two-row table.
 
+- [`iboin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.md):
+
+  Boundaries of the iBOIN design, which brings prior information into
+  the BOIN design, with print and plot methods.
+
+- [`gboin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md):
+
+  Boundaries of the total toxicity score for the gBOIN design, which
+  decides from toxicity grades, with print and plot methods.
+
 - [`tite_boin_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_decision_table.md):
 
   Decision table of the time-to-event BOIN design, which treats new
@@ -150,11 +160,13 @@ seed agree to the last trial.
 - [`boin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_boundary.md):
 
   Boundaries of the BOIN-ET design of Takeda, Taguri and Morita (2018),
-  which decides from both the DLT and the response.
+  which decides from both the DLT and the response, with print and plot
+  methods.
 
 - [`boin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_decision_table.md):
 
-  Decision table indexed by DLTs and responses, with a print method.
+  Decision table indexed by DLTs and responses, with print and plot
+  methods.
 
 - [`sim_boin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_et.md):
 
@@ -200,7 +212,8 @@ seed agree to the last trial.
 - [`iboin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_boundary.md):
 
   Boundaries of the iBOIN-ET design of Zhao, Liu and Takeda (2023),
-  which brings prior information into BOIN-ET, with a print method.
+  which brings prior information into BOIN-ET, with print and plot
+  methods.
 
 - [`sim_iboin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et.md):
 
@@ -217,7 +230,7 @@ seed agree to the last trial.
 - [`two_stage_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.md):
 
   Futility and efficacy boundaries of the second stage of the design of
-  Takeda, Zhu, Yimer and Hirakawa (2026), with a print method.
+  Takeda, Zhu, Yimer and Hirakawa (2026), with print and plot methods.
 
 - [`sim_two_stage_bf_boin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md):
 
@@ -233,7 +246,7 @@ seed agree to the last trial.
 - [`boin12_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin12_decision_table.md):
 
   Desirability scores of the BOIN12 design of Lin et al. (2020), indexed
-  by patients, DLTs and responses.
+  by patients, DLTs and responses, with print and plot methods.
 
 - [`sim_boin12`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin12.md):
 
@@ -303,7 +316,7 @@ seed agree to the last trial.
 
   Posterior mean utility and admissibility of a dose for every outcome
   of its patients, the decision tables of the U-BOIN design of Zhou, Lee
-  and Yuan (2019).
+  and Yuan (2019), with a plot method.
 
 - [`sim_uboin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_uboin.md):
 

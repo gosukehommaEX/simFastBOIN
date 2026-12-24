@@ -151,7 +151,7 @@ window.MathJax = {
 </header>
 
 <div class="flow" role="group" aria-label="Workflow">
-  <div class="step"><h3>1. Rules</h3><p>Decision boundaries and tables for the protocol: <code>boin_boundary()</code>, <code>boin_decision_table()</code> and the tables of the other designs.</p></div>
+  <div class="step"><h3>1. Rules</h3><p>Decision boundaries and tables for the protocol: <code>boin_boundary()</code>, <code>boin_decision_table()</code> and the tables of the other designs, drawn by <code>plot()</code>.</p></div>
   <div class="step plan"><h3>2. Scenarios</h3><p>True DLT rates, and response rates for the OBD, with the true MTD and OBD: <code>oc_scenarios()</code>.</p></div>
   <div class="step plan"><h3>3. Simulate</h3><p>Operating characteristics of one scenario with <code>sim_*()</code>, of several with <code>sim_*_multi()</code>.</p></div>
   <div class="step plan"><h3>4. Compare</h3><p>Designs side by side and judged against the true doses: <code>oc_results()</code>, <code>oc_compare()</code> and <code>plot()</code>.</p></div>
@@ -169,7 +169,7 @@ window.MathJax = {
         <tr><td>BOIN</td><td>MTD</td><td><a href="../reference/sim_boin.html"><code>sim_boin()</code></a></td><td><a href="../reference/sim_boin_multi.html"><code>sim_boin_multi()</code></a></td><td><a href="../reference/boin_boundary.html"><code>boin_boundary()</code></a>, <a href="../reference/boin_decision_table.html"><code>boin_decision_table()</code></a></td><td><a href="../reference/boin_select_mtd.html"><code>boin_select_mtd()</code></a></td></tr>
         <tr><td>Accelerated BOIN</td><td>MTD</td><td><code>sim_boin(titration = TRUE, titration_doses = 2, n_earlystop = 6)</code></td><td><a href="../reference/sim_boin_multi.html"><code>sim_boin_multi()</code></a></td><td></td><td><a href="../reference/boin_select_mtd.html"><code>boin_select_mtd()</code></a></td></tr>
         <tr><td>iBOIN</td><td>MTD, with prior information</td><td><a href="../reference/sim_iboin.html"><code>sim_iboin()</code></a></td><td><a href="../reference/sim_iboin_multi.html"><code>sim_iboin_multi()</code></a></td><td><a href="../reference/iboin_boundary.html"><code>iboin_boundary()</code></a></td><td><a href="../reference/iboin_select_mtd.html"><code>iboin_select_mtd()</code></a></td></tr>
-        <tr><td>gBOIN</td><td>MTD, from toxicity grades</td><td><a href="../reference/sim_gboin.html"><code>sim_gboin()</code></a></td><td><a href="../reference/sim_gboin_multi.html"><code>sim_gboin_multi()</code></a></td><td></td><td><a href="../reference/gboin_select_mtd.html"><code>gboin_select_mtd()</code></a></td></tr>
+        <tr><td>gBOIN</td><td>MTD, from toxicity grades</td><td><a href="../reference/sim_gboin.html"><code>sim_gboin()</code></a></td><td><a href="../reference/sim_gboin_multi.html"><code>sim_gboin_multi()</code></a></td><td><a href="../reference/gboin_boundary.html"><code>gboin_boundary()</code></a></td><td><a href="../reference/gboin_select_mtd.html"><code>gboin_select_mtd()</code></a></td></tr>
         <tr><td>TITE-BOIN</td><td>MTD, late-onset toxicity</td><td><a href="../reference/sim_tite_boin.html"><code>sim_tite_boin()</code></a></td><td><a href="../reference/sim_tite_boin_multi.html"><code>sim_tite_boin_multi()</code></a></td><td><a href="../reference/tite_boin_decision_table.html"><code>tite_boin_decision_table()</code></a></td><td><a href="../reference/boin_select_mtd.html"><code>boin_select_mtd()</code></a></td></tr>
         <tr><td>BF-BOIN, BE-BOIN</td><td>MTD, with backfilling</td><td><a href="../reference/sim_bf_boin.html"><code>sim_bf_boin()</code></a>, <a href="../reference/sim_be_boin.html"><code>sim_be_boin()</code></a></td><td><a href="../reference/sim_bf_boin_multi.html"><code>sim_bf_boin_multi()</code></a>, <a href="../reference/sim_be_boin_multi.html"><code>sim_be_boin_multi()</code></a></td><td></td><td></td></tr>
         <tr><td>BOIN drug combination</td><td>MTD combination</td><td><a href="../reference/sim_comb_boin.html"><code>sim_comb_boin()</code></a></td><td><a href="../reference/sim_comb_boin_multi.html"><code>sim_comb_boin_multi()</code></a></td><td><a href="../reference/comb_boin_next.html"><code>comb_boin_next()</code></a></td><td><a href="../reference/comb_boin_select_mtd.html"><code>comb_boin_select_mtd()</code></a></td></tr>
@@ -260,8 +260,10 @@ oc$percent_no_mtd   # trials ending without an MTD (%)</code></pre>
   <h2>Prior information and toxicity grades</h2>
   <p><strong>iBOIN</strong> moves the boundaries of every dose by a skeleton, a prior DLT rate for every dose, worth <code>prior_ess</code> patients.</p>
 <pre><code class="language-r">skeleton &lt;- c(0.10, 0.19, 0.30, 0.42, 0.54)
-iboin_boundary(target = 0.30, skeleton = skeleton, prior_ess = 3,
-               max_n = 9)
+bd &lt;- iboin_boundary(target = 0.30, skeleton = skeleton, prior_ess = 3,
+                     max_n = 9)
+bd
+plot(bd)                              # the decisions at every dose
 sim_iboin(target = 0.30, p_true = c(0.08, 0.15, 0.31, 0.45, 0.55),
           skeleton = skeleton, prior_ess = 3, n_cohort = 10,
           cohort_size = 3, n_earlystop = 100, n_trials = 2000, seed = 123)</code></pre>
@@ -273,6 +275,10 @@ sim_iboin(target = 0.30, p_true = c(0.08, 0.15, 0.31, 0.45, 0.55),
   "Grade 3"   = c(0.04, 0.07, 0.11, 0.14, 0.15, 0.11),
   "Grade 4"   = c(0.01, 0.03, 0.09, 0.16, 0.35, 0.59)
 )
+gbd &lt;- gboin_boundary(target = 0.47 / 1.5, score = c(0, 0.5, 1, 1.5),
+                      max_n = 18)
+print(gbd, cohort_size = 3)           # boundaries of the total score
+plot(gbd, cohort_size = 3)
 sim_gboin(target = 0.47 / 1.5, p_grade = p_grade,
           score = c(0, 0.5, 1, 1.5), n_cohort = 10, cohort_size = 3,
           n_earlystop = 100, n_trials = 2000, seed = 123)</code></pre>
@@ -335,7 +341,13 @@ sim_waterfall(target = 0.30, p_true = p_wf, cohort_size = 3,
 <section class="card">
   <h2>Optimal biological dose</h2>
   <p>The designs for the OBD also take the true response rates, <code>p_resp</code>, and select the dose that balances the response against the toxicity.</p>
-<pre><code class="language-r"># BOIN-ET: Scenario 1 of Takeda et al. (2018)
+<pre><code class="language-r"># Decision tables for the protocol
+plot(boin_et_decision_table(target = 0.30, target_resp = 0.60,
+                            n = c(3, 6)))
+plot(boin12_decision_table(target = 0.35, target_resp = 0.25))
+plot(uboin_utility_table(3, tox_upper = 0.30, resp_lower = 0.20))
+
+# BOIN-ET: Scenario 1 of Takeda et al. (2018)
 sim_boin_et(target = 0.30, target_resp = 0.60,
             p_true = c(0.05, 0.15, 0.25, 0.30, 0.35, 0.40),
             p_resp = c(0.05, 0.35, 0.55, 0.65, 0.75, 0.70),

@@ -191,6 +191,7 @@ I Clinical Trials. Journal of the Royal Statistical Society: Series C,
 
 ## See also
 
+[`plot.iboin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.iboin_boundary.md),
 [`sim_iboin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin.md),
 [`boin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_boundary.md)
 

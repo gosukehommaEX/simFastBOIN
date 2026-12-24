@@ -96,6 +96,15 @@ next cohort. With three DLTs among three patients the dose is
 inadmissible whatever the responses: under a uniform prior, the
 posterior probability that its DLT rate exceeds 0.35 is then 0.985,
 above the cutoff 0.95.
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws the
+table, with an E for an inadmissible dose:
+
+``` r
+
+plot(tab)
+```
+
+![](simFastBOIN-boin12_files/figure-html/score-plot-1.png)
 
 ## Operating characteristics for one scenario
 
@@ -523,6 +532,17 @@ ut
 #> 19      3     2             1   61.25 FALSE  FALSE       TRUE
 #> 20      3     3             0   48.75  TRUE  FALSE      FALSE
 ```
+
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws the
+utilities in one panel per number of patients with both a DLT and a
+response:
+
+``` r
+
+plot(ut)
+```
+
+![](simFastBOIN-boin12_files/figure-html/utility-plot-1.png)
 
 For three patients the table has 20 rows. The article does not give the
 priors of its toxicity and futility rules. Beta(1, 1) priors, the

@@ -124,6 +124,7 @@ in immunotherapy and targeted therapies. JCO Precision Oncology, 4,
 
 ## See also
 
+[`plot.boin12_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin12_decision_table.md),
 [`boin12_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin12_simulate.md),
 [`sim_boin12`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin12.md)
 

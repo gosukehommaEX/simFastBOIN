@@ -247,6 +247,7 @@ approach. Biometrics, 63, 173-179.
 
 [`sim_gboin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin.md),
 [`gboin_select_mtd`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_select_mtd.md),
+[`gboin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md),
 [`boin_lambda`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_lambda.md)
 
 ## Examples

@@ -101,9 +101,24 @@ article. The decision at the current dose is then
   response rate among the current dose and its neighbors, or escalates
   when the next higher dose has not been tried.
 
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws these
+four regions:
+
 ``` r
 
-boin_et_decision_table(target = 0.30, target_resp = 0.60, n = c(3, 6))
+plot(bd)
+```
+
+![](simFastBOIN-boin-et_files/figure-html/boundary-plot-1.png)
+
+The decision table gives the decision for the counts of a number of
+patients:
+
+``` r
+
+decisions <- boin_et_decision_table(target = 0.30, target_resp = 0.60,
+                                    n = c(3, 6))
+decisions
 #> BOIN-ET decision table
 #>   lambda1 = 0.14, lambda2 = 0.35, eta1 = 0.48
 #> 
@@ -129,6 +144,13 @@ boin_et_decision_table(target = 0.30, target_resp = 0.60, n = c(3, 6))
 #> E = escalate, S = stay, D = de-escalate, E/S/D = choose among the current and neighboring doses;
 #> * = the dose is no longer admissible
 ```
+
+``` r
+
+plot(decisions)
+```
+
+![](simFastBOIN-boin-et_files/figure-html/decision-plot-1.png)
 
 These are the decisions of Table 2 of Takeda et al. (2018). A star marks
 the counts that make a dose inadmissible: by default, as in ‘boinet’, a
@@ -682,15 +704,18 @@ oc_g
 ```
 
 The boundaries for these targets, 0.14, 0.37 and 0.5, are those printed
-in the article. The article selects the optimal dose from the efficacy
-scores estimated by a linear fractional polynomial
-(`est_method = "fp_linear"`), and its program does so among the doses
-with at least six patients (`min_obd_sample = 6`). A dose is excluded
-for its efficacy by the rule of ‘boinet’ by default
-(`p_eli_resp = 0.6 * target_resp`, `cutoff_eli_resp = 0.99`); Section
-2.2 of the article excludes it when the posterior probability that its
-mean efficacy score is below half the target exceeds 0.50, which is
-`p_eli_resp = target_resp / 2` with `cutoff_eli_resp = 0.50` (see
+in the article, and the figure of the BOIN-ET boundaries applies to the
+mean normalized scores in the same way
+(`plot(boin_et_boundary(target = 0.47 / 1.5, target_resp = 0.95 / 1.5))`).
+The article selects the optimal dose from the efficacy scores estimated
+by a linear fractional polynomial (`est_method = "fp_linear"`), and its
+program does so among the doses with at least six patients
+(`min_obd_sample = 6`). A dose is excluded for its efficacy by the rule
+of ‘boinet’ by default (`p_eli_resp = 0.6 * target_resp`,
+`cutoff_eli_resp = 0.99`); Section 2.2 of the article excludes it when
+the posterior probability that its mean efficacy score is below half the
+target exceeds 0.50, which is `p_eli_resp = target_resp / 2` with
+`cutoff_eli_resp = 0.50` (see
 [`?gboin_et_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_simulate.md)).
 With the selection of the article and the default exclusion, the same
 trials give
@@ -878,8 +903,19 @@ print(bd_prior, cohort_size = 6)
 ```
 
 After six patients the design de-escalates from the lowest dose with 3
-DLTs and from the highest dose with 2. The trials run as BOIN-ET trials
-with these boundaries, and the OBD is selected in the same way:
+DLTs and from the highest dose with 2.
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws the
+decisions at every dose, here for six patients:
+
+``` r
+
+plot(bd_prior, n = 6)
+```
+
+![](simFastBOIN-boin-et_files/figure-html/prior-plot-1.png)
+
+The trials run as BOIN-ET trials with these boundaries, and the OBD is
+selected in the same way:
 
 ``` r
 
@@ -967,6 +1003,13 @@ limits
 #> efficacy if # of responses >= 10 11 12 13 14
 #>   and # of DLTs <=             6  9 11 14 18
 ```
+
+``` r
+
+plot(limits)
+```
+
+![](simFastBOIN-boin-et_files/figure-html/stage2-plot-1.png)
 
 A look counts the patients of both stages at a dose. The trials are then
 simulated for Scenario 4 of the article, with a unit of time of one

@@ -130,6 +130,7 @@ outcomes. Pharmaceutical Statistics, 17(4), 383-395.
 
 ## See also
 
+[`plot.boin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin_et_decision_table.md),
 [`boin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_boundary.md),
 [`boin_et_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_simulate.md)
 

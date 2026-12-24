@@ -402,6 +402,11 @@ the boundaries of Table 1 of the article.</p>
 <span><span class="co">#&gt; DL5 escalate if # of DLT &lt;=    0 0 1  2  2  3  4  5  5  6</span></span>
 <span><span class="co">#&gt; DL5 de-escalate if # of DLT &gt;= 1 2 3  4  5  6  7  8 10 11</span></span>
 <span><span class="co">#&gt; Eliminate if # of DLT &gt;=       3 4 5  7  8  9 10 11 12 14</span></span></code></pre></div>
+<p><code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> draws the decisions at every dose, here at the
+lowest, the middle and the highest:</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">ibd</span>, dose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">5</span><span class="op">)</span>, cohort_size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<p><img src="simFastBOIN-introduction_files/figure-html/iboin-plot-1.png" class="r-plt" alt="" width="768"></p>
 <p>Where the BOIN design stays on one DLT out of three patients, the
 iBOIN design with this prior escalates from dose 1, whose skeleton value
 lies well below the target, and de-escalates from dose 5, whose skeleton
@@ -416,7 +421,7 @@ dose 3; in Scenario 9 the skeleton puts it at dose 3, two doses below
 the true MTD. The trials have 30 patients in cohorts of three and are
 not stopped early, as in the article, and a prior effective sample size
 of 0 gives the BOIN design.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">zhou</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Scenario 3"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.08</span>, <span class="fl">0.15</span>, <span class="fl">0.31</span>, <span class="fl">0.45</span>, <span class="fl">0.55</span><span class="op">)</span>,</span>
 <span>                      skeleton <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">0.19</span>, <span class="fl">0.30</span>, <span class="fl">0.42</span>, <span class="fl">0.54</span><span class="op">)</span>, mtd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
@@ -483,10 +488,34 @@ The scores are divided by their maximum, so that they lie between 0 and
 at the current dose takes the place of the observed DLT rate, with the
 boundaries of the BOIN design for the target. The target is on the same
 scale: a target ETS of 0.47 is a target of 0.47 / 1.5 = 0.313.</p>
+<p><code><a href="../reference/gboin_boundary.html">gboin_boundary()</a></code> gives the boundaries for the total of
+the scores of the patients at a dose, before the division by the largest
+score. The totals can only be multiples of 0.5 here.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">gbd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gboin_boundary.html">gboin_boundary</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.47</span> <span class="op">/</span> <span class="fl">1.5</span>, score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.5</span>, <span class="fl">1</span>, <span class="fl">1.5</span><span class="op">)</span>,</span>
+<span>                      max_n <span class="op">=</span> <span class="fl">18</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gbd</span>, cohort_size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; gBOIN decision boundaries</span></span>
+<span><span class="co">#&gt;   scores                       : 0.0, 0.5, 1.0, 1.5</span></span>
+<span><span class="co">#&gt;   target mean score            : 0.47 (normalized 0.3133)</span></span>
+<span><span class="co">#&gt;   lambda_e / lambda_d          : 0.2471 / 0.3746 (normalized)</span></span>
+<span><span class="co">#&gt;   cutoff_eli                   : 0.95</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Number of patients treated at the current dose (columns):</span></span>
+<span><span class="co">#&gt;                                 3   6   9   12   15   18</span></span>
+<span><span class="co">#&gt; Escalate if total score &lt;=    1.0 2.0 3.0  4.0  5.5  6.5</span></span>
+<span><span class="co">#&gt; De-escalate if total score &gt;= 2.0 3.5 5.5  7.0  8.5 10.5</span></span>
+<span><span class="co">#&gt; Eliminate if total score &gt;=   3.5 6.0 8.0 10.0 11.5 13.5</span></span></code></pre></div>
+<p>After three patients the design escalates with a total score of 1 or
+less and de-escalates with 2 or more, and a total of 3.5 or more also
+eliminates the dose. <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> draws these limits:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">gbd</span>, cohort_size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<p><img src="simFastBOIN-introduction_files/figure-html/gboin-plot-1.png" class="r-plt" alt="" width="672"></p>
 <p>The true probabilities of the grades form a matrix with one row per
 grade and one column per dose. Scenario 1 of the article has six doses
 and 30 patients in cohorts of three, without early stopping.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_grade</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Grade 0-1"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.83</span>, <span class="fl">0.75</span>, <span class="fl">0.62</span>, <span class="fl">0.51</span>, <span class="fl">0.34</span>, <span class="fl">0.19</span><span class="op">)</span>,</span>
 <span>  <span class="st">"Grade 2"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.12</span>, <span class="fl">0.15</span>, <span class="fl">0.18</span>, <span class="fl">0.19</span>, <span class="fl">0.16</span>, <span class="fl">0.11</span><span class="op">)</span>,</span>
@@ -537,7 +566,7 @@ later; <code>elim_rule = "count"</code> gives its rule, for comparisons
 with it. With two grades scored 0 and 1 the design is the BOIN design,
 and for the same seed the trials are those of
 <code><a href="../reference/sim_boin.html">sim_boin()</a></code>:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_dlt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span></span>
 <span><span class="va">oc_two</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_gboin.html">sim_gboin</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, p_grade <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">p_dlt</span>, <span class="va">p_dlt</span><span class="op">)</span>,</span>
 <span>                    score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, n_cohort <span class="op">=</span> <span class="fl">10</span>, cohort_size <span class="op">=</span> <span class="fl">3</span>,</span>
@@ -566,7 +595,7 @@ with the same random numbers.</p>
 </h2>
 <p><code><a href="../reference/boin_simulate.html">boin_simulate()</a></code> returns the raw counts, which is useful
 when a summary other than the built-in one is needed.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">trials</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/boin_simulate.html">boin_simulate</a></span><span class="op">(</span></span>
 <span>  target <span class="op">=</span> <span class="fl">0.30</span>,</span>
 <span>  p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
@@ -595,7 +624,7 @@ when a summary other than the built-in one is needed.</p>
 <span><span class="co">#&gt;                    0.1                   79.3                   20.6</span></span></code></pre></div>
 <p>The MTD selection rule can then be applied separately, which makes it
 possible to compare selection rules on one set of simulated trials.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">free</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/boin_select_mtd.html">boin_select_mtd</a></span><span class="op">(</span><span class="va">trials</span><span class="op">$</span><span class="va">n_pts</span>, <span class="va">trials</span><span class="op">$</span><span class="va">n_tox</span>, target <span class="op">=</span> <span class="fl">0.30</span><span class="op">)</span></span>
 <span><span class="va">bounded</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/boin_select_mtd.html">boin_select_mtd</a></span><span class="op">(</span><span class="va">trials</span><span class="op">$</span><span class="va">n_pts</span>, <span class="va">trials</span><span class="op">$</span><span class="va">n_tox</span>, target <span class="op">=</span> <span class="fl">0.30</span>,</span>
 <span>                           bound_mtd <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -611,7 +640,7 @@ possible to compare selection rules on one set of simulated trials.</p>
 <span><span class="co">#&gt;   &lt;NA&gt;   0   0   0   0   0    1</span></span></code></pre></div>
 <p>The estimated dose-toxicity curve behind those decisions is available
 on its own.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/boin_isotonic.html">boin_isotonic</a></span><span class="op">(</span><span class="va">trials</span><span class="op">$</span><span class="va">n_pts</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="op">]</span>, <span class="va">trials</span><span class="op">$</span><span class="va">n_tox</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="op">]</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        DL1   DL2   DL3   DL4   DL5</span></span>
 <span><span class="co">#&gt; [1,] 0.016 0.017 0.017 0.334    NA</span></span>
@@ -627,7 +656,7 @@ on its own.</p>
 traditional 3+3 design. The probability of every path the design can
 take is evaluated in closed form, so the result carries no Monte Carlo
 error and takes no seed.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/oc_3p3.html">oc_3p3</a></span><span class="op">(</span>p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.25</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 3+3 operating characteristics</span></span>
 <span><span class="co">#&gt;   MTD rule        : previous (dose below the toxic one)</span></span>
@@ -651,7 +680,7 @@ error and takes no seed.</p>
 toxic. The other takes the MTD to be the highest dose at which at most
 one of six patients had a DLT, expanding a dose that has only three
 patients before assessing it.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">expanded</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/oc_3p3.html">oc_3p3</a></span><span class="op">(</span>p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.25</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
 <span>                   mtd_rule <span class="op">=</span> <span class="st">"expand"</span><span class="op">)</span></span>
 <span></span>
@@ -666,7 +695,7 @@ the closed form rather than to obtain the numbers.</p>
 <p><code><a href="../reference/decision_table_3p3.html">decision_table_3p3()</a></code> shows the rule itself. With
 <code>mtd_rule = "expand"</code> it also lists the search for the MTD
 that follows escalation.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/decision_table_3p3.html">decision_table_3p3</a></span><span class="op">(</span>mtd_rule <span class="op">=</span> <span class="st">"expand"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 3+3 decision table, MTD rule: expand (the highest dose with at most 1 DLT in 6)</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -703,7 +732,7 @@ how often an overdose is selected and how many patients are treated at
 overdoses. All three have <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>
 methods. The 3+3 design is given as a list of <code><a href="../reference/oc_3p3.html">oc_3p3()</a></code>
 results named by the scenarios.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">scenarios_two</span> <span class="op">&lt;-</span> <span class="va">scenarios</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MTD at dose 2"</span>, <span class="st">"MTD at dose 4"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">truth</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/oc_scenarios.html">oc_scenarios</a></span><span class="op">(</span><span class="va">scenarios_two</span>, target <span class="op">=</span> <span class="fl">0.30</span><span class="op">)</span></span>
 <span><span class="va">truth</span></span>
@@ -753,10 +782,10 @@ by the <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="exter
 comparison by that of <code><a href="../reference/oc_compare.html">oc_compare()</a></code>.
 <code><a href="../articles/simFastBOIN-comparison.html">vignette("simFastBOIN-comparison")</a></code> applies the three
 functions to the other designs of the package.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-introduction_files/figure-html/results-plot-1.png" class="r-plt" alt="" width="672"></p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">comparison</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-introduction_files/figure-html/compare-plot-1.png" class="r-plt" alt="" width="672"></p>
 </div>
@@ -771,7 +800,7 @@ package’s test suite checks this directly whenever the BOIN package is
 installed, and <code>inst/validation/compare-with-BOIN.R</code> runs the
 same comparison over 200 configurations covering every combination of
 the options the two packages share.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reference</span> <span class="op">&lt;-</span> <span class="fu">BOIN</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/BOIN/man/get.oc.html" class="external-link">get.oc</a></span><span class="op">(</span></span>
 <span>  target <span class="op">=</span> <span class="fl">0.30</span>, p.true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.25</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
 <span>  ncohort <span class="op">=</span> <span class="fl">20</span>, cohortsize <span class="op">=</span> <span class="fl">3</span>, n.earlystop <span class="op">=</span> <span class="fl">18</span>,</span>

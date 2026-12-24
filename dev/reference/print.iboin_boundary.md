@@ -40,7 +40,8 @@ boundary printed as `NA` that none leads to de-escalation.
 
 ## See also
 
-[`iboin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.md)
+[`iboin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.md),
+[`plot.iboin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.iboin_boundary.md)
 
 ## Examples
 

@@ -54,6 +54,8 @@ the BOIN design.
   : Decision Boundaries of the iBOIN Design
 - [`print(`*`<iboin_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.iboin_boundary.md)
   : Print the Decision Boundaries of the iBOIN Design
+- [`plot(`*`<iboin_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.iboin_boundary.md)
+  : Plot the Decisions of the iBOIN Design
 - [`sim_iboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin.md)
   : Operating Characteristics of the iBOIN Design
 - [`sim_iboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_multi.md)
@@ -65,9 +67,16 @@ the BOIN design.
 
 ## Toxicity grades (gBOIN)
 
-Simulated trials, selection of the MTD and operating characteristics of
-the gBOIN design for toxicity categories that carry scores.
+Boundaries, simulated trials, selection of the MTD and operating
+characteristics of the gBOIN design for toxicity categories that carry
+scores.
 
+- [`gboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md)
+  : Decision Boundaries of the gBOIN Design
+- [`print(`*`<gboin_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.gboin_boundary.md)
+  : Print the Decision Boundaries of the gBOIN Design
+- [`plot(`*`<gboin_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.gboin_boundary.md)
+  : Plot the Decision Boundaries of the gBOIN Design
 - [`sim_gboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin.md)
   : Operating Characteristics of the gBOIN Design
 - [`sim_gboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_multi.md)
@@ -182,10 +191,14 @@ and its time-to-event (TITE-BOIN-ET) and backfill (BF-BOIN-ET) versions.
   : Boundaries of the BOIN-ET Design
 - [`print(`*`<boin_et_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_et_boundary.md)
   : Print the Boundaries of the BOIN-ET Design
+- [`plot(`*`<boin_et_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin_et_boundary.md)
+  : Plot the Boundaries of the BOIN-ET Design
 - [`boin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_decision_table.md)
   : Decision Table for the BOIN-ET Design
 - [`print(`*`<boin_et_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_et_decision_table.md)
   : Print a BOIN-ET Decision Table
+- [`plot(`*`<boin_et_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin_et_decision_table.md)
+  : Plot a BOIN-ET Decision Table
 - [`sim_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_et.md)
   : Operating Characteristics of the BOIN-ET Design
 - [`sim_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_et_multi.md)
@@ -226,6 +239,8 @@ response into BOIN-ET.
   : Decision Boundaries of the iBOIN-ET Design
 - [`print(`*`<iboin_et_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.iboin_et_boundary.md)
   : Print the Decision Boundaries of the iBOIN-ET Design
+- [`plot(`*`<iboin_et_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.iboin_et_boundary.md)
+  : Plot the Decisions of the iBOIN-ET Design
 - [`sim_iboin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et.md)
   : Operating Characteristics of the iBOIN-ET Design
 - [`sim_iboin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et_multi.md)
@@ -243,6 +258,8 @@ goes on after BF-BOIN-ET with a second stage of two doses.
   : Stopping Boundaries of Stage 2 of the Two-Stage BF-BOIN-ET Design
 - [`print(`*`<two_stage_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.two_stage_boundary.md)
   : Print the Stopping Boundaries of Stage 2
+- [`plot(`*`<two_stage_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.two_stage_boundary.md)
+  : Plot the Stopping Boundaries of Stage 2
 - [`sim_two_stage_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md)
   : Operating Characteristics of the Two-Stage BF-BOIN-ET Design
 - [`sim_two_stage_bf_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et_multi.md)
@@ -286,6 +303,8 @@ BOIN12 design and of its time-to-event version, TITE-BOIN12.
   : Desirability Score Table of the BOIN12 Design
 - [`print(`*`<boin12_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin12_decision_table.md)
   : Print the Desirability Score Table of the BOIN12 Design
+- [`plot(`*`<boin12_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin12_decision_table.md)
+  : Plot the Desirability Score Table of the BOIN12 Design
 - [`sim_boin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin12.md)
   : Operating Characteristics of the BOIN12 Design
 - [`sim_boin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin12_multi.md)
@@ -336,6 +355,8 @@ characteristics of the U-BOIN design.
 
 - [`uboin_utility_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_utility_table.md)
   : Utility Table of the U-BOIN Design
+- [`plot(`*`<uboin_utility_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.uboin_utility_table.md)
+  : Plot the Utility Table of the U-BOIN Design
 - [`sim_uboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_uboin.md)
   : Operating Characteristics of the U-BOIN Design
 - [`sim_uboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_uboin_multi.md)

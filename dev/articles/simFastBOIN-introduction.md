@@ -379,6 +379,16 @@ print(ibd, cohort_size = 3)
 #> Eliminate if # of DLT >=       3 4 5  7  8  9 10 11 12 14
 ```
 
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws the
+decisions at every dose, here at the lowest, the middle and the highest:
+
+``` r
+
+plot(ibd, dose = c(1, 3, 5), cohort_size = 3)
+```
+
+![](simFastBOIN-introduction_files/figure-html/iboin-plot-1.png)
+
 Where the BOIN design stays on one DLT out of three patients, the iBOIN
 design with this prior escalates from dose 1, whose skeleton value lies
 well below the target, and de-escalates from dose 5, whose skeleton
@@ -468,6 +478,42 @@ and count like fractions of a DLT, and the mean score of the patients at
 the current dose takes the place of the observed DLT rate, with the
 boundaries of the BOIN design for the target. The target is on the same
 scale: a target ETS of 0.47 is a target of 0.47 / 1.5 = 0.313.
+
+[`gboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md)
+gives the boundaries for the total of the scores of the patients at a
+dose, before the division by the largest score. The totals can only be
+multiples of 0.5 here.
+
+``` r
+
+gbd <- gboin_boundary(target = 0.47 / 1.5, score = c(0, 0.5, 1, 1.5),
+                      max_n = 18)
+print(gbd, cohort_size = 3)
+#> gBOIN decision boundaries
+#>   scores                       : 0.0, 0.5, 1.0, 1.5
+#>   target mean score            : 0.47 (normalized 0.3133)
+#>   lambda_e / lambda_d          : 0.2471 / 0.3746 (normalized)
+#>   cutoff_eli                   : 0.95
+#> 
+#> Number of patients treated at the current dose (columns):
+#>                                 3   6   9   12   15   18
+#> Escalate if total score <=    1.0 2.0 3.0  4.0  5.5  6.5
+#> De-escalate if total score >= 2.0 3.5 5.5  7.0  8.5 10.5
+#> Eliminate if total score >=   3.5 6.0 8.0 10.0 11.5 13.5
+```
+
+After three patients the design escalates with a total score of 1 or
+less and de-escalates with 2 or more, and a total of 3.5 or more also
+eliminates the dose.
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws these
+limits:
+
+``` r
+
+plot(gbd, cohort_size = 3)
+```
+
+![](simFastBOIN-introduction_files/figure-html/gboin-plot-1.png)
 
 The true probabilities of the grades form a matrix with one row per
 grade and one column per dose. Scenario 1 of the article has six doses

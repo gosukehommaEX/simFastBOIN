@@ -42,7 +42,8 @@ printed as `NA` means that no number of DLTs leads to de-escalation.
 
 ## See also
 
-[`iboin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_boundary.md)
+[`iboin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_boundary.md),
+[`plot.iboin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.iboin_et_boundary.md)
 
 ## Examples
 

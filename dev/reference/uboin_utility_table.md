@@ -61,8 +61,8 @@ uboin_utility_table(
 
 ## Value
 
-A data frame with one row per possible outcome of the `n` patients and
-columns
+A data frame of class `uboin_utility_table` with one row per possible
+outcome of the `n` patients and columns
 
 - n_resp:
 
@@ -92,6 +92,10 @@ columns
 
   Whether the dose is neither toxic nor futile.
 
+The number of patients is kept in the attribute `"n"`. The table prints
+as an ordinary data frame and has a
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) method.
+
 ## Details
 
 The posterior mean utility is `sum(utility * (1/4 + n_k)) / (1 + n)`,
@@ -118,6 +122,7 @@ Medicine, 38(28), S5299-S5316.
 
 ## See also
 
+[`plot.uboin_utility_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.uboin_utility_table.md),
 [`uboin_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_simulate.md),
 [`uboin_select_obd`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_select_obd.md)
 

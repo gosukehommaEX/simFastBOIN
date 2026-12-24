@@ -36,7 +36,8 @@ A boundary that no number of patients can reach is printed as `NA`.
 
 ## See also
 
-[`two_stage_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.md)
+[`two_stage_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.md),
+[`plot.two_stage_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.two_stage_boundary.md)
 
 ## Examples
 

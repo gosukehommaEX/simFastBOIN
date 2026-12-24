@@ -125,6 +125,7 @@ boundaries. Journal of Biopharmaceutical Statistics, 1-18.
 
 ## See also
 
+[`plot.two_stage_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.two_stage_boundary.md),
 [`sim_two_stage_bf_boin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md)
 
 ## Examples

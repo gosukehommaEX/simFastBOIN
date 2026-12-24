@@ -31,6 +31,11 @@ print(x, desirability = FALSE, ...)
 
 `x`, invisibly.
 
+## See also
+
+[`boin12_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin12_decision_table.md),
+[`plot.boin12_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin12_decision_table.md)
+
 ## Examples
 
 ``` r

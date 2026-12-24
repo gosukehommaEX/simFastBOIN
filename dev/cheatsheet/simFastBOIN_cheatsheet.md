@@ -5,7 +5,7 @@
 | BOIN | MTD | [`sim_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin.md) | [`sim_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_multi.md) | [`boin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_boundary.md), [`boin_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_decision_table.md) | [`boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_select_mtd.md) |
 | Accelerated BOIN | MTD | `sim_boin(titration = TRUE, titration_doses = 2, n_earlystop = 6)` | [`sim_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_multi.md) |  | [`boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_select_mtd.md) |
 | iBOIN | MTD, with prior information | [`sim_iboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin.md) | [`sim_iboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_multi.md) | [`iboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.md) | [`iboin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_select_mtd.md) |
-| gBOIN | MTD, from toxicity grades | [`sim_gboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin.md) | [`sim_gboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_multi.md) |  | [`gboin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_select_mtd.md) |
+| gBOIN | MTD, from toxicity grades | [`sim_gboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin.md) | [`sim_gboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_multi.md) | [`gboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md) | [`gboin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_select_mtd.md) |
 | TITE-BOIN | MTD, late-onset toxicity | [`sim_tite_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin.md) | [`sim_tite_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin_multi.md) | [`tite_boin_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_decision_table.md) | [`boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_select_mtd.md) |
 | BF-BOIN, BE-BOIN | MTD, with backfilling | [`sim_bf_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin.md), [`sim_be_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_be_boin.md) | [`sim_bf_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_multi.md), [`sim_be_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_be_boin_multi.md) |  |  |
 | BOIN drug combination | MTD combination | [`sim_comb_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md) | [`sim_comb_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin_multi.md) | [`comb_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_next.md) | [`comb_boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_select_mtd.md) |
@@ -126,8 +126,10 @@ rate for every dose, worth `prior_ess` patients.
 
 ``` r
 skeleton <- c(0.10, 0.19, 0.30, 0.42, 0.54)
-iboin_boundary(target = 0.30, skeleton = skeleton, prior_ess = 3,
-               max_n = 9)
+bd <- iboin_boundary(target = 0.30, skeleton = skeleton, prior_ess = 3,
+                     max_n = 9)
+bd
+plot(bd)                              # the decisions at every dose
 sim_iboin(target = 0.30, p_true = c(0.08, 0.15, 0.31, 0.45, 0.55),
           skeleton = skeleton, prior_ess = 3, n_cohort = 10,
           cohort_size = 3, n_earlystop = 100, n_trials = 2000, seed = 123)
@@ -147,6 +149,10 @@ p_grade <- rbind(
   "Grade 3"   = c(0.04, 0.07, 0.11, 0.14, 0.15, 0.11),
   "Grade 4"   = c(0.01, 0.03, 0.09, 0.16, 0.35, 0.59)
 )
+gbd <- gboin_boundary(target = 0.47 / 1.5, score = c(0, 0.5, 1, 1.5),
+                      max_n = 18)
+print(gbd, cohort_size = 3)           # boundaries of the total score
+plot(gbd, cohort_size = 3)
 sim_gboin(target = 0.47 / 1.5, p_grade = p_grade,
           score = c(0, 0.5, 1, 1.5), n_cohort = 10, cohort_size = 3,
           n_earlystop = 100, n_trials = 2000, seed = 123)
@@ -243,6 +249,12 @@ The designs for the OBD also take the true response rates, `p_resp`, and
 select the dose that balances the response against the toxicity.
 
 ``` r
+# Decision tables for the protocol
+plot(boin_et_decision_table(target = 0.30, target_resp = 0.60,
+                            n = c(3, 6)))
+plot(boin12_decision_table(target = 0.35, target_resp = 0.25))
+plot(uboin_utility_table(3, tox_upper = 0.30, resp_lower = 0.20))
+
 # BOIN-ET: Scenario 1 of Takeda et al. (2018)
 sim_boin_et(target = 0.30, target_resp = 0.60,
             p_true = c(0.05, 0.15, 0.25, 0.30, 0.35, 0.40),

@@ -106,6 +106,7 @@ and Toxicity Outcomes. The R Journal, 17(2), 15-34.
 
 ## See also
 
+[`plot.boin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin_et_boundary.md),
 [`boin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_decision_table.md),
 [`sim_boin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_et.md)
 

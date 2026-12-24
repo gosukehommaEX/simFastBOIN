@@ -117,8 +117,8 @@ Defaults to <code>c(1, 1)</code>.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data frame with one row per possible outcome of the <code>n</code> patients
-  and columns</p>
+    <p>A data frame of class <code>uboin_utility_table</code> with one row per
+  possible outcome of the <code>n</code> patients and columns</p>
 <dl><dt>n_resp</dt>
 <dd><p>Number of responses.</p></dd>
 
@@ -140,7 +140,9 @@ Defaults to <code>c(1, 1)</code>.</p></dd>
   <dt>admissible</dt>
 <dd><p>Whether the dose is neither toxic nor futile.</p></dd>
 
-</dl></div>
+</dl><p>The number of patients is kept in the attribute <code>"n"</code>. The table
+  prints as an ordinary data frame and has a <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method.</p>
+    </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The posterior mean utility is <code>sum(utility * (1/4 + n_k)) / (1 + n)</code>,
@@ -165,7 +167,8 @@ Defaults to <code>c(1, 1)</code>.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="uboin_simulate.html">uboin_simulate</a></code>, <code><a href="uboin_select_obd.html">uboin_select_obd</a></code></p></div>
+    <div class="dont-index"><p><code><a href="plot.uboin_utility_table.html">plot.uboin_utility_table</a></code>,
+  <code><a href="uboin_simulate.html">uboin_simulate</a></code>, <code><a href="uboin_select_obd.html">uboin_select_obd</a></code></p></div>
     </div>
 
     <div class="section level2">

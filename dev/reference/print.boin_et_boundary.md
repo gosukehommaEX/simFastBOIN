@@ -27,7 +27,8 @@ The object `x`, invisibly.
 
 ## See also
 
-[`boin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_boundary.md)
+[`boin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_boundary.md),
+[`plot.boin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin_et_boundary.md)
 
 ## Examples
 

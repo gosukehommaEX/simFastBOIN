@@ -208,6 +208,7 @@ outcomes. Pharmaceutical Statistics, 17(4), 383-395.
 ## See also
 
 [`print.iboin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.iboin_et_boundary.md),
+[`plot.iboin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.iboin_et_boundary.md),
 [`sim_iboin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et.md),
 [`boin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_boundary.md),
 [`iboin_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.md)
