@@ -110,5 +110,6 @@ Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12: Bayesian
   1393-1402. \doi{10.1200/PO.20.00257}
 }
 \seealso{
-\code{\link{boin12_simulate}}, \code{\link{sim_boin12}}
+\code{\link{plot.boin12_decision_table}},
+  \code{\link{boin12_simulate}}, \code{\link{sim_boin12}}
 }

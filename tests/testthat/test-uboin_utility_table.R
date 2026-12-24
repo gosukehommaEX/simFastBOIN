@@ -55,3 +55,14 @@ test_that("uboin_utility_table validates its arguments", {
   expect_error(uboin_utility_table(3, tox_upper = 1.3, resp_lower = 0.2),
                "'tox_upper' must lie strictly between 0 and 1")
 })
+
+test_that("the table is a data frame of its own class", {
+  tab <- uboin_utility_table(3, tox_upper = 0.3, resp_lower = 0.2)
+  expect_s3_class(tab, c("uboin_utility_table", "data.frame"), exact = TRUE)
+  expect_identical(attr(tab, "n", exact = TRUE), 3L)
+  # It prints as the data frame it was before it had a class.
+  plain <- as.data.frame(tab)
+  attr(plain, "n") <- NULL
+  class(plain) <- "data.frame"
+  expect_identical(capture.output(print(tab)), capture.output(print(plain)))
+})

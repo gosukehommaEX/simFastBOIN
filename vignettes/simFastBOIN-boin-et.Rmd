@@ -82,8 +82,22 @@ The decision at the current dose is then
   response rate among the current dose and its neighbors, or escalates when
   the next higher dose has not been tried.
 
+`plot()` draws these four regions:
+
+```{r boundary-plot, fig.width = 6, fig.height = 5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(bd)
+```
+
+The decision table gives the decision for the counts of a number of patients:
+
 ```{r}
-boin_et_decision_table(target = 0.30, target_resp = 0.60, n = c(3, 6))
+decisions <- boin_et_decision_table(target = 0.30, target_resp = 0.60,
+                                    n = c(3, 6))
+decisions
+```
+
+```{r decision-plot, fig.width = 8, fig.height = 5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(decisions)
 ```
 
 These are the decisions of Table 2 of Takeda et al. (2018). A star marks the
@@ -455,10 +469,13 @@ oc_g
 
 The boundaries for these targets, `r round(oc_g$lambda1, 2)`,
 `r round(oc_g$lambda2, 2)` and `r round(oc_g$eta1, 2)`, are those printed in
-the article. The article selects the optimal dose from the efficacy scores
-estimated by a linear fractional polynomial (`est_method = "fp_linear"`),
-and its program does so among the doses with at least six patients
-(`min_obd_sample = 6`). A dose is excluded for its efficacy by the rule of
+the article, and the figure of the BOIN-ET boundaries applies to the mean
+normalized scores in the same way
+(`plot(boin_et_boundary(target = 0.47 / 1.5, target_resp = 0.95 / 1.5))`).
+The article selects the optimal dose from the efficacy scores estimated by a
+linear fractional polynomial (`est_method = "fp_linear"`), and its program
+does so among the doses with at least six patients (`min_obd_sample = 6`). A
+dose is excluded for its efficacy by the rule of
 'boinet' by default (`p_eli_resp = 0.6 * target_resp`,
 `cutoff_eli_resp = 0.99`); Section 2.2 of the article excludes it when the
 posterior probability that its mean efficacy score is below half the target
@@ -576,8 +593,15 @@ print(bd_prior, cohort_size = 6)
 
 After six patients the design de-escalates from the lowest dose with
 `r bd_prior$b_deesc[1, 6]` DLTs and from the highest dose with
-`r bd_prior$b_deesc[5, 6]`. The trials run as BOIN-ET trials with these
-boundaries, and the OBD is selected in the same way:
+`r bd_prior$b_deesc[5, 6]`. `plot()` draws the decisions at every dose, here
+for six patients:
+
+```{r prior-plot, fig.width = 8, fig.height = 4, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(bd_prior, n = 6)
+```
+
+The trials run as BOIN-ET trials with these boundaries, and the OBD is
+selected in the same way:
 
 ```{r}
 oc_i <- sim_iboin_et(target = 0.30, target_resp = 0.50,
@@ -627,6 +651,10 @@ limits <- two_stage_boundary(h0 = c(0.10, 0.15, 0.30, 0.45),
                              looks = c(24, 30, 36, 42, 48),
                              type1_error = 0.10)
 limits
+```
+
+```{r stage2-plot, fig.width = 8, fig.height = 5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(limits)
 ```
 
 A look counts the patients of both stages at a dose. The trials are then

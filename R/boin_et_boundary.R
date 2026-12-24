@@ -75,7 +75,8 @@
 #'
 #' c(bd$lambda1, bd$lambda2, bd$eta1)
 #'
-#' @seealso \code{\link{boin_et_decision_table}}, \code{\link{sim_boin_et}}
+#' @seealso \code{\link{plot.boin_et_boundary}},
+#'   \code{\link{boin_et_decision_table}}, \code{\link{sim_boin_et}}
 #'
 #' @export
 boin_et_boundary <- function(target, target_resp, p_saf = NULL, p_tox = NULL,

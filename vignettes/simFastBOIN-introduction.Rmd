@@ -245,6 +245,13 @@ ibd <- iboin_boundary(target = 0.30, skeleton = skeleton, prior_ess = 3,
 print(ibd, cohort_size = 3)
 ```
 
+`plot()` draws the decisions at every dose, here at the lowest, the middle
+and the highest:
+
+```{r iboin-plot, fig.width = 8, fig.height = 5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(ibd, dose = c(1, 3, 5), cohort_size = 3)
+```
+
 Where the BOIN design stays on one DLT out of three patients, the iBOIN
 design with this prior escalates from dose 1, whose skeleton value lies well
 below the target, and de-escalates from dose 5, whose skeleton value lies
@@ -348,6 +355,25 @@ a DLT, and the mean score of the patients at the current dose takes the
 place of the observed DLT rate, with the boundaries of the BOIN design for
 the target. The target is on the same scale: a target ETS of 0.47 is a
 target of 0.47 / 1.5 = `r round(0.47 / 1.5, 3)`.
+
+`gboin_boundary()` gives the boundaries for the total of the scores of the
+patients at a dose, before the division by the largest score. The totals can
+only be multiples of 0.5 here.
+
+```{r}
+gbd <- gboin_boundary(target = 0.47 / 1.5, score = c(0, 0.5, 1, 1.5),
+                      max_n = 18)
+print(gbd, cohort_size = 3)
+```
+
+After three patients the design escalates with a total score of
+`r gbd$b_esc[3]` or less and de-escalates with `r gbd$b_deesc[3]` or more, and
+a total of `r gbd$b_elim[3]` or more also eliminates the dose. `plot()` draws
+these limits:
+
+```{r gboin-plot, fig.width = 7, fig.height = 5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(gbd, cohort_size = 3)
+```
 
 The true probabilities of the grades form a matrix with one row per grade
 and one column per dose. Scenario 1 of the article has six doses and 30

@@ -105,5 +105,6 @@ Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
   boundaries. Journal of Biopharmaceutical Statistics, 1-18.
 }
 \seealso{
-\code{\link{sim_two_stage_bf_boin_et}}
+\code{\link{plot.two_stage_boundary}},
+  \code{\link{sim_two_stage_bf_boin_et}}
 }

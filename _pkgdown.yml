@@ -46,15 +46,20 @@ reference:
   contents:
   - iboin_boundary
   - print.iboin_boundary
+  - plot.iboin_boundary
   - sim_iboin
   - sim_iboin_multi
   - iboin_simulate
   - iboin_select_mtd
 - title: Toxicity grades (gBOIN)
   desc: >
-    Simulated trials, selection of the MTD and operating characteristics of
-    the gBOIN design for toxicity categories that carry scores.
+    Boundaries, simulated trials, selection of the MTD and operating
+    characteristics of the gBOIN design for toxicity categories that carry
+    scores.
   contents:
+  - gboin_boundary
+  - print.gboin_boundary
+  - plot.gboin_boundary
   - sim_gboin
   - sim_gboin_multi
   - gboin_simulate
@@ -115,8 +120,10 @@ reference:
   contents:
   - boin_et_boundary
   - print.boin_et_boundary
+  - plot.boin_et_boundary
   - boin_et_decision_table
   - print.boin_et_decision_table
+  - plot.boin_et_decision_table
   - sim_boin_et
   - sim_boin_et_multi
   - boin_et_simulate
@@ -139,6 +146,7 @@ reference:
   contents:
   - iboin_et_boundary
   - print.iboin_et_boundary
+  - plot.iboin_et_boundary
   - sim_iboin_et
   - sim_iboin_et_multi
   - iboin_et_simulate
@@ -149,6 +157,7 @@ reference:
   contents:
   - two_stage_boundary
   - print.two_stage_boundary
+  - plot.two_stage_boundary
   - sim_two_stage_bf_boin_et
   - sim_two_stage_bf_boin_et_multi
   - print.two_stage_bf_boin_et_oc
@@ -173,6 +182,7 @@ reference:
   contents:
   - boin12_decision_table
   - print.boin12_decision_table
+  - plot.boin12_decision_table
   - sim_boin12
   - sim_boin12_multi
   - boin12_simulate
@@ -201,6 +211,7 @@ reference:
     characteristics of the U-BOIN design.
   contents:
   - uboin_utility_table
+  - plot.uboin_utility_table
   - sim_uboin
   - sim_uboin_multi
   - uboin_simulate

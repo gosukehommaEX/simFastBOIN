@@ -37,8 +37,8 @@ Defaults to \code{c(1, 1)}.}
 Defaults to \code{c(1, 1)}.}
 }
 \value{
-A data frame with one row per possible outcome of the \code{n} patients
-  and columns
+A data frame of class \code{uboin_utility_table} with one row per
+  possible outcome of the \code{n} patients and columns
   \item{n_resp}{Number of responses.}
   \item{n_tox}{Number of DLTs.}
   \item{n_resp_no_tox}{Number of responses without a DLT.}
@@ -46,6 +46,8 @@ A data frame with one row per possible outcome of the \code{n} patients
   \item{toxic}{Whether the dose is toxic.}
   \item{futile}{Whether the dose is futile.}
   \item{admissible}{Whether the dose is neither toxic nor futile.}
+  The number of patients is kept in the attribute \code{"n"}. The table
+  prints as an ordinary data frame and has a \code{plot()} method.
 }
 \description{
 Tabulate, for a dose with a given number of patients, the posterior mean
@@ -84,5 +86,6 @@ Zhou, Y., Lee, J. J. and Yuan, Y. (2019). A utility-based Bayesian optimal
   S5299-S5316. \doi{10.1002/sim.8361}
 }
 \seealso{
-\code{\link{uboin_simulate}}, \code{\link{uboin_select_obd}}
+\code{\link{plot.uboin_utility_table}},
+  \code{\link{uboin_simulate}}, \code{\link{uboin_select_obd}}
 }

@@ -73,7 +73,11 @@ next cohort. With three DLTs among three patients the dose is inadmissible
 whatever the responses: under a uniform prior, the posterior probability that
 its DLT rate exceeds 0.35 is then
 `r round(stats::pbeta(0.35, 4, 1, lower.tail = FALSE), 3)`, above the cutoff
-0.95.
+0.95. `plot()` draws the table, with an E for an inadmissible dose:
+
+```{r score-plot, fig.width = 8, fig.height = 6.5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(tab)
+```
 
 ## Operating characteristics for one scenario
 
@@ -331,6 +335,13 @@ the decision tables of the supporting information of the article.
 ```{r}
 ut <- uboin_utility_table(3, tox_upper = 0.30, resp_lower = 0.20)
 ut
+```
+
+`plot()` draws the utilities in one panel per number of patients with both a
+DLT and a response:
+
+```{r utility-plot, fig.width = 7, fig.height = 6, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(ut)
 ```
 
 For three patients the table has `r nrow(ut)` rows. The article does not

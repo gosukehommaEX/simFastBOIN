@@ -6,7 +6,30 @@ iBOIN-ET design of Zhao, Liu and Takeda (2023), which brings prior information
 into BOIN-ET; PKBOIN-12 and TITE-PKBOIN-12 of Sun and Tu (2025), which add
 pharmacokinetic outcomes to BOIN12 and TITE-BOIN12; and the seamless two-stage
 design of Takeda, Zhu, Yimer and Hirakawa (2026), which compares two doses in
-a second stage after BF-BOIN-ET. Existing functions keep their results.
+a second stage after BF-BOIN-ET. It also adds figures of the decision rules of
+the designs. Existing functions keep their results.
+
+## Figures of the decision rules
+
+* The decision tables and boundaries of the other designs now have `plot()`
+  methods like that of `boin_decision_table()`: `boin_et_decision_table()`,
+  `boin_et_boundary()`, `iboin_boundary()`, `iboin_et_boundary()`,
+  `boin12_decision_table()`, `uboin_utility_table()` and
+  `two_stage_boundary()`. They return a 'ggplot2' object. Every cell or bar
+  carries its decision or its value, so that the figures do not rely on color
+  alone.
+
+* `gboin_boundary()` tabulates the boundaries of the gBOIN design for the
+  total toxicity score of the patients at a dose, with `print()` and `plot()`
+  methods. Among 192,000 simulated trials, no dose move of
+  `gboin_simulate()` departs from them.
+
+* `uboin_utility_table()` returns a data frame of class
+  `"uboin_utility_table"`. It prints as before and can be used like any other
+  data frame.
+
+* The decisions in the figures were compared with a separate calculation in
+  Python and with the tables of the articles, with no difference.
 
 ## BOIN-CS and BOIN-CE
 

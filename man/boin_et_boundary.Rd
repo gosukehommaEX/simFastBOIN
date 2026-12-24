@@ -85,5 +85,6 @@ Takeda, K., Taguri, M. and Morita, S. (2018). BOIN-ET: Bayesian optimal
   \doi{10.32614/RJ-2025-012}
 }
 \seealso{
-\code{\link{boin_et_decision_table}}, \code{\link{sim_boin_et}}
+\code{\link{plot.boin_et_boundary}},
+  \code{\link{boin_et_decision_table}}, \code{\link{sim_boin_et}}
 }

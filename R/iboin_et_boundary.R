@@ -163,7 +163,8 @@
 #'   prior_ess = 5, max_n = 6, method = "marginal"
 #' )$b_deesc[, "6"]
 #'
-#' @seealso \code{\link{print.iboin_et_boundary}}, \code{\link{sim_iboin_et}},
+#' @seealso \code{\link{print.iboin_et_boundary}},
+#'   \code{\link{plot.iboin_et_boundary}}, \code{\link{sim_iboin_et}},
 #'   \code{\link{boin_et_boundary}}, \code{\link{iboin_boundary}}
 #'
 #' @export

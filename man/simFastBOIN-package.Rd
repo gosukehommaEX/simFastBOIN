@@ -21,6 +21,8 @@ Tools for designing and evaluating phase I dose-finding trials that use the
     \item{\code{\link{boin_boundary}}}{Integer decision boundaries as a function of sample size.}
     \item{\code{\link{boin_decision_table}}}{Decision table indexed by DLTs and patients, with print and plot methods.}
     \item{\code{\link{boin_stopping_table}}}{Safety stopping boundary as a two-row table.}
+    \item{\code{\link{iboin_boundary}}}{Boundaries of the iBOIN design, which brings prior information into the BOIN design, with print and plot methods.}
+    \item{\code{\link{gboin_boundary}}}{Boundaries of the total toxicity score for the gBOIN design, which decides from toxicity grades, with print and plot methods.}
     \item{\code{\link{tite_boin_decision_table}}}{Decision table of the time-to-event BOIN design, which treats new patients while earlier DLT data are pending, with print and plot methods.}
   }
 }
@@ -69,8 +71,8 @@ Tools for designing and evaluating phase I dose-finding trials that use the
 \section{Optimal biological dose (BOIN-ET)}{
 
   \describe{
-    \item{\code{\link{boin_et_boundary}}}{Boundaries of the BOIN-ET design of Takeda, Taguri and Morita (2018), which decides from both the DLT and the response.}
-    \item{\code{\link{boin_et_decision_table}}}{Decision table indexed by DLTs and responses, with a print method.}
+    \item{\code{\link{boin_et_boundary}}}{Boundaries of the BOIN-ET design of Takeda, Taguri and Morita (2018), which decides from both the DLT and the response, with print and plot methods.}
+    \item{\code{\link{boin_et_decision_table}}}{Decision table indexed by DLTs and responses, with print and plot methods.}
     \item{\code{\link{sim_boin_et}}}{Operating characteristics of BOIN-ET for one scenario of DLT and response probabilities, with the selection of the optimal biological dose (OBD).}
     \item{\code{\link{sim_boin_et_multi}}}{The same for several scenarios.}
     \item{\code{\link{boin_et_simulate}}}{Raw trial data from the BOIN-ET engine.}
@@ -80,11 +82,11 @@ Tools for designing and evaluating phase I dose-finding trials that use the
     \item{\code{\link{tite_boin_et_simulate}}}{Raw trial data from the TITE-BOIN-ET engine.}
     \item{\code{\link{sim_bf_boin_et}}}{Operating characteristics of the backfill BF-BOIN-ET design of Takeda, Zhu and Hirakawa (2025).}
     \item{\code{\link{sim_bf_boin_et_multi}}}{The same for several scenarios.}
-    \item{\code{\link{iboin_et_boundary}}}{Boundaries of the iBOIN-ET design of Zhao, Liu and Takeda (2023), which brings prior information into BOIN-ET, with a print method.}
+    \item{\code{\link{iboin_et_boundary}}}{Boundaries of the iBOIN-ET design of Zhao, Liu and Takeda (2023), which brings prior information into BOIN-ET, with print and plot methods.}
     \item{\code{\link{sim_iboin_et}}}{Operating characteristics of iBOIN-ET for one scenario.}
     \item{\code{\link{sim_iboin_et_multi}}}{The same for several scenarios.}
     \item{\code{\link{iboin_et_simulate}}}{Raw trial data of iBOIN-ET.}
-    \item{\code{\link{two_stage_boundary}}}{Futility and efficacy boundaries of the second stage of the design of Takeda, Zhu, Yimer and Hirakawa (2026), with a print method.}
+    \item{\code{\link{two_stage_boundary}}}{Futility and efficacy boundaries of the second stage of the design of Takeda, Zhu, Yimer and Hirakawa (2026), with print and plot methods.}
     \item{\code{\link{sim_two_stage_bf_boin_et}}}{Operating characteristics of that design, which compares two doses in a second stage after BF-BOIN-ET, for one scenario.}
     \item{\code{\link{sim_two_stage_bf_boin_et_multi}}}{The same for several scenarios.}
   }
@@ -93,7 +95,7 @@ Tools for designing and evaluating phase I dose-finding trials that use the
 \section{Optimal biological dose (BOIN12 and TITE-BOIN12)}{
 
   \describe{
-    \item{\code{\link{boin12_decision_table}}}{Desirability scores of the BOIN12 design of Lin et al. (2020), indexed by patients, DLTs and responses.}
+    \item{\code{\link{boin12_decision_table}}}{Desirability scores of the BOIN12 design of Lin et al. (2020), indexed by patients, DLTs and responses, with print and plot methods.}
     \item{\code{\link{sim_boin12}}}{Operating characteristics of BOIN12 for one scenario of DLT and response probabilities, with the selection of the OBD.}
     \item{\code{\link{sim_boin12_multi}}}{The same for several scenarios.}
     \item{\code{\link{boin12_simulate}}}{Raw trial data from the BOIN12 engine.}
@@ -120,7 +122,7 @@ Tools for designing and evaluating phase I dose-finding trials that use the
 \section{Optimal biological dose (U-BOIN)}{
 
   \describe{
-    \item{\code{\link{uboin_utility_table}}}{Posterior mean utility and admissibility of a dose for every outcome of its patients, the decision tables of the U-BOIN design of Zhou, Lee and Yuan (2019).}
+    \item{\code{\link{uboin_utility_table}}}{Posterior mean utility and admissibility of a dose for every outcome of its patients, the decision tables of the U-BOIN design of Zhou, Lee and Yuan (2019), with a plot method.}
     \item{\code{\link{sim_uboin}}}{Operating characteristics of U-BOIN for one scenario of DLT and response probabilities, with the selection of the OBD.}
     \item{\code{\link{sim_uboin_multi}}}{The same for several scenarios.}
     \item{\code{\link{uboin_simulate}}}{Raw trial data from the U-BOIN engine.}

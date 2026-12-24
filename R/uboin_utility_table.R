@@ -36,8 +36,8 @@
 #'   Defaults to \code{c(1, 1)}.
 #'
 #' @return
-#'   A data frame with one row per possible outcome of the \code{n} patients
-#'   and columns
+#'   A data frame of class \code{uboin_utility_table} with one row per
+#'   possible outcome of the \code{n} patients and columns
 #'   \item{n_resp}{Number of responses.}
 #'   \item{n_tox}{Number of DLTs.}
 #'   \item{n_resp_no_tox}{Number of responses without a DLT.}
@@ -45,6 +45,8 @@
 #'   \item{toxic}{Whether the dose is toxic.}
 #'   \item{futile}{Whether the dose is futile.}
 #'   \item{admissible}{Whether the dose is neither toxic nor futile.}
+#'   The number of patients is kept in the attribute \code{"n"}. The table
+#'   prints as an ordinary data frame and has a \code{plot()} method.
 #'
 #' @details
 #'   The posterior mean utility is \code{sum(utility * (1/4 + n_k)) / (1 + n)},
@@ -74,7 +76,8 @@
 #'                            prior_resp = c(0.05, 0.05))
 #' tab[tab$admissible, ]
 #'
-#' @seealso \code{\link{uboin_simulate}}, \code{\link{uboin_select_obd}}
+#' @seealso \code{\link{plot.uboin_utility_table}},
+#'   \code{\link{uboin_simulate}}, \code{\link{uboin_select_obd}}
 #'
 #' @export
 uboin_utility_table <- function(n, tox_upper, resp_lower,
@@ -117,5 +120,7 @@ uboin_utility_table <- function(n, tox_upper, resp_lower,
     admissible = !toxic & !futile
   )
   rownames(out) <- NULL
+  attr(out, "n") <- n
+  class(out) <- c("uboin_utility_table", "data.frame")
   out
 }

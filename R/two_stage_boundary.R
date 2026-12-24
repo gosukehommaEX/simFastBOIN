@@ -92,7 +92,8 @@
 #'   looks = c(18, 24, 30, 36)
 #' )
 #'
-#' @seealso \code{\link{sim_two_stage_bf_boin_et}}
+#' @seealso \code{\link{plot.two_stage_boundary}},
+#'   \code{\link{sim_two_stage_bf_boin_et}}
 #' @export
 two_stage_boundary <- function(h0, h1, looks = c(24, 30, 36, 42, 48),
                                type1_error = 0.10,

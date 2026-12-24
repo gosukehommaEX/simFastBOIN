@@ -24,5 +24,6 @@ print(boin_et_decision_table(target = 0.30, target_resp = 0.60, n = 3))
 
 }
 \seealso{
-\code{\link{boin_et_decision_table}}
+\code{\link{boin_et_decision_table}},
+  \code{\link{plot.boin_et_decision_table}}
 }

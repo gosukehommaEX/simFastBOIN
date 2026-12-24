@@ -79,7 +79,8 @@
 #' )
 #' oc
 #'
-#' @seealso \code{\link{gboin_simulate}}, \code{\link{gboin_select_mtd}},
+#' @seealso \code{\link{gboin_boundary}}, \code{\link{gboin_simulate}},
+#'   \code{\link{gboin_select_mtd}},
 #'   \code{\link{sim_gboin_multi}}, \code{\link{sim_boin}}
 #'
 #' @export

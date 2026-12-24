@@ -148,5 +148,6 @@ Zhou, Y., Lee, J. J., Wang, S., Bailey, S. and Yuan, Y. (2021).
   507-523.
 }
 \seealso{
-\code{\link{sim_iboin}}, \code{\link{boin_boundary}}
+\code{\link{plot.iboin_boundary}}, \code{\link{sim_iboin}},
+  \code{\link{boin_boundary}}
 }

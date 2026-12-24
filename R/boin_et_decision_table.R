@@ -69,7 +69,8 @@
 #'
 #' head(as.data.frame(tab))
 #'
-#' @seealso \code{\link{boin_et_boundary}}, \code{\link{boin_et_simulate}}
+#' @seealso \code{\link{plot.boin_et_decision_table}},
+#'   \code{\link{boin_et_boundary}}, \code{\link{boin_et_simulate}}
 #'
 #' @export
 boin_et_decision_table <- function(target, target_resp, n = c(3, 6, 9, 12),

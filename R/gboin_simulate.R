@@ -193,7 +193,7 @@
 #' apply(trials$n_grade, c(3, 2), mean)
 #'
 #' @seealso \code{\link{sim_gboin}}, \code{\link{gboin_select_mtd}},
-#'   \code{\link{boin_lambda}}
+#'   \code{\link{gboin_boundary}}, \code{\link{boin_lambda}}
 #'
 #' @export
 gboin_simulate <- function(target, p_grade, score, n_cohort, cohort_size,

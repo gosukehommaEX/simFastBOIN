@@ -16,7 +16,8 @@
 #' @examples
 #' print(boin_et_boundary(target = 0.30, target_resp = 0.60))
 #'
-#' @seealso \code{\link{boin_et_boundary}}
+#' @seealso \code{\link{boin_et_boundary}},
+#'   \code{\link{plot.boin_et_boundary}}
 #'
 #' @export
 print.boin_et_boundary <- function(x, ...) {

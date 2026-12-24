@@ -37,7 +37,8 @@
 #' )
 #' print(bd, cohort_size = 3)
 #'
-#' @seealso \code{\link{iboin_et_boundary}}
+#' @seealso \code{\link{iboin_et_boundary}},
+#'   \code{\link{plot.iboin_et_boundary}}
 #'
 #' @export
 print.iboin_et_boundary <- function(x, cohort_size = NULL, ...) {

@@ -54,7 +54,8 @@
 #' boin12_decision_table(target = 0.35, target_resp = 0.25, n = c(0, 3),
 #'                       psi00 = 30, psi11 = 50)
 #'
-#' @seealso \code{\link{boin12_simulate}}, \code{\link{sim_boin12}}
+#' @seealso \code{\link{plot.boin12_decision_table}},
+#'   \code{\link{boin12_simulate}}, \code{\link{sim_boin12}}
 #'
 #' @export
 boin12_decision_table <- function(target, target_resp, n = c(0, 3, 6, 9),

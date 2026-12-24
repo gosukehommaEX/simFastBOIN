@@ -27,7 +27,8 @@
 #' )
 #' print(bd, digits = 4)
 #'
-#' @seealso \code{\link{two_stage_boundary}}
+#' @seealso \code{\link{two_stage_boundary}},
+#'   \code{\link{plot.two_stage_boundary}}
 #' @export
 print.two_stage_boundary <- function(x, digits = 3, ...) {
 

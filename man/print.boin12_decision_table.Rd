@@ -27,3 +27,7 @@ tab <- boin12_decision_table(target = 0.35, target_resp = 0.25, n = c(0, 3))
 print(tab, desirability = TRUE)
 
 }
+\seealso{
+\code{\link{boin12_decision_table}},
+  \code{\link{plot.boin12_decision_table}}
+}

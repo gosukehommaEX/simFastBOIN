@@ -173,6 +173,7 @@ Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical
   \doi{10.1002/pst.1864}
 }
 \seealso{
-\code{\link{print.iboin_et_boundary}}, \code{\link{sim_iboin_et}},
+\code{\link{print.iboin_et_boundary}},
+  \code{\link{plot.iboin_et_boundary}}, \code{\link{sim_iboin_et}},
   \code{\link{boin_et_boundary}}, \code{\link{iboin_boundary}}
 }

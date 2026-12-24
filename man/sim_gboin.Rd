@@ -162,6 +162,7 @@ Mu, R., Yuan, Y., Xu, J., Mandrekar, S. J. and Yin, J. (2019). gBOIN: a
   Statistical Society: Series C, 68, 289-308. \doi{10.1111/rssc.12263}
 }
 \seealso{
-\code{\link{gboin_simulate}}, \code{\link{gboin_select_mtd}},
+\code{\link{gboin_boundary}}, \code{\link{gboin_simulate}},
+  \code{\link{gboin_select_mtd}},
   \code{\link{sim_gboin_multi}}, \code{\link{sim_boin}}
 }

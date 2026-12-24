@@ -138,7 +138,8 @@
 #' iboin_boundary(0.30, c(0.10, 0.19, 0.30, 0.42, 0.54), 0, 9)$b_esc
 #' boin_boundary(0.30, 9)$b_esc
 #'
-#' @seealso \code{\link{sim_iboin}}, \code{\link{boin_boundary}}
+#' @seealso \code{\link{plot.iboin_boundary}}, \code{\link{sim_iboin}},
+#'   \code{\link{boin_boundary}}
 #'
 #' @export
 iboin_boundary <- function(target, skeleton, prior_ess, max_n, p_saf = NULL,

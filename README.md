@@ -132,7 +132,12 @@ pharmacokinetic outcomes of the patients to BOIN12 and TITE-BOIN12
 (`sim_pkboin12()`, `sim_tite_pkboin12()`). The seamless two-stage design of
 Takeda, Zhu, Yimer and Hirakawa (2026) goes on after BF-BOIN-ET with a second
 stage that compares two doses, with futility and efficacy stopping
-(`sim_two_stage_bf_boin_et()`). They are checked in the same way.
+(`sim_two_stage_bf_boin_et()`). They are checked in the same way. The
+development version also draws the decision rules of the designs, for a
+protocol or a presentation: `plot()` takes the decision tables and boundaries
+of iBOIN, gBOIN, BOIN-ET, iBOIN-ET, BOIN12, U-BOIN and the two-stage design, as
+it does those of BOIN and TITE-BOIN, and `gboin_boundary()` tabulates the
+boundaries of gBOIN.
 
 For every design but the waterfall design, `oc_scenarios()`, `oc_results()`
 and `oc_compare()` set the operating characteristics of several designs and
@@ -287,7 +292,7 @@ sim_comb_boin(
 
 | Function | Purpose |
 |---|---|
-| `iboin_boundary()` | Boundaries by dose and sample size from a skeleton and a prior effective sample size |
+| `iboin_boundary()` | Boundaries by dose and sample size from a skeleton and a prior effective sample size, with `print()` and `plot()` methods |
 | `sim_iboin()` | Operating characteristics for one scenario |
 | `sim_iboin_multi()` | Operating characteristics across scenarios |
 | `iboin_simulate()` | Raw trial data from the engine |
@@ -297,6 +302,7 @@ sim_comb_boin(
 
 | Function | Purpose |
 |---|---|
+| `gboin_boundary()` | Boundaries of the total toxicity score by sample size, with `print()` and `plot()` methods |
 | `sim_gboin()` | Operating characteristics for one scenario of grade probabilities |
 | `sim_gboin_multi()` | Operating characteristics across scenarios |
 | `gboin_simulate()` | Raw trial data from the engine, with the patients of each grade |
@@ -345,8 +351,8 @@ sim_comb_boin(
 
 | Function | Purpose |
 |---|---|
-| `boin_et_boundary()` | Boundaries of the BOIN-ET design for the DLT and the response |
-| `boin_et_decision_table()` | Decision table indexed by DLTs and responses |
+| `boin_et_boundary()` | Boundaries of the BOIN-ET design for the DLT and the response, with `print()` and `plot()` methods |
+| `boin_et_decision_table()` | Decision table indexed by DLTs and responses, with `print()` and `plot()` methods |
 | `sim_boin_et()` | Operating characteristics with the selection of the optimal biological dose (OBD) |
 | `sim_boin_et_multi()` | The same across scenarios |
 | `boin_et_simulate()` | Raw trial data from the BOIN-ET engine |
@@ -361,7 +367,7 @@ sim_comb_boin(
 
 | Function | Purpose |
 |---|---|
-| `iboin_et_boundary()` | Boundaries by dose and sample size from skeletons of the DLT and of the response and a prior effective sample size |
+| `iboin_et_boundary()` | Boundaries by dose and sample size from skeletons of the DLT and of the response and a prior effective sample size, with `print()` and `plot()` methods |
 | `sim_iboin_et()` | Operating characteristics with the selection of the OBD |
 | `sim_iboin_et_multi()` | The same across scenarios |
 | `iboin_et_simulate()` | Raw trial data from the engine |
@@ -370,7 +376,7 @@ sim_comb_boin(
 
 | Function | Purpose |
 |---|---|
-| `two_stage_boundary()` | Futility and efficacy boundaries of the second stage with the highest power under a limit on the type I error rate |
+| `two_stage_boundary()` | Futility and efficacy boundaries of the second stage with the highest power under a limit on the type I error rate, with `print()` and `plot()` methods |
 | `sim_two_stage_bf_boin_et()` | Operating characteristics of the two stages, with the selection of the OBD |
 | `sim_two_stage_bf_boin_et_multi()` | The same across scenarios |
 
@@ -390,7 +396,7 @@ sim_comb_boin(
 
 | Function | Purpose |
 |---|---|
-| `uboin_utility_table()` | Posterior mean utility and admissibility of a dose for every outcome of its patients |
+| `uboin_utility_table()` | Posterior mean utility and admissibility of a dose for every outcome of its patients, with a `plot()` method |
 | `sim_uboin()` | Operating characteristics for one scenario of DLT and response probabilities |
 | `sim_uboin_multi()` | The same across scenarios |
 | `uboin_simulate()` | Raw trial data from the U-BOIN engine |
@@ -400,7 +406,7 @@ sim_comb_boin(
 
 | Function | Purpose |
 |---|---|
-| `boin12_decision_table()` | Desirability score table indexed by patients, DLTs and responses |
+| `boin12_decision_table()` | Desirability score table indexed by patients, DLTs and responses, with `print()` and `plot()` methods |
 | `sim_boin12()` | Operating characteristics with the selection of the OBD |
 | `sim_boin12_multi()` | The same across scenarios |
 | `boin12_simulate()` | Raw trial data from the BOIN12 engine |
@@ -485,8 +491,10 @@ the safety stopping rule keep the uniform prior of the BOIN design, so that
 a misleading skeleton cannot weaken them.
 
 ```r
-iboin_boundary(target = 0.30, skeleton = c(0.10, 0.19, 0.30, 0.42, 0.54),
-               prior_ess = 3, max_n = 30)
+bd <- iboin_boundary(target = 0.30, skeleton = c(0.10, 0.19, 0.30, 0.42, 0.54),
+                     prior_ess = 3, max_n = 30)
+print(bd, cohort_size = 3)
+plot(bd, cohort_size = 3)            # needs ggplot2
 
 oc <- sim_iboin(
   target = 0.30, p_true = c(0.08, 0.15, 0.31, 0.45, 0.55),
@@ -522,6 +530,11 @@ current dose is compared with the boundaries of the BOIN design; the target
 is on the same scale.
 
 ```r
+bd <- gboin_boundary(target = 0.47 / 1.5, score = c(0, 0.5, 1, 1.5),
+                     max_n = 30)
+print(bd, cohort_size = 3)             # boundaries of the total score
+plot(bd, cohort_size = 3)
+
 p_grade <- rbind(                      # grades 0 or 1, 2, 3 and 4
   c(0.83, 0.75, 0.62, 0.51, 0.34, 0.19),
   c(0.12, 0.15, 0.18, 0.19, 0.16, 0.11),
@@ -753,7 +766,10 @@ both the DLT rate and the response rate at the current dose, with boundaries
 decision, and selects the OBD at the end of the trial.
 
 ```r
-boin_et_decision_table(target = 0.30, target_resp = 0.60, n = c(3, 6))
+decisions <- boin_et_decision_table(target = 0.30, target_resp = 0.60,
+                                    n = c(3, 6))
+decisions
+plot(decisions)
 
 oc <- sim_boin_et(
   target = 0.30, target_resp = 0.60,
@@ -854,8 +870,11 @@ of the toxicity and of the efficacy separately (M-iBOIN-ET,
 ```r
 skeleton <- c(0.06, 0.18, 0.30, 0.47, 0.52)
 skeleton_resp <- c(0.22, 0.33, 0.50, 0.61, 0.72)
-iboin_et_boundary(target = 0.30, target_resp = 0.50, skeleton = skeleton,
-                  skeleton_resp = skeleton_resp, prior_ess = 5, max_n = 30)
+bd <- iboin_et_boundary(target = 0.30, target_resp = 0.50, skeleton = skeleton,
+                        skeleton_resp = skeleton_resp, prior_ess = 5,
+                        max_n = 30)
+bd
+plot(bd, n = 6)  # the decisions for six patients at every dose
 
 oc <- sim_iboin_et(
   target = 0.30, target_resp = 0.50,
@@ -899,6 +918,7 @@ limits <- two_stage_boundary(
   looks = c(24, 30, 36, 42, 48), type1_error = 0.10
 )
 limits
+plot(limits)
 
 oc <- sim_two_stage_bf_boin_et(
   target = 0.30, target_resp = 0.25,
@@ -1015,7 +1035,9 @@ to exceed a benchmark, after the BOIN boundaries have ruled out an escalation
 from a toxic dose. The desirabilities can be tabulated for the protocol:
 
 ```r
-boin12_decision_table(target = 0.35, target_resp = 0.25)
+scores <- boin12_decision_table(target = 0.35, target_resp = 0.25)
+scores
+plot(scores)
 ```
 
 Here `target` is the highest acceptable DLT rate and `target_resp` the lowest
@@ -1111,7 +1133,9 @@ the highest acceptable DLT probability and `resp_lower` the lowest
 acceptable response probability.
 
 ```r
-uboin_utility_table(3, tox_upper = 0.30, resp_lower = 0.20)
+utilities <- uboin_utility_table(3, tox_upper = 0.30, resp_lower = 0.20)
+utilities
+plot(utilities)
 
 oc <- sim_uboin(
   tox_upper = 0.30, resp_lower = 0.20,

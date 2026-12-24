@@ -203,5 +203,5 @@ Mu, R., Yuan, Y., Xu, J., Mandrekar, S. J. and Yin, J. (2019). gBOIN: a
 }
 \seealso{
 \code{\link{sim_gboin}}, \code{\link{gboin_select_mtd}},
-  \code{\link{boin_lambda}}
+  \code{\link{gboin_boundary}}, \code{\link{boin_lambda}}
 }
