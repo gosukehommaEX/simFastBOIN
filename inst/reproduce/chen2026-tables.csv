@@ -1,0 +1,729 @@
+table,scenario,set,design,quantity,dose_a,dose_b,published
+Table 2,1,,,True DLT probability,1,1,0.05
+Table 2,1,,,True DLT probability,1,2,0.08
+Table 2,1,,,True DLT probability,1,3,0.12
+Table 2,1,,,True DLT probability,1,4,0.15
+Table 2,1,,,True DLT probability,2,1,0.08
+Table 2,1,,,True DLT probability,2,2,0.12
+Table 2,1,,,True DLT probability,2,3,0.15
+Table 2,1,,,True DLT probability,2,4,0.20
+Table 2,1,,,True DLT probability,3,1,0.12
+Table 2,1,,,True DLT probability,3,2,0.15
+Table 2,1,,,True DLT probability,3,3,0.23
+Table 2,1,,,True DLT probability,3,4,0.25
+Table 2,1,,,True DLT probability,4,1,0.15
+Table 2,1,,,True DLT probability,4,2,0.20
+Table 2,1,,,True DLT probability,4,3,0.25
+Table 2,1,,,True DLT probability,4,4,0.30
+Table 2,2,,,True DLT probability,1,1,0.05
+Table 2,2,,,True DLT probability,1,2,0.07
+Table 2,2,,,True DLT probability,1,3,0.10
+Table 2,2,,,True DLT probability,1,4,0.15
+Table 2,2,,,True DLT probability,2,1,0.07
+Table 2,2,,,True DLT probability,2,2,0.10
+Table 2,2,,,True DLT probability,2,3,0.15
+Table 2,2,,,True DLT probability,2,4,0.20
+Table 2,2,,,True DLT probability,3,1,0.10
+Table 2,2,,,True DLT probability,3,2,0.15
+Table 2,2,,,True DLT probability,3,3,0.20
+Table 2,2,,,True DLT probability,3,4,0.30
+Table 2,2,,,True DLT probability,4,1,0.15
+Table 2,2,,,True DLT probability,4,2,0.20
+Table 2,2,,,True DLT probability,4,3,0.30
+Table 2,2,,,True DLT probability,4,4,0.45
+Table 2,3,,,True DLT probability,1,1,0.02
+Table 2,3,,,True DLT probability,1,2,0.05
+Table 2,3,,,True DLT probability,1,3,0.08
+Table 2,3,,,True DLT probability,1,4,0.10
+Table 2,3,,,True DLT probability,2,1,0.05
+Table 2,3,,,True DLT probability,2,2,0.12
+Table 2,3,,,True DLT probability,2,3,0.15
+Table 2,3,,,True DLT probability,2,4,0.20
+Table 2,3,,,True DLT probability,3,1,0.10
+Table 2,3,,,True DLT probability,3,2,0.15
+Table 2,3,,,True DLT probability,3,3,0.20
+Table 2,3,,,True DLT probability,3,4,0.25
+Table 2,3,,,True DLT probability,4,1,0.20
+Table 2,3,,,True DLT probability,4,2,0.25
+Table 2,3,,,True DLT probability,4,3,0.30
+Table 2,3,,,True DLT probability,4,4,0.45
+Table 2,4,,,True DLT probability,1,1,0.05
+Table 2,4,,,True DLT probability,1,2,0.08
+Table 2,4,,,True DLT probability,1,3,0.12
+Table 2,4,,,True DLT probability,1,4,0.15
+Table 2,4,,,True DLT probability,2,1,0.10
+Table 2,4,,,True DLT probability,2,2,0.15
+Table 2,4,,,True DLT probability,2,3,0.20
+Table 2,4,,,True DLT probability,2,4,0.25
+Table 2,4,,,True DLT probability,3,1,0.15
+Table 2,4,,,True DLT probability,3,2,0.20
+Table 2,4,,,True DLT probability,3,3,0.25
+Table 2,4,,,True DLT probability,3,4,0.30
+Table 2,4,,,True DLT probability,4,1,0.20
+Table 2,4,,,True DLT probability,4,2,0.40
+Table 2,4,,,True DLT probability,4,3,0.50
+Table 2,4,,,True DLT probability,4,4,0.60
+Table 2,5,,,True DLT probability,1,1,0.02
+Table 2,5,,,True DLT probability,1,2,0.04
+Table 2,5,,,True DLT probability,1,3,0.08
+Table 2,5,,,True DLT probability,1,4,0.15
+Table 2,5,,,True DLT probability,2,1,0.07
+Table 2,5,,,True DLT probability,2,2,0.10
+Table 2,5,,,True DLT probability,2,3,0.15
+Table 2,5,,,True DLT probability,2,4,0.25
+Table 2,5,,,True DLT probability,3,1,0.15
+Table 2,5,,,True DLT probability,3,2,0.20
+Table 2,5,,,True DLT probability,3,3,0.30
+Table 2,5,,,True DLT probability,3,4,0.63
+Table 2,5,,,True DLT probability,4,1,0.40
+Table 2,5,,,True DLT probability,4,2,0.45
+Table 2,5,,,True DLT probability,4,3,0.63
+Table 2,5,,,True DLT probability,4,4,0.65
+Table 2,6,,,True DLT probability,1,1,0.10
+Table 2,6,,,True DLT probability,1,2,0.15
+Table 2,6,,,True DLT probability,1,3,0.30
+Table 2,6,,,True DLT probability,1,4,0.45
+Table 2,6,,,True DLT probability,2,1,0.15
+Table 2,6,,,True DLT probability,2,2,0.30
+Table 2,6,,,True DLT probability,2,3,0.45
+Table 2,6,,,True DLT probability,2,4,0.55
+Table 2,6,,,True DLT probability,3,1,0.30
+Table 2,6,,,True DLT probability,3,2,0.45
+Table 2,6,,,True DLT probability,3,3,0.55
+Table 2,6,,,True DLT probability,3,4,0.58
+Table 2,6,,,True DLT probability,4,1,0.45
+Table 2,6,,,True DLT probability,4,2,0.55
+Table 2,6,,,True DLT probability,4,3,0.58
+Table 2,6,,,True DLT probability,4,4,0.60
+Table 2,7,,,True DLT probability,1,1,0.10
+Table 2,7,,,True DLT probability,1,2,0.15
+Table 2,7,,,True DLT probability,1,3,0.25
+Table 2,7,,,True DLT probability,1,4,0.45
+Table 2,7,,,True DLT probability,2,1,0.12
+Table 2,7,,,True DLT probability,2,2,0.20
+Table 2,7,,,True DLT probability,2,3,0.45
+Table 2,7,,,True DLT probability,2,4,0.50
+Table 2,7,,,True DLT probability,3,1,0.15
+Table 2,7,,,True DLT probability,3,2,0.30
+Table 2,7,,,True DLT probability,3,3,0.50
+Table 2,7,,,True DLT probability,3,4,0.55
+Table 2,7,,,True DLT probability,4,1,0.30
+Table 2,7,,,True DLT probability,4,2,0.40
+Table 2,7,,,True DLT probability,4,3,0.55
+Table 2,7,,,True DLT probability,4,4,0.60
+Table 2,8,,,True DLT probability,1,1,0.05
+Table 2,8,,,True DLT probability,1,2,0.10
+Table 2,8,,,True DLT probability,1,3,0.15
+Table 2,8,,,True DLT probability,1,4,0.20
+Table 2,8,,,True DLT probability,2,1,0.08
+Table 2,8,,,True DLT probability,2,2,0.12
+Table 2,8,,,True DLT probability,2,3,0.20
+Table 2,8,,,True DLT probability,2,4,0.25
+Table 2,8,,,True DLT probability,3,1,0.13
+Table 2,8,,,True DLT probability,3,2,0.14
+Table 2,8,,,True DLT probability,3,3,0.22
+Table 2,8,,,True DLT probability,3,4,0.30
+Table 2,8,,,True DLT probability,4,1,0.30
+Table 2,8,,,True DLT probability,4,2,0.40
+Table 2,8,,,True DLT probability,4,3,0.50
+Table 2,8,,,True DLT probability,4,4,0.55
+Table 2,9,,,True DLT probability,1,1,0.10
+Table 2,9,,,True DLT probability,1,2,0.22
+Table 2,9,,,True DLT probability,1,3,0.30
+Table 2,9,,,True DLT probability,1,4,0.45
+Table 2,9,,,True DLT probability,2,1,0.22
+Table 2,9,,,True DLT probability,2,2,0.35
+Table 2,9,,,True DLT probability,2,3,0.50
+Table 2,9,,,True DLT probability,2,4,0.58
+Table 2,9,,,True DLT probability,3,1,0.30
+Table 2,9,,,True DLT probability,3,2,0.50
+Table 2,9,,,True DLT probability,3,3,0.58
+Table 2,9,,,True DLT probability,3,4,0.60
+Table 2,9,,,True DLT probability,4,1,0.45
+Table 2,9,,,True DLT probability,4,2,0.58
+Table 2,9,,,True DLT probability,4,3,0.60
+Table 2,9,,,True DLT probability,4,4,0.60
+Table 2,10,,,True DLT probability,1,1,0.15
+Table 2,10,,,True DLT probability,1,2,0.30
+Table 2,10,,,True DLT probability,1,3,0.45
+Table 2,10,,,True DLT probability,1,4,0.55
+Table 2,10,,,True DLT probability,2,1,0.30
+Table 2,10,,,True DLT probability,2,2,0.45
+Table 2,10,,,True DLT probability,2,3,0.55
+Table 2,10,,,True DLT probability,2,4,0.60
+Table 2,10,,,True DLT probability,3,1,0.45
+Table 2,10,,,True DLT probability,3,2,0.55
+Table 2,10,,,True DLT probability,3,3,0.60
+Table 2,10,,,True DLT probability,3,4,0.63
+Table 2,10,,,True DLT probability,4,1,0.55
+Table 2,10,,,True DLT probability,4,2,0.60
+Table 2,10,,,True DLT probability,4,3,0.63
+Table 2,10,,,True DLT probability,4,4,0.65
+Table 2,11,,,True DLT probability,1,1,0.02
+Table 2,11,,,True DLT probability,1,2,0.05
+Table 2,11,,,True DLT probability,1,3,0.10
+Table 2,11,,,True DLT probability,1,4,0.15
+Table 2,11,,,True DLT probability,2,1,0.08
+Table 2,11,,,True DLT probability,2,2,0.25
+Table 2,11,,,True DLT probability,2,3,0.45
+Table 2,11,,,True DLT probability,2,4,0.60
+Table 2,11,,,True DLT probability,3,1,0.30
+Table 2,11,,,True DLT probability,3,2,0.40
+Table 2,11,,,True DLT probability,3,3,0.50
+Table 2,11,,,True DLT probability,3,4,0.70
+Table 2,11,,,True DLT probability,4,1,0.45
+Table 2,11,,,True DLT probability,4,2,0.60
+Table 2,11,,,True DLT probability,4,3,0.70
+Table 2,11,,,True DLT probability,4,4,0.75
+Table 2,12,,,True DLT probability,1,1,0.20
+Table 2,12,,,True DLT probability,1,2,0.30
+Table 2,12,,,True DLT probability,1,3,0.45
+Table 2,12,,,True DLT probability,1,4,0.60
+Table 2,12,,,True DLT probability,2,1,0.35
+Table 2,12,,,True DLT probability,2,2,0.50
+Table 2,12,,,True DLT probability,2,3,0.60
+Table 2,12,,,True DLT probability,2,4,0.70
+Table 2,12,,,True DLT probability,3,1,0.45
+Table 2,12,,,True DLT probability,3,2,0.60
+Table 2,12,,,True DLT probability,3,3,0.70
+Table 2,12,,,True DLT probability,3,4,0.73
+Table 2,12,,,True DLT probability,4,1,0.60
+Table 2,12,,,True DLT probability,4,2,0.70
+Table 2,12,,,True DLT probability,4,3,0.73
+Table 2,12,,,True DLT probability,4,4,0.75
+Table 2,13,,,True DLT probability,1,1,0.30
+Table 2,13,,,True DLT probability,1,2,0.40
+Table 2,13,,,True DLT probability,1,3,0.50
+Table 2,13,,,True DLT probability,1,4,0.55
+Table 2,13,,,True DLT probability,2,1,0.40
+Table 2,13,,,True DLT probability,2,2,0.50
+Table 2,13,,,True DLT probability,2,3,0.55
+Table 2,13,,,True DLT probability,2,4,0.58
+Table 2,13,,,True DLT probability,3,1,0.50
+Table 2,13,,,True DLT probability,3,2,0.55
+Table 2,13,,,True DLT probability,3,3,0.58
+Table 2,13,,,True DLT probability,3,4,0.60
+Table 2,13,,,True DLT probability,4,1,0.55
+Table 2,13,,,True DLT probability,4,2,0.58
+Table 2,13,,,True DLT probability,4,3,0.60
+Table 2,13,,,True DLT probability,4,4,0.60
+Table 2,14,,,True DLT probability,1,1,0.45
+Table 2,14,,,True DLT probability,1,2,0.50
+Table 2,14,,,True DLT probability,1,3,0.55
+Table 2,14,,,True DLT probability,1,4,0.60
+Table 2,14,,,True DLT probability,2,1,0.50
+Table 2,14,,,True DLT probability,2,2,0.55
+Table 2,14,,,True DLT probability,2,3,0.60
+Table 2,14,,,True DLT probability,2,4,0.63
+Table 2,14,,,True DLT probability,3,1,0.55
+Table 2,14,,,True DLT probability,3,2,0.60
+Table 2,14,,,True DLT probability,3,3,0.63
+Table 2,14,,,True DLT probability,3,4,0.65
+Table 2,14,,,True DLT probability,4,1,0.60
+Table 2,14,,,True DLT probability,4,2,0.63
+Table 2,14,,,True DLT probability,4,3,0.65
+Table 2,14,,,True DLT probability,4,4,0.65
+S1,1,selected,BOIN-CS,Correct selection (%),,,32.0
+S1,1,selected,BOIN-CS,Acceptable selection (%),,,74.6
+S1,1,selected,BOIN-CS,Overly toxic selection (%),,,0.0
+S1,1,selected,BOIN-CB,Correct selection (%),,,31.4
+S1,1,selected,BOIN-CB,Acceptable selection (%),,,74.7
+S1,1,selected,BOIN-CB,Overly toxic selection (%),,,0.0
+S1,1,selected,BOIN-CE,Correct selection (%),,,30.2
+S1,1,selected,BOIN-CE,Acceptable selection (%),,,77.1
+S1,1,selected,BOIN-CE,Overly toxic selection (%),,,0.0
+S1,2,selected,BOIN-CS,Correct selection (%),,,44.5
+S1,2,selected,BOIN-CS,Acceptable selection (%),,,67.0
+S1,2,selected,BOIN-CS,Overly toxic selection (%),,,13.8
+S1,2,selected,BOIN-CB,Correct selection (%),,,41.6
+S1,2,selected,BOIN-CB,Acceptable selection (%),,,64.9
+S1,2,selected,BOIN-CB,Overly toxic selection (%),,,15.4
+S1,2,selected,BOIN-CE,Correct selection (%),,,45.4
+S1,2,selected,BOIN-CE,Acceptable selection (%),,,68.5
+S1,2,selected,BOIN-CE,Overly toxic selection (%),,,12.4
+S1,3,selected,BOIN-CS,Correct selection (%),,,22.7
+S1,3,selected,BOIN-CS,Acceptable selection (%),,,64.4
+S1,3,selected,BOIN-CS,Overly toxic selection (%),,,14.6
+S1,3,selected,BOIN-CB,Correct selection (%),,,7.6
+S1,3,selected,BOIN-CB,Acceptable selection (%),,,61.1
+S1,3,selected,BOIN-CB,Overly toxic selection (%),,,19.2
+S1,3,selected,BOIN-CE,Correct selection (%),,,24.8
+S1,3,selected,BOIN-CE,Acceptable selection (%),,,64.9
+S1,3,selected,BOIN-CE,Overly toxic selection (%),,,14.1
+S1,4,selected,BOIN-CS,Correct selection (%),,,22.3
+S1,4,selected,BOIN-CS,Acceptable selection (%),,,72.0
+S1,4,selected,BOIN-CS,Overly toxic selection (%),,,10.4
+S1,4,selected,BOIN-CB,Correct selection (%),,,32.5
+S1,4,selected,BOIN-CB,Acceptable selection (%),,,79.6
+S1,4,selected,BOIN-CB,Overly toxic selection (%),,,4.1
+S1,4,selected,BOIN-CE,Correct selection (%),,,22.8
+S1,4,selected,BOIN-CE,Acceptable selection (%),,,73.3
+S1,4,selected,BOIN-CE,Overly toxic selection (%),,,9.0
+S1,5,selected,BOIN-CS,Correct selection (%),,,65.4
+S1,5,selected,BOIN-CS,Acceptable selection (%),,,65.4
+S1,5,selected,BOIN-CS,Overly toxic selection (%),,,5.2
+S1,5,selected,BOIN-CB,Correct selection (%),,,65.2
+S1,5,selected,BOIN-CB,Acceptable selection (%),,,65.2
+S1,5,selected,BOIN-CB,Overly toxic selection (%),,,4.6
+S1,5,selected,BOIN-CE,Correct selection (%),,,65.3
+S1,5,selected,BOIN-CE,Acceptable selection (%),,,65.3
+S1,5,selected,BOIN-CE,Overly toxic selection (%),,,5.4
+S1,6,selected,BOIN-CS,Correct selection (%),,,50.6
+S1,6,selected,BOIN-CS,Acceptable selection (%),,,50.6
+S1,6,selected,BOIN-CS,Overly toxic selection (%),,,19.6
+S1,6,selected,BOIN-CB,Correct selection (%),,,51.4
+S1,6,selected,BOIN-CB,Acceptable selection (%),,,51.4
+S1,6,selected,BOIN-CB,Overly toxic selection (%),,,19.9
+S1,6,selected,BOIN-CE,Correct selection (%),,,50.6
+S1,6,selected,BOIN-CE,Acceptable selection (%),,,50.6
+S1,6,selected,BOIN-CE,Overly toxic selection (%),,,19.6
+S1,7,selected,BOIN-CS,Correct selection (%),,,0.0
+S1,7,selected,BOIN-CS,Acceptable selection (%),,,52.2
+S1,7,selected,BOIN-CS,Overly toxic selection (%),,,29.4
+S1,7,selected,BOIN-CB,Correct selection (%),,,0.0
+S1,7,selected,BOIN-CB,Acceptable selection (%),,,53.5
+S1,7,selected,BOIN-CB,Overly toxic selection (%),,,28.1
+S1,7,selected,BOIN-CE,Correct selection (%),,,0.0
+S1,7,selected,BOIN-CE,Acceptable selection (%),,,52.2
+S1,7,selected,BOIN-CE,Overly toxic selection (%),,,29.1
+S1,8,selected,BOIN-CS,Correct selection (%),,,24.7
+S1,8,selected,BOIN-CS,Acceptable selection (%),,,72.7
+S1,8,selected,BOIN-CS,Overly toxic selection (%),,,13.7
+S1,8,selected,BOIN-CB,Correct selection (%),,,24.7
+S1,8,selected,BOIN-CB,Acceptable selection (%),,,72.7
+S1,8,selected,BOIN-CB,Overly toxic selection (%),,,13.7
+S1,8,selected,BOIN-CE,Correct selection (%),,,25.4
+S1,8,selected,BOIN-CE,Acceptable selection (%),,,73.9
+S1,8,selected,BOIN-CE,Overly toxic selection (%),,,12.5
+S1,9,selected,BOIN-CS,Correct selection (%),,,0.0
+S1,9,selected,BOIN-CS,Acceptable selection (%),,,39.9
+S1,9,selected,BOIN-CS,Overly toxic selection (%),,,50.5
+S1,9,selected,BOIN-CB,Correct selection (%),,,0.0
+S1,9,selected,BOIN-CB,Acceptable selection (%),,,42.3
+S1,9,selected,BOIN-CB,Overly toxic selection (%),,,49.0
+S1,9,selected,BOIN-CE,Correct selection (%),,,0.0
+S1,9,selected,BOIN-CE,Acceptable selection (%),,,39.9
+S1,9,selected,BOIN-CE,Overly toxic selection (%),,,50.5
+S1,10,selected,BOIN-CS,Correct selection (%),,,52.8
+S1,10,selected,BOIN-CS,Acceptable selection (%),,,52.8
+S1,10,selected,BOIN-CS,Overly toxic selection (%),,,19.3
+S1,10,selected,BOIN-CB,Correct selection (%),,,53.9
+S1,10,selected,BOIN-CB,Acceptable selection (%),,,53.9
+S1,10,selected,BOIN-CB,Overly toxic selection (%),,,19.6
+S1,10,selected,BOIN-CE,Correct selection (%),,,52.8
+S1,10,selected,BOIN-CE,Acceptable selection (%),,,52.8
+S1,10,selected,BOIN-CE,Overly toxic selection (%),,,19.3
+S1,11,selected,BOIN-CS,Correct selection (%),,,0.0
+S1,11,selected,BOIN-CS,Acceptable selection (%),,,62.8
+S1,11,selected,BOIN-CS,Overly toxic selection (%),,,28.0
+S1,11,selected,BOIN-CB,Correct selection (%),,,0.0
+S1,11,selected,BOIN-CB,Acceptable selection (%),,,64.7
+S1,11,selected,BOIN-CB,Overly toxic selection (%),,,27.9
+S1,11,selected,BOIN-CE,Correct selection (%),,,0.0
+S1,11,selected,BOIN-CE,Acceptable selection (%),,,62.8
+S1,11,selected,BOIN-CE,Overly toxic selection (%),,,28.0
+S1,12,selected,BOIN-CS,Correct selection (%),,,51.4
+S1,12,selected,BOIN-CS,Acceptable selection (%),,,85.6
+S1,12,selected,BOIN-CS,Overly toxic selection (%),,,11.0
+S1,12,selected,BOIN-CB,Correct selection (%),,,51.4
+S1,12,selected,BOIN-CB,Acceptable selection (%),,,84.7
+S1,12,selected,BOIN-CB,Overly toxic selection (%),,,13.0
+S1,12,selected,BOIN-CE,Correct selection (%),,,51.4
+S1,12,selected,BOIN-CE,Acceptable selection (%),,,85.6
+S1,12,selected,BOIN-CE,Overly toxic selection (%),,,11.0
+S1,13,selected,BOIN-CS,Correct selection (%),,,56.0
+S1,13,selected,BOIN-CS,Acceptable selection (%),,,56.0
+S1,13,selected,BOIN-CS,Overly toxic selection (%),,,29.3
+S1,13,selected,BOIN-CB,Correct selection (%),,,58.6
+S1,13,selected,BOIN-CB,Acceptable selection (%),,,58.6
+S1,13,selected,BOIN-CB,Overly toxic selection (%),,,28.6
+S1,13,selected,BOIN-CE,Correct selection (%),,,56.0
+S1,13,selected,BOIN-CE,Acceptable selection (%),,,56.0
+S1,13,selected,BOIN-CE,Overly toxic selection (%),,,29.3
+S1,14,selected,BOIN-CS,Correct selection (%),,,0.0
+S1,14,selected,BOIN-CS,Acceptable selection (%),,,0.0
+S1,14,selected,BOIN-CS,Overly toxic selection (%),,,59.0
+S1,14,selected,BOIN-CB,Correct selection (%),,,0.0
+S1,14,selected,BOIN-CB,Acceptable selection (%),,,0.0
+S1,14,selected,BOIN-CB,Overly toxic selection (%),,,58.7
+S1,14,selected,BOIN-CE,Correct selection (%),,,0.0
+S1,14,selected,BOIN-CE,Acceptable selection (%),,,0.0
+S1,14,selected,BOIN-CE,Overly toxic selection (%),,,59.0
+S1,1,full,BOIN-C,Correct selection (%),,,33.7
+S1,1,full,BOIN-C,Acceptable selection (%),,,80.6
+S1,1,full,BOIN-C,Overly toxic selection (%),,,0.0
+S1,1,full,BOIN-CB,Correct selection (%),,,36.2
+S1,1,full,BOIN-CB,Acceptable selection (%),,,82.1
+S1,1,full,BOIN-CB,Overly toxic selection (%),,,0.0
+S1,1,full,BOIN-CE,Correct selection (%),,,33.4
+S1,1,full,BOIN-CE,Acceptable selection (%),,,78.4
+S1,1,full,BOIN-CE,Overly toxic selection (%),,,0.0
+S1,2,full,BOIN-C,Correct selection (%),,,40.3
+S1,2,full,BOIN-C,Acceptable selection (%),,,65.9
+S1,2,full,BOIN-C,Overly toxic selection (%),,,15.9
+S1,2,full,BOIN-CB,Correct selection (%),,,44.2
+S1,2,full,BOIN-CB,Acceptable selection (%),,,69.6
+S1,2,full,BOIN-CB,Overly toxic selection (%),,,14.0
+S1,2,full,BOIN-CE,Correct selection (%),,,40.5
+S1,2,full,BOIN-CE,Acceptable selection (%),,,69.2
+S1,2,full,BOIN-CE,Overly toxic selection (%),,,13.2
+S1,3,full,BOIN-C,Correct selection (%),,,21.6
+S1,3,full,BOIN-C,Acceptable selection (%),,,70.7
+S1,3,full,BOIN-C,Overly toxic selection (%),,,15.1
+S1,3,full,BOIN-CB,Correct selection (%),,,12.8
+S1,3,full,BOIN-CB,Acceptable selection (%),,,68.0
+S1,3,full,BOIN-CB,Overly toxic selection (%),,,18.0
+S1,3,full,BOIN-CE,Correct selection (%),,,20.2
+S1,3,full,BOIN-CE,Acceptable selection (%),,,69.7
+S1,3,full,BOIN-CE,Overly toxic selection (%),,,15.2
+S1,4,full,BOIN-C,Correct selection (%),,,17.6
+S1,4,full,BOIN-C,Acceptable selection (%),,,64.5
+S1,4,full,BOIN-C,Overly toxic selection (%),,,19.0
+S1,4,full,BOIN-CB,Correct selection (%),,,29.8
+S1,4,full,BOIN-CB,Acceptable selection (%),,,74.9
+S1,4,full,BOIN-CB,Overly toxic selection (%),,,10.8
+S1,4,full,BOIN-CE,Correct selection (%),,,15.5
+S1,4,full,BOIN-CE,Acceptable selection (%),,,65.5
+S1,4,full,BOIN-CE,Overly toxic selection (%),,,18.1
+S1,5,full,BOIN-C,Correct selection (%),,,29.2
+S1,5,full,BOIN-C,Acceptable selection (%),,,65.2
+S1,5,full,BOIN-C,Overly toxic selection (%),,,19.0
+S1,5,full,BOIN-CB,Correct selection (%),,,34.4
+S1,5,full,BOIN-CB,Acceptable selection (%),,,76.3
+S1,5,full,BOIN-CB,Overly toxic selection (%),,,11.6
+S1,5,full,BOIN-CE,Correct selection (%),,,25.2
+S1,5,full,BOIN-CE,Acceptable selection (%),,,59.2
+S1,5,full,BOIN-CE,Overly toxic selection (%),,,21.4
+S1,6,full,BOIN-C,Correct selection (%),,,55.1
+S1,6,full,BOIN-C,Acceptable selection (%),,,55.1
+S1,6,full,BOIN-C,Overly toxic selection (%),,,26.7
+S1,6,full,BOIN-CB,Correct selection (%),,,54.8
+S1,6,full,BOIN-CB,Acceptable selection (%),,,54.8
+S1,6,full,BOIN-CB,Overly toxic selection (%),,,26.2
+S1,6,full,BOIN-CE,Correct selection (%),,,54.5
+S1,6,full,BOIN-CE,Acceptable selection (%),,,54.5
+S1,6,full,BOIN-CE,Overly toxic selection (%),,,24.5
+S1,7,full,BOIN-C,Correct selection (%),,,28.8
+S1,7,full,BOIN-C,Acceptable selection (%),,,54.4
+S1,7,full,BOIN-C,Overly toxic selection (%),,,28.3
+S1,7,full,BOIN-CB,Correct selection (%),,,20.2
+S1,7,full,BOIN-CB,Acceptable selection (%),,,52.4
+S1,7,full,BOIN-CB,Overly toxic selection (%),,,32.6
+S1,7,full,BOIN-CE,Correct selection (%),,,23.6
+S1,7,full,BOIN-CE,Acceptable selection (%),,,54.3
+S1,7,full,BOIN-CE,Overly toxic selection (%),,,27.2
+S1,8,full,BOIN-C,Correct selection (%),,,31.4
+S1,8,full,BOIN-C,Acceptable selection (%),,,64.1
+S1,8,full,BOIN-C,Overly toxic selection (%),,,19.8
+S1,8,full,BOIN-CB,Correct selection (%),,,35.3
+S1,8,full,BOIN-CB,Acceptable selection (%),,,72.3
+S1,8,full,BOIN-CB,Overly toxic selection (%),,,13.1
+S1,8,full,BOIN-CE,Correct selection (%),,,31.3
+S1,8,full,BOIN-CE,Acceptable selection (%),,,63.3
+S1,8,full,BOIN-CE,Overly toxic selection (%),,,17.6
+S1,9,full,BOIN-C,Correct selection (%),,,26.0
+S1,9,full,BOIN-C,Acceptable selection (%),,,57.4
+S1,9,full,BOIN-C,Overly toxic selection (%),,,37.4
+S1,9,full,BOIN-CB,Correct selection (%),,,22.8
+S1,9,full,BOIN-CB,Acceptable selection (%),,,52.7
+S1,9,full,BOIN-CB,Overly toxic selection (%),,,43.1
+S1,9,full,BOIN-CE,Correct selection (%),,,26.5
+S1,9,full,BOIN-CE,Acceptable selection (%),,,60.7
+S1,9,full,BOIN-CE,Overly toxic selection (%),,,34.9
+S1,10,full,BOIN-C,Correct selection (%),,,56.1
+S1,10,full,BOIN-C,Acceptable selection (%),,,56.1
+S1,10,full,BOIN-C,Overly toxic selection (%),,,25.6
+S1,10,full,BOIN-CB,Correct selection (%),,,56.3
+S1,10,full,BOIN-CB,Acceptable selection (%),,,56.3
+S1,10,full,BOIN-CB,Overly toxic selection (%),,,28.0
+S1,10,full,BOIN-CE,Correct selection (%),,,58.1
+S1,10,full,BOIN-CE,Acceptable selection (%),,,58.1
+S1,10,full,BOIN-CE,Overly toxic selection (%),,,25.3
+S1,11,full,BOIN-C,Correct selection (%),,,15.1
+S1,11,full,BOIN-C,Acceptable selection (%),,,41.1
+S1,11,full,BOIN-C,Overly toxic selection (%),,,40.1
+S1,11,full,BOIN-CB,Correct selection (%),,,9.9
+S1,11,full,BOIN-CB,Acceptable selection (%),,,40.2
+S1,11,full,BOIN-CB,Overly toxic selection (%),,,40.1
+S1,11,full,BOIN-CE,Correct selection (%),,,19.5
+S1,11,full,BOIN-CE,Acceptable selection (%),,,46.7
+S1,11,full,BOIN-CE,Overly toxic selection (%),,,36.5
+S1,12,full,BOIN-C,Correct selection (%),,,25.4
+S1,12,full,BOIN-C,Acceptable selection (%),,,53.7
+S1,12,full,BOIN-C,Overly toxic selection (%),,,43.6
+S1,12,full,BOIN-CB,Correct selection (%),,,27.8
+S1,12,full,BOIN-CB,Acceptable selection (%),,,55.5
+S1,12,full,BOIN-CB,Overly toxic selection (%),,,41.7
+S1,12,full,BOIN-CE,Correct selection (%),,,27.5
+S1,12,full,BOIN-CE,Acceptable selection (%),,,55.4
+S1,12,full,BOIN-CE,Overly toxic selection (%),,,42.2
+S1,13,full,BOIN-C,Correct selection (%),,,52.8
+S1,13,full,BOIN-C,Acceptable selection (%),,,52.8
+S1,13,full,BOIN-C,Overly toxic selection (%),,,34.9
+S1,13,full,BOIN-CB,Correct selection (%),,,53.6
+S1,13,full,BOIN-CB,Acceptable selection (%),,,53.6
+S1,13,full,BOIN-CB,Overly toxic selection (%),,,35.6
+S1,13,full,BOIN-CE,Correct selection (%),,,50.1
+S1,13,full,BOIN-CE,Acceptable selection (%),,,50.1
+S1,13,full,BOIN-CE,Overly toxic selection (%),,,35.2
+S1,14,full,BOIN-C,Correct selection (%),,,0.0
+S1,14,full,BOIN-C,Acceptable selection (%),,,0.0
+S1,14,full,BOIN-C,Overly toxic selection (%),,,57.5
+S1,14,full,BOIN-CB,Correct selection (%),,,0.0
+S1,14,full,BOIN-CB,Acceptable selection (%),,,0.0
+S1,14,full,BOIN-CB,Overly toxic selection (%),,,58.5
+S1,14,full,BOIN-CE,Correct selection (%),,,0.0
+S1,14,full,BOIN-CE,Acceptable selection (%),,,0.0
+S1,14,full,BOIN-CE,Overly toxic selection (%),,,58.3
+S2,1,selected,BOIN-CS,Patients at overly toxic combinations,,,0.0
+S2,1,selected,BOIN-CS,DLTs,,,5.6
+S2,1,selected,BOIN-CS,Patients,,,32.1
+S2,1,selected,BOIN-CB,Patients at overly toxic combinations,,,0.0
+S2,1,selected,BOIN-CB,DLTs,,,5.6
+S2,1,selected,BOIN-CB,Patients,,,32.2
+S2,1,selected,BOIN-CE,Patients at overly toxic combinations,,,0.0
+S2,1,selected,BOIN-CE,DLTs,,,5.7
+S2,1,selected,BOIN-CE,Patients,,,32.4
+S2,2,selected,BOIN-CS,Patients at overly toxic combinations,,,3.3
+S2,2,selected,BOIN-CS,DLTs,,,6.5
+S2,2,selected,BOIN-CS,Patients,,,33.2
+S2,2,selected,BOIN-CB,Patients at overly toxic combinations,,,3.2
+S2,2,selected,BOIN-CB,DLTs,,,6.5
+S2,2,selected,BOIN-CB,Patients,,,33.4
+S2,2,selected,BOIN-CE,Patients at overly toxic combinations,,,3.1
+S2,2,selected,BOIN-CE,DLTs,,,6.7
+S2,2,selected,BOIN-CE,Patients,,,34.2
+S2,3,selected,BOIN-CS,Patients at overly toxic combinations,,,3.7
+S2,3,selected,BOIN-CS,DLTs,,,6.3
+S2,3,selected,BOIN-CS,Patients,,,33.0
+S2,3,selected,BOIN-CB,Patients at overly toxic combinations,,,3.8
+S2,3,selected,BOIN-CB,DLTs,,,6.3
+S2,3,selected,BOIN-CB,Patients,,,33.2
+S2,3,selected,BOIN-CE,Patients at overly toxic combinations,,,3.5
+S2,3,selected,BOIN-CE,DLTs,,,6.4
+S2,3,selected,BOIN-CE,Patients,,,33.4
+S2,4,selected,BOIN-CS,Patients at overly toxic combinations,,,3.6
+S2,4,selected,BOIN-CS,DLTs,,,6.8
+S2,4,selected,BOIN-CS,Patients,,,31.4
+S2,4,selected,BOIN-CB,Patients at overly toxic combinations,,,2.3
+S2,4,selected,BOIN-CB,DLTs,,,6.6
+S2,4,selected,BOIN-CB,Patients,,,31.3
+S2,4,selected,BOIN-CE,Patients at overly toxic combinations,,,3.9
+S2,4,selected,BOIN-CE,DLTs,,,7.1
+S2,4,selected,BOIN-CE,Patients,,,32.0
+S2,5,selected,BOIN-CS,Patients at overly toxic combinations,,,5.0
+S2,5,selected,BOIN-CS,DLTs,,,7.7
+S2,5,selected,BOIN-CS,Patients,,,32.4
+S2,5,selected,BOIN-CB,Patients at overly toxic combinations,,,4.9
+S2,5,selected,BOIN-CB,DLTs,,,7.8
+S2,5,selected,BOIN-CB,Patients,,,32.7
+S2,5,selected,BOIN-CE,Patients at overly toxic combinations,,,4.9
+S2,5,selected,BOIN-CE,DLTs,,,7.6
+S2,5,selected,BOIN-CE,Patients,,,32.3
+S2,6,selected,BOIN-CS,Patients at overly toxic combinations,,,5.5
+S2,6,selected,BOIN-CS,DLTs,,,6.6
+S2,6,selected,BOIN-CS,Patients,,,25.0
+S2,6,selected,BOIN-CB,Patients at overly toxic combinations,,,5.5
+S2,6,selected,BOIN-CB,DLTs,,,6.6
+S2,6,selected,BOIN-CB,Patients,,,25.2
+S2,6,selected,BOIN-CE,Patients at overly toxic combinations,,,5.5
+S2,6,selected,BOIN-CE,DLTs,,,6.6
+S2,6,selected,BOIN-CE,Patients,,,25.0
+S2,7,selected,BOIN-CS,Patients at overly toxic combinations,,,7.7
+S2,7,selected,BOIN-CS,DLTs,,,6.5
+S2,7,selected,BOIN-CS,Patients,,,25.9
+S2,7,selected,BOIN-CB,Patients at overly toxic combinations,,,7.8
+S2,7,selected,BOIN-CB,DLTs,,,6.6
+S2,7,selected,BOIN-CB,Patients,,,26.0
+S2,7,selected,BOIN-CE,Patients at overly toxic combinations,,,7.6
+S2,7,selected,BOIN-CE,DLTs,,,6.5
+S2,7,selected,BOIN-CE,Patients,,,25.9
+S2,8,selected,BOIN-CS,Patients at overly toxic combinations,,,4.2
+S2,8,selected,BOIN-CS,DLTs,,,6.8
+S2,8,selected,BOIN-CS,Patients,,,32.0
+S2,8,selected,BOIN-CB,Patients at overly toxic combinations,,,4.2
+S2,8,selected,BOIN-CB,DLTs,,,6.8
+S2,8,selected,BOIN-CB,Patients,,,32.0
+S2,8,selected,BOIN-CE,Patients at overly toxic combinations,,,4.3
+S2,8,selected,BOIN-CE,DLTs,,,7.1
+S2,8,selected,BOIN-CE,Patients,,,32.7
+S2,9,selected,BOIN-CS,Patients at overly toxic combinations,,,9.9
+S2,9,selected,BOIN-CS,DLTs,,,6.3
+S2,9,selected,BOIN-CS,Patients,,,23.4
+S2,9,selected,BOIN-CB,Patients at overly toxic combinations,,,9.8
+S2,9,selected,BOIN-CB,DLTs,,,6.3
+S2,9,selected,BOIN-CB,Patients,,,23.4
+S2,9,selected,BOIN-CE,Patients at overly toxic combinations,,,9.9
+S2,9,selected,BOIN-CE,DLTs,,,6.3
+S2,9,selected,BOIN-CE,Patients,,,23.4
+S2,10,selected,BOIN-CS,Patients at overly toxic combinations,,,5.0
+S2,10,selected,BOIN-CS,DLTs,,,6.1
+S2,10,selected,BOIN-CS,Patients,,,20.8
+S2,10,selected,BOIN-CB,Patients at overly toxic combinations,,,5.6
+S2,10,selected,BOIN-CB,DLTs,,,6.3
+S2,10,selected,BOIN-CB,Patients,,,21.4
+S2,10,selected,BOIN-CE,Patients at overly toxic combinations,,,5.0
+S2,10,selected,BOIN-CE,DLTs,,,6.1
+S2,10,selected,BOIN-CE,Patients,,,20.8
+S2,11,selected,BOIN-CS,Patients at overly toxic combinations,,,7.6
+S2,11,selected,BOIN-CS,DLTs,,,6.4
+S2,11,selected,BOIN-CS,Patients,,,26.0
+S2,11,selected,BOIN-CB,Patients at overly toxic combinations,,,7.3
+S2,11,selected,BOIN-CB,DLTs,,,6.2
+S2,11,selected,BOIN-CB,Patients,,,25.6
+S2,11,selected,BOIN-CE,Patients at overly toxic combinations,,,7.7
+S2,11,selected,BOIN-CE,DLTs,,,6.4
+S2,11,selected,BOIN-CE,Patients,,,26.0
+S2,12,selected,BOIN-CS,Patients at overly toxic combinations,,,4.1
+S2,12,selected,BOIN-CS,DLTs,,,5.9
+S2,12,selected,BOIN-CS,Patients,,,19.0
+S2,12,selected,BOIN-CB,Patients at overly toxic combinations,,,4.3
+S2,12,selected,BOIN-CB,DLTs,,,6.0
+S2,12,selected,BOIN-CB,Patients,,,19.3
+S2,12,selected,BOIN-CE,Patients at overly toxic combinations,,,4.1
+S2,12,selected,BOIN-CE,DLTs,,,5.9
+S2,12,selected,BOIN-CE,Patients,,,19.0
+S2,13,selected,BOIN-CS,Patients at overly toxic combinations,,,6.7
+S2,13,selected,BOIN-CS,DLTs,,,5.4
+S2,13,selected,BOIN-CS,Patients,,,15.2
+S2,13,selected,BOIN-CB,Patients at overly toxic combinations,,,6.7
+S2,13,selected,BOIN-CB,DLTs,,,5.4
+S2,13,selected,BOIN-CB,Patients,,,15.1
+S2,13,selected,BOIN-CE,Patients at overly toxic combinations,,,6.7
+S2,13,selected,BOIN-CE,DLTs,,,5.4
+S2,13,selected,BOIN-CE,Patients,,,15.2
+S2,14,selected,BOIN-CS,Patients at overly toxic combinations,,,10.1
+S2,14,selected,BOIN-CS,DLTs,,,4.7
+S2,14,selected,BOIN-CS,Patients,,,10.1
+S2,14,selected,BOIN-CB,Patients at overly toxic combinations,,,10.2
+S2,14,selected,BOIN-CB,DLTs,,,4.7
+S2,14,selected,BOIN-CB,Patients,,,10.1
+S2,14,selected,BOIN-CE,Patients at overly toxic combinations,,,10.1
+S2,14,selected,BOIN-CE,DLTs,,,4.7
+S2,14,selected,BOIN-CE,Patients,,,10.1
+S2,1,full,BOIN-C,Patients at overly toxic combinations,,,0.0
+S2,1,full,BOIN-C,DLTs,,,5.7
+S2,1,full,BOIN-C,Patients,,,32.9
+S2,1,full,BOIN-CB,Patients at overly toxic combinations,,,0.0
+S2,1,full,BOIN-CB,DLTs,,,5.7
+S2,1,full,BOIN-CB,Patients,,,33.2
+S2,1,full,BOIN-CE,Patients at overly toxic combinations,,,0.0
+S2,1,full,BOIN-CE,DLTs,,,5.7
+S2,1,full,BOIN-CE,Patients,,,33.5
+S2,2,full,BOIN-C,Patients at overly toxic combinations,,,3.3
+S2,2,full,BOIN-C,DLTs,,,6.5
+S2,2,full,BOIN-C,Patients,,,33.5
+S2,2,full,BOIN-CB,Patients at overly toxic combinations,,,3.4
+S2,2,full,BOIN-CB,DLTs,,,6.5
+S2,2,full,BOIN-CB,Patients,,,33.6
+S2,2,full,BOIN-CE,Patients at overly toxic combinations,,,3.1
+S2,2,full,BOIN-CE,DLTs,,,6.8
+S2,2,full,BOIN-CE,Patients,,,35.3
+S2,3,full,BOIN-C,Patients at overly toxic combinations,,,3.6
+S2,3,full,BOIN-C,DLTs,,,6.4
+S2,3,full,BOIN-C,Patients,,,33.4
+S2,3,full,BOIN-CB,Patients at overly toxic combinations,,,3.9
+S2,3,full,BOIN-CB,DLTs,,,6.4
+S2,3,full,BOIN-CB,Patients,,,33.9
+S2,3,full,BOIN-CE,Patients at overly toxic combinations,,,3.4
+S2,3,full,BOIN-CE,DLTs,,,6.6
+S2,3,full,BOIN-CE,Patients,,,35.1
+S2,4,full,BOIN-C,Patients at overly toxic combinations,,,5.3
+S2,4,full,BOIN-C,DLTs,,,7.2
+S2,4,full,BOIN-C,Patients,,,32.5
+S2,4,full,BOIN-CB,Patients at overly toxic combinations,,,3.7
+S2,4,full,BOIN-CB,DLTs,,,7.2
+S2,4,full,BOIN-CB,Patients,,,33.3
+S2,4,full,BOIN-CE,Patients at overly toxic combinations,,,5.7
+S2,4,full,BOIN-CE,DLTs,,,7.5
+S2,4,full,BOIN-CE,Patients,,,34.2
+S2,5,full,BOIN-C,Patients at overly toxic combinations,,,7.0
+S2,5,full,BOIN-C,DLTs,,,7.9
+S2,5,full,BOIN-C,Patients,,,33.1
+S2,5,full,BOIN-CB,Patients at overly toxic combinations,,,6.1
+S2,5,full,BOIN-CB,DLTs,,,7.9
+S2,5,full,BOIN-CB,Patients,,,33.8
+S2,5,full,BOIN-CE,Patients at overly toxic combinations,,,7.8
+S2,5,full,BOIN-CE,DLTs,,,8.4
+S2,5,full,BOIN-CE,Patients,,,35.4
+S2,6,full,BOIN-C,Patients at overly toxic combinations,,,7.1
+S2,6,full,BOIN-C,DLTs,,,8.0
+S2,6,full,BOIN-C,Patients,,,29.2
+S2,6,full,BOIN-CB,Patients at overly toxic combinations,,,7.8
+S2,6,full,BOIN-CB,DLTs,,,8.4
+S2,6,full,BOIN-CB,Patients,,,29.8
+S2,6,full,BOIN-CE,Patients at overly toxic combinations,,,7.0
+S2,6,full,BOIN-CE,DLTs,,,8.4
+S2,6,full,BOIN-CE,Patients,,,30.9
+S2,7,full,BOIN-C,Patients at overly toxic combinations,,,7.5
+S2,7,full,BOIN-C,DLTs,,,7.6
+S2,7,full,BOIN-C,Patients,,,29.8
+S2,7,full,BOIN-CB,Patients at overly toxic combinations,,,9.4
+S2,7,full,BOIN-CB,DLTs,,,8.5
+S2,7,full,BOIN-CB,Patients,,,31.8
+S2,7,full,BOIN-CE,Patients at overly toxic combinations,,,8.1
+S2,7,full,BOIN-CE,DLTs,,,8.3
+S2,7,full,BOIN-CE,Patients,,,32.1
+S2,8,full,BOIN-C,Patients at overly toxic combinations,,,5.5
+S2,8,full,BOIN-C,DLTs,,,7.2
+S2,8,full,BOIN-C,Patients,,,33.0
+S2,8,full,BOIN-CB,Patients at overly toxic combinations,,,4.3
+S2,8,full,BOIN-CB,DLTs,,,7.3
+S2,8,full,BOIN-CB,Patients,,,33.9
+S2,8,full,BOIN-CE,Patients at overly toxic combinations,,,6.0
+S2,8,full,BOIN-CE,DLTs,,,7.8
+S2,8,full,BOIN-CE,Patients,,,35.0
+S2,9,full,BOIN-C,Patients at overly toxic combinations,,,9.1
+S2,9,full,BOIN-C,DLTs,,,7.7
+S2,9,full,BOIN-C,Patients,,,27.4
+S2,9,full,BOIN-CB,Patients at overly toxic combinations,,,11.3
+S2,9,full,BOIN-CB,DLTs,,,8.5
+S2,9,full,BOIN-CB,Patients,,,29.3
+S2,9,full,BOIN-CE,Patients at overly toxic combinations,,,9.1
+S2,9,full,BOIN-CE,DLTs,,,8.1
+S2,9,full,BOIN-CE,Patients,,,29.1
+S2,10,full,BOIN-C,Patients at overly toxic combinations,,,7.4
+S2,10,full,BOIN-C,DLTs,,,7.8
+S2,10,full,BOIN-C,Patients,,,25.3
+S2,10,full,BOIN-CB,Patients at overly toxic combinations,,,9.0
+S2,10,full,BOIN-CB,DLTs,,,8.5
+S2,10,full,BOIN-CB,Patients,,,26.8
+S2,10,full,BOIN-CE,Patients at overly toxic combinations,,,7.8
+S2,10,full,BOIN-CE,DLTs,,,8.3
+S2,10,full,BOIN-CE,Patients,,,26.9
+S2,11,full,BOIN-C,Patients at overly toxic combinations,,,10.8
+S2,11,full,BOIN-C,DLTs,,,8.1
+S2,11,full,BOIN-C,Patients,,,30.7
+S2,11,full,BOIN-CB,Patients at overly toxic combinations,,,11.6
+S2,11,full,BOIN-CB,DLTs,,,8.6
+S2,11,full,BOIN-CB,Patients,,,32.1
+S2,11,full,BOIN-CE,Patients at overly toxic combinations,,,11.2
+S2,11,full,BOIN-CE,DLTs,,,8.9
+S2,11,full,BOIN-CE,Patients,,,33.9
+S2,12,full,BOIN-C,Patients at overly toxic combinations,,,10.7
+S2,12,full,BOIN-C,DLTs,,,7.7
+S2,12,full,BOIN-C,Patients,,,23.5
+S2,12,full,BOIN-CB,Patients at overly toxic combinations,,,11.1
+S2,12,full,BOIN-CB,DLTs,,,8.2
+S2,12,full,BOIN-CB,Patients,,,24.3
+S2,12,full,BOIN-CE,Patients at overly toxic combinations,,,10.9
+S2,12,full,BOIN-CE,DLTs,,,8.0
+S2,12,full,BOIN-CE,Patients,,,24.5
+S2,13,full,BOIN-C,Patients at overly toxic combinations,,,8.6
+S2,13,full,BOIN-C,DLTs,,,6.4
+S2,13,full,BOIN-C,Patients,,,17.3
+S2,13,full,BOIN-CB,Patients at overly toxic combinations,,,9.5
+S2,13,full,BOIN-CB,DLTs,,,6.8
+S2,13,full,BOIN-CB,Patients,,,18.3
+S2,13,full,BOIN-CE,Patients at overly toxic combinations,,,9.5
+S2,13,full,BOIN-CE,DLTs,,,6.9
+S2,13,full,BOIN-CE,Patients,,,18.5
+S2,14,full,BOIN-C,Patients at overly toxic combinations,,,10.9
+S2,14,full,BOIN-C,DLTs,,,5.1
+S2,14,full,BOIN-C,Patients,,,10.9
+S2,14,full,BOIN-CB,Patients at overly toxic combinations,,,11.0
+S2,14,full,BOIN-CB,DLTs,,,5.2
+S2,14,full,BOIN-CB,Patients,,,11.1
+S2,14,full,BOIN-CE,Patients at overly toxic combinations,,,11.0
+S2,14,full,BOIN-CE,DLTs,,,5.1
+S2,14,full,BOIN-CE,Patients,,,11.0

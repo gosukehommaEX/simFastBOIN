@@ -20,8 +20,9 @@
 #' @noRd
 oc_extract <- function(x, label = NULL) {
   single_classes <- c("boin_oc", "oc_3p3", "comb_boin_oc", "boin_et_oc",
-                      "bf_boin_et_oc", "boin12_oc", "comb_boin12_oc",
-                      "boin_etc_oc", "uboin_oc")
+                      "bf_boin_et_oc", "two_stage_bf_boin_et_oc",
+                      "boin12_oc", "comb_boin12_oc", "boin_etc_oc",
+                      "uboin_oc")
   is_single <- function(z) inherits(z, single_classes)
 
   if (is_single(x)) {
@@ -63,7 +64,8 @@ oc_extract <- function(x, label = NULL) {
   } else if (inherits(first, "tite_boin_oc")) {
     "TITE-BOIN"
   } else if (inherits(first, "comb_boin_oc")) {
-    "BOIN combination"
+    # "BOIN combination", "BOIN-CS combination" or "BOIN-CE combination"
+    sub("drug-combination", "combination", comb_design_name(first$settings))
   } else if (inherits(first, "oc_3p3")) {
     "3+3"
   } else {

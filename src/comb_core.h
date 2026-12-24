@@ -1,10 +1,11 @@
 #ifndef SIMFASTBOIN_COMB_CORE_H
 #define SIMFASTBOIN_COMB_CORE_H
 
-// Core algorithms of the BOIN drug-combination design of Lin and Yin (2017),
-// written in plain C++ so that the same code can be compiled both inside the
-// package (against R's numerical routines) and inside a standalone
-// verification harness.
+// Core algorithms of the BOIN drug-combination design of Lin and Yin (2017)
+// and of its restriction to a selected set of combinations, BOIN-CS and
+// BOIN-CE of Chen, Zhou and colleagues (2026), written in plain C++ so that
+// the same code can be compiled both inside the package (against R's
+// numerical routines) and inside a standalone verification harness.
 //
 // The caller supplies post_prob_above() and beta_cdf().
 //
@@ -92,15 +93,27 @@ enum CombAction {
 // level of drug A and of drug B, zero for a move that is not available; when
 // both are zero the dose stays. Shared by the simulation and by the
 // trial-conduct function, so that the two apply the same rule.
+//
+// in_set marks the combinations that belong to the trial (BOIN-CS); a null
+// pointer stands for the full matrix. A combination outside the set is never
+// a candidate, and it blocks an escalation as an eliminated one does. With
+// explore_deesc (BOIN-CE), a de-escalation that could go to a treated and to
+// an untreated combination goes to the untreated one.
 inline int comb_decide(const int* n, const int* y, const char* elim,
                        int n_rows, int n_cols, int a, int b, int n_earlystop,
                        double lambda_e, double lambda_d,
                        const std::vector<int>& b_esc,
-                       const std::vector<int>& b_deesc, double* score) {
+                       const std::vector<int>& b_deesc, double* score,
+                       const char* in_set = nullptr,
+                       bool explore_deesc = false) {
   const int J = n_rows;
   const int K = n_cols;
   const int max_n = static_cast<int>(b_esc.size());
   const int idx = a + J * b;
+  // Whether the design may escalate to combination c.
+  auto open = [&](int c) {
+    return elim[c] == 0 && (in_set == nullptr || in_set[c] == 1);
+  };
   int nc = n[idx];
   if (nc > max_n) nc = max_n;
   const int ix = nc - 1;
@@ -114,12 +127,12 @@ inline int comb_decide(const int* n, const int* y, const char* elim,
     const bool no_escalation = y[idx] > b_esc[ix];
     const bool at_highest = (a == J - 1) && (b == K - 1);
     const bool blocked_last_row =
-      (a == J - 1) && (b < K - 1) && elim[a + J * (b + 1)] == 1;
+      (a == J - 1) && (b < K - 1) && !open(a + J * (b + 1));
     const bool blocked_last_col =
-      (a < J - 1) && (b == K - 1) && elim[(a + 1) + J * b] == 1;
+      (a < J - 1) && (b == K - 1) && !open((a + 1) + J * b);
     const bool blocked_both =
       (a < J - 1) && (b < K - 1) &&
-      elim[(a + 1) + J * b] == 1 && elim[a + J * (b + 1)] == 1;
+      !open((a + 1) + J * b) && !open(a + J * (b + 1));
     const bool no_deescalation = (y[idx] < b_deesc[ix]) || (a == 0 && b == 0);
     if ((no_escalation || at_highest || blocked_last_row ||
          blocked_last_col || blocked_both) && no_deescalation) {
@@ -129,11 +142,11 @@ inline int comb_decide(const int* n, const int* y, const char* elim,
 
   if (y[idx] <= b_esc[ix]) {
     // Candidates: one level up of drug A, then one level up of drug B.
-    if (a + 1 < J && elim[(a + 1) + J * b] == 0) {
+    if (a + 1 < J && open((a + 1) + J * b)) {
       const int c = (a + 1) + J * b;
       score[0] = comb_candidate_score(y[c], n[c], lambda_e, lambda_d);
     }
-    if (b + 1 < K && elim[a + J * (b + 1)] == 0) {
+    if (b + 1 < K && open(a + J * (b + 1))) {
       const int c = a + J * (b + 1);
       score[1] = comb_candidate_score(y[c], n[c], lambda_e, lambda_d);
     }
@@ -141,13 +154,19 @@ inline int comb_decide(const int* n, const int* y, const char* elim,
   }
   if (y[idx] >= b_deesc[ix]) {
     // Candidates: one level down of drug A, then one level down of drug B.
-    if (a - 1 >= 0) {
-      const int c = (a - 1) + J * b;
-      score[0] = comb_candidate_score(y[c], n[c], lambda_e, lambda_d);
+    const int down_a = (a - 1) + J * b;
+    const int down_b = a + J * (b - 1);
+    const bool can_a = a - 1 >= 0 && (in_set == nullptr || in_set[down_a] == 1);
+    const bool can_b = b - 1 >= 0 && (in_set == nullptr || in_set[down_b] == 1);
+    if (can_a) {
+      score[0] = comb_candidate_score(y[down_a], n[down_a], lambda_e, lambda_d);
     }
-    if (b - 1 >= 0) {
-      const int c = a + J * (b - 1);
-      score[1] = comb_candidate_score(y[c], n[c], lambda_e, lambda_d);
+    if (can_b) {
+      score[1] = comb_candidate_score(y[down_b], n[down_b], lambda_e, lambda_d);
+    }
+    if (explore_deesc && can_a && can_b) {
+      if (n[down_a] == 0 && n[down_b] > 0) score[1] = 0.0;
+      if (n[down_a] > 0 && n[down_b] == 0) score[0] = 0.0;
     }
     return COMB_ACTION_DEESCALATE;
   }
@@ -162,6 +181,9 @@ inline int comb_decide(const int* n, const int* y, const char* elim,
 // in enrollment order, and one for each escalation or de-escalation that has
 // at least one candidate. This reproduces the random number consumption of
 // BOIN::get.oc.comb().
+//
+// in_set and explore_deesc are those of comb_decide(). The set must hold the
+// lowest combination, and titration only moves within it.
 template <class Rng>
 inline void comb_simulate_one(const std::vector<double>& p_true,
                               int n_rows,
@@ -185,7 +207,9 @@ inline void comb_simulate_one(const std::vector<double>& p_true,
                               std::vector<int>& n_tox,
                               std::vector<char>& eliminated,
                               int& cohorts_used,
-                              int& stop_code) {
+                              int& stop_code,
+                              const char* in_set = nullptr,
+                              bool explore_deesc = false) {
 
   const int J = n_rows;
   const int K = n_cols;
@@ -214,12 +238,16 @@ inline void comb_simulate_one(const std::vector<double>& p_true,
     n[idx] = 1;
     int n_dlt = y[idx];
     for (;;) {
-      if (a == J - 1 && b == K - 1) break;
+      const bool up_a = a < J - 1 &&
+        (in_set == nullptr || in_set[(a + 1) + J * b] == 1);
+      const bool up_b = b < K - 1 &&
+        (in_set == nullptr || in_set[a + J * (b + 1)] == 1);
+      if (!up_a && !up_b) break;
       if (n_dlt == 1) break;
-      if (a < J - 1 && b < K - 1) {
+      if (up_a && up_b) {
         // rbinom(1, 1, 0.5) is 0 exactly when its single variate is below 0.5.
         if (rng() < 0.5) a = a + 1; else b = b + 1;
-      } else if (a == J - 1) {
+      } else if (up_b) {
         b = b + 1;
       } else {
         a = a + 1;
@@ -283,7 +311,8 @@ inline void comb_simulate_one(const std::vector<double>& p_true,
     // Early stopping and the move to the next combination.
     double score[2] = {0.0, 0.0};
     const int action = comb_decide(n, y, elim, J, K, a, b, n_earlystop,
-                                   lambda_e, lambda_d, b_esc, b_deesc, score);
+                                   lambda_e, lambda_d, b_esc, b_deesc, score,
+                                   in_set, explore_deesc);
     if (action == COMB_ACTION_STOP) {
       stop_code = COMB_STOP_N_EARLYSTOP;
       break;
@@ -341,7 +370,9 @@ inline int comb_next(const int* n, const int* y, int n_rows, int n_cols,
                      const std::vector<int>& b_esc,
                      const std::vector<int>& b_deesc,
                      const std::vector<int>& b_elim,
-                     char* elim, int& action, double* score) {
+                     char* elim, int& action, double* score,
+                     const char* in_set = nullptr,
+                     bool explore_deesc = false) {
   const int J = n_rows;
   const int K = n_cols;
   const int max_n = static_cast<int>(b_esc.size());
@@ -361,7 +392,7 @@ inline int comb_next(const int* n, const int* y, int n_rows, int n_cols,
   }
 
   action = comb_decide(n, y, elim, J, K, a, b, n_earlystop, lambda_e,
-                       lambda_d, b_esc, b_deesc, score);
+                       lambda_d, b_esc, b_deesc, score, in_set, explore_deesc);
   if (action == COMB_ACTION_STOP) return COMB_STOP_N_EARLYSTOP;
   return -1;
 }

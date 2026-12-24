@@ -37,7 +37,8 @@ Each cell shows the number of patients with a DLT and the number treated,
   candidates of an escalation or a de-escalation also show the posterior
   probability that their DLT rate lies between \code{lambda_e} and
   \code{lambda_d}. The levels of drug A run up the vertical axis and those of
-  drug B along the horizontal axis.
+  drug B along the horizontal axis. Combinations outside the \code{dose_set}
+  of the trial are left blank.
 
   Requires the \pkg{ggplot2} package, which is only suggested by
   \pkg{simFastBOIN} rather than required.

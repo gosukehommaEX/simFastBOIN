@@ -144,3 +144,36 @@ test_that("an invalid overdose cutoff is rejected before simulating", {
     "overdose_cutoff"
   )
 })
+
+test_that("a selected set enters the summaries", {
+  # Scenario 8 of Chen, Zhou, Nakajima and He (2026).
+  p_true <- matrix(c(0.05, 0.10,   NA,   NA,
+                       NA, 0.12, 0.20,   NA,
+                       NA,   NA, 0.22, 0.30,
+                       NA,   NA, 0.50, 0.55), nrow = 4, byrow = TRUE)
+  oc <- sim_comb_boin(target = 0.30, p_true = p_true, n_cohort = 15,
+                      cohort_size = 3, n_earlystop = 9,
+                      dose_set = !is.na(p_true), n_trials = 500, seed = 1)
+  outside <- is.na(p_true)
+  expect_equal(sum(oc$sel_percent[outside]), 0)
+  expect_equal(sum(oc$n_pts_dose[outside]), 0)
+  expect_equal(unname(oc$true_mtd), matrix(c(3L, 4L), nrow = 1))
+  expect_equal(nrow(oc$overdose$combinations), 2L)
+  expect_equal(oc$pct_true_mtd_selected, unname(oc$sel_percent[3, 4]))
+  expect_equal(sum(oc$sel_percent) + oc$percent_no_mtd, 100)
+
+  # The best combination of the full matrix is outside the set.
+  full <- p_true
+  full[outside] <- c(0.05, 0.07, 0.40, 0.10, 0.45, 0.15, 0.20, 0.28)
+  full[1, 3:4] <- c(0.15, 0.20)
+  full[2, 4] <- 0.25
+  full[3, 4] <- 0.35
+  full[4, 1:2] <- c(0.30, 0.42)
+  oc <- suppressWarnings(
+    sim_comb_boin(target = 0.30, p_true = full, n_cohort = 5,
+                  cohort_size = 3, dose_set = !outside, n_trials = 50,
+                  seed = 1)
+  )
+  expect_equal(unname(oc$true_mtd), matrix(c(4L, 1L), nrow = 1))
+  expect_equal(oc$pct_true_mtd_selected, 0)
+})

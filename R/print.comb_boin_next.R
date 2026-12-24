@@ -32,7 +32,8 @@ print.comb_boin_next <- function(x, ...) {
   y_cur <- x$n_tox[a, b]
   bd <- x$boundary
 
-  cat("BOIN drug-combination design: dose for the next cohort\n")
+  cat(comb_design_name(x$settings), " design: dose for the next cohort\n",
+      sep = "")
   cat("  target DLT rate : ", format(x$target), "\n", sep = "")
   cat("  current         : ", name(a, b), ", ", y_cur, " DLT",
       if (y_cur == 1L) "" else "s", " out of ", n_cur, " patient",
@@ -93,6 +94,12 @@ print.comb_boin_next <- function(x, ...) {
     cat("\nCandidates (interval ", format(round(x$lambda_e, 4)), " to ",
         format(round(x$lambda_d, 4)), "):\n", sep = "")
     print(shown, row.names = FALSE, right = TRUE)
+  }
+
+  dose_set <- x$settings$dose_set
+  if (!is.null(dose_set) && !all(dose_set)) {
+    cat("\nCombinations in the trial: ", sum(dose_set), " of ",
+        length(dose_set), "\n", sep = "")
   }
 
   gone <- which(x$eliminated, arr.ind = TRUE)

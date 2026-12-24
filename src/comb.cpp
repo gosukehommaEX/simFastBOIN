@@ -51,7 +51,9 @@ List comb_boin_simulate_cpp(int n_trials,
                             double lambda_d,
                             IntegerVector b_esc,
                             IntegerVector b_deesc,
-                            IntegerVector b_elim) {
+                            IntegerVector b_elim,
+                            LogicalVector dose_set,
+                            bool explore_deesc) {
 
   const int n_cells = n_rows * n_cols;
 
@@ -68,7 +70,8 @@ List comb_boin_simulate_cpp(int n_trials,
   IntegerVector stop_code(n_trials);
 
   std::vector<int> nn(n_cells), yy(n_cells);
-  std::vector<char> el(n_cells);
+  std::vector<char> el(n_cells), in_set(n_cells);
+  for (int c = 0; c < n_cells; ++c) in_set[c] = (dose_set[c] == TRUE) ? 1 : 0;
   CombUnif rng;
 
   for (int t = 0; t < n_trials; ++t) {
@@ -78,7 +81,8 @@ List comb_boin_simulate_cpp(int n_trials,
                                    start_col - 1, n_earlystop, titration,
                                    extrasafe, target, cutoff_eli, offset,
                                    lambda_e, lambda_d, be, bd, bl, rng,
-                                   nn, yy, el, used, code);
+                                   nn, yy, el, used, code, &in_set[0],
+                                   explore_deesc);
     for (int c = 0; c < n_cells; ++c) {
       n_pts[t + n_trials * c] = nn[c];
       n_tox[t + n_trials * c] = yy[c];
@@ -191,7 +195,9 @@ List comb_boin_next_cpp(IntegerMatrix n_pts,
                         double lambda_d,
                         IntegerVector b_esc,
                         IntegerVector b_deesc,
-                        IntegerVector b_elim) {
+                        IntegerVector b_elim,
+                        LogicalVector dose_set,
+                        bool explore_deesc) {
 
   const int n_rows = n_pts.nrow();
   const int n_cols = n_pts.ncol();
@@ -202,7 +208,8 @@ List comb_boin_next_cpp(IntegerMatrix n_pts,
   const std::vector<int> be(b_esc.begin(), b_esc.end());
   const std::vector<int> bd(b_deesc.begin(), b_deesc.end());
   const std::vector<int> bl(b_elim.begin(), b_elim.end());
-  std::vector<char> el(n_cells);
+  std::vector<char> el(n_cells), in_set(n_cells);
+  for (int c = 0; c < n_cells; ++c) in_set[c] = (dose_set[c] == TRUE) ? 1 : 0;
 
   int action = 0;
   double score[2] = {0.0, 0.0};
@@ -211,7 +218,8 @@ List comb_boin_next_cpp(IntegerMatrix n_pts,
                                           n_earlystop, extrasafe, target,
                                           cutoff_eli, offset, lambda_e,
                                           lambda_d, be, bd, bl, &el[0],
-                                          action, score);
+                                          action, score, &in_set[0],
+                                          explore_deesc);
 
   LogicalMatrix eliminated(n_rows, n_cols);
   for (int c = 0; c < n_cells; ++c) eliminated[c] = (el[c] == 1);

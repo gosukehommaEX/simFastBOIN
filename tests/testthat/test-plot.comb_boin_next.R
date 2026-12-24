@@ -98,3 +98,23 @@ test_that("the figure can be rendered without error", {
   expect_s3_class(built, "ggplot_built")
   expect_equal(nrow(built$data[[1]]), 12L)
 })
+
+test_that("combinations outside the set are not drawn", {
+  skip_if_not_installed("ggplot2")
+  expect_true(have_package("ggplot2"))
+
+  n_pts <- zero_matrix()
+  n_pts[1, 1] <- 3
+  dose_set <- matrix(TRUE, 3, 4)
+  dose_set[3, ] <- FALSE
+  dose_set[2, 1] <- FALSE
+  nxt <- comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = zero_matrix(),
+                        current = c(1, 1), dose_set = dose_set)
+  p <- plot(nxt)
+  expect_equal(nrow(p$data), sum(dose_set))
+  expect_false(any(p$data$dose_a == 3))
+  expect_identical(p$labels$title, "Escalate to A1B2")
+  # The whole matrix keeps its place in the figure.
+  built <- ggplot2::ggplot_build(p)
+  expect_equal(built$layout$panel_params[[1L]]$y.range, c(0.5, 3.5))
+})

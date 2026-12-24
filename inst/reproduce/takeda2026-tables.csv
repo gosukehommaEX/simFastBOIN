@@ -1,0 +1,3481 @@
+table,scenario,design,quantity,dose,value
+Table S1,1,,Toxicity,1,0.02
+Table S1,1,,Efficacy,1,0.05
+Table S1,1,,Utility,1,42.2
+Table S1,1,,Toxicity,2,0.05
+Table S1,1,,Efficacy,2,0.08
+Table S1,1,,Utility,2,42.8
+Table S1,1,,Toxicity,3,0.07
+Table S1,1,,Efficacy,3,0.15
+Table S1,1,,Utility,3,46.2
+Table S1,1,,Toxicity,4,0.10
+Table S1,1,,Efficacy,4,0.30
+Table S1,1,,Utility,4,54.0
+Table S1,1,,Toxicity,5,0.15
+Table S1,1,,Efficacy,5,0.45
+Table S1,1,,Utility,5,61.0
+Table S1,2,,Toxicity,1,0.01
+Table S1,2,,Efficacy,1,0.10
+Table S1,2,,Utility,1,45.6
+Table S1,2,,Toxicity,2,0.05
+Table S1,2,,Efficacy,2,0.15
+Table S1,2,,Utility,2,47.0
+Table S1,2,,Toxicity,3,0.10
+Table S1,2,,Efficacy,3,0.25
+Table S1,2,,Utility,3,51.0
+Table S1,2,,Toxicity,4,0.12
+Table S1,2,,Efficacy,4,0.50
+Table S1,2,,Utility,4,65.2
+Table S1,2,,Toxicity,5,0.27
+Table S1,2,,Efficacy,5,0.50
+Table S1,2,,Utility,5,59.2
+Table S1,3,,Toxicity,1,0.05
+Table S1,3,,Efficacy,1,0.05
+Table S1,3,,Utility,1,41.0
+Table S1,3,,Toxicity,2,0.07
+Table S1,3,,Efficacy,2,0.15
+Table S1,3,,Utility,2,46.2
+Table S1,3,,Toxicity,3,0.10
+Table S1,3,,Efficacy,3,0.30
+Table S1,3,,Utility,3,54.0
+Table S1,3,,Toxicity,4,0.20
+Table S1,3,,Efficacy,4,0.55
+Table S1,3,,Utility,4,65.0
+Table S1,3,,Toxicity,5,0.35
+Table S1,3,,Efficacy,5,0.55
+Table S1,3,,Utility,5,59.0
+Table S1,4,,Toxicity,1,0.03
+Table S1,4,,Efficacy,1,0.10
+Table S1,4,,Utility,1,44.8
+Table S1,4,,Toxicity,2,0.06
+Table S1,4,,Efficacy,2,0.20
+Table S1,4,,Utility,2,49.6
+Table S1,4,,Toxicity,3,0.10
+Table S1,4,,Efficacy,3,0.40
+Table S1,4,,Utility,3,60.0
+Table S1,4,,Toxicity,4,0.30
+Table S1,4,,Efficacy,4,0.45
+Table S1,4,,Utility,4,55.0
+Table S1,4,,Toxicity,5,0.45
+Table S1,4,,Efficacy,5,0.50
+Table S1,4,,Utility,5,52.0
+Table S1,5,,Toxicity,1,0.02
+Table S1,5,,Efficacy,1,0.05
+Table S1,5,,Utility,1,42.2
+Table S1,5,,Toxicity,2,0.05
+Table S1,5,,Efficacy,2,0.15
+Table S1,5,,Utility,2,47.0
+Table S1,5,,Toxicity,3,0.10
+Table S1,5,,Efficacy,3,0.45
+Table S1,5,,Utility,3,63.0
+Table S1,5,,Toxicity,4,0.20
+Table S1,5,,Efficacy,4,0.45
+Table S1,5,,Utility,4,59.0
+Table S1,5,,Toxicity,5,0.30
+Table S1,5,,Efficacy,5,0.45
+Table S1,5,,Utility,5,55.0
+Table S1,6,,Toxicity,1,0.05
+Table S1,6,,Efficacy,1,0.10
+Table S1,6,,Utility,1,44.0
+Table S1,6,,Toxicity,2,0.10
+Table S1,6,,Efficacy,2,0.15
+Table S1,6,,Utility,2,45.0
+Table S1,6,,Toxicity,3,0.25
+Table S1,6,,Efficacy,3,0.45
+Table S1,6,,Utility,3,57.0
+Table S1,6,,Toxicity,4,0.35
+Table S1,6,,Efficacy,4,0.40
+Table S1,6,,Utility,4,50.0
+Table S1,6,,Toxicity,5,0.45
+Table S1,6,,Efficacy,5,0.30
+Table S1,6,,Utility,5,40.0
+Table S1,7,,Toxicity,1,0.10
+Table S1,7,,Efficacy,1,0.25
+Table S1,7,,Utility,1,51.0
+Table S1,7,,Toxicity,2,0.15
+Table S1,7,,Efficacy,2,0.45
+Table S1,7,,Utility,2,61.0
+Table S1,7,,Toxicity,3,0.25
+Table S1,7,,Efficacy,3,0.35
+Table S1,7,,Utility,3,51.0
+Table S1,7,,Toxicity,4,0.35
+Table S1,7,,Efficacy,4,0.30
+Table S1,7,,Utility,4,44.0
+Table S1,7,,Toxicity,5,0.45
+Table S1,7,,Efficacy,5,0.25
+Table S1,7,,Utility,5,37.0
+Table S1,8,,Toxicity,1,0.05
+Table S1,8,,Efficacy,1,0.20
+Table S1,8,,Utility,1,50.0
+Table S1,8,,Toxicity,2,0.12
+Table S1,8,,Efficacy,2,0.45
+Table S1,8,,Utility,2,62.2
+Table S1,8,,Toxicity,3,0.27
+Table S1,8,,Efficacy,3,0.46
+Table S1,8,,Utility,3,56.8
+Table S1,8,,Toxicity,4,0.35
+Table S1,8,,Efficacy,4,0.47
+Table S1,8,,Utility,4,54.2
+Table S1,8,,Toxicity,5,0.50
+Table S1,8,,Efficacy,5,0.48
+Table S1,8,,Utility,5,48.8
+Table S1,9,,Toxicity,1,0.15
+Table S1,9,,Efficacy,1,0.40
+Table S1,9,,Utility,1,58.0
+Table S1,9,,Toxicity,2,0.30
+Table S1,9,,Efficacy,2,0.40
+Table S1,9,,Utility,2,52.0
+Table S1,9,,Toxicity,3,0.35
+Table S1,9,,Efficacy,3,0.40
+Table S1,9,,Utility,3,50.0
+Table S1,9,,Toxicity,4,0.40
+Table S1,9,,Efficacy,4,0.40
+Table S1,9,,Utility,4,48.0
+Table S1,9,,Toxicity,5,0.45
+Table S1,9,,Efficacy,5,0.40
+Table S1,9,,Utility,5,46.0
+Table S1,10,,Toxicity,1,0.25
+Table S1,10,,Efficacy,1,0.40
+Table S1,10,,Utility,1,54.0
+Table S1,10,,Toxicity,2,0.35
+Table S1,10,,Efficacy,2,0.41
+Table S1,10,,Utility,2,50.6
+Table S1,10,,Toxicity,3,0.55
+Table S1,10,,Efficacy,3,0.42
+Table S1,10,,Utility,3,43.2
+Table S1,10,,Toxicity,4,0.60
+Table S1,10,,Efficacy,4,0.43
+Table S1,10,,Utility,4,41.8
+Table S1,10,,Toxicity,5,0.65
+Table S1,10,,Efficacy,5,0.44
+Table S1,10,,Utility,5,40.4
+Table S1,11,,Toxicity,1,0.50
+Table S1,11,,Efficacy,1,0.05
+Table S1,11,,Utility,1,23.0
+Table S1,11,,Toxicity,2,0.55
+Table S1,11,,Efficacy,2,0.10
+Table S1,11,,Utility,2,24.0
+Table S1,11,,Toxicity,3,0.60
+Table S1,11,,Efficacy,3,0.20
+Table S1,11,,Utility,3,28.0
+Table S1,11,,Toxicity,4,0.65
+Table S1,11,,Efficacy,4,0.30
+Table S1,11,,Utility,4,32.0
+Table S1,11,,Toxicity,5,0.70
+Table S1,11,,Efficacy,5,0.40
+Table S1,11,,Utility,5,36.0
+Table S1,12,,Toxicity,1,0.01
+Table S1,12,,Efficacy,1,0.01
+Table S1,12,,Utility,1,40.2
+Table S1,12,,Toxicity,2,0.02
+Table S1,12,,Efficacy,2,0.02
+Table S1,12,,Utility,2,40.4
+Table S1,12,,Toxicity,3,0.03
+Table S1,12,,Efficacy,3,0.03
+Table S1,12,,Utility,3,40.6
+Table S1,12,,Toxicity,4,0.04
+Table S1,12,,Efficacy,4,0.04
+Table S1,12,,Utility,4,40.8
+Table S1,12,,Toxicity,5,0.05
+Table S1,12,,Efficacy,5,0.05
+Table S1,12,,Utility,5,41.0
+Table S4,,,futility_resp,18,3
+Table S4,,,futility_resp,24,5
+Table S4,,,futility_resp,30,7
+Table S4,,,futility_resp,36,10
+Table S4,,,futility_tox,18,9
+Table S4,,,futility_tox,24,11
+Table S4,,,futility_tox,30,12
+Table S4,,,futility_tox,36,14
+Table S4,,,efficacy_resp,18,7
+Table S4,,,efficacy_resp,24,9
+Table S4,,,efficacy_resp,30,10
+Table S4,,,efficacy_resp,36,11
+Table S4,,,efficacy_tox,18,4
+Table S4,,,efficacy_tox,24,7
+Table S4,,,efficacy_tox,30,10
+Table S4,,,efficacy_tox,36,13
+Table 1,,,futility_resp,24,5
+Table 1,,,futility_resp,30,6
+Table 1,,,futility_resp,36,8
+Table 1,,,futility_resp,42,10
+Table 1,,,futility_resp,48,13
+Table 1,,,futility_tox,24,11
+Table 1,,,futility_tox,30,13
+Table 1,,,futility_tox,36,15
+Table 1,,,futility_tox,42,17
+Table 1,,,futility_tox,48,19
+Table 1,,,efficacy_resp,24,10
+Table 1,,,efficacy_resp,30,11
+Table 1,,,efficacy_resp,36,12
+Table 1,,,efficacy_resp,42,13
+Table 1,,,efficacy_resp,48,14
+Table 1,,,efficacy_tox,24,6
+Table 1,,,efficacy_tox,30,8
+Table 1,,,efficacy_tox,36,11
+Table 1,,,efficacy_tox,42,14
+Table 1,,,efficacy_tox,48,18
+Table 2,1,Proposed-E,PCS,,78.8
+Table 2,1,Proposed-E,PCC,,78.7
+Table 2,1,Proposed-E,PTS,,0.0
+Table 2,1,Proposed-E,N,,69.9
+Table 2,1,Proposed-E,Duration,,28.2
+Table 2,2,Proposed-E,PCS,,64.5
+Table 2,2,Proposed-E,PCC,,64.5
+Table 2,2,Proposed-E,PTS,,0.0
+Table 2,2,Proposed-E,N,,71.8
+Table 2,2,Proposed-E,Duration,,28.0
+Table 2,1,Proposed-U,PCS,,79.9
+Table 2,1,Proposed-U,PCC,,79.7
+Table 2,1,Proposed-U,PTS,,0.0
+Table 2,1,Proposed-U,N,,65.4
+Table 2,1,Proposed-U,Duration,,26.9
+Table 2,2,Proposed-U,PCS,,64.8
+Table 2,2,Proposed-U,PCC,,64.8
+Table 2,2,Proposed-U,PTS,,0.0
+Table 2,2,Proposed-U,N,,67.7
+Table 2,2,Proposed-U,Duration,,26.8
+Table 2,3,Proposed-E,PCS,,68.6
+Table 2,3,Proposed-E,PCC,,68.5
+Table 2,3,Proposed-E,PTS,,13.4
+Table 2,3,Proposed-E,N,,72.7
+Table 2,3,Proposed-E,Duration,,28.9
+Table 2,4,Proposed-E,PCS,,58.9
+Table 2,4,Proposed-E,PCC,,58.1
+Table 2,4,Proposed-E,PTS,,3.4
+Table 2,4,Proposed-E,N,,76.0
+Table 2,4,Proposed-E,Duration,,29.8
+Table 2,3,Proposed-U,PCS,,69.5
+Table 2,3,Proposed-U,PCC,,69.4
+Table 2,3,Proposed-U,PTS,,12.3
+Table 2,3,Proposed-U,N,,68.0
+Table 2,3,Proposed-U,Duration,,27.6
+Table 2,4,Proposed-U,PCS,,60.6
+Table 2,4,Proposed-U,PCC,,59.9
+Table 2,4,Proposed-U,PTS,,2.3
+Table 2,4,Proposed-U,N,,71.3
+Table 2,4,Proposed-U,Duration,,28.2
+Table 2,5,Proposed-E,PCS,,50.6
+Table 2,5,Proposed-E,PCC,,50.6
+Table 2,5,Proposed-E,PTS,,0.0
+Table 2,5,Proposed-E,N,,71.3
+Table 2,5,Proposed-E,Duration,,27.9
+Table 2,6,Proposed-E,PCS,,69.6
+Table 2,6,Proposed-E,PCC,,69.2
+Table 2,6,Proposed-E,PTS,,9.8
+Table 2,6,Proposed-E,N,,69.0
+Table 2,6,Proposed-E,Duration,,28.3
+Table 2,5,Proposed-U,PCS,,53.5
+Table 2,5,Proposed-U,PCC,,53.5
+Table 2,5,Proposed-U,PTS,,0.0
+Table 2,5,Proposed-U,N,,67.1
+Table 2,5,Proposed-U,Duration,,26.7
+Table 2,6,Proposed-U,PCS,,71.6
+Table 2,6,Proposed-U,PCC,,71.3
+Table 2,6,Proposed-U,PTS,,9.8
+Table 2,6,Proposed-U,N,,66.8
+Table 2,6,Proposed-U,Duration,,27.6
+Table 2,7,Proposed-E,PCS,,65.4
+Table 2,7,Proposed-E,PCC,,65.2
+Table 2,7,Proposed-E,PTS,,2.0
+Table 2,7,Proposed-E,N,,68.9
+Table 2,7,Proposed-E,Duration,,26.9
+Table 2,8,Proposed-E,PCS,,63.8
+Table 2,8,Proposed-E,PCC,,63.5
+Table 2,8,Proposed-E,PTS,,7.5
+Table 2,8,Proposed-E,N,,69.0
+Table 2,8,Proposed-E,Duration,,26.7
+Table 2,7,Proposed-U,PCS,,68.5
+Table 2,7,Proposed-U,PCC,,68.3
+Table 2,7,Proposed-U,PTS,,2.4
+Table 2,7,Proposed-U,N,,66.6
+Table 2,7,Proposed-U,Duration,,26.0
+Table 2,8,Proposed-U,PCS,,61.5
+Table 2,8,Proposed-U,PCC,,61.4
+Table 2,8,Proposed-U,PTS,,7.5
+Table 2,8,Proposed-U,N,,66.7
+Table 2,8,Proposed-U,Duration,,25.9
+Table 2,9,Proposed-E,PCS,,68.6
+Table 2,9,Proposed-E,PCC,,68.0
+Table 2,9,Proposed-E,PTS,,7.8
+Table 2,9,Proposed-E,N,,57.4
+Table 2,9,Proposed-E,Duration,,23.1
+Table 2,10,Proposed-E,PCS,,75.0
+Table 2,10,Proposed-E,PCC,,73.7
+Table 2,10,Proposed-E,PTS,,12.2
+Table 2,10,Proposed-E,N,,46.9
+Table 2,10,Proposed-E,Duration,,19.9
+Table 2,9,Proposed-U,PCS,,67.9
+Table 2,9,Proposed-U,PCC,,67.3
+Table 2,9,Proposed-U,PTS,,7.2
+Table 2,9,Proposed-U,N,,58.4
+Table 2,9,Proposed-U,Duration,,23.3
+Table 2,10,Proposed-U,PCS,,75.8
+Table 2,10,Proposed-U,PCC,,74.8
+Table 2,10,Proposed-U,PTS,,12.8
+Table 2,10,Proposed-U,N,,46.8
+Table 2,10,Proposed-U,Duration,,19.8
+Table 2,11,Proposed-E,PCS,,100.0
+Table 2,11,Proposed-E,PCC,,NA
+Table 2,11,Proposed-E,PTS,,0.0
+Table 2,11,Proposed-E,N,,16.1
+Table 2,11,Proposed-E,Duration,,8.3
+Table 2,12,Proposed-E,PCS,,100.0
+Table 2,12,Proposed-E,PCC,,NA
+Table 2,12,Proposed-E,PTS,,0.0
+Table 2,12,Proposed-E,N,,59.2
+Table 2,12,Proposed-E,Duration,,26.4
+Table 2,11,Proposed-U,PCS,,100.0
+Table 2,11,Proposed-U,PCC,,NA
+Table 2,11,Proposed-U,PTS,,0.0
+Table 2,11,Proposed-U,N,,16.1
+Table 2,11,Proposed-U,Duration,,8.3
+Table 2,12,Proposed-U,PCS,,100.0
+Table 2,12,Proposed-U,PCC,,NA
+Table 2,12,Proposed-U,PTS,,0.0
+Table 2,12,Proposed-U,N,,58.0
+Table 2,12,Proposed-U,Duration,,26.2
+Table 3,1,Proposed-E,PCS,,80.5
+Table 3,1,Proposed-E,PCC,,80.3
+Table 3,1,Proposed-E,PTS,,0.0
+Table 3,1,Proposed-E,N,,69.5
+Table 3,1,Proposed-E,Duration,,30.3
+Table 3,2,Proposed-E,PCS,,63.4
+Table 3,2,Proposed-E,PCC,,63.4
+Table 3,2,Proposed-E,PTS,,0.0
+Table 3,2,Proposed-E,N,,71.4
+Table 3,2,Proposed-E,Duration,,30.0
+Table 3,1,Proposed-U,PCS,,79.3
+Table 3,1,Proposed-U,PCC,,79.2
+Table 3,1,Proposed-U,PTS,,0.0
+Table 3,1,Proposed-U,N,,65.9
+Table 3,1,Proposed-U,Duration,,29.3
+Table 3,2,Proposed-U,PCS,,63.9
+Table 3,2,Proposed-U,PCC,,63.9
+Table 3,2,Proposed-U,PTS,,0.0
+Table 3,2,Proposed-U,N,,67.7
+Table 3,2,Proposed-U,Duration,,28.8
+Table 3,3,Proposed-E,PCS,,69.2
+Table 3,3,Proposed-E,PCC,,69.2
+Table 3,3,Proposed-E,PTS,,13.4
+Table 3,3,Proposed-E,N,,72.8
+Table 3,3,Proposed-E,Duration,,31.2
+Table 3,4,Proposed-E,PCS,,59.3
+Table 3,4,Proposed-E,PCC,,58.5
+Table 3,4,Proposed-E,PTS,,3.0
+Table 3,4,Proposed-E,N,,75.5
+Table 3,4,Proposed-E,Duration,,32.2
+Table 3,3,Proposed-U,PCS,,68.7
+Table 3,3,Proposed-U,PCC,,68.7
+Table 3,3,Proposed-U,PTS,,13.5
+Table 3,3,Proposed-U,N,,68.0
+Table 3,3,Proposed-U,Duration,,29.6
+Table 3,4,Proposed-U,PCS,,61.5
+Table 3,4,Proposed-U,PCC,,60.8
+Table 3,4,Proposed-U,PTS,,2.2
+Table 3,4,Proposed-U,N,,71.4
+Table 3,4,Proposed-U,Duration,,30.8
+Table 3,5,Proposed-E,PCS,,50.3
+Table 3,5,Proposed-E,PCC,,50.3
+Table 3,5,Proposed-E,PTS,,0.0
+Table 3,5,Proposed-E,N,,70.9
+Table 3,5,Proposed-E,Duration,,29.8
+Table 3,6,Proposed-E,PCS,,68.8
+Table 3,6,Proposed-E,PCC,,68.1
+Table 3,6,Proposed-E,PTS,,11.1
+Table 3,6,Proposed-E,N,,69.3
+Table 3,6,Proposed-E,Duration,,31.0
+Table 3,5,Proposed-U,PCS,,55.2
+Table 3,5,Proposed-U,PCC,,55.2
+Table 3,5,Proposed-U,PTS,,0.0
+Table 3,5,Proposed-U,N,,66.7
+Table 3,5,Proposed-U,Duration,,28.6
+Table 3,6,Proposed-U,PCS,,70.7
+Table 3,6,Proposed-U,PCC,,70.5
+Table 3,6,Proposed-U,PTS,,8.9
+Table 3,6,Proposed-U,N,,66.8
+Table 3,6,Proposed-U,Duration,,30.3
+Table 3,7,Proposed-E,PCS,,65.6
+Table 3,7,Proposed-E,PCC,,65.5
+Table 3,7,Proposed-E,PTS,,1.9
+Table 3,7,Proposed-E,N,,68.7
+Table 3,7,Proposed-E,Duration,,29.4
+Table 3,8,Proposed-E,PCS,,62.7
+Table 3,8,Proposed-E,PCC,,62.4
+Table 3,8,Proposed-E,PTS,,7.4
+Table 3,8,Proposed-E,N,,68.8
+Table 3,8,Proposed-E,Duration,,29.0
+Table 3,7,Proposed-U,PCS,,67.1
+Table 3,7,Proposed-U,PCC,,66.9
+Table 3,7,Proposed-U,PTS,,1.9
+Table 3,7,Proposed-U,N,,66.9
+Table 3,7,Proposed-U,Duration,,28.6
+Table 3,8,Proposed-U,PCS,,61.2
+Table 3,8,Proposed-U,PCC,,61.1
+Table 3,8,Proposed-U,PTS,,7.2
+Table 3,8,Proposed-U,N,,67.0
+Table 3,8,Proposed-U,Duration,,28.2
+Table 3,9,Proposed-E,PCS,,69.2
+Table 3,9,Proposed-E,PCC,,68.6
+Table 3,9,Proposed-E,PTS,,7.2
+Table 3,9,Proposed-E,N,,57.5
+Table 3,9,Proposed-E,Duration,,25.7
+Table 3,10,Proposed-E,PCS,,75.1
+Table 3,10,Proposed-E,PCC,,73.9
+Table 3,10,Proposed-E,PTS,,12.2
+Table 3,10,Proposed-E,N,,46.8
+Table 3,10,Proposed-E,Duration,,22.7
+Table 3,9,Proposed-U,PCS,,69.0
+Table 3,9,Proposed-U,PCC,,68.3
+Table 3,9,Proposed-U,PTS,,7.2
+Table 3,9,Proposed-U,N,,58.5
+Table 3,9,Proposed-U,Duration,,26.0
+Table 3,10,Proposed-U,PCS,,76.3
+Table 3,10,Proposed-U,PCC,,75.3
+Table 3,10,Proposed-U,PTS,,12.6
+Table 3,10,Proposed-U,N,,46.8
+Table 3,10,Proposed-U,Duration,,22.6
+Table 3,11,Proposed-E,PCS,,100.0
+Table 3,11,Proposed-E,PCC,,NA
+Table 3,11,Proposed-E,PTS,,0.0
+Table 3,11,Proposed-E,N,,16.0
+Table 3,11,Proposed-E,Duration,,9.7
+Table 3,12,Proposed-E,PCS,,100.0
+Table 3,12,Proposed-E,PCC,,NA
+Table 3,12,Proposed-E,PTS,,0.0
+Table 3,12,Proposed-E,N,,59.1
+Table 3,12,Proposed-E,Duration,,28.4
+Table 3,11,Proposed-U,PCS,,100.0
+Table 3,11,Proposed-U,PCC,,NA
+Table 3,11,Proposed-U,PTS,,0.0
+Table 3,11,Proposed-U,N,,16.1
+Table 3,11,Proposed-U,Duration,,9.7
+Table 3,12,Proposed-U,PCS,,100.0
+Table 3,12,Proposed-U,PCC,,NA
+Table 3,12,Proposed-U,PTS,,0.0
+Table 3,12,Proposed-U,N,,58.0
+Table 3,12,Proposed-U,Duration,,28.2
+Table S5,1,Proposed-E,PCS,,73.2
+Table S5,1,Proposed-E,PCC,,73.1
+Table S5,1,Proposed-E,PTS,,0.0
+Table S5,1,Proposed-E,N,,57.0
+Table S5,1,Proposed-E,Duration,,23.9
+Table S5,2,Proposed-E,PCS,,63.4
+Table S5,2,Proposed-E,PCC,,63.4
+Table S5,2,Proposed-E,PTS,,0.0
+Table S5,2,Proposed-E,N,,59.5
+Table S5,2,Proposed-E,Duration,,23.8
+Table S5,1,Proposed-U,PCS,,74.6
+Table S5,1,Proposed-U,PCC,,74.3
+Table S5,1,Proposed-U,PTS,,0.0
+Table S5,1,Proposed-U,N,,52.3
+Table S5,1,Proposed-U,Duration,,22.5
+Table S5,2,Proposed-U,PCS,,64.2
+Table S5,2,Proposed-U,PCC,,64.2
+Table S5,2,Proposed-U,PTS,,0.0
+Table S5,2,Proposed-U,N,,55.0
+Table S5,2,Proposed-U,Duration,,22.5
+Table S5,3,Proposed-E,PCS,,67.9
+Table S5,3,Proposed-E,PCC,,67.6
+Table S5,3,Proposed-E,PTS,,11.7
+Table S5,3,Proposed-E,N,,60.5
+Table S5,3,Proposed-E,Duration,,24.9
+Table S5,4,Proposed-E,PCS,,56.2
+Table S5,4,Proposed-E,PCC,,55.2
+Table S5,4,Proposed-E,PTS,,3.2
+Table S5,4,Proposed-E,N,,61.6
+Table S5,4,Proposed-E,Duration,,24.8
+Table S5,3,Proposed-U,PCS,,66.3
+Table S5,3,Proposed-U,PCC,,66.0
+Table S5,3,Proposed-U,PTS,,13.4
+Table S5,3,Proposed-U,N,,55.4
+Table S5,3,Proposed-U,Duration,,23.2
+Table S5,4,Proposed-U,PCS,,59.7
+Table S5,4,Proposed-U,PCC,,58.2
+Table S5,4,Proposed-U,PTS,,3.0
+Table S5,4,Proposed-U,N,,57.2
+Table S5,4,Proposed-U,Duration,,23.4
+Table S5,5,Proposed-E,PCS,,52.7
+Table S5,5,Proposed-E,PCC,,52.4
+Table S5,5,Proposed-E,PTS,,0.0
+Table S5,5,Proposed-E,N,,59.0
+Table S5,5,Proposed-E,Duration,,23.8
+Table S5,6,Proposed-E,PCS,,67.2
+Table S5,6,Proposed-E,PCC,,66.0
+Table S5,6,Proposed-E,PTS,,10.1
+Table S5,6,Proposed-E,N,,57.2
+Table S5,6,Proposed-E,Duration,,24.3
+Table S5,5,Proposed-U,PCS,,53.9
+Table S5,5,Proposed-U,PCC,,53.6
+Table S5,5,Proposed-U,PTS,,0.0
+Table S5,5,Proposed-U,N,,54.5
+Table S5,5,Proposed-U,Duration,,22.5
+Table S5,6,Proposed-U,PCS,,68.8
+Table S5,6,Proposed-U,PCC,,68.0
+Table S5,6,Proposed-U,PTS,,10.4
+Table S5,6,Proposed-U,N,,54.6
+Table S5,6,Proposed-U,Duration,,23.5
+Table S5,7,Proposed-E,PCS,,63.9
+Table S5,7,Proposed-E,PCC,,63.6
+Table S5,7,Proposed-E,PTS,,2.5
+Table S5,7,Proposed-E,N,,55.6
+Table S5,7,Proposed-E,Duration,,22.3
+Table S5,8,Proposed-E,PCS,,60.7
+Table S5,8,Proposed-E,PCC,,60.5
+Table S5,8,Proposed-E,PTS,,7.3
+Table S5,8,Proposed-E,N,,56.4
+Table S5,8,Proposed-E,Duration,,22.5
+Table S5,7,Proposed-U,PCS,,66.7
+Table S5,7,Proposed-U,PCC,,66.4
+Table S5,7,Proposed-U,PTS,,2.3
+Table S5,7,Proposed-U,N,,53.7
+Table S5,7,Proposed-U,Duration,,21.6
+Table S5,8,Proposed-U,PCS,,60.8
+Table S5,8,Proposed-U,PCC,,60.8
+Table S5,8,Proposed-U,PTS,,7.3
+Table S5,8,Proposed-U,N,,53.9
+Table S5,8,Proposed-U,Duration,,21.5
+Table S5,9,Proposed-E,PCS,,66.5
+Table S5,9,Proposed-E,PCC,,64.5
+Table S5,9,Proposed-E,PTS,,7.5
+Table S5,9,Proposed-E,N,,45.9
+Table S5,9,Proposed-E,Duration,,19.2
+Table S5,10,Proposed-E,PCS,,71.5
+Table S5,10,Proposed-E,PCC,,68.9
+Table S5,10,Proposed-E,PTS,,14.6
+Table S5,10,Proposed-E,N,,37.4
+Table S5,10,Proposed-E,Duration,,16.7
+Table S5,9,Proposed-U,PCS,,65.4
+Table S5,9,Proposed-U,PCC,,64.0
+Table S5,9,Proposed-U,PTS,,7.8
+Table S5,9,Proposed-U,N,,46.0
+Table S5,9,Proposed-U,Duration,,19.1
+Table S5,10,Proposed-U,PCS,,72.0
+Table S5,10,Proposed-U,PCC,,69.2
+Table S5,10,Proposed-U,PTS,,13.4
+Table S5,10,Proposed-U,N,,37.7
+Table S5,10,Proposed-U,Duration,,16.5
+Table S5,11,Proposed-E,PCS,,100.0
+Table S5,11,Proposed-E,PCC,,NA
+Table S5,11,Proposed-E,PTS,,0.0
+Table S5,11,Proposed-E,N,,13.4
+Table S5,11,Proposed-E,Duration,,7.4
+Table S5,12,Proposed-E,PCS,,100.0
+Table S5,12,Proposed-E,PCC,,NA
+Table S5,12,Proposed-E,PTS,,0.0
+Table S5,12,Proposed-E,N,,47.3
+Table S5,12,Proposed-E,Duration,,22.4
+Table S5,11,Proposed-U,PCS,,100.0
+Table S5,11,Proposed-U,PCC,,NA
+Table S5,11,Proposed-U,PTS,,0.0
+Table S5,11,Proposed-U,N,,13.4
+Table S5,11,Proposed-U,Duration,,7.4
+Table S5,12,Proposed-U,PCS,,100.0
+Table S5,12,Proposed-U,PCC,,NA
+Table S5,12,Proposed-U,PTS,,0.0
+Table S5,12,Proposed-U,N,,46.1
+Table S5,12,Proposed-U,Duration,,22.2
+Table S6,1,Proposed-E,PCS,,75.7
+Table S6,1,Proposed-E,PCC,,75.4
+Table S6,1,Proposed-E,PTS,,0.0
+Table S6,1,Proposed-E,N,,57.1
+Table S6,1,Proposed-E,Duration,,26.1
+Table S6,2,Proposed-E,PCS,,62.7
+Table S6,2,Proposed-E,PCC,,62.7
+Table S6,2,Proposed-E,PTS,,0.0
+Table S6,2,Proposed-E,N,,59.2
+Table S6,2,Proposed-E,Duration,,25.8
+Table S6,1,Proposed-U,PCS,,74.2
+Table S6,1,Proposed-U,PCC,,73.4
+Table S6,1,Proposed-U,PTS,,0.0
+Table S6,1,Proposed-U,N,,52.7
+Table S6,1,Proposed-U,Duration,,24.7
+Table S6,2,Proposed-U,PCS,,62.7
+Table S6,2,Proposed-U,PCC,,62.7
+Table S6,2,Proposed-U,PTS,,0.0
+Table S6,2,Proposed-U,N,,54.7
+Table S6,2,Proposed-U,Duration,,24.3
+Table S6,3,Proposed-E,PCS,,68.2
+Table S6,3,Proposed-E,PCC,,68.0
+Table S6,3,Proposed-E,PTS,,13.1
+Table S6,3,Proposed-E,N,,60.8
+Table S6,3,Proposed-E,Duration,,27.1
+Table S6,4,Proposed-E,PCS,,57.5
+Table S6,4,Proposed-E,PCC,,56.3
+Table S6,4,Proposed-E,PTS,,3.3
+Table S6,4,Proposed-E,N,,61.4
+Table S6,4,Proposed-E,Duration,,27.1
+Table S6,3,Proposed-U,PCS,,65.8
+Table S6,3,Proposed-U,PCC,,65.5
+Table S6,3,Proposed-U,PTS,,14.0
+Table S6,3,Proposed-U,N,,55.7
+Table S6,3,Proposed-U,Duration,,25.4
+Table S6,4,Proposed-U,PCS,,59.9
+Table S6,4,Proposed-U,PCC,,59.0
+Table S6,4,Proposed-U,PTS,,3.8
+Table S6,4,Proposed-U,N,,57.0
+Table S6,4,Proposed-U,Duration,,25.6
+Table S6,5,Proposed-E,PCS,,51.9
+Table S6,5,Proposed-E,PCC,,51.7
+Table S6,5,Proposed-E,PTS,,0.0
+Table S6,5,Proposed-E,N,,58.8
+Table S6,5,Proposed-E,Duration,,25.8
+Table S6,6,Proposed-E,PCS,,67.4
+Table S6,6,Proposed-E,PCC,,66.4
+Table S6,6,Proposed-E,PTS,,9.6
+Table S6,6,Proposed-E,N,,57.0
+Table S6,6,Proposed-E,Duration,,26.7
+Table S6,5,Proposed-U,PCS,,54.9
+Table S6,5,Proposed-U,PCC,,54.5
+Table S6,5,Proposed-U,PTS,,0.0
+Table S6,5,Proposed-U,N,,54.3
+Table S6,5,Proposed-U,Duration,,24.3
+Table S6,6,Proposed-U,PCS,,67.6
+Table S6,6,Proposed-U,PCC,,67.1
+Table S6,6,Proposed-U,PTS,,10.5
+Table S6,6,Proposed-U,N,,54.1
+Table S6,6,Proposed-U,Duration,,25.8
+Table S6,7,Proposed-E,PCS,,63.5
+Table S6,7,Proposed-E,PCC,,63.0
+Table S6,7,Proposed-E,PTS,,2.4
+Table S6,7,Proposed-E,N,,55.5
+Table S6,7,Proposed-E,Duration,,24.7
+Table S6,8,Proposed-E,PCS,,59.4
+Table S6,8,Proposed-E,PCC,,59.2
+Table S6,8,Proposed-E,PTS,,7.4
+Table S6,8,Proposed-E,N,,56.2
+Table S6,8,Proposed-E,Duration,,24.6
+Table S6,7,Proposed-U,PCS,,64.4
+Table S6,7,Proposed-U,PCC,,64.2
+Table S6,7,Proposed-U,PTS,,2.4
+Table S6,7,Proposed-U,N,,54.0
+Table S6,7,Proposed-U,Duration,,24.1
+Table S6,8,Proposed-U,PCS,,60.2
+Table S6,8,Proposed-U,PCC,,60.2
+Table S6,8,Proposed-U,PTS,,7.6
+Table S6,8,Proposed-U,N,,54.0
+Table S6,8,Proposed-U,Duration,,23.7
+Table S6,9,Proposed-E,PCS,,67.1
+Table S6,9,Proposed-E,PCC,,65.2
+Table S6,9,Proposed-E,PTS,,6.9
+Table S6,9,Proposed-E,N,,45.8
+Table S6,9,Proposed-E,Duration,,21.5
+Table S6,10,Proposed-E,PCS,,71.2
+Table S6,10,Proposed-E,PCC,,68.5
+Table S6,10,Proposed-E,PTS,,15.0
+Table S6,10,Proposed-E,N,,37.4
+Table S6,10,Proposed-E,Duration,,19.3
+Table S6,9,Proposed-U,PCS,,66.4
+Table S6,9,Proposed-U,PCC,,64.9
+Table S6,9,Proposed-U,PTS,,7.0
+Table S6,9,Proposed-U,N,,45.8
+Table S6,9,Proposed-U,Duration,,21.5
+Table S6,10,Proposed-U,PCS,,71.7
+Table S6,10,Proposed-U,PCC,,68.9
+Table S6,10,Proposed-U,PTS,,14.1
+Table S6,10,Proposed-U,N,,37.0
+Table S6,10,Proposed-U,Duration,,19.1
+Table S6,11,Proposed-E,PCS,,100.0
+Table S6,11,Proposed-E,PCC,,NA
+Table S6,11,Proposed-E,PTS,,0.0
+Table S6,11,Proposed-E,N,,13.4
+Table S6,11,Proposed-E,Duration,,8.8
+Table S6,12,Proposed-E,PCS,,100.0
+Table S6,12,Proposed-E,PCC,,NA
+Table S6,12,Proposed-E,PTS,,0.0
+Table S6,12,Proposed-E,N,,47.2
+Table S6,12,Proposed-E,Duration,,24.4
+Table S6,11,Proposed-U,PCS,,100.0
+Table S6,11,Proposed-U,PCC,,NA
+Table S6,11,Proposed-U,PTS,,0.0
+Table S6,11,Proposed-U,N,,13.4
+Table S6,11,Proposed-U,Duration,,8.8
+Table S6,12,Proposed-U,PCS,,100.0
+Table S6,12,Proposed-U,PCC,,NA
+Table S6,12,Proposed-U,PTS,,0.0
+Table S6,12,Proposed-U,N,,46.1
+Table S6,12,Proposed-U,Duration,,24.2
+Table S9,1,Proposed-E,PCS,,78.3
+Table S9,1,Proposed-E,PCC,,78.2
+Table S9,1,Proposed-E,PTS,,0.0
+Table S9,1,Proposed-E,N,,69.9
+Table S9,1,Proposed-E,Duration,,28.2
+Table S9,2,Proposed-E,PCS,,64.7
+Table S9,2,Proposed-E,PCC,,64.7
+Table S9,2,Proposed-E,PTS,,0.0
+Table S9,2,Proposed-E,N,,71.7
+Table S9,2,Proposed-E,Duration,,28.0
+Table S9,1,Proposed-U,PCS,,79.8
+Table S9,1,Proposed-U,PCC,,79.8
+Table S9,1,Proposed-U,PTS,,0.0
+Table S9,1,Proposed-U,N,,65.3
+Table S9,1,Proposed-U,Duration,,26.9
+Table S9,2,Proposed-U,PCS,,67.8
+Table S9,2,Proposed-U,PCC,,67.8
+Table S9,2,Proposed-U,PTS,,0.0
+Table S9,2,Proposed-U,N,,67.2
+Table S9,2,Proposed-U,Duration,,26.7
+Table S9,3,Proposed-E,PCS,,70.3
+Table S9,3,Proposed-E,PCC,,70.1
+Table S9,3,Proposed-E,PTS,,11.9
+Table S9,3,Proposed-E,N,,73.1
+Table S9,3,Proposed-E,Duration,,29.0
+Table S9,4,Proposed-E,PCS,,58.5
+Table S9,4,Proposed-E,PCC,,57.9
+Table S9,4,Proposed-E,PTS,,2.8
+Table S9,4,Proposed-E,N,,75.3
+Table S9,4,Proposed-E,Duration,,29.6
+Table S9,3,Proposed-U,PCS,,72.7
+Table S9,3,Proposed-U,PCC,,72.7
+Table S9,3,Proposed-U,PTS,,10.9
+Table S9,3,Proposed-U,N,,68.5
+Table S9,3,Proposed-U,Duration,,27.8
+Table S9,4,Proposed-U,PCS,,61.6
+Table S9,4,Proposed-U,PCC,,61.0
+Table S9,4,Proposed-U,PTS,,2.4
+Table S9,4,Proposed-U,N,,71.3
+Table S9,4,Proposed-U,Duration,,28.2
+Table S9,5,Proposed-E,PCS,,52.3
+Table S9,5,Proposed-E,PCC,,52.2
+Table S9,5,Proposed-E,PTS,,0.0
+Table S9,5,Proposed-E,N,,71.6
+Table S9,5,Proposed-E,Duration,,28.0
+Table S9,6,Proposed-E,PCS,,70.8
+Table S9,6,Proposed-E,PCC,,70.4
+Table S9,6,Proposed-E,PTS,,9.5
+Table S9,6,Proposed-E,N,,69.4
+Table S9,6,Proposed-E,Duration,,28.5
+Table S9,5,Proposed-U,PCS,,55.7
+Table S9,5,Proposed-U,PCC,,55.7
+Table S9,5,Proposed-U,PTS,,0.0
+Table S9,5,Proposed-U,N,,67.1
+Table S9,5,Proposed-U,Duration,,26.6
+Table S9,6,Proposed-U,PCS,,70.5
+Table S9,6,Proposed-U,PCC,,70.0
+Table S9,6,Proposed-U,PTS,,10.4
+Table S9,6,Proposed-U,N,,66.8
+Table S9,6,Proposed-U,Duration,,27.7
+Table S9,7,Proposed-E,PCS,,67.0
+Table S9,7,Proposed-E,PCC,,67.0
+Table S9,7,Proposed-E,PTS,,1.3
+Table S9,7,Proposed-E,N,,68.8
+Table S9,7,Proposed-E,Duration,,26.9
+Table S9,8,Proposed-E,PCS,,63.4
+Table S9,8,Proposed-E,PCC,,63.4
+Table S9,8,Proposed-E,PTS,,7.4
+Table S9,8,Proposed-E,N,,69.9
+Table S9,8,Proposed-E,Duration,,27.1
+Table S9,7,Proposed-U,PCS,,68.8
+Table S9,7,Proposed-U,PCC,,68.6
+Table S9,7,Proposed-U,PTS,,1.7
+Table S9,7,Proposed-U,N,,66.9
+Table S9,7,Proposed-U,Duration,,26.1
+Table S9,8,Proposed-U,PCS,,62.8
+Table S9,8,Proposed-U,PCC,,62.8
+Table S9,8,Proposed-U,PTS,,6.5
+Table S9,8,Proposed-U,N,,67.1
+Table S9,8,Proposed-U,Duration,,26.0
+Table S9,9,Proposed-E,PCS,,70.1
+Table S9,9,Proposed-E,PCC,,69.5
+Table S9,9,Proposed-E,PTS,,7.1
+Table S9,9,Proposed-E,N,,58.9
+Table S9,9,Proposed-E,Duration,,23.6
+Table S9,10,Proposed-E,PCS,,75.7
+Table S9,10,Proposed-E,PCC,,74.7
+Table S9,10,Proposed-E,PTS,,12.5
+Table S9,10,Proposed-E,N,,47.7
+Table S9,10,Proposed-E,Duration,,20.2
+Table S9,9,Proposed-U,PCS,,70.5
+Table S9,9,Proposed-U,PCC,,69.4
+Table S9,9,Proposed-U,PTS,,7.4
+Table S9,9,Proposed-U,N,,58.7
+Table S9,9,Proposed-U,Duration,,23.4
+Table S9,10,Proposed-U,PCS,,77.3
+Table S9,10,Proposed-U,PCC,,76.1
+Table S9,10,Proposed-U,PTS,,11.5
+Table S9,10,Proposed-U,N,,47.3
+Table S9,10,Proposed-U,Duration,,20.0
+Table S9,11,Proposed-E,PCS,,100.0
+Table S9,11,Proposed-E,PCC,,NA
+Table S9,11,Proposed-E,PTS,,0.0
+Table S9,11,Proposed-E,N,,16.3
+Table S9,11,Proposed-E,Duration,,8.4
+Table S9,12,Proposed-E,PCS,,100.0
+Table S9,12,Proposed-E,PCC,,NA
+Table S9,12,Proposed-E,PTS,,0.0
+Table S9,12,Proposed-E,N,,59.1
+Table S9,12,Proposed-E,Duration,,26.5
+Table S9,11,Proposed-U,PCS,,100.0
+Table S9,11,Proposed-U,PCC,,NA
+Table S9,11,Proposed-U,PTS,,0.0
+Table S9,11,Proposed-U,N,,16.3
+Table S9,11,Proposed-U,Duration,,8.4
+Table S9,12,Proposed-U,PCS,,100.0
+Table S9,12,Proposed-U,PCC,,NA
+Table S9,12,Proposed-U,PTS,,0.0
+Table S9,12,Proposed-U,N,,58.0
+Table S9,12,Proposed-U,Duration,,26.3
+Table S10,1,Proposed-E,PCS,,80.5
+Table S10,1,Proposed-E,PCC,,80.4
+Table S10,1,Proposed-E,PTS,,0.0
+Table S10,1,Proposed-E,N,,69.5
+Table S10,1,Proposed-E,Duration,,30.3
+Table S10,2,Proposed-E,PCS,,64.9
+Table S10,2,Proposed-E,PCC,,64.9
+Table S10,2,Proposed-E,PTS,,0.0
+Table S10,2,Proposed-E,N,,71.4
+Table S10,2,Proposed-E,Duration,,30.0
+Table S10,1,Proposed-U,PCS,,79.6
+Table S10,1,Proposed-U,PCC,,79.6
+Table S10,1,Proposed-U,PTS,,0.0
+Table S10,1,Proposed-U,N,,65.7
+Table S10,1,Proposed-U,Duration,,29.3
+Table S10,2,Proposed-U,PCS,,66.5
+Table S10,2,Proposed-U,PCC,,66.5
+Table S10,2,Proposed-U,PTS,,0.0
+Table S10,2,Proposed-U,N,,67.3
+Table S10,2,Proposed-U,Duration,,28.7
+Table S10,3,Proposed-E,PCS,,68.4
+Table S10,3,Proposed-E,PCC,,68.3
+Table S10,3,Proposed-E,PTS,,12.6
+Table S10,3,Proposed-E,N,,73.0
+Table S10,3,Proposed-E,Duration,,31.2
+Table S10,4,Proposed-E,PCS,,58.6
+Table S10,4,Proposed-E,PCC,,58.0
+Table S10,4,Proposed-E,PTS,,2.7
+Table S10,4,Proposed-E,N,,75.1
+Table S10,4,Proposed-E,Duration,,32.1
+Table S10,3,Proposed-U,PCS,,71.8
+Table S10,3,Proposed-U,PCC,,71.7
+Table S10,3,Proposed-U,PTS,,12.0
+Table S10,3,Proposed-U,N,,68.9
+Table S10,3,Proposed-U,Duration,,30.1
+Table S10,4,Proposed-U,PCS,,60.0
+Table S10,4,Proposed-U,PCC,,59.5
+Table S10,4,Proposed-U,PTS,,2.2
+Table S10,4,Proposed-U,N,,71.9
+Table S10,4,Proposed-U,Duration,,31.1
+Table S10,5,Proposed-E,PCS,,50.6
+Table S10,5,Proposed-E,PCC,,50.4
+Table S10,5,Proposed-E,PTS,,0.0
+Table S10,5,Proposed-E,N,,71.3
+Table S10,5,Proposed-E,Duration,,30.0
+Table S10,6,Proposed-E,PCS,,70.8
+Table S10,6,Proposed-E,PCC,,70.3
+Table S10,6,Proposed-E,PTS,,10.1
+Table S10,6,Proposed-E,N,,69.8
+Table S10,6,Proposed-E,Duration,,31.3
+Table S10,5,Proposed-U,PCS,,55.1
+Table S10,5,Proposed-U,PCC,,55.1
+Table S10,5,Proposed-U,PTS,,0.0
+Table S10,5,Proposed-U,N,,67.6
+Table S10,5,Proposed-U,Duration,,28.9
+Table S10,6,Proposed-U,PCS,,69.6
+Table S10,6,Proposed-U,PCC,,69.1
+Table S10,6,Proposed-U,PTS,,10.2
+Table S10,6,Proposed-U,N,,67.3
+Table S10,6,Proposed-U,Duration,,30.6
+Table S10,7,Proposed-E,PCS,,66.0
+Table S10,7,Proposed-E,PCC,,66.0
+Table S10,7,Proposed-E,PTS,,1.4
+Table S10,7,Proposed-E,N,,68.7
+Table S10,7,Proposed-E,Duration,,29.4
+Table S10,8,Proposed-E,PCS,,62.7
+Table S10,8,Proposed-E,PCC,,62.7
+Table S10,8,Proposed-E,PTS,,6.5
+Table S10,8,Proposed-E,N,,69.3
+Table S10,8,Proposed-E,Duration,,29.2
+Table S10,7,Proposed-U,PCS,,68.1
+Table S10,7,Proposed-U,PCC,,67.9
+Table S10,7,Proposed-U,PTS,,1.1
+Table S10,7,Proposed-U,N,,66.9
+Table S10,7,Proposed-U,Duration,,28.6
+Table S10,8,Proposed-U,PCS,,62.1
+Table S10,8,Proposed-U,PCC,,62.1
+Table S10,8,Proposed-U,PTS,,5.9
+Table S10,8,Proposed-U,N,,67.4
+Table S10,8,Proposed-U,Duration,,28.4
+Table S10,9,Proposed-E,PCS,,71.3
+Table S10,9,Proposed-E,PCC,,70.7
+Table S10,9,Proposed-E,PTS,,5.7
+Table S10,9,Proposed-E,N,,58.5
+Table S10,9,Proposed-E,Duration,,26.1
+Table S10,10,Proposed-E,PCS,,76.2
+Table S10,10,Proposed-E,PCC,,75.2
+Table S10,10,Proposed-E,PTS,,12.0
+Table S10,10,Proposed-E,N,,47.7
+Table S10,10,Proposed-E,Duration,,23.1
+Table S10,9,Proposed-U,PCS,,69.9
+Table S10,9,Proposed-U,PCC,,69.0
+Table S10,9,Proposed-U,PTS,,7.7
+Table S10,9,Proposed-U,N,,58.5
+Table S10,9,Proposed-U,Duration,,26.1
+Table S10,10,Proposed-U,PCS,,77.2
+Table S10,10,Proposed-U,PCC,,75.8
+Table S10,10,Proposed-U,PTS,,11.8
+Table S10,10,Proposed-U,N,,47.2
+Table S10,10,Proposed-U,Duration,,22.9
+Table S10,11,Proposed-E,PCS,,100.0
+Table S10,11,Proposed-E,PCC,,NA
+Table S10,11,Proposed-E,PTS,,0.0
+Table S10,11,Proposed-E,N,,16.3
+Table S10,11,Proposed-E,Duration,,9.8
+Table S10,12,Proposed-E,PCS,,100.0
+Table S10,12,Proposed-E,PCC,,NA
+Table S10,12,Proposed-E,PTS,,0.0
+Table S10,12,Proposed-E,N,,59.1
+Table S10,12,Proposed-E,Duration,,28.4
+Table S10,11,Proposed-U,PCS,,100.0
+Table S10,11,Proposed-U,PCC,,NA
+Table S10,11,Proposed-U,PTS,,0.0
+Table S10,11,Proposed-U,N,,16.3
+Table S10,11,Proposed-U,Duration,,9.8
+Table S10,12,Proposed-U,PCS,,100.0
+Table S10,12,Proposed-U,PCC,,NA
+Table S10,12,Proposed-U,PTS,,0.0
+Table S10,12,Proposed-U,N,,58.1
+Table S10,12,Proposed-U,Duration,,28.2
+Table S15,1,Proposed-E,PCS,,57.4
+Table S15,1,Proposed-E,PCC,,51.7
+Table S15,1,Proposed-E,PTS,,0.0
+Table S15,1,Proposed-E,N,,36.7
+Table S15,1,Proposed-E,Duration,,16.6
+Table S15,2,Proposed-E,PCS,,56.1
+Table S15,2,Proposed-E,PCC,,19.1
+Table S15,2,Proposed-E,PTS,,0.0
+Table S15,2,Proposed-E,N,,40.7
+Table S15,2,Proposed-E,Duration,,17.2
+Table S15,1,Proposed-U,PCS,,65.3
+Table S15,1,Proposed-U,PCC,,32.3
+Table S15,1,Proposed-U,PTS,,0.0
+Table S15,1,Proposed-U,N,,34.2
+Table S15,1,Proposed-U,Duration,,15.9
+Table S15,2,Proposed-U,PCS,,53.6
+Table S15,2,Proposed-U,PCC,,26.1
+Table S15,2,Proposed-U,PTS,,0.0
+Table S15,2,Proposed-U,N,,38.3
+Table S15,2,Proposed-U,Duration,,16.5
+Table S15,3,Proposed-E,PCS,,55.0
+Table S15,3,Proposed-E,PCC,,27.3
+Table S15,3,Proposed-E,PTS,,20.4
+Table S15,3,Proposed-E,N,,40.1
+Table S15,3,Proposed-E,Duration,,17.5
+Table S15,4,Proposed-E,PCS,,50.1
+Table S15,4,Proposed-E,PCC,,27.5
+Table S15,4,Proposed-E,PTS,,8.5
+Table S15,4,Proposed-E,N,,40.1
+Table S15,4,Proposed-E,Duration,,17.0
+Table S15,3,Proposed-U,PCS,,55.8
+Table S15,3,Proposed-U,PCC,,15.7
+Table S15,3,Proposed-U,PTS,,18.8
+Table S15,3,Proposed-U,N,,36.7
+Table S15,3,Proposed-U,Duration,,16.5
+Table S15,4,Proposed-U,PCS,,51.8
+Table S15,4,Proposed-U,PCC,,32.3
+Table S15,4,Proposed-U,PTS,,8.9
+Table S15,4,Proposed-U,N,,36.4
+Table S15,4,Proposed-U,Duration,,15.9
+Table S15,5,Proposed-E,PCS,,50.4
+Table S15,5,Proposed-E,PCC,,18.2
+Table S15,5,Proposed-E,PTS,,0.0
+Table S15,5,Proposed-E,N,,40.7
+Table S15,5,Proposed-E,Duration,,17.2
+Table S15,6,Proposed-E,PCS,,63.2
+Table S15,6,Proposed-E,PCC,,27.1
+Table S15,6,Proposed-E,PTS,,14.7
+Table S15,6,Proposed-E,N,,34.5
+Table S15,6,Proposed-E,Duration,,16.0
+Table S15,5,Proposed-U,PCS,,52.7
+Table S15,5,Proposed-U,PCC,,32.0
+Table S15,5,Proposed-U,PTS,,0.0
+Table S15,5,Proposed-U,N,,38.0
+Table S15,5,Proposed-U,Duration,,16.5
+Table S15,6,Proposed-U,PCS,,62.6
+Table S15,6,Proposed-U,PCC,,10.1
+Table S15,6,Proposed-U,PTS,,15.5
+Table S15,6,Proposed-U,N,,31.7
+Table S15,6,Proposed-U,Duration,,15.1
+Table S15,7,Proposed-E,PCS,,61.8
+Table S15,7,Proposed-E,PCC,,35.6
+Table S15,7,Proposed-E,PTS,,3.0
+Table S15,7,Proposed-E,N,,37.2
+Table S15,7,Proposed-E,Duration,,15.6
+Table S15,8,Proposed-E,PCS,,55.3
+Table S15,8,Proposed-E,PCC,,33.9
+Table S15,8,Proposed-E,PTS,,11.0
+Table S15,8,Proposed-E,N,,37.3
+Table S15,8,Proposed-E,Duration,,15.6
+Table S15,7,Proposed-U,PCS,,62.4
+Table S15,7,Proposed-U,PCC,,28.6
+Table S15,7,Proposed-U,PTS,,3.0
+Table S15,7,Proposed-U,N,,36.1
+Table S15,7,Proposed-U,Duration,,15.2
+Table S15,8,Proposed-U,PCS,,54.5
+Table S15,8,Proposed-U,PCC,,31.3
+Table S15,8,Proposed-U,PTS,,10.3
+Table S15,8,Proposed-U,N,,35.3
+Table S15,8,Proposed-U,Duration,,14.8
+Table S15,9,Proposed-E,PCS,,64.4
+Table S15,9,Proposed-E,PCC,,45.4
+Table S15,9,Proposed-E,PTS,,9.7
+Table S15,9,Proposed-E,N,,27.9
+Table S15,9,Proposed-E,Duration,,12.5
+Table S15,10,Proposed-E,PCS,,67.5
+Table S15,10,Proposed-E,PCC,,37.7
+Table S15,10,Proposed-E,PTS,,25.7
+Table S15,10,Proposed-E,N,,20.6
+Table S15,10,Proposed-E,Duration,,10.0
+Table S15,9,Proposed-U,PCS,,62.2
+Table S15,9,Proposed-U,PCC,,23.6
+Table S15,9,Proposed-U,PTS,,11.2
+Table S15,9,Proposed-U,N,,27.5
+Table S15,9,Proposed-U,Duration,,12.2
+Table S15,10,Proposed-U,PCS,,67.4
+Table S15,10,Proposed-U,PCC,,9.1
+Table S15,10,Proposed-U,PTS,,25.7
+Table S15,10,Proposed-U,N,,20.2
+Table S15,10,Proposed-U,Duration,,9.8
+Table S15,11,Proposed-E,PCS,,74.5
+Table S15,11,Proposed-E,PCC,,NA
+Table S15,11,Proposed-E,PTS,,25.5
+Table S15,11,Proposed-E,N,,10.5
+Table S15,11,Proposed-E,Duration,,6.2
+Table S15,12,Proposed-E,PCS,,0.0
+Table S15,12,Proposed-E,PCC,,NA
+Table S15,12,Proposed-E,PTS,,0.0
+Table S15,12,Proposed-E,N,,27.2
+Table S15,12,Proposed-E,Duration,,15.4
+Table S15,11,Proposed-U,PCS,,74.4
+Table S15,11,Proposed-U,PCC,,NA
+Table S15,11,Proposed-U,PTS,,25.6
+Table S15,11,Proposed-U,N,,10.5
+Table S15,11,Proposed-U,Duration,,6.1
+Table S15,12,Proposed-U,PCS,,0.0
+Table S15,12,Proposed-U,PCC,,NA
+Table S15,12,Proposed-U,PTS,,0.0
+Table S15,12,Proposed-U,N,,26.4
+Table S15,12,Proposed-U,Duration,,15.3
+Table S16,1,Proposed-E,PCS,,54.1
+Table S16,1,Proposed-E,PCC,,48.2
+Table S16,1,Proposed-E,PTS,,0.0
+Table S16,1,Proposed-E,N,,36.5
+Table S16,1,Proposed-E,Duration,,17.5
+Table S16,2,Proposed-E,PCS,,56.6
+Table S16,2,Proposed-E,PCC,,19.9
+Table S16,2,Proposed-E,PTS,,0.0
+Table S16,2,Proposed-E,N,,40.4
+Table S16,2,Proposed-E,Duration,,18.1
+Table S16,1,Proposed-U,PCS,,59.9
+Table S16,1,Proposed-U,PCC,,29.5
+Table S16,1,Proposed-U,PTS,,0.0
+Table S16,1,Proposed-U,N,,34.4
+Table S16,1,Proposed-U,Duration,,16.9
+Table S16,2,Proposed-U,PCS,,53.7
+Table S16,2,Proposed-U,PCC,,25.2
+Table S16,2,Proposed-U,PTS,,0.0
+Table S16,2,Proposed-U,N,,38.2
+Table S16,2,Proposed-U,Duration,,17.4
+Table S16,3,Proposed-E,PCS,,56.7
+Table S16,3,Proposed-E,PCC,,27.6
+Table S16,3,Proposed-E,PTS,,18.9
+Table S16,3,Proposed-E,N,,40.2
+Table S16,3,Proposed-E,Duration,,18.5
+Table S16,4,Proposed-E,PCS,,50.7
+Table S16,4,Proposed-E,PCC,,26.0
+Table S16,4,Proposed-E,PTS,,7.8
+Table S16,4,Proposed-E,N,,39.9
+Table S16,4,Proposed-E,Duration,,17.9
+Table S16,3,Proposed-U,PCS,,55.4
+Table S16,3,Proposed-U,PCC,,14.7
+Table S16,3,Proposed-U,PTS,,17.8
+Table S16,3,Proposed-U,N,,36.8
+Table S16,3,Proposed-U,Duration,,17.4
+Table S16,4,Proposed-U,PCS,,53.6
+Table S16,4,Proposed-U,PCC,,32.2
+Table S16,4,Proposed-U,PTS,,8.1
+Table S16,4,Proposed-U,N,,36.4
+Table S16,4,Proposed-U,Duration,,16.8
+Table S16,5,Proposed-E,PCS,,51.6
+Table S16,5,Proposed-E,PCC,,18.8
+Table S16,5,Proposed-E,PTS,,0.0
+Table S16,5,Proposed-E,N,,40.5
+Table S16,5,Proposed-E,Duration,,18.1
+Table S16,6,Proposed-E,PCS,,61.8
+Table S16,6,Proposed-E,PCC,,28.1
+Table S16,6,Proposed-E,PTS,,14.5
+Table S16,6,Proposed-E,N,,34.5
+Table S16,6,Proposed-E,Duration,,16.9
+Table S16,5,Proposed-U,PCS,,54.4
+Table S16,5,Proposed-U,PCC,,32.2
+Table S16,5,Proposed-U,PTS,,0.0
+Table S16,5,Proposed-U,N,,38.0
+Table S16,5,Proposed-U,Duration,,17.4
+Table S16,6,Proposed-U,PCS,,62.2
+Table S16,6,Proposed-U,PCC,,12.2
+Table S16,6,Proposed-U,PTS,,14.6
+Table S16,6,Proposed-U,N,,31.8
+Table S16,6,Proposed-U,Duration,,16.0
+Table S16,7,Proposed-E,PCS,,60.4
+Table S16,7,Proposed-E,PCC,,34.5
+Table S16,7,Proposed-E,PTS,,2.8
+Table S16,7,Proposed-E,N,,36.8
+Table S16,7,Proposed-E,Duration,,16.4
+Table S16,8,Proposed-E,PCS,,55.0
+Table S16,8,Proposed-E,PCC,,33.0
+Table S16,8,Proposed-E,PTS,,10.9
+Table S16,8,Proposed-E,N,,36.9
+Table S16,8,Proposed-E,Duration,,16.4
+Table S16,7,Proposed-U,PCS,,60.4
+Table S16,7,Proposed-U,PCC,,28.3
+Table S16,7,Proposed-U,PTS,,2.6
+Table S16,7,Proposed-U,N,,35.9
+Table S16,7,Proposed-U,Duration,,16.1
+Table S16,8,Proposed-U,PCS,,54.5
+Table S16,8,Proposed-U,PCC,,30.5
+Table S16,8,Proposed-U,PTS,,10.3
+Table S16,8,Proposed-U,N,,35.2
+Table S16,8,Proposed-U,Duration,,15.7
+Table S16,9,Proposed-E,PCS,,65.5
+Table S16,9,Proposed-E,PCC,,44.8
+Table S16,9,Proposed-E,PTS,,10.0
+Table S16,9,Proposed-E,N,,27.9
+Table S16,9,Proposed-E,Duration,,13.3
+Table S16,10,Proposed-E,PCS,,69.1
+Table S16,10,Proposed-E,PCC,,36.9
+Table S16,10,Proposed-E,PTS,,24.0
+Table S16,10,Proposed-E,N,,20.5
+Table S16,10,Proposed-E,Duration,,10.9
+Table S16,9,Proposed-U,PCS,,64.1
+Table S16,9,Proposed-U,PCC,,24.3
+Table S16,9,Proposed-U,PTS,,10.6
+Table S16,9,Proposed-U,N,,27.5
+Table S16,9,Proposed-U,Duration,,13.1
+Table S16,10,Proposed-U,PCS,,69.4
+Table S16,10,Proposed-U,PCC,,9.3
+Table S16,10,Proposed-U,PTS,,23.6
+Table S16,10,Proposed-U,N,,20.2
+Table S16,10,Proposed-U,Duration,,10.7
+Table S16,11,Proposed-E,PCS,,75.6
+Table S16,11,Proposed-E,PCC,,NA
+Table S16,11,Proposed-E,PTS,,24.4
+Table S16,11,Proposed-E,N,,10.5
+Table S16,11,Proposed-E,Duration,,7.1
+Table S16,12,Proposed-E,PCS,,0.0
+Table S16,12,Proposed-E,PCC,,NA
+Table S16,12,Proposed-E,PTS,,0.0
+Table S16,12,Proposed-E,N,,27.2
+Table S16,12,Proposed-E,Duration,,16.4
+Table S16,11,Proposed-U,PCS,,75.5
+Table S16,11,Proposed-U,PCC,,NA
+Table S16,11,Proposed-U,PTS,,24.5
+Table S16,11,Proposed-U,N,,10.5
+Table S16,11,Proposed-U,Duration,,7.1
+Table S16,12,Proposed-U,PCS,,0.0
+Table S16,12,Proposed-U,PCC,,NA
+Table S16,12,Proposed-U,PTS,,0.0
+Table S16,12,Proposed-U,N,,26.6
+Table S16,12,Proposed-U,Duration,,16.4
+Table S2,1,Proposed-E,Selection (%),1,0.0
+Table S2,1,Proposed-E,Selection (%),2,0.0
+Table S2,1,Proposed-E,Selection (%),3,0.5
+Table S2,1,Proposed-E,Selection (%),4,15.4
+Table S2,1,Proposed-E,Selection (%),5,78.8
+Table S2,2,Proposed-E,Selection (%),1,0.1
+Table S2,2,Proposed-E,Selection (%),2,0.1
+Table S2,2,Proposed-E,Selection (%),3,3.9
+Table S2,2,Proposed-E,Selection (%),4,64.5
+Table S2,2,Proposed-E,Selection (%),5,27.3
+Table S2,1,Proposed-E,Claim (%),1,0.0
+Table S2,1,Proposed-E,Claim (%),2,0.0
+Table S2,1,Proposed-E,Claim (%),3,0.2
+Table S2,1,Proposed-E,Claim (%),4,15.0
+Table S2,1,Proposed-E,Claim (%),5,78.7
+Table S2,2,Proposed-E,Claim (%),1,0.1
+Table S2,2,Proposed-E,Claim (%),2,0.1
+Table S2,2,Proposed-E,Claim (%),3,3.4
+Table S2,2,Proposed-E,Claim (%),4,64.5
+Table S2,2,Proposed-E,Claim (%),5,27.3
+Table S2,1,Proposed-E,Patients,1,6.6
+Table S2,1,Proposed-E,Patients,2,7.8
+Table S2,1,Proposed-E,Patients,3,11.1
+Table S2,1,Proposed-E,Patients,4,19.3
+Table S2,1,Proposed-E,Patients,5,25.2
+Table S2,2,Proposed-E,Patients,1,7.3
+Table S2,2,Proposed-E,Patients,2,9.7
+Table S2,2,Proposed-E,Patients,3,12.7
+Table S2,2,Proposed-E,Patients,4,21.0
+Table S2,2,Proposed-E,Patients,5,21.1
+Table S2,1,Proposed-U,Selection (%),1,0.0
+Table S2,1,Proposed-U,Selection (%),2,0.0
+Table S2,1,Proposed-U,Selection (%),3,0.7
+Table S2,1,Proposed-U,Selection (%),4,14.9
+Table S2,1,Proposed-U,Selection (%),5,79.9
+Table S2,2,Proposed-U,Selection (%),1,0.1
+Table S2,2,Proposed-U,Selection (%),2,0.5
+Table S2,2,Proposed-U,Selection (%),3,4.3
+Table S2,2,Proposed-U,Selection (%),4,64.8
+Table S2,2,Proposed-U,Selection (%),5,26.9
+Table S2,1,Proposed-U,Claim (%),1,0.0
+Table S2,1,Proposed-U,Claim (%),2,0.0
+Table S2,1,Proposed-U,Claim (%),3,0.3
+Table S2,1,Proposed-U,Claim (%),4,14.2
+Table S2,1,Proposed-U,Claim (%),5,79.7
+Table S2,2,Proposed-U,Claim (%),1,0.1
+Table S2,2,Proposed-U,Claim (%),2,0.2
+Table S2,2,Proposed-U,Claim (%),3,3.5
+Table S2,2,Proposed-U,Claim (%),4,64.8
+Table S2,2,Proposed-U,Claim (%),5,26.9
+Table S2,1,Proposed-U,Patients,1,5.0
+Table S2,1,Proposed-U,Patients,2,6.7
+Table S2,1,Proposed-U,Patients,3,10.0
+Table S2,1,Proposed-U,Patients,4,18.7
+Table S2,1,Proposed-U,Patients,5,24.9
+Table S2,2,Proposed-U,Patients,1,5.6
+Table S2,2,Proposed-U,Patients,2,7.8
+Table S2,2,Proposed-U,Patients,3,12.4
+Table S2,2,Proposed-U,Patients,4,20.9
+Table S2,2,Proposed-U,Patients,5,20.9
+Table S2,3,Proposed-E,Selection (%),1,0.0
+Table S2,3,Proposed-E,Selection (%),2,0.2
+Table S2,3,Proposed-E,Selection (%),3,11.5
+Table S2,3,Proposed-E,Selection (%),4,68.6
+Table S2,3,Proposed-E,Selection (%),5,13.4
+Table S2,4,Proposed-E,Selection (%),1,0.2
+Table S2,4,Proposed-E,Selection (%),2,2.4
+Table S2,4,Proposed-E,Selection (%),3,58.9
+Table S2,4,Proposed-E,Selection (%),4,30.7
+Table S2,4,Proposed-E,Selection (%),5,3.4
+Table S2,3,Proposed-E,Claim (%),1,0.0
+Table S2,3,Proposed-E,Claim (%),2,0.0
+Table S2,3,Proposed-E,Claim (%),3,11.1
+Table S2,3,Proposed-E,Claim (%),4,68.5
+Table S2,3,Proposed-E,Claim (%),5,13.0
+Table S2,4,Proposed-E,Claim (%),1,0.1
+Table S2,4,Proposed-E,Claim (%),2,1.6
+Table S2,4,Proposed-E,Claim (%),3,58.1
+Table S2,4,Proposed-E,Claim (%),4,30.4
+Table S2,4,Proposed-E,Claim (%),5,2.6
+Table S2,3,Proposed-E,Patients,1,7.4
+Table S2,3,Proposed-E,Patients,2,10.7
+Table S2,3,Proposed-E,Patients,3,17.0
+Table S2,3,Proposed-E,Patients,4,22.4
+Table S2,3,Proposed-E,Patients,5,15.2
+Table S2,4,Proposed-E,Patients,1,8.6
+Table S2,4,Proposed-E,Patients,2,13.5
+Table S2,4,Proposed-E,Patients,3,23.5
+Table S2,4,Proposed-E,Patients,4,22.5
+Table S2,4,Proposed-E,Patients,5,7.9
+Table S2,3,Proposed-U,Selection (%),1,0.0
+Table S2,3,Proposed-U,Selection (%),2,0.1
+Table S2,3,Proposed-U,Selection (%),3,11.9
+Table S2,3,Proposed-U,Selection (%),4,69.5
+Table S2,3,Proposed-U,Selection (%),5,12.3
+Table S2,4,Proposed-U,Selection (%),1,0.1
+Table S2,4,Proposed-U,Selection (%),2,1.6
+Table S2,4,Proposed-U,Selection (%),3,60.6
+Table S2,4,Proposed-U,Selection (%),4,31.0
+Table S2,4,Proposed-U,Selection (%),5,2.3
+Table S2,3,Proposed-U,Claim (%),1,0.0
+Table S2,3,Proposed-U,Claim (%),2,0.1
+Table S2,3,Proposed-U,Claim (%),3,11.1
+Table S2,3,Proposed-U,Claim (%),4,69.4
+Table S2,3,Proposed-U,Claim (%),5,11.7
+Table S2,4,Proposed-U,Claim (%),1,0.0
+Table S2,4,Proposed-U,Claim (%),2,1.0
+Table S2,4,Proposed-U,Claim (%),3,59.9
+Table S2,4,Proposed-U,Claim (%),4,30.5
+Table S2,4,Proposed-U,Claim (%),5,1.8
+Table S2,3,Proposed-U,Patients,1,5.3
+Table S2,3,Proposed-U,Patients,2,9.3
+Table S2,3,Proposed-U,Patients,3,17.1
+Table S2,3,Proposed-U,Patients,4,22.1
+Table S2,3,Proposed-U,Patients,5,14.3
+Table S2,4,Proposed-U,Patients,1,6.3
+Table S2,4,Proposed-U,Patients,2,12.2
+Table S2,4,Proposed-U,Patients,3,23.9
+Table S2,4,Proposed-U,Patients,4,21.8
+Table S2,4,Proposed-U,Patients,5,7.1
+Table S2,5,Proposed-E,Selection (%),1,0.0
+Table S2,5,Proposed-E,Selection (%),2,0.2
+Table S2,5,Proposed-E,Selection (%),3,50.6
+Table S2,5,Proposed-E,Selection (%),4,35.8
+Table S2,5,Proposed-E,Selection (%),5,12.0
+Table S2,6,Proposed-E,Selection (%),1,0.0
+Table S2,6,Proposed-E,Selection (%),2,0.7
+Table S2,6,Proposed-E,Selection (%),3,69.6
+Table S2,6,Proposed-E,Selection (%),4,9.6
+Table S2,6,Proposed-E,Selection (%),5,0.2
+Table S2,5,Proposed-E,Claim (%),1,0.0
+Table S2,5,Proposed-E,Claim (%),2,0.0
+Table S2,5,Proposed-E,Claim (%),3,50.6
+Table S2,5,Proposed-E,Claim (%),4,35.8
+Table S2,5,Proposed-E,Claim (%),5,12.0
+Table S2,6,Proposed-E,Claim (%),1,0.0
+Table S2,6,Proposed-E,Claim (%),2,0.4
+Table S2,6,Proposed-E,Claim (%),3,69.2
+Table S2,6,Proposed-E,Claim (%),4,9.5
+Table S2,6,Proposed-E,Claim (%),5,0.2
+Table S2,5,Proposed-E,Patients,1,6.8
+Table S2,5,Proposed-E,Patients,2,9.6
+Table S2,5,Proposed-E,Patients,3,19.6
+Table S2,5,Proposed-E,Patients,4,18.6
+Table S2,5,Proposed-E,Patients,5,16.7
+Table S2,6,Proposed-E,Patients,1,12.8
+Table S2,6,Proposed-E,Patients,2,16.5
+Table S2,6,Proposed-E,Patients,3,24.2
+Table S2,6,Proposed-E,Patients,4,11.9
+Table S2,6,Proposed-E,Patients,5,3.6
+Table S2,5,Proposed-U,Selection (%),1,0.0
+Table S2,5,Proposed-U,Selection (%),2,0.3
+Table S2,5,Proposed-U,Selection (%),3,53.5
+Table S2,5,Proposed-U,Selection (%),4,33.6
+Table S2,5,Proposed-U,Selection (%),5,11.5
+Table S2,6,Proposed-U,Selection (%),1,0.5
+Table S2,6,Proposed-U,Selection (%),2,0.9
+Table S2,6,Proposed-U,Selection (%),3,71.6
+Table S2,6,Proposed-U,Selection (%),4,9.6
+Table S2,6,Proposed-U,Selection (%),5,0.2
+Table S2,5,Proposed-U,Claim (%),1,0.0
+Table S2,5,Proposed-U,Claim (%),2,0.3
+Table S2,5,Proposed-U,Claim (%),3,53.5
+Table S2,5,Proposed-U,Claim (%),4,33.6
+Table S2,5,Proposed-U,Claim (%),5,11.1
+Table S2,6,Proposed-U,Claim (%),1,0.0
+Table S2,6,Proposed-U,Claim (%),2,0.2
+Table S2,6,Proposed-U,Claim (%),3,71.3
+Table S2,6,Proposed-U,Claim (%),4,9.0
+Table S2,6,Proposed-U,Claim (%),5,0.2
+Table S2,5,Proposed-U,Patients,1,4.4
+Table S2,5,Proposed-U,Patients,2,7.9
+Table S2,5,Proposed-U,Patients,3,20.0
+Table S2,5,Proposed-U,Patients,4,18.5
+Table S2,5,Proposed-U,Patients,5,16.3
+Table S2,6,Proposed-U,Patients,1,10.4
+Table S2,6,Proposed-U,Patients,2,16.0
+Table S2,6,Proposed-U,Patients,3,24.8
+Table S2,6,Proposed-U,Patients,4,11.8
+Table S2,6,Proposed-U,Patients,5,3.8
+Table S2,7,Proposed-E,Selection (%),1,9.7
+Table S2,7,Proposed-E,Selection (%),2,65.4
+Table S2,7,Proposed-E,Selection (%),3,16.9
+Table S2,7,Proposed-E,Selection (%),4,1.8
+Table S2,7,Proposed-E,Selection (%),5,0.2
+Table S2,8,Proposed-E,Selection (%),1,1.1
+Table S2,8,Proposed-E,Selection (%),2,63.8
+Table S2,8,Proposed-E,Selection (%),3,25.9
+Table S2,8,Proposed-E,Selection (%),4,7.3
+Table S2,8,Proposed-E,Selection (%),5,0.2
+Table S2,7,Proposed-E,Claim (%),1,8.0
+Table S2,7,Proposed-E,Claim (%),2,65.2
+Table S2,7,Proposed-E,Claim (%),3,16.5
+Table S2,7,Proposed-E,Claim (%),4,1.7
+Table S2,7,Proposed-E,Claim (%),5,0.2
+Table S2,8,Proposed-E,Claim (%),1,0.9
+Table S2,8,Proposed-E,Claim (%),2,63.5
+Table S2,8,Proposed-E,Claim (%),3,25.8
+Table S2,8,Proposed-E,Claim (%),4,7.1
+Table S2,8,Proposed-E,Claim (%),5,0.1
+Table S2,7,Proposed-E,Patients,1,16.7
+Table S2,7,Proposed-E,Patients,2,21.3
+Table S2,7,Proposed-E,Patients,3,17.4
+Table S2,7,Proposed-E,Patients,4,10.1
+Table S2,7,Proposed-E,Patients,5,3.5
+Table S2,8,Proposed-E,Patients,1,13.8
+Table S2,8,Proposed-E,Patients,2,22.5
+Table S2,8,Proposed-E,Patients,3,19.2
+Table S2,8,Proposed-E,Patients,4,10.6
+Table S2,8,Proposed-E,Patients,5,2.9
+Table S2,7,Proposed-U,Selection (%),1,9.4
+Table S2,7,Proposed-U,Selection (%),2,68.5
+Table S2,7,Proposed-U,Selection (%),3,14.9
+Table S2,7,Proposed-U,Selection (%),4,2.3
+Table S2,7,Proposed-U,Selection (%),5,0.1
+Table S2,8,Proposed-U,Selection (%),1,1.9
+Table S2,8,Proposed-U,Selection (%),2,61.5
+Table S2,8,Proposed-U,Selection (%),3,26.9
+Table S2,8,Proposed-U,Selection (%),4,6.9
+Table S2,8,Proposed-U,Selection (%),5,0.6
+Table S2,7,Proposed-U,Claim (%),1,8.2
+Table S2,7,Proposed-U,Claim (%),2,68.3
+Table S2,7,Proposed-U,Claim (%),3,14.7
+Table S2,7,Proposed-U,Claim (%),4,2.1
+Table S2,7,Proposed-U,Claim (%),5,0.1
+Table S2,8,Proposed-U,Claim (%),1,1.5
+Table S2,8,Proposed-U,Claim (%),2,61.4
+Table S2,8,Proposed-U,Claim (%),3,26.8
+Table S2,8,Proposed-U,Claim (%),4,6.7
+Table S2,8,Proposed-U,Claim (%),5,0.4
+Table S2,7,Proposed-U,Patients,1,14.3
+Table S2,7,Proposed-U,Patients,2,21.3
+Table S2,7,Proposed-U,Patients,3,17.2
+Table S2,7,Proposed-U,Patients,4,10.5
+Table S2,7,Proposed-U,Patients,5,3.4
+Table S2,8,Proposed-U,Patients,1,11.8
+Table S2,8,Proposed-U,Patients,2,21.9
+Table S2,8,Proposed-U,Patients,3,19.5
+Table S2,8,Proposed-U,Patients,4,10.7
+Table S2,8,Proposed-U,Patients,5,2.8
+Table S2,9,Proposed-E,Selection (%),1,68.6
+Table S2,9,Proposed-E,Selection (%),2,20.3
+Table S2,9,Proposed-E,Selection (%),3,6.0
+Table S2,9,Proposed-E,Selection (%),4,1.6
+Table S2,9,Proposed-E,Selection (%),5,0.2
+Table S2,10,Proposed-E,Selection (%),1,75.0
+Table S2,10,Proposed-E,Selection (%),2,11.8
+Table S2,10,Proposed-E,Selection (%),3,0.4
+Table S2,10,Proposed-E,Selection (%),4,0.0
+Table S2,10,Proposed-E,Selection (%),5,0.0
+Table S2,9,Proposed-E,Claim (%),1,68.0
+Table S2,9,Proposed-E,Claim (%),2,20.0
+Table S2,9,Proposed-E,Claim (%),3,5.8
+Table S2,9,Proposed-E,Claim (%),4,1.4
+Table S2,9,Proposed-E,Claim (%),5,0.2
+Table S2,10,Proposed-E,Claim (%),1,73.7
+Table S2,10,Proposed-E,Claim (%),2,11.4
+Table S2,10,Proposed-E,Claim (%),3,0.2
+Table S2,10,Proposed-E,Claim (%),4,0.0
+Table S2,10,Proposed-E,Claim (%),5,0.0
+Table S2,9,Proposed-E,Patients,1,25.9
+Table S2,9,Proposed-E,Patients,2,18.8
+Table S2,9,Proposed-E,Patients,3,8.7
+Table S2,9,Proposed-E,Patients,4,3.1
+Table S2,9,Proposed-E,Patients,5,1.0
+Table S2,10,Proposed-E,Patients,1,29.6
+Table S2,10,Proposed-E,Patients,2,14.0
+Table S2,10,Proposed-E,Patients,3,3.0
+Table S2,10,Proposed-E,Patients,4,0.3
+Table S2,10,Proposed-E,Patients,5,0.0
+Table S2,9,Proposed-U,Selection (%),1,67.9
+Table S2,9,Proposed-U,Selection (%),2,21.8
+Table S2,9,Proposed-U,Selection (%),3,5.7
+Table S2,9,Proposed-U,Selection (%),4,1.4
+Table S2,9,Proposed-U,Selection (%),5,0.1
+Table S2,10,Proposed-U,Selection (%),1,75.8
+Table S2,10,Proposed-U,Selection (%),2,12.8
+Table S2,10,Proposed-U,Selection (%),3,0.0
+Table S2,10,Proposed-U,Selection (%),4,0.0
+Table S2,10,Proposed-U,Selection (%),5,0.0
+Table S2,9,Proposed-U,Claim (%),1,67.3
+Table S2,9,Proposed-U,Claim (%),2,21.3
+Table S2,9,Proposed-U,Claim (%),3,5.3
+Table S2,9,Proposed-U,Claim (%),4,1.4
+Table S2,9,Proposed-U,Claim (%),5,0.1
+Table S2,10,Proposed-U,Claim (%),1,74.8
+Table S2,10,Proposed-U,Claim (%),2,12.1
+Table S2,10,Proposed-U,Claim (%),3,0.0
+Table S2,10,Proposed-U,Claim (%),4,0.0
+Table S2,10,Proposed-U,Claim (%),5,0.0
+Table S2,9,Proposed-U,Patients,1,25.6
+Table S2,9,Proposed-U,Patients,2,19.7
+Table S2,9,Proposed-U,Patients,3,8.7
+Table S2,9,Proposed-U,Patients,4,3.4
+Table S2,9,Proposed-U,Patients,5,1.0
+Table S2,10,Proposed-U,Patients,1,29.9
+Table S2,10,Proposed-U,Patients,2,13.9
+Table S2,10,Proposed-U,Patients,3,2.7
+Table S2,10,Proposed-U,Patients,4,0.3
+Table S2,10,Proposed-U,Patients,5,0.0
+Table S2,11,Proposed-E,Selection (%),1,0.0
+Table S2,11,Proposed-E,Selection (%),2,0.0
+Table S2,11,Proposed-E,Selection (%),3,0.0
+Table S2,11,Proposed-E,Selection (%),4,0.0
+Table S2,11,Proposed-E,Selection (%),5,0.0
+Table S2,12,Proposed-E,Selection (%),1,0.0
+Table S2,12,Proposed-E,Selection (%),2,0.0
+Table S2,12,Proposed-E,Selection (%),3,0.0
+Table S2,12,Proposed-E,Selection (%),4,0.0
+Table S2,12,Proposed-E,Selection (%),5,0.0
+Table S2,11,Proposed-E,Claim (%),1,0.0
+Table S2,11,Proposed-E,Claim (%),2,0.0
+Table S2,11,Proposed-E,Claim (%),3,0.0
+Table S2,11,Proposed-E,Claim (%),4,0.0
+Table S2,11,Proposed-E,Claim (%),5,0.0
+Table S2,12,Proposed-E,Claim (%),1,0.0
+Table S2,12,Proposed-E,Claim (%),2,0.0
+Table S2,12,Proposed-E,Claim (%),3,0.0
+Table S2,12,Proposed-E,Claim (%),4,0.0
+Table S2,12,Proposed-E,Claim (%),5,0.0
+Table S2,11,Proposed-E,Patients,1,14.5
+Table S2,11,Proposed-E,Patients,2,1.5
+Table S2,11,Proposed-E,Patients,3,0.1
+Table S2,11,Proposed-E,Patients,4,0.0
+Table S2,11,Proposed-E,Patients,5,0.0
+Table S2,12,Proposed-E,Patients,1,4.8
+Table S2,12,Proposed-E,Patients,2,5.8
+Table S2,12,Proposed-E,Patients,3,6.9
+Table S2,12,Proposed-E,Patients,4,17.7
+Table S2,12,Proposed-E,Patients,5,23.9
+Table S2,11,Proposed-U,Selection (%),1,0.0
+Table S2,11,Proposed-U,Selection (%),2,0.0
+Table S2,11,Proposed-U,Selection (%),3,0.0
+Table S2,11,Proposed-U,Selection (%),4,0.0
+Table S2,11,Proposed-U,Selection (%),5,0.0
+Table S2,12,Proposed-U,Selection (%),1,0.0
+Table S2,12,Proposed-U,Selection (%),2,0.0
+Table S2,12,Proposed-U,Selection (%),3,0.0
+Table S2,12,Proposed-U,Selection (%),4,0.0
+Table S2,12,Proposed-U,Selection (%),5,0.0
+Table S2,11,Proposed-U,Claim (%),1,0.0
+Table S2,11,Proposed-U,Claim (%),2,0.0
+Table S2,11,Proposed-U,Claim (%),3,0.0
+Table S2,11,Proposed-U,Claim (%),4,0.0
+Table S2,11,Proposed-U,Claim (%),5,0.0
+Table S2,12,Proposed-U,Claim (%),1,0.0
+Table S2,12,Proposed-U,Claim (%),2,0.0
+Table S2,12,Proposed-U,Claim (%),3,0.0
+Table S2,12,Proposed-U,Claim (%),4,0.0
+Table S2,12,Proposed-U,Claim (%),5,0.0
+Table S2,11,Proposed-U,Patients,1,14.5
+Table S2,11,Proposed-U,Patients,2,1.5
+Table S2,11,Proposed-U,Patients,3,0.1
+Table S2,11,Proposed-U,Patients,4,0.0
+Table S2,11,Proposed-U,Patients,5,0.0
+Table S2,12,Proposed-U,Patients,1,4.5
+Table S2,12,Proposed-U,Patients,2,5.6
+Table S2,12,Proposed-U,Patients,3,6.5
+Table S2,12,Proposed-U,Patients,4,17.5
+Table S2,12,Proposed-U,Patients,5,23.9
+Table S3,1,Proposed-E,Selection (%),1,0.0
+Table S3,1,Proposed-E,Selection (%),2,0.0
+Table S3,1,Proposed-E,Selection (%),3,0.4
+Table S3,1,Proposed-E,Selection (%),4,14.2
+Table S3,1,Proposed-E,Selection (%),5,80.5
+Table S3,2,Proposed-E,Selection (%),1,0.1
+Table S3,2,Proposed-E,Selection (%),2,0.0
+Table S3,2,Proposed-E,Selection (%),3,3.4
+Table S3,2,Proposed-E,Selection (%),4,63.4
+Table S3,2,Proposed-E,Selection (%),5,28.7
+Table S3,1,Proposed-E,Claim (%),1,0.0
+Table S3,1,Proposed-E,Claim (%),2,0.0
+Table S3,1,Proposed-E,Claim (%),3,0.1
+Table S3,1,Proposed-E,Claim (%),4,13.8
+Table S3,1,Proposed-E,Claim (%),5,80.3
+Table S3,2,Proposed-E,Claim (%),1,0.1
+Table S3,2,Proposed-E,Claim (%),2,0.0
+Table S3,2,Proposed-E,Claim (%),3,3.1
+Table S3,2,Proposed-E,Claim (%),4,63.4
+Table S3,2,Proposed-E,Claim (%),5,28.6
+Table S3,1,Proposed-E,Patients,1,6.4
+Table S3,1,Proposed-E,Patients,2,7.8
+Table S3,1,Proposed-E,Patients,3,11.1
+Table S3,1,Proposed-E,Patients,4,19.1
+Table S3,1,Proposed-E,Patients,5,25.1
+Table S3,2,Proposed-E,Patients,1,7.4
+Table S3,2,Proposed-E,Patients,2,9.5
+Table S3,2,Proposed-E,Patients,3,12.8
+Table S3,2,Proposed-E,Patients,4,20.9
+Table S3,2,Proposed-E,Patients,5,20.9
+Table S3,1,Proposed-U,Selection (%),1,0.0
+Table S3,1,Proposed-U,Selection (%),2,0.1
+Table S3,1,Proposed-U,Selection (%),3,0.7
+Table S3,1,Proposed-U,Selection (%),4,15.4
+Table S3,1,Proposed-U,Selection (%),5,79.3
+Table S3,2,Proposed-U,Selection (%),1,0.2
+Table S3,2,Proposed-U,Selection (%),2,0.3
+Table S3,2,Proposed-U,Selection (%),3,3.9
+Table S3,2,Proposed-U,Selection (%),4,63.9
+Table S3,2,Proposed-U,Selection (%),5,28.4
+Table S3,1,Proposed-U,Claim (%),1,0.0
+Table S3,1,Proposed-U,Claim (%),2,0.0
+Table S3,1,Proposed-U,Claim (%),3,0.3
+Table S3,1,Proposed-U,Claim (%),4,14.6
+Table S3,1,Proposed-U,Claim (%),5,79.2
+Table S3,2,Proposed-U,Claim (%),1,0.1
+Table S3,2,Proposed-U,Claim (%),2,0.1
+Table S3,2,Proposed-U,Claim (%),3,3.0
+Table S3,2,Proposed-U,Claim (%),4,63.9
+Table S3,2,Proposed-U,Claim (%),5,28.4
+Table S3,1,Proposed-U,Patients,1,5.2
+Table S3,1,Proposed-U,Patients,2,6.8
+Table S3,1,Proposed-U,Patients,3,9.9
+Table S3,1,Proposed-U,Patients,4,18.9
+Table S3,1,Proposed-U,Patients,5,25.1
+Table S3,2,Proposed-U,Patients,1,5.8
+Table S3,2,Proposed-U,Patients,2,8.1
+Table S3,2,Proposed-U,Patients,3,12.3
+Table S3,2,Proposed-U,Patients,4,20.6
+Table S3,2,Proposed-U,Patients,5,20.8
+Table S3,3,Proposed-E,Selection (%),1,0.0
+Table S3,3,Proposed-E,Selection (%),2,0.0
+Table S3,3,Proposed-E,Selection (%),3,11.2
+Table S3,3,Proposed-E,Selection (%),4,69.2
+Table S3,3,Proposed-E,Selection (%),5,13.4
+Table S3,4,Proposed-E,Selection (%),1,0.3
+Table S3,4,Proposed-E,Selection (%),2,2.2
+Table S3,4,Proposed-E,Selection (%),3,59.3
+Table S3,4,Proposed-E,Selection (%),4,30.4
+Table S3,4,Proposed-E,Selection (%),5,3.0
+Table S3,3,Proposed-E,Claim (%),1,0.0
+Table S3,3,Proposed-E,Claim (%),2,0.0
+Table S3,3,Proposed-E,Claim (%),3,10.9
+Table S3,3,Proposed-E,Claim (%),4,69.2
+Table S3,3,Proposed-E,Claim (%),5,13.0
+Table S3,4,Proposed-E,Claim (%),1,0.1
+Table S3,4,Proposed-E,Claim (%),2,1.1
+Table S3,4,Proposed-E,Claim (%),3,58.5
+Table S3,4,Proposed-E,Claim (%),4,29.9
+Table S3,4,Proposed-E,Claim (%),5,2.2
+Table S3,3,Proposed-E,Patients,1,7.3
+Table S3,3,Proposed-E,Patients,2,10.5
+Table S3,3,Proposed-E,Patients,3,17.0
+Table S3,3,Proposed-E,Patients,4,22.6
+Table S3,3,Proposed-E,Patients,5,15.4
+Table S3,4,Proposed-E,Patients,1,8.7
+Table S3,4,Proposed-E,Patients,2,13.2
+Table S3,4,Proposed-E,Patients,3,23.6
+Table S3,4,Proposed-E,Patients,4,22.2
+Table S3,4,Proposed-E,Patients,5,7.8
+Table S3,3,Proposed-U,Selection (%),1,0.0
+Table S3,3,Proposed-U,Selection (%),2,0.2
+Table S3,3,Proposed-U,Selection (%),3,10.8
+Table S3,3,Proposed-U,Selection (%),4,68.7
+Table S3,3,Proposed-U,Selection (%),5,13.5
+Table S3,4,Proposed-U,Selection (%),1,0.1
+Table S3,4,Proposed-U,Selection (%),2,2.0
+Table S3,4,Proposed-U,Selection (%),3,61.5
+Table S3,4,Proposed-U,Selection (%),4,29.9
+Table S3,4,Proposed-U,Selection (%),5,2.2
+Table S3,3,Proposed-U,Claim (%),1,0.0
+Table S3,3,Proposed-U,Claim (%),2,0.0
+Table S3,3,Proposed-U,Claim (%),3,10.0
+Table S3,3,Proposed-U,Claim (%),4,68.7
+Table S3,3,Proposed-U,Claim (%),5,13.1
+Table S3,4,Proposed-U,Claim (%),1,0.0
+Table S3,4,Proposed-U,Claim (%),2,1.0
+Table S3,4,Proposed-U,Claim (%),3,60.8
+Table S3,4,Proposed-U,Claim (%),4,29.3
+Table S3,4,Proposed-U,Claim (%),5,1.6
+Table S3,3,Proposed-U,Patients,1,5.4
+Table S3,3,Proposed-U,Patients,2,9.3
+Table S3,3,Proposed-U,Patients,3,16.8
+Table S3,3,Proposed-U,Patients,4,22.0
+Table S3,3,Proposed-U,Patients,5,14.4
+Table S3,4,Proposed-U,Patients,1,6.5
+Table S3,4,Proposed-U,Patients,2,12.4
+Table S3,4,Proposed-U,Patients,3,23.7
+Table S3,4,Proposed-U,Patients,4,21.6
+Table S3,4,Proposed-U,Patients,5,7.2
+Table S3,5,Proposed-E,Selection (%),1,0.0
+Table S3,5,Proposed-E,Selection (%),2,0.1
+Table S3,5,Proposed-E,Selection (%),3,50.3
+Table S3,5,Proposed-E,Selection (%),4,37.1
+Table S3,5,Proposed-E,Selection (%),5,11.3
+Table S3,6,Proposed-E,Selection (%),1,0.0
+Table S3,6,Proposed-E,Selection (%),2,0.9
+Table S3,6,Proposed-E,Selection (%),3,68.8
+Table S3,6,Proposed-E,Selection (%),4,11.0
+Table S3,6,Proposed-E,Selection (%),5,0.1
+Table S3,5,Proposed-E,Claim (%),1,0.0
+Table S3,5,Proposed-E,Claim (%),2,0.0
+Table S3,5,Proposed-E,Claim (%),3,50.3
+Table S3,5,Proposed-E,Claim (%),4,37.1
+Table S3,5,Proposed-E,Claim (%),5,11.3
+Table S3,6,Proposed-E,Claim (%),1,0.0
+Table S3,6,Proposed-E,Claim (%),2,0.4
+Table S3,6,Proposed-E,Claim (%),3,68.1
+Table S3,6,Proposed-E,Claim (%),4,10.9
+Table S3,6,Proposed-E,Claim (%),5,0.1
+Table S3,5,Proposed-E,Patients,1,6.7
+Table S3,5,Proposed-E,Patients,2,9.5
+Table S3,5,Proposed-E,Patients,3,19.6
+Table S3,5,Proposed-E,Patients,4,18.5
+Table S3,5,Proposed-E,Patients,5,16.7
+Table S3,6,Proposed-E,Patients,1,12.9
+Table S3,6,Proposed-E,Patients,2,16.5
+Table S3,6,Proposed-E,Patients,3,24.2
+Table S3,6,Proposed-E,Patients,4,12.2
+Table S3,6,Proposed-E,Patients,5,3.6
+Table S3,5,Proposed-U,Selection (%),1,0.0
+Table S3,5,Proposed-U,Selection (%),2,0.1
+Table S3,5,Proposed-U,Selection (%),3,55.2
+Table S3,5,Proposed-U,Selection (%),4,32.0
+Table S3,5,Proposed-U,Selection (%),5,11.4
+Table S3,6,Proposed-U,Selection (%),1,0.7
+Table S3,6,Proposed-U,Selection (%),2,1.1
+Table S3,6,Proposed-U,Selection (%),3,70.7
+Table S3,6,Proposed-U,Selection (%),4,8.6
+Table S3,6,Proposed-U,Selection (%),5,0.3
+Table S3,5,Proposed-U,Claim (%),1,0.0
+Table S3,5,Proposed-U,Claim (%),2,0.1
+Table S3,5,Proposed-U,Claim (%),3,55.2
+Table S3,5,Proposed-U,Claim (%),4,32.0
+Table S3,5,Proposed-U,Claim (%),5,11.3
+Table S3,6,Proposed-U,Claim (%),1,0.0
+Table S3,6,Proposed-U,Claim (%),2,0.4
+Table S3,6,Proposed-U,Claim (%),3,70.5
+Table S3,6,Proposed-U,Claim (%),4,8.2
+Table S3,6,Proposed-U,Claim (%),5,0.3
+Table S3,5,Proposed-U,Patients,1,4.5
+Table S3,5,Proposed-U,Patients,2,8.1
+Table S3,5,Proposed-U,Patients,3,20.2
+Table S3,5,Proposed-U,Patients,4,18.0
+Table S3,5,Proposed-U,Patients,5,16.0
+Table S3,6,Proposed-U,Patients,1,10.5
+Table S3,6,Proposed-U,Patients,2,16.1
+Table S3,6,Proposed-U,Patients,3,24.5
+Table S3,6,Proposed-U,Patients,4,12.0
+Table S3,6,Proposed-U,Patients,5,3.6
+Table S3,7,Proposed-E,Selection (%),1,9.6
+Table S3,7,Proposed-E,Selection (%),2,65.6
+Table S3,7,Proposed-E,Selection (%),3,16.9
+Table S3,7,Proposed-E,Selection (%),4,1.7
+Table S3,7,Proposed-E,Selection (%),5,0.2
+Table S3,8,Proposed-E,Selection (%),1,1.6
+Table S3,8,Proposed-E,Selection (%),2,62.7
+Table S3,8,Proposed-E,Selection (%),3,26.5
+Table S3,8,Proposed-E,Selection (%),4,6.9
+Table S3,8,Proposed-E,Selection (%),5,0.5
+Table S3,7,Proposed-E,Claim (%),1,7.6
+Table S3,7,Proposed-E,Claim (%),2,65.5
+Table S3,7,Proposed-E,Claim (%),3,16.7
+Table S3,7,Proposed-E,Claim (%),4,1.6
+Table S3,7,Proposed-E,Claim (%),5,0.2
+Table S3,8,Proposed-E,Claim (%),1,1.3
+Table S3,8,Proposed-E,Claim (%),2,62.4
+Table S3,8,Proposed-E,Claim (%),3,26.4
+Table S3,8,Proposed-E,Claim (%),4,6.6
+Table S3,8,Proposed-E,Claim (%),5,0.3
+Table S3,7,Proposed-E,Patients,1,17.0
+Table S3,7,Proposed-E,Patients,2,21.3
+Table S3,7,Proposed-E,Patients,3,17.6
+Table S3,7,Proposed-E,Patients,4,9.6
+Table S3,7,Proposed-E,Patients,5,3.2
+Table S3,8,Proposed-E,Patients,1,13.9
+Table S3,8,Proposed-E,Patients,2,22.5
+Table S3,8,Proposed-E,Patients,3,19.1
+Table S3,8,Proposed-E,Patients,4,10.3
+Table S3,8,Proposed-E,Patients,5,2.9
+Table S3,7,Proposed-U,Selection (%),1,10.5
+Table S3,7,Proposed-U,Selection (%),2,67.1
+Table S3,7,Proposed-U,Selection (%),3,15.0
+Table S3,7,Proposed-U,Selection (%),4,1.7
+Table S3,7,Proposed-U,Selection (%),5,0.2
+Table S3,8,Proposed-U,Selection (%),1,3.0
+Table S3,8,Proposed-U,Selection (%),2,61.2
+Table S3,8,Proposed-U,Selection (%),3,26.8
+Table S3,8,Proposed-U,Selection (%),4,6.7
+Table S3,8,Proposed-U,Selection (%),5,0.5
+Table S3,7,Proposed-U,Claim (%),1,8.9
+Table S3,7,Proposed-U,Claim (%),2,66.9
+Table S3,7,Proposed-U,Claim (%),3,14.8
+Table S3,7,Proposed-U,Claim (%),4,1.7
+Table S3,7,Proposed-U,Claim (%),5,0.2
+Table S3,8,Proposed-U,Claim (%),1,2.4
+Table S3,8,Proposed-U,Claim (%),2,61.1
+Table S3,8,Proposed-U,Claim (%),3,26.7
+Table S3,8,Proposed-U,Claim (%),4,6.7
+Table S3,8,Proposed-U,Claim (%),5,0.4
+Table S3,7,Proposed-U,Patients,1,14.9
+Table S3,7,Proposed-U,Patients,2,21.0
+Table S3,7,Proposed-U,Patients,3,17.4
+Table S3,7,Proposed-U,Patients,4,10.3
+Table S3,7,Proposed-U,Patients,5,3.3
+Table S3,8,Proposed-U,Patients,1,12.2
+Table S3,8,Proposed-U,Patients,2,21.7
+Table S3,8,Proposed-U,Patients,3,19.4
+Table S3,8,Proposed-U,Patients,4,10.8
+Table S3,8,Proposed-U,Patients,5,2.9
+Table S3,9,Proposed-E,Selection (%),1,69.2
+Table S3,9,Proposed-E,Selection (%),2,20.4
+Table S3,9,Proposed-E,Selection (%),3,5.5
+Table S3,9,Proposed-E,Selection (%),4,1.4
+Table S3,9,Proposed-E,Selection (%),5,0.3
+Table S3,10,Proposed-E,Selection (%),1,75.1
+Table S3,10,Proposed-E,Selection (%),2,11.8
+Table S3,10,Proposed-E,Selection (%),3,0.4
+Table S3,10,Proposed-E,Selection (%),4,0.0
+Table S3,10,Proposed-E,Selection (%),5,0.0
+Table S3,9,Proposed-E,Claim (%),1,68.6
+Table S3,9,Proposed-E,Claim (%),2,20.2
+Table S3,9,Proposed-E,Claim (%),3,5.4
+Table S3,9,Proposed-E,Claim (%),4,1.2
+Table S3,9,Proposed-E,Claim (%),5,0.3
+Table S3,10,Proposed-E,Claim (%),1,73.9
+Table S3,10,Proposed-E,Claim (%),2,11.3
+Table S3,10,Proposed-E,Claim (%),3,0.2
+Table S3,10,Proposed-E,Claim (%),4,0.0
+Table S3,10,Proposed-E,Claim (%),5,0.0
+Table S3,9,Proposed-E,Patients,1,25.9
+Table S3,9,Proposed-E,Patients,2,19.0
+Table S3,9,Proposed-E,Patients,3,8.5
+Table S3,9,Proposed-E,Patients,4,3.1
+Table S3,9,Proposed-E,Patients,5,1.1
+Table S3,10,Proposed-E,Patients,1,29.7
+Table S3,10,Proposed-E,Patients,2,13.9
+Table S3,10,Proposed-E,Patients,3,2.9
+Table S3,10,Proposed-E,Patients,4,0.3
+Table S3,10,Proposed-E,Patients,5,0.0
+Table S3,9,Proposed-U,Selection (%),1,69.0
+Table S3,9,Proposed-U,Selection (%),2,20.9
+Table S3,9,Proposed-U,Selection (%),3,6.0
+Table S3,9,Proposed-U,Selection (%),4,0.9
+Table S3,9,Proposed-U,Selection (%),5,0.3
+Table S3,10,Proposed-U,Selection (%),1,76.3
+Table S3,10,Proposed-U,Selection (%),2,12.5
+Table S3,10,Proposed-U,Selection (%),3,0.1
+Table S3,10,Proposed-U,Selection (%),4,0.0
+Table S3,10,Proposed-U,Selection (%),5,0.0
+Table S3,9,Proposed-U,Claim (%),1,68.3
+Table S3,9,Proposed-U,Claim (%),2,20.5
+Table S3,9,Proposed-U,Claim (%),3,5.6
+Table S3,9,Proposed-U,Claim (%),4,0.9
+Table S3,9,Proposed-U,Claim (%),5,0.3
+Table S3,10,Proposed-U,Claim (%),1,75.3
+Table S3,10,Proposed-U,Claim (%),2,12.0
+Table S3,10,Proposed-U,Claim (%),3,0.1
+Table S3,10,Proposed-U,Claim (%),4,0.0
+Table S3,10,Proposed-U,Claim (%),5,0.0
+Table S3,9,Proposed-U,Patients,1,25.8
+Table S3,9,Proposed-U,Patients,2,19.7
+Table S3,9,Proposed-U,Patients,3,8.7
+Table S3,9,Proposed-U,Patients,4,3.4
+Table S3,9,Proposed-U,Patients,5,0.9
+Table S3,10,Proposed-U,Patients,1,29.9
+Table S3,10,Proposed-U,Patients,2,13.8
+Table S3,10,Proposed-U,Patients,3,2.7
+Table S3,10,Proposed-U,Patients,4,0.3
+Table S3,10,Proposed-U,Patients,5,0.0
+Table S3,11,Proposed-E,Selection (%),1,0.0
+Table S3,11,Proposed-E,Selection (%),2,0.0
+Table S3,11,Proposed-E,Selection (%),3,0.0
+Table S3,11,Proposed-E,Selection (%),4,0.0
+Table S3,11,Proposed-E,Selection (%),5,0.0
+Table S3,12,Proposed-E,Selection (%),1,0.0
+Table S3,12,Proposed-E,Selection (%),2,0.0
+Table S3,12,Proposed-E,Selection (%),3,0.0
+Table S3,12,Proposed-E,Selection (%),4,0.0
+Table S3,12,Proposed-E,Selection (%),5,0.0
+Table S3,11,Proposed-E,Claim (%),1,0.0
+Table S3,11,Proposed-E,Claim (%),2,0.0
+Table S3,11,Proposed-E,Claim (%),3,0.0
+Table S3,11,Proposed-E,Claim (%),4,0.0
+Table S3,11,Proposed-E,Claim (%),5,0.0
+Table S3,12,Proposed-E,Claim (%),1,0.0
+Table S3,12,Proposed-E,Claim (%),2,0.0
+Table S3,12,Proposed-E,Claim (%),3,0.0
+Table S3,12,Proposed-E,Claim (%),4,0.0
+Table S3,12,Proposed-E,Claim (%),5,0.0
+Table S3,11,Proposed-E,Patients,1,14.4
+Table S3,11,Proposed-E,Patients,2,1.5
+Table S3,11,Proposed-E,Patients,3,0.1
+Table S3,11,Proposed-E,Patients,4,0.0
+Table S3,11,Proposed-E,Patients,5,0.0
+Table S3,12,Proposed-E,Patients,1,4.8
+Table S3,12,Proposed-E,Patients,2,5.8
+Table S3,12,Proposed-E,Patients,3,6.9
+Table S3,12,Proposed-E,Patients,4,17.6
+Table S3,12,Proposed-E,Patients,5,23.9
+Table S3,11,Proposed-U,Selection (%),1,0.0
+Table S3,11,Proposed-U,Selection (%),2,0.0
+Table S3,11,Proposed-U,Selection (%),3,0.0
+Table S3,11,Proposed-U,Selection (%),4,0.0
+Table S3,11,Proposed-U,Selection (%),5,0.0
+Table S3,12,Proposed-U,Selection (%),1,0.0
+Table S3,12,Proposed-U,Selection (%),2,0.0
+Table S3,12,Proposed-U,Selection (%),3,0.0
+Table S3,12,Proposed-U,Selection (%),4,0.0
+Table S3,12,Proposed-U,Selection (%),5,0.0
+Table S3,11,Proposed-U,Claim (%),1,0.0
+Table S3,11,Proposed-U,Claim (%),2,0.0
+Table S3,11,Proposed-U,Claim (%),3,0.0
+Table S3,11,Proposed-U,Claim (%),4,0.0
+Table S3,11,Proposed-U,Claim (%),5,0.0
+Table S3,12,Proposed-U,Claim (%),1,0.0
+Table S3,12,Proposed-U,Claim (%),2,0.0
+Table S3,12,Proposed-U,Claim (%),3,0.0
+Table S3,12,Proposed-U,Claim (%),4,0.0
+Table S3,12,Proposed-U,Claim (%),5,0.0
+Table S3,11,Proposed-U,Patients,1,14.5
+Table S3,11,Proposed-U,Patients,2,1.5
+Table S3,11,Proposed-U,Patients,3,0.1
+Table S3,11,Proposed-U,Patients,4,0.0
+Table S3,11,Proposed-U,Patients,5,0.0
+Table S3,12,Proposed-U,Patients,1,4.5
+Table S3,12,Proposed-U,Patients,2,5.6
+Table S3,12,Proposed-U,Patients,3,6.5
+Table S3,12,Proposed-U,Patients,4,17.5
+Table S3,12,Proposed-U,Patients,5,23.9
+Table S7,1,Proposed-E,Selection (%),1,0.0
+Table S7,1,Proposed-E,Selection (%),2,0.0
+Table S7,1,Proposed-E,Selection (%),3,1.4
+Table S7,1,Proposed-E,Selection (%),4,19.1
+Table S7,1,Proposed-E,Selection (%),5,73.2
+Table S7,2,Proposed-E,Selection (%),1,0.2
+Table S7,2,Proposed-E,Selection (%),2,1.0
+Table S7,2,Proposed-E,Selection (%),3,5.7
+Table S7,2,Proposed-E,Selection (%),4,63.4
+Table S7,2,Proposed-E,Selection (%),5,26.5
+Table S7,1,Proposed-E,Claim (%),1,0.0
+Table S7,1,Proposed-E,Claim (%),2,0.0
+Table S7,1,Proposed-E,Claim (%),3,0.5
+Table S7,1,Proposed-E,Claim (%),4,18.5
+Table S7,1,Proposed-E,Claim (%),5,73.1
+Table S7,2,Proposed-E,Claim (%),1,0.1
+Table S7,2,Proposed-E,Claim (%),2,0.3
+Table S7,2,Proposed-E,Claim (%),3,5.1
+Table S7,2,Proposed-E,Claim (%),4,63.4
+Table S7,2,Proposed-E,Claim (%),5,26.4
+Table S7,1,Proposed-E,Patients,1,6.2
+Table S7,1,Proposed-E,Patients,2,7.2
+Table S7,1,Proposed-E,Patients,3,9.6
+Table S7,1,Proposed-E,Patients,4,15.2
+Table S7,1,Proposed-E,Patients,5,18.9
+Table S7,2,Proposed-E,Patients,1,7.0
+Table S7,2,Proposed-E,Patients,2,8.9
+Table S7,2,Proposed-E,Patients,3,11.1
+Table S7,2,Proposed-E,Patients,4,16.4
+Table S7,2,Proposed-E,Patients,5,16.1
+Table S7,1,Proposed-U,Selection (%),1,0.0
+Table S7,1,Proposed-U,Selection (%),2,0.2
+Table S7,1,Proposed-U,Selection (%),3,1.1
+Table S7,1,Proposed-U,Selection (%),4,19.2
+Table S7,1,Proposed-U,Selection (%),5,74.6
+Table S7,2,Proposed-U,Selection (%),1,0.2
+Table S7,2,Proposed-U,Selection (%),2,0.9
+Table S7,2,Proposed-U,Selection (%),3,5.6
+Table S7,2,Proposed-U,Selection (%),4,64.2
+Table S7,2,Proposed-U,Selection (%),5,26.2
+Table S7,1,Proposed-U,Claim (%),1,0.0
+Table S7,1,Proposed-U,Claim (%),2,0.1
+Table S7,1,Proposed-U,Claim (%),3,0.5
+Table S7,1,Proposed-U,Claim (%),4,18.7
+Table S7,1,Proposed-U,Claim (%),5,74.3
+Table S7,2,Proposed-U,Claim (%),1,0.1
+Table S7,2,Proposed-U,Claim (%),2,0.5
+Table S7,2,Proposed-U,Claim (%),3,4.9
+Table S7,2,Proposed-U,Claim (%),4,64.2
+Table S7,2,Proposed-U,Claim (%),5,26.1
+Table S7,1,Proposed-U,Patients,1,4.6
+Table S7,1,Proposed-U,Patients,2,6.0
+Table S7,1,Proposed-U,Patients,3,8.5
+Table S7,1,Proposed-U,Patients,4,14.6
+Table S7,1,Proposed-U,Patients,5,18.6
+Table S7,2,Proposed-U,Patients,1,5.2
+Table S7,2,Proposed-U,Patients,2,7.2
+Table S7,2,Proposed-U,Patients,3,10.6
+Table S7,2,Proposed-U,Patients,4,16.2
+Table S7,2,Proposed-U,Patients,5,15.9
+Table S7,3,Proposed-E,Selection (%),1,0.0
+Table S7,3,Proposed-E,Selection (%),2,0.7
+Table S7,3,Proposed-E,Selection (%),3,14.1
+Table S7,3,Proposed-E,Selection (%),4,67.9
+Table S7,3,Proposed-E,Selection (%),5,11.7
+Table S7,4,Proposed-E,Selection (%),1,0.2
+Table S7,4,Proposed-E,Selection (%),2,4.4
+Table S7,4,Proposed-E,Selection (%),3,56.2
+Table S7,4,Proposed-E,Selection (%),4,31.0
+Table S7,4,Proposed-E,Selection (%),5,3.2
+Table S7,3,Proposed-E,Claim (%),1,0.0
+Table S7,3,Proposed-E,Claim (%),2,0.2
+Table S7,3,Proposed-E,Claim (%),3,13.5
+Table S7,3,Proposed-E,Claim (%),4,67.6
+Table S7,3,Proposed-E,Claim (%),5,11.1
+Table S7,4,Proposed-E,Claim (%),1,0.1
+Table S7,4,Proposed-E,Claim (%),2,3.0
+Table S7,4,Proposed-E,Claim (%),3,55.2
+Table S7,4,Proposed-E,Claim (%),4,30.2
+Table S7,4,Proposed-E,Claim (%),5,2.6
+Table S7,3,Proposed-E,Patients,1,7.1
+Table S7,3,Proposed-E,Patients,2,9.7
+Table S7,3,Proposed-E,Patients,3,14.1
+Table S7,3,Proposed-E,Patients,4,17.7
+Table S7,3,Proposed-E,Patients,5,12.0
+Table S7,4,Proposed-E,Patients,1,8.1
+Table S7,4,Proposed-E,Patients,2,11.9
+Table S7,4,Proposed-E,Patients,3,18.1
+Table S7,4,Proposed-E,Patients,4,17.1
+Table S7,4,Proposed-E,Patients,5,6.4
+Table S7,3,Proposed-U,Selection (%),1,0.1
+Table S7,3,Proposed-U,Selection (%),2,0.8
+Table S7,3,Proposed-U,Selection (%),3,14.4
+Table S7,3,Proposed-U,Selection (%),4,66.3
+Table S7,3,Proposed-U,Selection (%),5,13.4
+Table S7,4,Proposed-U,Selection (%),1,0.3
+Table S7,4,Proposed-U,Selection (%),2,4.3
+Table S7,4,Proposed-U,Selection (%),3,59.7
+Table S7,4,Proposed-U,Selection (%),4,28.5
+Table S7,4,Proposed-U,Selection (%),5,3.0
+Table S7,3,Proposed-U,Claim (%),1,0.0
+Table S7,3,Proposed-U,Claim (%),2,0.6
+Table S7,3,Proposed-U,Claim (%),3,14.1
+Table S7,3,Proposed-U,Claim (%),4,66.0
+Table S7,3,Proposed-U,Claim (%),5,12.7
+Table S7,4,Proposed-U,Claim (%),1,0.2
+Table S7,4,Proposed-U,Claim (%),2,3.0
+Table S7,4,Proposed-U,Claim (%),3,58.2
+Table S7,4,Proposed-U,Claim (%),4,28.4
+Table S7,4,Proposed-U,Claim (%),5,2.5
+Table S7,3,Proposed-U,Patients,1,5.0
+Table S7,3,Proposed-U,Patients,2,8.3
+Table S7,3,Proposed-U,Patients,3,13.8
+Table S7,3,Proposed-U,Patients,4,17.1
+Table S7,3,Proposed-U,Patients,5,11.3
+Table S7,4,Proposed-U,Patients,1,5.8
+Table S7,4,Proposed-U,Patients,2,10.4
+Table S7,4,Proposed-U,Patients,3,18.2
+Table S7,4,Proposed-U,Patients,4,16.8
+Table S7,4,Proposed-U,Patients,5,6.0
+Table S7,5,Proposed-E,Selection (%),1,0.0
+Table S7,5,Proposed-E,Selection (%),2,0.6
+Table S7,5,Proposed-E,Selection (%),3,52.7
+Table S7,5,Proposed-E,Selection (%),4,34.3
+Table S7,5,Proposed-E,Selection (%),5,11.2
+Table S7,6,Proposed-E,Selection (%),1,0.2
+Table S7,6,Proposed-E,Selection (%),2,2.2
+Table S7,6,Proposed-E,Selection (%),3,67.2
+Table S7,6,Proposed-E,Selection (%),4,10.0
+Table S7,6,Proposed-E,Selection (%),5,0.1
+Table S7,5,Proposed-E,Claim (%),1,0.0
+Table S7,5,Proposed-E,Claim (%),2,0.3
+Table S7,5,Proposed-E,Claim (%),3,52.4
+Table S7,5,Proposed-E,Claim (%),4,34.3
+Table S7,5,Proposed-E,Claim (%),5,11.2
+Table S7,6,Proposed-E,Claim (%),1,0.1
+Table S7,6,Proposed-E,Claim (%),2,1.1
+Table S7,6,Proposed-E,Claim (%),3,66.0
+Table S7,6,Proposed-E,Claim (%),4,9.4
+Table S7,6,Proposed-E,Claim (%),5,0.1
+Table S7,5,Proposed-E,Patients,1,6.6
+Table S7,5,Proposed-E,Patients,2,8.9
+Table S7,5,Proposed-E,Patients,3,15.7
+Table S7,5,Proposed-E,Patients,4,15.0
+Table S7,5,Proposed-E,Patients,5,12.9
+Table S7,6,Proposed-E,Patients,1,11.0
+Table S7,6,Proposed-E,Patients,2,14.1
+Table S7,6,Proposed-E,Patients,3,19.2
+Table S7,6,Proposed-E,Patients,4,9.7
+Table S7,6,Proposed-E,Patients,5,3.3
+Table S7,5,Proposed-U,Selection (%),1,0.1
+Table S7,5,Proposed-U,Selection (%),2,0.6
+Table S7,5,Proposed-U,Selection (%),3,53.9
+Table S7,5,Proposed-U,Selection (%),4,33.7
+Table S7,5,Proposed-U,Selection (%),5,10.5
+Table S7,6,Proposed-U,Selection (%),1,1.0
+Table S7,6,Proposed-U,Selection (%),2,2.2
+Table S7,6,Proposed-U,Selection (%),3,68.8
+Table S7,6,Proposed-U,Selection (%),4,10.0
+Table S7,6,Proposed-U,Selection (%),5,0.4
+Table S7,5,Proposed-U,Claim (%),1,0.0
+Table S7,5,Proposed-U,Claim (%),2,0.3
+Table S7,5,Proposed-U,Claim (%),3,53.6
+Table S7,5,Proposed-U,Claim (%),4,33.7
+Table S7,5,Proposed-U,Claim (%),5,10.5
+Table S7,6,Proposed-U,Claim (%),1,0.2
+Table S7,6,Proposed-U,Claim (%),2,1.1
+Table S7,6,Proposed-U,Claim (%),3,68.0
+Table S7,6,Proposed-U,Claim (%),4,9.4
+Table S7,6,Proposed-U,Claim (%),5,0.4
+Table S7,5,Proposed-U,Patients,1,4.3
+Table S7,5,Proposed-U,Patients,2,7.2
+Table S7,5,Proposed-U,Patients,3,15.8
+Table S7,5,Proposed-U,Patients,4,14.8
+Table S7,5,Proposed-U,Patients,5,12.6
+Table S7,6,Proposed-U,Patients,1,8.7
+Table S7,6,Proposed-U,Patients,2,13.4
+Table S7,6,Proposed-U,Patients,3,19.5
+Table S7,6,Proposed-U,Patients,4,9.6
+Table S7,6,Proposed-U,Patients,5,3.4
+Table S7,7,Proposed-E,Selection (%),1,11.1
+Table S7,7,Proposed-E,Selection (%),2,63.9
+Table S7,7,Proposed-E,Selection (%),3,16.9
+Table S7,7,Proposed-E,Selection (%),4,2.4
+Table S7,7,Proposed-E,Selection (%),5,0.1
+Table S7,8,Proposed-E,Selection (%),1,3.4
+Table S7,8,Proposed-E,Selection (%),2,60.7
+Table S7,8,Proposed-E,Selection (%),3,27.0
+Table S7,8,Proposed-E,Selection (%),4,6.9
+Table S7,8,Proposed-E,Selection (%),5,0.4
+Table S7,7,Proposed-E,Claim (%),1,9.0
+Table S7,7,Proposed-E,Claim (%),2,63.6
+Table S7,7,Proposed-E,Claim (%),3,16.4
+Table S7,7,Proposed-E,Claim (%),4,2.2
+Table S7,7,Proposed-E,Claim (%),5,0.1
+Table S7,8,Proposed-E,Claim (%),1,2.9
+Table S7,8,Proposed-E,Claim (%),2,60.5
+Table S7,8,Proposed-E,Claim (%),3,26.8
+Table S7,8,Proposed-E,Claim (%),4,6.6
+Table S7,8,Proposed-E,Claim (%),5,0.2
+Table S7,7,Proposed-E,Patients,1,14.0
+Table S7,7,Proposed-E,Patients,2,16.7
+Table S7,7,Proposed-E,Patients,3,13.7
+Table S7,7,Proposed-E,Patients,4,8.2
+Table S7,7,Proposed-E,Patients,5,3.1
+Table S7,8,Proposed-E,Patients,1,12.2
+Table S7,8,Proposed-E,Patients,2,17.8
+Table S7,8,Proposed-E,Patients,3,15.4
+Table S7,8,Proposed-E,Patients,4,8.4
+Table S7,8,Proposed-E,Patients,5,2.7
+Table S7,7,Proposed-U,Selection (%),1,11.0
+Table S7,7,Proposed-U,Selection (%),2,66.7
+Table S7,7,Proposed-U,Selection (%),3,15.4
+Table S7,7,Proposed-U,Selection (%),4,2.1
+Table S7,7,Proposed-U,Selection (%),5,0.2
+Table S7,8,Proposed-U,Selection (%),1,3.1
+Table S7,8,Proposed-U,Selection (%),2,60.8
+Table S7,8,Proposed-U,Selection (%),3,26.5
+Table S7,8,Proposed-U,Selection (%),4,7.0
+Table S7,8,Proposed-U,Selection (%),5,0.3
+Table S7,7,Proposed-U,Claim (%),1,8.5
+Table S7,7,Proposed-U,Claim (%),2,66.4
+Table S7,7,Proposed-U,Claim (%),3,14.9
+Table S7,7,Proposed-U,Claim (%),4,2.0
+Table S7,7,Proposed-U,Claim (%),5,0.2
+Table S7,8,Proposed-U,Claim (%),1,2.5
+Table S7,8,Proposed-U,Claim (%),2,60.8
+Table S7,8,Proposed-U,Claim (%),3,26.0
+Table S7,8,Proposed-U,Claim (%),4,6.8
+Table S7,8,Proposed-U,Claim (%),5,0.3
+Table S7,7,Proposed-U,Patients,1,12.2
+Table S7,7,Proposed-U,Patients,2,16.6
+Table S7,7,Proposed-U,Patients,3,13.6
+Table S7,7,Proposed-U,Patients,4,8.4
+Table S7,7,Proposed-U,Patients,5,3.0
+Table S7,8,Proposed-U,Patients,1,10.1
+Table S7,8,Proposed-U,Patients,2,17.0
+Table S7,8,Proposed-U,Patients,3,15.5
+Table S7,8,Proposed-U,Patients,4,8.7
+Table S7,8,Proposed-U,Patients,5,2.6
+Table S7,9,Proposed-E,Selection (%),1,66.5
+Table S7,9,Proposed-E,Selection (%),2,22.1
+Table S7,9,Proposed-E,Selection (%),3,6.3
+Table S7,9,Proposed-E,Selection (%),4,0.9
+Table S7,9,Proposed-E,Selection (%),5,0.3
+Table S7,10,Proposed-E,Selection (%),1,71.5
+Table S7,10,Proposed-E,Selection (%),2,14.3
+Table S7,10,Proposed-E,Selection (%),3,0.2
+Table S7,10,Proposed-E,Selection (%),4,0.1
+Table S7,10,Proposed-E,Selection (%),5,0.0
+Table S7,9,Proposed-E,Claim (%),1,64.5
+Table S7,9,Proposed-E,Claim (%),2,21.5
+Table S7,9,Proposed-E,Claim (%),3,6.2
+Table S7,9,Proposed-E,Claim (%),4,0.7
+Table S7,9,Proposed-E,Claim (%),5,0.1
+Table S7,10,Proposed-E,Claim (%),1,68.9
+Table S7,10,Proposed-E,Claim (%),2,12.8
+Table S7,10,Proposed-E,Claim (%),3,0.0
+Table S7,10,Proposed-E,Claim (%),4,0.1
+Table S7,10,Proposed-E,Claim (%),5,0.0
+Table S7,9,Proposed-E,Patients,1,20.4
+Table S7,9,Proposed-E,Patients,2,15.1
+Table S7,9,Proposed-E,Patients,3,7.0
+Table S7,9,Proposed-E,Patients,4,2.6
+Table S7,9,Proposed-E,Patients,5,0.9
+Table S7,10,Proposed-E,Patients,1,23.1
+Table S7,10,Proposed-E,Patients,2,11.2
+Table S7,10,Proposed-E,Patients,3,2.8
+Table S7,10,Proposed-E,Patients,4,0.3
+Table S7,10,Proposed-E,Patients,5,0.0
+Table S7,9,Proposed-U,Selection (%),1,65.4
+Table S7,9,Proposed-U,Selection (%),2,22.6
+Table S7,9,Proposed-U,Selection (%),3,6.1
+Table S7,9,Proposed-U,Selection (%),4,1.5
+Table S7,9,Proposed-U,Selection (%),5,0.2
+Table S7,10,Proposed-U,Selection (%),1,72.0
+Table S7,10,Proposed-U,Selection (%),2,13.1
+Table S7,10,Proposed-U,Selection (%),3,0.3
+Table S7,10,Proposed-U,Selection (%),4,0.0
+Table S7,10,Proposed-U,Selection (%),5,0.0
+Table S7,9,Proposed-U,Claim (%),1,64.0
+Table S7,9,Proposed-U,Claim (%),2,21.9
+Table S7,9,Proposed-U,Claim (%),3,5.8
+Table S7,9,Proposed-U,Claim (%),4,1.1
+Table S7,9,Proposed-U,Claim (%),5,0.2
+Table S7,10,Proposed-U,Claim (%),1,69.2
+Table S7,10,Proposed-U,Claim (%),2,11.8
+Table S7,10,Proposed-U,Claim (%),3,0.2
+Table S7,10,Proposed-U,Claim (%),4,0.0
+Table S7,10,Proposed-U,Claim (%),5,0.0
+Table S7,9,Proposed-U,Patients,1,19.8
+Table S7,9,Proposed-U,Patients,2,15.5
+Table S7,9,Proposed-U,Patients,3,7.0
+Table S7,9,Proposed-U,Patients,4,2.9
+Table S7,9,Proposed-U,Patients,5,0.9
+Table S7,10,Proposed-U,Patients,1,23.1
+Table S7,10,Proposed-U,Patients,2,11.1
+Table S7,10,Proposed-U,Patients,3,2.6
+Table S7,10,Proposed-U,Patients,4,0.3
+Table S7,10,Proposed-U,Patients,5,0.0
+Table S7,11,Proposed-E,Selection (%),1,0.0
+Table S7,11,Proposed-E,Selection (%),2,0.0
+Table S7,11,Proposed-E,Selection (%),3,0.0
+Table S7,11,Proposed-E,Selection (%),4,0.0
+Table S7,11,Proposed-E,Selection (%),5,0.0
+Table S7,12,Proposed-E,Selection (%),1,0.0
+Table S7,12,Proposed-E,Selection (%),2,0.0
+Table S7,12,Proposed-E,Selection (%),3,0.0
+Table S7,12,Proposed-E,Selection (%),4,0.0
+Table S7,12,Proposed-E,Selection (%),5,0.0
+Table S7,11,Proposed-E,Claim (%),1,0.0
+Table S7,11,Proposed-E,Claim (%),2,0.0
+Table S7,11,Proposed-E,Claim (%),3,0.0
+Table S7,11,Proposed-E,Claim (%),4,0.0
+Table S7,11,Proposed-E,Claim (%),5,0.0
+Table S7,12,Proposed-E,Claim (%),1,0.0
+Table S7,12,Proposed-E,Claim (%),2,0.0
+Table S7,12,Proposed-E,Claim (%),3,0.0
+Table S7,12,Proposed-E,Claim (%),4,0.0
+Table S7,12,Proposed-E,Claim (%),5,0.0
+Table S7,11,Proposed-E,Patients,1,11.9
+Table S7,11,Proposed-E,Patients,2,1.4
+Table S7,11,Proposed-E,Patients,3,0.1
+Table S7,11,Proposed-E,Patients,4,0.0
+Table S7,11,Proposed-E,Patients,5,0.0
+Table S7,12,Proposed-E,Patients,1,4.5
+Table S7,12,Proposed-E,Patients,2,5.1
+Table S7,12,Proposed-E,Patients,3,6.0
+Table S7,12,Proposed-E,Patients,4,13.7
+Table S7,12,Proposed-E,Patients,5,18.0
+Table S7,11,Proposed-U,Selection (%),1,0.0
+Table S7,11,Proposed-U,Selection (%),2,0.0
+Table S7,11,Proposed-U,Selection (%),3,0.0
+Table S7,11,Proposed-U,Selection (%),4,0.0
+Table S7,11,Proposed-U,Selection (%),5,0.0
+Table S7,12,Proposed-U,Selection (%),1,0.0
+Table S7,12,Proposed-U,Selection (%),2,0.0
+Table S7,12,Proposed-U,Selection (%),3,0.0
+Table S7,12,Proposed-U,Selection (%),4,0.0
+Table S7,12,Proposed-U,Selection (%),5,0.0
+Table S7,11,Proposed-U,Claim (%),1,0.0
+Table S7,11,Proposed-U,Claim (%),2,0.0
+Table S7,11,Proposed-U,Claim (%),3,0.0
+Table S7,11,Proposed-U,Claim (%),4,0.0
+Table S7,11,Proposed-U,Claim (%),5,0.0
+Table S7,12,Proposed-U,Claim (%),1,0.0
+Table S7,12,Proposed-U,Claim (%),2,0.0
+Table S7,12,Proposed-U,Claim (%),3,0.0
+Table S7,12,Proposed-U,Claim (%),4,0.0
+Table S7,12,Proposed-U,Claim (%),5,0.0
+Table S7,11,Proposed-U,Patients,1,11.9
+Table S7,11,Proposed-U,Patients,2,1.4
+Table S7,11,Proposed-U,Patients,3,0.1
+Table S7,11,Proposed-U,Patients,4,0.0
+Table S7,11,Proposed-U,Patients,5,0.0
+Table S7,12,Proposed-U,Patients,1,4.1
+Table S7,12,Proposed-U,Patients,2,4.9
+Table S7,12,Proposed-U,Patients,3,5.6
+Table S7,12,Proposed-U,Patients,4,13.5
+Table S7,12,Proposed-U,Patients,5,18.0
+Table S8,1,Proposed-E,Selection (%),1,0.0
+Table S8,1,Proposed-E,Selection (%),2,0.0
+Table S8,1,Proposed-E,Selection (%),3,1.3
+Table S8,1,Proposed-E,Selection (%),4,17.8
+Table S8,1,Proposed-E,Selection (%),5,75.7
+Table S8,2,Proposed-E,Selection (%),1,0.3
+Table S8,2,Proposed-E,Selection (%),2,0.6
+Table S8,2,Proposed-E,Selection (%),3,5.5
+Table S8,2,Proposed-E,Selection (%),4,62.7
+Table S8,2,Proposed-E,Selection (%),5,27.5
+Table S8,1,Proposed-E,Claim (%),1,0.0
+Table S8,1,Proposed-E,Claim (%),2,0.0
+Table S8,1,Proposed-E,Claim (%),3,0.5
+Table S8,1,Proposed-E,Claim (%),4,17.2
+Table S8,1,Proposed-E,Claim (%),5,75.4
+Table S8,2,Proposed-E,Claim (%),1,0.1
+Table S8,2,Proposed-E,Claim (%),2,0.4
+Table S8,2,Proposed-E,Claim (%),3,4.9
+Table S8,2,Proposed-E,Claim (%),4,62.7
+Table S8,2,Proposed-E,Claim (%),5,27.4
+Table S8,1,Proposed-E,Patients,1,6.0
+Table S8,1,Proposed-E,Patients,2,7.2
+Table S8,1,Proposed-E,Patients,3,9.7
+Table S8,1,Proposed-E,Patients,4,15.1
+Table S8,1,Proposed-E,Patients,5,19.1
+Table S8,2,Proposed-E,Patients,1,7.0
+Table S8,2,Proposed-E,Patients,2,8.7
+Table S8,2,Proposed-E,Patients,3,11.2
+Table S8,2,Proposed-E,Patients,4,16.2
+Table S8,2,Proposed-E,Patients,5,16.0
+Table S8,1,Proposed-U,Selection (%),1,0.0
+Table S8,1,Proposed-U,Selection (%),2,0.1
+Table S8,1,Proposed-U,Selection (%),3,0.8
+Table S8,1,Proposed-U,Selection (%),4,19.7
+Table S8,1,Proposed-U,Selection (%),5,74.2
+Table S8,2,Proposed-U,Selection (%),1,0.3
+Table S8,2,Proposed-U,Selection (%),2,0.5
+Table S8,2,Proposed-U,Selection (%),3,6.2
+Table S8,2,Proposed-U,Selection (%),4,62.7
+Table S8,2,Proposed-U,Selection (%),5,26.9
+Table S8,1,Proposed-U,Claim (%),1,0.0
+Table S8,1,Proposed-U,Claim (%),2,0.0
+Table S8,1,Proposed-U,Claim (%),3,0.5
+Table S8,1,Proposed-U,Claim (%),4,19.4
+Table S8,1,Proposed-U,Claim (%),5,73.4
+Table S8,2,Proposed-U,Claim (%),1,0.2
+Table S8,2,Proposed-U,Claim (%),2,0.3
+Table S8,2,Proposed-U,Claim (%),3,5.4
+Table S8,2,Proposed-U,Claim (%),4,62.7
+Table S8,2,Proposed-U,Claim (%),5,26.8
+Table S8,1,Proposed-U,Patients,1,4.8
+Table S8,1,Proposed-U,Patients,2,6.0
+Table S8,1,Proposed-U,Patients,3,8.5
+Table S8,1,Proposed-U,Patients,4,14.7
+Table S8,1,Proposed-U,Patients,5,18.7
+Table S8,2,Proposed-U,Patients,1,5.4
+Table S8,2,Proposed-U,Patients,2,7.4
+Table S8,2,Proposed-U,Patients,3,10.4
+Table S8,2,Proposed-U,Patients,4,15.9
+Table S8,2,Proposed-U,Patients,5,15.7
+Table S8,3,Proposed-E,Selection (%),1,0.0
+Table S8,3,Proposed-E,Selection (%),2,0.5
+Table S8,3,Proposed-E,Selection (%),3,12.8
+Table S8,3,Proposed-E,Selection (%),4,68.2
+Table S8,3,Proposed-E,Selection (%),5,13.1
+Table S8,4,Proposed-E,Selection (%),1,0.2
+Table S8,4,Proposed-E,Selection (%),2,4.3
+Table S8,4,Proposed-E,Selection (%),3,57.5
+Table S8,4,Proposed-E,Selection (%),4,29.9
+Table S8,4,Proposed-E,Selection (%),5,3.3
+Table S8,3,Proposed-E,Claim (%),1,0.0
+Table S8,3,Proposed-E,Claim (%),2,0.2
+Table S8,3,Proposed-E,Claim (%),3,12.3
+Table S8,3,Proposed-E,Claim (%),4,68.0
+Table S8,3,Proposed-E,Claim (%),5,12.5
+Table S8,4,Proposed-E,Claim (%),1,0.1
+Table S8,4,Proposed-E,Claim (%),2,3.1
+Table S8,4,Proposed-E,Claim (%),3,56.3
+Table S8,4,Proposed-E,Claim (%),4,29.2
+Table S8,4,Proposed-E,Claim (%),5,2.7
+Table S8,3,Proposed-E,Patients,1,7.0
+Table S8,3,Proposed-E,Patients,2,9.5
+Table S8,3,Proposed-E,Patients,3,14.1
+Table S8,3,Proposed-E,Patients,4,18.0
+Table S8,3,Proposed-E,Patients,5,12.1
+Table S8,4,Proposed-E,Patients,1,8.1
+Table S8,4,Proposed-E,Patients,2,11.7
+Table S8,4,Proposed-E,Patients,3,18.3
+Table S8,4,Proposed-E,Patients,4,17.0
+Table S8,4,Proposed-E,Patients,5,6.4
+Table S8,3,Proposed-U,Selection (%),1,0.0
+Table S8,3,Proposed-U,Selection (%),2,0.7
+Table S8,3,Proposed-U,Selection (%),3,14.2
+Table S8,3,Proposed-U,Selection (%),4,65.8
+Table S8,3,Proposed-U,Selection (%),5,14.0
+Table S8,4,Proposed-U,Selection (%),1,0.3
+Table S8,4,Proposed-U,Selection (%),2,5.0
+Table S8,4,Proposed-U,Selection (%),3,59.9
+Table S8,4,Proposed-U,Selection (%),4,26.5
+Table S8,4,Proposed-U,Selection (%),5,3.8
+Table S8,3,Proposed-U,Claim (%),1,0.0
+Table S8,3,Proposed-U,Claim (%),2,0.5
+Table S8,3,Proposed-U,Claim (%),3,13.8
+Table S8,3,Proposed-U,Claim (%),4,65.5
+Table S8,3,Proposed-U,Claim (%),5,13.3
+Table S8,4,Proposed-U,Claim (%),1,0.2
+Table S8,4,Proposed-U,Claim (%),2,3.4
+Table S8,4,Proposed-U,Claim (%),3,59.0
+Table S8,4,Proposed-U,Claim (%),4,26.3
+Table S8,4,Proposed-U,Claim (%),5,3.1
+Table S8,3,Proposed-U,Patients,1,5.0
+Table S8,3,Proposed-U,Patients,2,8.3
+Table S8,3,Proposed-U,Patients,3,13.8
+Table S8,3,Proposed-U,Patients,4,17.2
+Table S8,3,Proposed-U,Patients,5,11.5
+Table S8,4,Proposed-U,Patients,1,5.9
+Table S8,4,Proposed-U,Patients,2,10.6
+Table S8,4,Proposed-U,Patients,3,18.0
+Table S8,4,Proposed-U,Patients,4,16.5
+Table S8,4,Proposed-U,Patients,5,6.0
+Table S8,5,Proposed-E,Selection (%),1,0.0
+Table S8,5,Proposed-E,Selection (%),2,0.7
+Table S8,5,Proposed-E,Selection (%),3,51.9
+Table S8,5,Proposed-E,Selection (%),4,34.4
+Table S8,5,Proposed-E,Selection (%),5,11.6
+Table S8,6,Proposed-E,Selection (%),1,0.3
+Table S8,6,Proposed-E,Selection (%),2,2.1
+Table S8,6,Proposed-E,Selection (%),3,67.4
+Table S8,6,Proposed-E,Selection (%),4,9.3
+Table S8,6,Proposed-E,Selection (%),5,0.3
+Table S8,5,Proposed-E,Claim (%),1,0.0
+Table S8,5,Proposed-E,Claim (%),2,0.5
+Table S8,5,Proposed-E,Claim (%),3,51.7
+Table S8,5,Proposed-E,Claim (%),4,34.4
+Table S8,5,Proposed-E,Claim (%),5,11.6
+Table S8,6,Proposed-E,Claim (%),1,0.1
+Table S8,6,Proposed-E,Claim (%),2,1.0
+Table S8,6,Proposed-E,Claim (%),3,66.4
+Table S8,6,Proposed-E,Claim (%),4,8.8
+Table S8,6,Proposed-E,Claim (%),5,0.3
+Table S8,5,Proposed-E,Patients,1,6.4
+Table S8,5,Proposed-E,Patients,2,8.7
+Table S8,5,Proposed-E,Patients,3,15.7
+Table S8,5,Proposed-E,Patients,4,15.1
+Table S8,5,Proposed-E,Patients,5,13.0
+Table S8,6,Proposed-E,Patients,1,10.9
+Table S8,6,Proposed-E,Patients,2,14.0
+Table S8,6,Proposed-E,Patients,3,19.2
+Table S8,6,Proposed-E,Patients,4,9.9
+Table S8,6,Proposed-E,Patients,5,3.2
+Table S8,5,Proposed-U,Selection (%),1,0.0
+Table S8,5,Proposed-U,Selection (%),2,0.6
+Table S8,5,Proposed-U,Selection (%),3,54.9
+Table S8,5,Proposed-U,Selection (%),4,32.5
+Table S8,5,Proposed-U,Selection (%),5,10.9
+Table S8,6,Proposed-U,Selection (%),1,0.7
+Table S8,6,Proposed-U,Selection (%),2,2.8
+Table S8,6,Proposed-U,Selection (%),3,67.6
+Table S8,6,Proposed-U,Selection (%),4,10.1
+Table S8,6,Proposed-U,Selection (%),5,0.4
+Table S8,5,Proposed-U,Claim (%),1,0.0
+Table S8,5,Proposed-U,Claim (%),2,0.5
+Table S8,5,Proposed-U,Claim (%),3,54.5
+Table S8,5,Proposed-U,Claim (%),4,32.5
+Table S8,5,Proposed-U,Claim (%),5,10.9
+Table S8,6,Proposed-U,Claim (%),1,0.2
+Table S8,6,Proposed-U,Claim (%),2,1.4
+Table S8,6,Proposed-U,Claim (%),3,67.1
+Table S8,6,Proposed-U,Claim (%),4,9.1
+Table S8,6,Proposed-U,Claim (%),5,0.4
+Table S8,5,Proposed-U,Patients,1,4.3
+Table S8,5,Proposed-U,Patients,2,7.3
+Table S8,5,Proposed-U,Patients,3,15.8
+Table S8,5,Proposed-U,Patients,4,14.5
+Table S8,5,Proposed-U,Patients,5,12.3
+Table S8,6,Proposed-U,Patients,1,8.8
+Table S8,6,Proposed-U,Patients,2,13.4
+Table S8,6,Proposed-U,Patients,3,19.1
+Table S8,6,Proposed-U,Patients,4,9.6
+Table S8,6,Proposed-U,Patients,5,3.2
+Table S8,7,Proposed-E,Selection (%),1,11.9
+Table S8,7,Proposed-E,Selection (%),2,63.5
+Table S8,7,Proposed-E,Selection (%),3,16.7
+Table S8,7,Proposed-E,Selection (%),4,2.3
+Table S8,7,Proposed-E,Selection (%),5,0.1
+Table S8,8,Proposed-E,Selection (%),1,4.1
+Table S8,8,Proposed-E,Selection (%),2,59.4
+Table S8,8,Proposed-E,Selection (%),3,27.8
+Table S8,8,Proposed-E,Selection (%),4,6.9
+Table S8,8,Proposed-E,Selection (%),5,0.5
+Table S8,7,Proposed-E,Claim (%),1,9.6
+Table S8,7,Proposed-E,Claim (%),2,63.0
+Table S8,7,Proposed-E,Claim (%),3,16.3
+Table S8,7,Proposed-E,Claim (%),4,2.1
+Table S8,7,Proposed-E,Claim (%),5,0.0
+Table S8,8,Proposed-E,Claim (%),1,3.4
+Table S8,8,Proposed-E,Claim (%),2,59.2
+Table S8,8,Proposed-E,Claim (%),3,27.4
+Table S8,8,Proposed-E,Claim (%),4,6.8
+Table S8,8,Proposed-E,Claim (%),5,0.2
+Table S8,7,Proposed-E,Patients,1,14.1
+Table S8,7,Proposed-E,Patients,2,16.9
+Table S8,7,Proposed-E,Patients,3,13.8
+Table S8,7,Proposed-E,Patients,4,8.0
+Table S8,7,Proposed-E,Patients,5,2.8
+Table S8,8,Proposed-E,Patients,1,12.2
+Table S8,8,Proposed-E,Patients,2,17.9
+Table S8,8,Proposed-E,Patients,3,15.4
+Table S8,8,Proposed-E,Patients,4,8.2
+Table S8,8,Proposed-E,Patients,5,2.6
+Table S8,7,Proposed-U,Selection (%),1,12.6
+Table S8,7,Proposed-U,Selection (%),2,64.4
+Table S8,7,Proposed-U,Selection (%),3,15.6
+Table S8,7,Proposed-U,Selection (%),4,2.2
+Table S8,7,Proposed-U,Selection (%),5,0.2
+Table S8,8,Proposed-U,Selection (%),1,3.8
+Table S8,8,Proposed-U,Selection (%),2,60.2
+Table S8,8,Proposed-U,Selection (%),3,26.0
+Table S8,8,Proposed-U,Selection (%),4,7.0
+Table S8,8,Proposed-U,Selection (%),5,0.6
+Table S8,7,Proposed-U,Claim (%),1,9.9
+Table S8,7,Proposed-U,Claim (%),2,64.2
+Table S8,7,Proposed-U,Claim (%),3,15.2
+Table S8,7,Proposed-U,Claim (%),4,2.0
+Table S8,7,Proposed-U,Claim (%),5,0.1
+Table S8,8,Proposed-U,Claim (%),1,3.3
+Table S8,8,Proposed-U,Claim (%),2,60.2
+Table S8,8,Proposed-U,Claim (%),3,25.5
+Table S8,8,Proposed-U,Claim (%),4,6.8
+Table S8,8,Proposed-U,Claim (%),5,0.4
+Table S8,7,Proposed-U,Patients,1,12.6
+Table S8,7,Proposed-U,Patients,2,16.5
+Table S8,7,Proposed-U,Patients,3,13.7
+Table S8,7,Proposed-U,Patients,4,8.3
+Table S8,7,Proposed-U,Patients,5,2.9
+Table S8,8,Proposed-U,Patients,1,10.3
+Table S8,8,Proposed-U,Patients,2,17.0
+Table S8,8,Proposed-U,Patients,3,15.3
+Table S8,8,Proposed-U,Patients,4,8.8
+Table S8,8,Proposed-U,Patients,5,2.6
+Table S8,9,Proposed-E,Selection (%),1,67.1
+Table S8,9,Proposed-E,Selection (%),2,22.2
+Table S8,9,Proposed-E,Selection (%),3,5.8
+Table S8,9,Proposed-E,Selection (%),4,0.9
+Table S8,9,Proposed-E,Selection (%),5,0.2
+Table S8,10,Proposed-E,Selection (%),1,71.2
+Table S8,10,Proposed-E,Selection (%),2,14.7
+Table S8,10,Proposed-E,Selection (%),3,0.2
+Table S8,10,Proposed-E,Selection (%),4,0.1
+Table S8,10,Proposed-E,Selection (%),5,0.0
+Table S8,9,Proposed-E,Claim (%),1,65.2
+Table S8,9,Proposed-E,Claim (%),2,21.9
+Table S8,9,Proposed-E,Claim (%),3,5.7
+Table S8,9,Proposed-E,Claim (%),4,0.7
+Table S8,9,Proposed-E,Claim (%),5,0.1
+Table S8,10,Proposed-E,Claim (%),1,68.5
+Table S8,10,Proposed-E,Claim (%),2,13.4
+Table S8,10,Proposed-E,Claim (%),3,0.0
+Table S8,10,Proposed-E,Claim (%),4,0.1
+Table S8,10,Proposed-E,Claim (%),5,0.0
+Table S8,9,Proposed-E,Patients,1,20.3
+Table S8,9,Proposed-E,Patients,2,15.2
+Table S8,9,Proposed-E,Patients,3,6.8
+Table S8,9,Proposed-E,Patients,4,2.6
+Table S8,9,Proposed-E,Patients,5,0.8
+Table S8,10,Proposed-E,Patients,1,23.2
+Table S8,10,Proposed-E,Patients,2,11.2
+Table S8,10,Proposed-E,Patients,3,2.7
+Table S8,10,Proposed-E,Patients,4,0.3
+Table S8,10,Proposed-E,Patients,5,0.0
+Table S8,9,Proposed-U,Selection (%),1,66.4
+Table S8,9,Proposed-U,Selection (%),2,22.9
+Table S8,9,Proposed-U,Selection (%),3,5.7
+Table S8,9,Proposed-U,Selection (%),4,1.2
+Table S8,9,Proposed-U,Selection (%),5,0.1
+Table S8,10,Proposed-U,Selection (%),1,71.7
+Table S8,10,Proposed-U,Selection (%),2,13.6
+Table S8,10,Proposed-U,Selection (%),3,0.5
+Table S8,10,Proposed-U,Selection (%),4,0.0
+Table S8,10,Proposed-U,Selection (%),5,0.0
+Table S8,9,Proposed-U,Claim (%),1,64.9
+Table S8,9,Proposed-U,Claim (%),2,22.4
+Table S8,9,Proposed-U,Claim (%),3,5.4
+Table S8,9,Proposed-U,Claim (%),4,1.0
+Table S8,9,Proposed-U,Claim (%),5,0.1
+Table S8,10,Proposed-U,Claim (%),1,68.9
+Table S8,10,Proposed-U,Claim (%),2,12.6
+Table S8,10,Proposed-U,Claim (%),3,0.4
+Table S8,10,Proposed-U,Claim (%),4,0.0
+Table S8,10,Proposed-U,Claim (%),5,0.0
+Table S8,9,Proposed-U,Patients,1,19.9
+Table S8,9,Proposed-U,Patients,2,15.4
+Table S8,9,Proposed-U,Patients,3,6.9
+Table S8,9,Proposed-U,Patients,4,2.8
+Table S8,9,Proposed-U,Patients,5,0.8
+Table S8,10,Proposed-U,Patients,1,23.2
+Table S8,10,Proposed-U,Patients,2,10.9
+Table S8,10,Proposed-U,Patients,3,2.6
+Table S8,10,Proposed-U,Patients,4,0.3
+Table S8,10,Proposed-U,Patients,5,0.0
+Table S8,11,Proposed-E,Selection (%),1,0.0
+Table S8,11,Proposed-E,Selection (%),2,0.0
+Table S8,11,Proposed-E,Selection (%),3,0.0
+Table S8,11,Proposed-E,Selection (%),4,0.0
+Table S8,11,Proposed-E,Selection (%),5,0.0
+Table S8,12,Proposed-E,Selection (%),1,0.0
+Table S8,12,Proposed-E,Selection (%),2,0.0
+Table S8,12,Proposed-E,Selection (%),3,0.0
+Table S8,12,Proposed-E,Selection (%),4,0.0
+Table S8,12,Proposed-E,Selection (%),5,0.0
+Table S8,11,Proposed-E,Claim (%),1,0.0
+Table S8,11,Proposed-E,Claim (%),2,0.0
+Table S8,11,Proposed-E,Claim (%),3,0.0
+Table S8,11,Proposed-E,Claim (%),4,0.0
+Table S8,11,Proposed-E,Claim (%),5,0.0
+Table S8,12,Proposed-E,Claim (%),1,0.0
+Table S8,12,Proposed-E,Claim (%),2,0.0
+Table S8,12,Proposed-E,Claim (%),3,0.0
+Table S8,12,Proposed-E,Claim (%),4,0.0
+Table S8,12,Proposed-E,Claim (%),5,0.0
+Table S8,11,Proposed-E,Patients,1,11.9
+Table S8,11,Proposed-E,Patients,2,1.4
+Table S8,11,Proposed-E,Patients,3,0.1
+Table S8,11,Proposed-E,Patients,4,0.0
+Table S8,11,Proposed-E,Patients,5,0.0
+Table S8,12,Proposed-E,Patients,1,4.4
+Table S8,12,Proposed-E,Patients,2,5.2
+Table S8,12,Proposed-E,Patients,3,6.0
+Table S8,12,Proposed-E,Patients,4,13.7
+Table S8,12,Proposed-E,Patients,5,18.0
+Table S8,11,Proposed-U,Selection (%),1,0.0
+Table S8,11,Proposed-U,Selection (%),2,0.0
+Table S8,11,Proposed-U,Selection (%),3,0.0
+Table S8,11,Proposed-U,Selection (%),4,0.0
+Table S8,11,Proposed-U,Selection (%),5,0.0
+Table S8,12,Proposed-U,Selection (%),1,0.0
+Table S8,12,Proposed-U,Selection (%),2,0.0
+Table S8,12,Proposed-U,Selection (%),3,0.0
+Table S8,12,Proposed-U,Selection (%),4,0.0
+Table S8,12,Proposed-U,Selection (%),5,0.0
+Table S8,11,Proposed-U,Claim (%),1,0.0
+Table S8,11,Proposed-U,Claim (%),2,0.0
+Table S8,11,Proposed-U,Claim (%),3,0.0
+Table S8,11,Proposed-U,Claim (%),4,0.0
+Table S8,11,Proposed-U,Claim (%),5,0.0
+Table S8,12,Proposed-U,Claim (%),1,0.0
+Table S8,12,Proposed-U,Claim (%),2,0.0
+Table S8,12,Proposed-U,Claim (%),3,0.0
+Table S8,12,Proposed-U,Claim (%),4,0.0
+Table S8,12,Proposed-U,Claim (%),5,0.0
+Table S8,11,Proposed-U,Patients,1,11.9
+Table S8,11,Proposed-U,Patients,2,1.4
+Table S8,11,Proposed-U,Patients,3,0.1
+Table S8,11,Proposed-U,Patients,4,0.0
+Table S8,11,Proposed-U,Patients,5,0.0
+Table S8,12,Proposed-U,Patients,1,4.1
+Table S8,12,Proposed-U,Patients,2,4.9
+Table S8,12,Proposed-U,Patients,3,5.6
+Table S8,12,Proposed-U,Patients,4,13.5
+Table S8,12,Proposed-U,Patients,5,18.0
+Table S11,1,Proposed-E,Selection (%),1,0.0
+Table S11,1,Proposed-E,Selection (%),2,0.0
+Table S11,1,Proposed-E,Selection (%),3,0.4
+Table S11,1,Proposed-E,Selection (%),4,16.4
+Table S11,1,Proposed-E,Selection (%),5,78.3
+Table S11,2,Proposed-E,Selection (%),1,0.1
+Table S11,2,Proposed-E,Selection (%),2,0.5
+Table S11,2,Proposed-E,Selection (%),3,4.5
+Table S11,2,Proposed-E,Selection (%),4,64.7
+Table S11,2,Proposed-E,Selection (%),5,26.0
+Table S11,1,Proposed-E,Claim (%),1,0.0
+Table S11,1,Proposed-E,Claim (%),2,0.0
+Table S11,1,Proposed-E,Claim (%),3,0.0
+Table S11,1,Proposed-E,Claim (%),4,16.0
+Table S11,1,Proposed-E,Claim (%),5,78.2
+Table S11,2,Proposed-E,Claim (%),1,0.1
+Table S11,2,Proposed-E,Claim (%),2,0.4
+Table S11,2,Proposed-E,Claim (%),3,4.1
+Table S11,2,Proposed-E,Claim (%),4,64.7
+Table S11,2,Proposed-E,Claim (%),5,26.0
+Table S11,1,Proposed-E,Patients,1,6.6
+Table S11,1,Proposed-E,Patients,2,8.0
+Table S11,1,Proposed-E,Patients,3,10.8
+Table S11,1,Proposed-E,Patients,4,19.5
+Table S11,1,Proposed-E,Patients,5,25.1
+Table S11,2,Proposed-E,Patients,1,7.5
+Table S11,2,Proposed-E,Patients,2,9.9
+Table S11,2,Proposed-E,Patients,3,12.4
+Table S11,2,Proposed-E,Patients,4,21.0
+Table S11,2,Proposed-E,Patients,5,21.0
+Table S11,1,Proposed-U,Selection (%),1,0.0
+Table S11,1,Proposed-U,Selection (%),2,0.0
+Table S11,1,Proposed-U,Selection (%),3,0.6
+Table S11,1,Proposed-U,Selection (%),4,14.3
+Table S11,1,Proposed-U,Selection (%),5,79.8
+Table S11,2,Proposed-U,Selection (%),1,0.0
+Table S11,2,Proposed-U,Selection (%),2,0.4
+Table S11,2,Proposed-U,Selection (%),3,3.6
+Table S11,2,Proposed-U,Selection (%),4,67.8
+Table S11,2,Proposed-U,Selection (%),5,24.6
+Table S11,1,Proposed-U,Claim (%),1,0.0
+Table S11,1,Proposed-U,Claim (%),2,0.0
+Table S11,1,Proposed-U,Claim (%),3,0.5
+Table S11,1,Proposed-U,Claim (%),4,14.1
+Table S11,1,Proposed-U,Claim (%),5,79.8
+Table S11,2,Proposed-U,Claim (%),1,0.0
+Table S11,2,Proposed-U,Claim (%),2,0.3
+Table S11,2,Proposed-U,Claim (%),3,3.2
+Table S11,2,Proposed-U,Claim (%),4,67.8
+Table S11,2,Proposed-U,Claim (%),5,24.5
+Table S11,1,Proposed-U,Patients,1,5.2
+Table S11,1,Proposed-U,Patients,2,6.7
+Table S11,1,Proposed-U,Patients,3,10.0
+Table S11,1,Proposed-U,Patients,4,18.5
+Table S11,1,Proposed-U,Patients,5,24.9
+Table S11,2,Proposed-U,Patients,1,5.6
+Table S11,2,Proposed-U,Patients,2,8.0
+Table S11,2,Proposed-U,Patients,3,12.0
+Table S11,2,Proposed-U,Patients,4,21.0
+Table S11,2,Proposed-U,Patients,5,20.7
+Table S11,3,Proposed-E,Selection (%),1,0.0
+Table S11,3,Proposed-E,Selection (%),2,0.4
+Table S11,3,Proposed-E,Selection (%),3,10.6
+Table S11,3,Proposed-E,Selection (%),4,70.3
+Table S11,3,Proposed-E,Selection (%),5,11.9
+Table S11,4,Proposed-E,Selection (%),1,0.2
+Table S11,4,Proposed-E,Selection (%),2,2.7
+Table S11,4,Proposed-E,Selection (%),3,58.5
+Table S11,4,Proposed-E,Selection (%),4,30.5
+Table S11,4,Proposed-E,Selection (%),5,2.8
+Table S11,3,Proposed-E,Claim (%),1,0.0
+Table S11,3,Proposed-E,Claim (%),2,0.3
+Table S11,3,Proposed-E,Claim (%),3,10.1
+Table S11,3,Proposed-E,Claim (%),4,70.1
+Table S11,3,Proposed-E,Claim (%),5,11.3
+Table S11,4,Proposed-E,Claim (%),1,0.1
+Table S11,4,Proposed-E,Claim (%),2,1.8
+Table S11,4,Proposed-E,Claim (%),3,57.9
+Table S11,4,Proposed-E,Claim (%),4,30.2
+Table S11,4,Proposed-E,Claim (%),5,1.9
+Table S11,3,Proposed-E,Patients,1,7.6
+Table S11,3,Proposed-E,Patients,2,10.6
+Table S11,3,Proposed-E,Patients,3,17.7
+Table S11,3,Proposed-E,Patients,4,22.2
+Table S11,3,Proposed-E,Patients,5,15.0
+Table S11,4,Proposed-E,Patients,1,8.6
+Table S11,4,Proposed-E,Patients,2,13.3
+Table S11,4,Proposed-E,Patients,3,23.0
+Table S11,4,Proposed-E,Patients,4,22.8
+Table S11,4,Proposed-E,Patients,5,7.7
+Table S11,3,Proposed-U,Selection (%),1,0.0
+Table S11,3,Proposed-U,Selection (%),2,0.0
+Table S11,3,Proposed-U,Selection (%),3,10.7
+Table S11,3,Proposed-U,Selection (%),4,72.7
+Table S11,3,Proposed-U,Selection (%),5,10.9
+Table S11,4,Proposed-U,Selection (%),1,0.2
+Table S11,4,Proposed-U,Selection (%),2,2.9
+Table S11,4,Proposed-U,Selection (%),3,61.6
+Table S11,4,Proposed-U,Selection (%),4,28.8
+Table S11,4,Proposed-U,Selection (%),5,2.4
+Table S11,3,Proposed-U,Claim (%),1,0.0
+Table S11,3,Proposed-U,Claim (%),2,0.0
+Table S11,3,Proposed-U,Claim (%),3,10.2
+Table S11,3,Proposed-U,Claim (%),4,72.7
+Table S11,3,Proposed-U,Claim (%),5,10.4
+Table S11,4,Proposed-U,Claim (%),1,0.0
+Table S11,4,Proposed-U,Claim (%),2,1.6
+Table S11,4,Proposed-U,Claim (%),3,61.0
+Table S11,4,Proposed-U,Claim (%),4,28.0
+Table S11,4,Proposed-U,Claim (%),5,2.2
+Table S11,3,Proposed-U,Patients,1,5.3
+Table S11,3,Proposed-U,Patients,2,9.3
+Table S11,3,Proposed-U,Patients,3,16.9
+Table S11,3,Proposed-U,Patients,4,22.7
+Table S11,3,Proposed-U,Patients,5,14.4
+Table S11,4,Proposed-U,Patients,1,6.3
+Table S11,4,Proposed-U,Patients,2,12.2
+Table S11,4,Proposed-U,Patients,3,23.8
+Table S11,4,Proposed-U,Patients,4,21.9
+Table S11,4,Proposed-U,Patients,5,7.1
+Table S11,5,Proposed-E,Selection (%),1,0.0
+Table S11,5,Proposed-E,Selection (%),2,0.5
+Table S11,5,Proposed-E,Selection (%),3,52.3
+Table S11,5,Proposed-E,Selection (%),4,35.8
+Table S11,5,Proposed-E,Selection (%),5,9.6
+Table S11,6,Proposed-E,Selection (%),1,0.0
+Table S11,6,Proposed-E,Selection (%),2,0.7
+Table S11,6,Proposed-E,Selection (%),3,70.8
+Table S11,6,Proposed-E,Selection (%),4,9.2
+Table S11,6,Proposed-E,Selection (%),5,0.3
+Table S11,5,Proposed-E,Claim (%),1,0.0
+Table S11,5,Proposed-E,Claim (%),2,0.5
+Table S11,5,Proposed-E,Claim (%),3,52.2
+Table S11,5,Proposed-E,Claim (%),4,35.8
+Table S11,5,Proposed-E,Claim (%),5,9.4
+Table S11,6,Proposed-E,Claim (%),1,0.0
+Table S11,6,Proposed-E,Claim (%),2,0.1
+Table S11,6,Proposed-E,Claim (%),3,70.4
+Table S11,6,Proposed-E,Claim (%),4,9.1
+Table S11,6,Proposed-E,Claim (%),5,0.3
+Table S11,5,Proposed-E,Patients,1,6.7
+Table S11,5,Proposed-E,Patients,2,9.5
+Table S11,5,Proposed-E,Patients,3,19.9
+Table S11,5,Proposed-E,Patients,4,18.8
+Table S11,5,Proposed-E,Patients,5,16.7
+Table S11,6,Proposed-E,Patients,1,12.3
+Table S11,6,Proposed-E,Patients,2,16.7
+Table S11,6,Proposed-E,Patients,3,24.3
+Table S11,6,Proposed-E,Patients,4,12.5
+Table S11,6,Proposed-E,Patients,5,3.7
+Table S11,5,Proposed-U,Selection (%),1,0.0
+Table S11,5,Proposed-U,Selection (%),2,0.2
+Table S11,5,Proposed-U,Selection (%),3,55.7
+Table S11,5,Proposed-U,Selection (%),4,33.7
+Table S11,5,Proposed-U,Selection (%),5,9.0
+Table S11,6,Proposed-U,Selection (%),1,0.2
+Table S11,6,Proposed-U,Selection (%),2,1.2
+Table S11,6,Proposed-U,Selection (%),3,70.5
+Table S11,6,Proposed-U,Selection (%),4,10.2
+Table S11,6,Proposed-U,Selection (%),5,0.2
+Table S11,5,Proposed-U,Claim (%),1,0.0
+Table S11,5,Proposed-U,Claim (%),2,0.2
+Table S11,5,Proposed-U,Claim (%),3,55.7
+Table S11,5,Proposed-U,Claim (%),4,33.7
+Table S11,5,Proposed-U,Claim (%),5,8.8
+Table S11,6,Proposed-U,Claim (%),1,0.0
+Table S11,6,Proposed-U,Claim (%),2,0.3
+Table S11,6,Proposed-U,Claim (%),3,70.0
+Table S11,6,Proposed-U,Claim (%),4,9.8
+Table S11,6,Proposed-U,Claim (%),5,0.2
+Table S11,5,Proposed-U,Patients,1,4.4
+Table S11,5,Proposed-U,Patients,2,8.0
+Table S11,5,Proposed-U,Patients,3,19.8
+Table S11,5,Proposed-U,Patients,4,18.3
+Table S11,5,Proposed-U,Patients,5,16.5
+Table S11,6,Proposed-U,Patients,1,10.4
+Table S11,6,Proposed-U,Patients,2,16.1
+Table S11,6,Proposed-U,Patients,3,24.6
+Table S11,6,Proposed-U,Patients,4,11.9
+Table S11,6,Proposed-U,Patients,5,3.8
+Table S11,7,Proposed-E,Selection (%),1,9.5
+Table S11,7,Proposed-E,Selection (%),2,67.0
+Table S11,7,Proposed-E,Selection (%),3,16.0
+Table S11,7,Proposed-E,Selection (%),4,1.3
+Table S11,7,Proposed-E,Selection (%),5,0.0
+Table S11,8,Proposed-E,Selection (%),1,1.1
+Table S11,8,Proposed-E,Selection (%),2,63.4
+Table S11,8,Proposed-E,Selection (%),3,26.1
+Table S11,8,Proposed-E,Selection (%),4,7.0
+Table S11,8,Proposed-E,Selection (%),5,0.4
+Table S11,7,Proposed-E,Claim (%),1,6.7
+Table S11,7,Proposed-E,Claim (%),2,67.0
+Table S11,7,Proposed-E,Claim (%),3,15.8
+Table S11,7,Proposed-E,Claim (%),4,1.2
+Table S11,7,Proposed-E,Claim (%),5,0.0
+Table S11,8,Proposed-E,Claim (%),1,0.8
+Table S11,8,Proposed-E,Claim (%),2,63.4
+Table S11,8,Proposed-E,Claim (%),3,25.9
+Table S11,8,Proposed-E,Claim (%),4,6.7
+Table S11,8,Proposed-E,Claim (%),5,0.3
+Table S11,7,Proposed-E,Patients,1,16.9
+Table S11,7,Proposed-E,Patients,2,21.3
+Table S11,7,Proposed-E,Patients,3,16.8
+Table S11,7,Proposed-E,Patients,4,10.4
+Table S11,7,Proposed-E,Patients,5,3.4
+Table S11,8,Proposed-E,Patients,1,13.6
+Table S11,8,Proposed-E,Patients,2,22.7
+Table S11,8,Proposed-E,Patients,3,19.6
+Table S11,8,Proposed-E,Patients,4,11.1
+Table S11,8,Proposed-E,Patients,5,2.9
+Table S11,7,Proposed-U,Selection (%),1,10.1
+Table S11,7,Proposed-U,Selection (%),2,68.8
+Table S11,7,Proposed-U,Selection (%),3,14.0
+Table S11,7,Proposed-U,Selection (%),4,1.6
+Table S11,7,Proposed-U,Selection (%),5,0.1
+Table S11,8,Proposed-U,Selection (%),1,2.0
+Table S11,8,Proposed-U,Selection (%),2,62.8
+Table S11,8,Proposed-U,Selection (%),3,26.7
+Table S11,8,Proposed-U,Selection (%),4,6.3
+Table S11,8,Proposed-U,Selection (%),5,0.2
+Table S11,7,Proposed-U,Claim (%),1,8.0
+Table S11,7,Proposed-U,Claim (%),2,68.6
+Table S11,7,Proposed-U,Claim (%),3,13.7
+Table S11,7,Proposed-U,Claim (%),4,1.5
+Table S11,7,Proposed-U,Claim (%),5,0.0
+Table S11,8,Proposed-U,Claim (%),1,1.2
+Table S11,8,Proposed-U,Claim (%),2,62.8
+Table S11,8,Proposed-U,Claim (%),3,26.5
+Table S11,8,Proposed-U,Claim (%),4,5.9
+Table S11,8,Proposed-U,Claim (%),5,0.2
+Table S11,7,Proposed-U,Patients,1,14.8
+Table S11,7,Proposed-U,Patients,2,21.4
+Table S11,7,Proposed-U,Patients,3,17.1
+Table S11,7,Proposed-U,Patients,4,10.1
+Table S11,7,Proposed-U,Patients,5,3.4
+Table S11,8,Proposed-U,Patients,1,11.8
+Table S11,8,Proposed-U,Patients,2,22.2
+Table S11,8,Proposed-U,Patients,3,19.6
+Table S11,8,Proposed-U,Patients,4,10.6
+Table S11,8,Proposed-U,Patients,5,2.9
+Table S11,9,Proposed-E,Selection (%),1,70.1
+Table S11,9,Proposed-E,Selection (%),2,19.6
+Table S11,9,Proposed-E,Selection (%),3,5.3
+Table S11,9,Proposed-E,Selection (%),4,1.4
+Table S11,9,Proposed-E,Selection (%),5,0.4
+Table S11,10,Proposed-E,Selection (%),1,75.7
+Table S11,10,Proposed-E,Selection (%),2,12.2
+Table S11,10,Proposed-E,Selection (%),3,0.3
+Table S11,10,Proposed-E,Selection (%),4,0.0
+Table S11,10,Proposed-E,Selection (%),5,0.0
+Table S11,9,Proposed-E,Claim (%),1,69.5
+Table S11,9,Proposed-E,Claim (%),2,19.3
+Table S11,9,Proposed-E,Claim (%),3,5.1
+Table S11,9,Proposed-E,Claim (%),4,1.2
+Table S11,9,Proposed-E,Claim (%),5,0.3
+Table S11,10,Proposed-E,Claim (%),1,74.7
+Table S11,10,Proposed-E,Claim (%),2,11.6
+Table S11,10,Proposed-E,Claim (%),3,0.2
+Table S11,10,Proposed-E,Claim (%),4,0.0
+Table S11,10,Proposed-E,Claim (%),5,0.0
+Table S11,9,Proposed-E,Patients,1,26.6
+Table S11,9,Proposed-E,Patients,2,19.0
+Table S11,9,Proposed-E,Patients,3,8.6
+Table S11,9,Proposed-E,Patients,4,3.4
+Table S11,9,Proposed-E,Patients,5,1.3
+Table S11,10,Proposed-E,Patients,1,30.2
+Table S11,10,Proposed-E,Patients,2,14.2
+Table S11,10,Proposed-E,Patients,3,3.0
+Table S11,10,Proposed-E,Patients,4,0.3
+Table S11,10,Proposed-E,Patients,5,0.0
+Table S11,9,Proposed-U,Selection (%),1,70.5
+Table S11,9,Proposed-U,Selection (%),2,19.1
+Table S11,9,Proposed-U,Selection (%),3,4.9
+Table S11,9,Proposed-U,Selection (%),4,2.0
+Table S11,9,Proposed-U,Selection (%),5,0.5
+Table S11,10,Proposed-U,Selection (%),1,77.3
+Table S11,10,Proposed-U,Selection (%),2,11.5
+Table S11,10,Proposed-U,Selection (%),3,0.0
+Table S11,10,Proposed-U,Selection (%),4,0.0
+Table S11,10,Proposed-U,Selection (%),5,0.0
+Table S11,9,Proposed-U,Claim (%),1,69.4
+Table S11,9,Proposed-U,Claim (%),2,18.7
+Table S11,9,Proposed-U,Claim (%),3,4.6
+Table S11,9,Proposed-U,Claim (%),4,1.9
+Table S11,9,Proposed-U,Claim (%),5,0.4
+Table S11,10,Proposed-U,Claim (%),1,76.1
+Table S11,10,Proposed-U,Claim (%),2,10.7
+Table S11,10,Proposed-U,Claim (%),3,0.0
+Table S11,10,Proposed-U,Claim (%),4,0.0
+Table S11,10,Proposed-U,Claim (%),5,0.0
+Table S11,9,Proposed-U,Patients,1,26.1
+Table S11,9,Proposed-U,Patients,2,19.4
+Table S11,9,Proposed-U,Patients,3,8.4
+Table S11,9,Proposed-U,Patients,4,3.7
+Table S11,9,Proposed-U,Patients,5,1.2
+Table S11,10,Proposed-U,Patients,1,30.2
+Table S11,10,Proposed-U,Patients,2,14.0
+Table S11,10,Proposed-U,Patients,3,2.7
+Table S11,10,Proposed-U,Patients,4,0.3
+Table S11,10,Proposed-U,Patients,5,0.0
+Table S11,11,Proposed-E,Selection (%),1,0.0
+Table S11,11,Proposed-E,Selection (%),2,0.0
+Table S11,11,Proposed-E,Selection (%),3,0.0
+Table S11,11,Proposed-E,Selection (%),4,0.0
+Table S11,11,Proposed-E,Selection (%),5,0.0
+Table S11,12,Proposed-E,Selection (%),1,0.0
+Table S11,12,Proposed-E,Selection (%),2,0.0
+Table S11,12,Proposed-E,Selection (%),3,0.0
+Table S11,12,Proposed-E,Selection (%),4,0.0
+Table S11,12,Proposed-E,Selection (%),5,0.0
+Table S11,11,Proposed-E,Claim (%),1,0.0
+Table S11,11,Proposed-E,Claim (%),2,0.0
+Table S11,11,Proposed-E,Claim (%),3,0.0
+Table S11,11,Proposed-E,Claim (%),4,0.0
+Table S11,11,Proposed-E,Claim (%),5,0.0
+Table S11,12,Proposed-E,Claim (%),1,0.0
+Table S11,12,Proposed-E,Claim (%),2,0.0
+Table S11,12,Proposed-E,Claim (%),3,0.0
+Table S11,12,Proposed-E,Claim (%),4,0.0
+Table S11,12,Proposed-E,Claim (%),5,0.0
+Table S11,11,Proposed-E,Patients,1,14.6
+Table S11,11,Proposed-E,Patients,2,1.5
+Table S11,11,Proposed-E,Patients,3,0.2
+Table S11,11,Proposed-E,Patients,4,0.0
+Table S11,11,Proposed-E,Patients,5,0.0
+Table S11,12,Proposed-E,Patients,1,4.7
+Table S11,12,Proposed-E,Patients,2,5.8
+Table S11,12,Proposed-E,Patients,3,6.9
+Table S11,12,Proposed-E,Patients,4,17.8
+Table S11,12,Proposed-E,Patients,5,23.9
+Table S11,11,Proposed-U,Selection (%),1,0.0
+Table S11,11,Proposed-U,Selection (%),2,0.0
+Table S11,11,Proposed-U,Selection (%),3,0.0
+Table S11,11,Proposed-U,Selection (%),4,0.0
+Table S11,11,Proposed-U,Selection (%),5,0.0
+Table S11,12,Proposed-U,Selection (%),1,0.0
+Table S11,12,Proposed-U,Selection (%),2,0.0
+Table S11,12,Proposed-U,Selection (%),3,0.0
+Table S11,12,Proposed-U,Selection (%),4,0.0
+Table S11,12,Proposed-U,Selection (%),5,0.0
+Table S11,11,Proposed-U,Claim (%),1,0.0
+Table S11,11,Proposed-U,Claim (%),2,0.0
+Table S11,11,Proposed-U,Claim (%),3,0.0
+Table S11,11,Proposed-U,Claim (%),4,0.0
+Table S11,11,Proposed-U,Claim (%),5,0.0
+Table S11,12,Proposed-U,Claim (%),1,0.0
+Table S11,12,Proposed-U,Claim (%),2,0.0
+Table S11,12,Proposed-U,Claim (%),3,0.0
+Table S11,12,Proposed-U,Claim (%),4,0.0
+Table S11,12,Proposed-U,Claim (%),5,0.0
+Table S11,11,Proposed-U,Patients,1,14.6
+Table S11,11,Proposed-U,Patients,2,1.6
+Table S11,11,Proposed-U,Patients,3,0.2
+Table S11,11,Proposed-U,Patients,4,0.0
+Table S11,11,Proposed-U,Patients,5,0.0
+Table S11,12,Proposed-U,Patients,1,4.4
+Table S11,12,Proposed-U,Patients,2,5.6
+Table S11,12,Proposed-U,Patients,3,6.4
+Table S11,12,Proposed-U,Patients,4,17.7
+Table S11,12,Proposed-U,Patients,5,23.9
+Table S12,1,Proposed-E,Selection (%),1,0.0
+Table S12,1,Proposed-E,Selection (%),2,0.0
+Table S12,1,Proposed-E,Selection (%),3,0.5
+Table S12,1,Proposed-E,Selection (%),4,14.2
+Table S12,1,Proposed-E,Selection (%),5,80.5
+Table S12,2,Proposed-E,Selection (%),1,0.1
+Table S12,2,Proposed-E,Selection (%),2,0.4
+Table S12,2,Proposed-E,Selection (%),3,4.5
+Table S12,2,Proposed-E,Selection (%),4,64.9
+Table S12,2,Proposed-E,Selection (%),5,26.0
+Table S12,1,Proposed-E,Claim (%),1,0.0
+Table S12,1,Proposed-E,Claim (%),2,0.0
+Table S12,1,Proposed-E,Claim (%),3,0.2
+Table S12,1,Proposed-E,Claim (%),4,13.9
+Table S12,1,Proposed-E,Claim (%),5,80.4
+Table S12,2,Proposed-E,Claim (%),1,0.1
+Table S12,2,Proposed-E,Claim (%),2,0.3
+Table S12,2,Proposed-E,Claim (%),3,4.1
+Table S12,2,Proposed-E,Claim (%),4,64.9
+Table S12,2,Proposed-E,Claim (%),5,25.9
+Table S12,1,Proposed-E,Patients,1,6.4
+Table S12,1,Proposed-E,Patients,2,7.9
+Table S12,1,Proposed-E,Patients,3,10.7
+Table S12,1,Proposed-E,Patients,4,19.4
+Table S12,1,Proposed-E,Patients,5,25.1
+Table S12,2,Proposed-E,Patients,1,7.5
+Table S12,2,Proposed-E,Patients,2,9.7
+Table S12,2,Proposed-E,Patients,3,12.6
+Table S12,2,Proposed-E,Patients,4,20.9
+Table S12,2,Proposed-E,Patients,5,20.7
+Table S12,1,Proposed-U,Selection (%),1,0.0
+Table S12,1,Proposed-U,Selection (%),2,0.0
+Table S12,1,Proposed-U,Selection (%),3,0.5
+Table S12,1,Proposed-U,Selection (%),4,15.1
+Table S12,1,Proposed-U,Selection (%),5,79.6
+Table S12,2,Proposed-U,Selection (%),1,0.1
+Table S12,2,Proposed-U,Selection (%),2,0.2
+Table S12,2,Proposed-U,Selection (%),3,4.6
+Table S12,2,Proposed-U,Selection (%),4,66.5
+Table S12,2,Proposed-U,Selection (%),5,25.0
+Table S12,1,Proposed-U,Claim (%),1,0.0
+Table S12,1,Proposed-U,Claim (%),2,0.0
+Table S12,1,Proposed-U,Claim (%),3,0.3
+Table S12,1,Proposed-U,Claim (%),4,14.4
+Table S12,1,Proposed-U,Claim (%),5,79.6
+Table S12,2,Proposed-U,Claim (%),1,0.0
+Table S12,2,Proposed-U,Claim (%),2,0.0
+Table S12,2,Proposed-U,Claim (%),3,4.3
+Table S12,2,Proposed-U,Claim (%),4,66.5
+Table S12,2,Proposed-U,Claim (%),5,24.9
+Table S12,1,Proposed-U,Patients,1,5.2
+Table S12,1,Proposed-U,Patients,2,6.7
+Table S12,1,Proposed-U,Patients,3,10.2
+Table S12,1,Proposed-U,Patients,4,18.6
+Table S12,1,Proposed-U,Patients,5,25.0
+Table S12,2,Proposed-U,Patients,1,5.7
+Table S12,2,Proposed-U,Patients,2,8.2
+Table S12,2,Proposed-U,Patients,3,12.0
+Table S12,2,Proposed-U,Patients,4,20.7
+Table S12,2,Proposed-U,Patients,5,20.7
+Table S12,3,Proposed-E,Selection (%),1,0.0
+Table S12,3,Proposed-E,Selection (%),2,0.4
+Table S12,3,Proposed-E,Selection (%),3,11.8
+Table S12,3,Proposed-E,Selection (%),4,68.4
+Table S12,3,Proposed-E,Selection (%),5,12.6
+Table S12,4,Proposed-E,Selection (%),1,0.2
+Table S12,4,Proposed-E,Selection (%),2,2.9
+Table S12,4,Proposed-E,Selection (%),3,58.6
+Table S12,4,Proposed-E,Selection (%),4,31.3
+Table S12,4,Proposed-E,Selection (%),5,2.7
+Table S12,3,Proposed-E,Claim (%),1,0.0
+Table S12,3,Proposed-E,Claim (%),2,0.3
+Table S12,3,Proposed-E,Claim (%),3,11.3
+Table S12,3,Proposed-E,Claim (%),4,68.3
+Table S12,3,Proposed-E,Claim (%),5,12.1
+Table S12,4,Proposed-E,Claim (%),1,0.1
+Table S12,4,Proposed-E,Claim (%),2,1.9
+Table S12,4,Proposed-E,Claim (%),3,58.0
+Table S12,4,Proposed-E,Claim (%),4,30.8
+Table S12,4,Proposed-E,Claim (%),5,1.8
+Table S12,3,Proposed-E,Patients,1,7.4
+Table S12,3,Proposed-E,Patients,2,10.6
+Table S12,3,Proposed-E,Patients,3,17.8
+Table S12,3,Proposed-E,Patients,4,21.9
+Table S12,3,Proposed-E,Patients,5,15.3
+Table S12,4,Proposed-E,Patients,1,8.5
+Table S12,4,Proposed-E,Patients,2,13.3
+Table S12,4,Proposed-E,Patients,3,23.0
+Table S12,4,Proposed-E,Patients,4,22.7
+Table S12,4,Proposed-E,Patients,5,7.6
+Table S12,3,Proposed-U,Selection (%),1,0.0
+Table S12,3,Proposed-U,Selection (%),2,0.1
+Table S12,3,Proposed-U,Selection (%),3,10.5
+Table S12,3,Proposed-U,Selection (%),4,71.8
+Table S12,3,Proposed-U,Selection (%),5,12.0
+Table S12,4,Proposed-U,Selection (%),1,0.1
+Table S12,4,Proposed-U,Selection (%),2,3.4
+Table S12,4,Proposed-U,Selection (%),3,60.0
+Table S12,4,Proposed-U,Selection (%),4,30.4
+Table S12,4,Proposed-U,Selection (%),5,2.2
+Table S12,3,Proposed-U,Claim (%),1,0.0
+Table S12,3,Proposed-U,Claim (%),2,0.1
+Table S12,3,Proposed-U,Claim (%),3,9.7
+Table S12,3,Proposed-U,Claim (%),4,71.7
+Table S12,3,Proposed-U,Claim (%),5,11.4
+Table S12,4,Proposed-U,Claim (%),1,0.0
+Table S12,4,Proposed-U,Claim (%),2,1.8
+Table S12,4,Proposed-U,Claim (%),3,59.5
+Table S12,4,Proposed-U,Claim (%),4,29.5
+Table S12,4,Proposed-U,Claim (%),5,1.8
+Table S12,3,Proposed-U,Patients,1,5.4
+Table S12,3,Proposed-U,Patients,2,9.6
+Table S12,3,Proposed-U,Patients,3,16.9
+Table S12,3,Proposed-U,Patients,4,22.5
+Table S12,3,Proposed-U,Patients,5,14.6
+Table S12,4,Proposed-U,Patients,1,6.6
+Table S12,4,Proposed-U,Patients,2,12.2
+Table S12,4,Proposed-U,Patients,3,23.8
+Table S12,4,Proposed-U,Patients,4,22.2
+Table S12,4,Proposed-U,Patients,5,7.1
+Table S12,5,Proposed-E,Selection (%),1,0.0
+Table S12,5,Proposed-E,Selection (%),2,0.4
+Table S12,5,Proposed-E,Selection (%),3,50.6
+Table S12,5,Proposed-E,Selection (%),4,36.2
+Table S12,5,Proposed-E,Selection (%),5,11.4
+Table S12,6,Proposed-E,Selection (%),1,0.1
+Table S12,6,Proposed-E,Selection (%),2,0.6
+Table S12,6,Proposed-E,Selection (%),3,70.8
+Table S12,6,Proposed-E,Selection (%),4,9.8
+Table S12,6,Proposed-E,Selection (%),5,0.3
+Table S12,5,Proposed-E,Claim (%),1,0.0
+Table S12,5,Proposed-E,Claim (%),2,0.4
+Table S12,5,Proposed-E,Claim (%),3,50.4
+Table S12,5,Proposed-E,Claim (%),4,36.2
+Table S12,5,Proposed-E,Claim (%),5,11.3
+Table S12,6,Proposed-E,Claim (%),1,0.0
+Table S12,6,Proposed-E,Claim (%),2,0.2
+Table S12,6,Proposed-E,Claim (%),3,70.3
+Table S12,6,Proposed-E,Claim (%),4,9.5
+Table S12,6,Proposed-E,Claim (%),5,0.3
+Table S12,5,Proposed-E,Patients,1,6.6
+Table S12,5,Proposed-E,Patients,2,9.4
+Table S12,5,Proposed-E,Patients,3,20.0
+Table S12,5,Proposed-E,Patients,4,18.4
+Table S12,5,Proposed-E,Patients,5,16.9
+Table S12,6,Proposed-E,Patients,1,12.5
+Table S12,6,Proposed-E,Patients,2,16.4
+Table S12,6,Proposed-E,Patients,3,24.5
+Table S12,6,Proposed-E,Patients,4,12.7
+Table S12,6,Proposed-E,Patients,5,3.7
+Table S12,5,Proposed-U,Selection (%),1,0.0
+Table S12,5,Proposed-U,Selection (%),2,0.3
+Table S12,5,Proposed-U,Selection (%),3,55.1
+Table S12,5,Proposed-U,Selection (%),4,32.3
+Table S12,5,Proposed-U,Selection (%),5,11.3
+Table S12,6,Proposed-U,Selection (%),1,0.4
+Table S12,6,Proposed-U,Selection (%),2,1.1
+Table S12,6,Proposed-U,Selection (%),3,69.6
+Table S12,6,Proposed-U,Selection (%),4,10.1
+Table S12,6,Proposed-U,Selection (%),5,0.1
+Table S12,5,Proposed-U,Claim (%),1,0.0
+Table S12,5,Proposed-U,Claim (%),2,0.3
+Table S12,5,Proposed-U,Claim (%),3,55.1
+Table S12,5,Proposed-U,Claim (%),4,32.3
+Table S12,5,Proposed-U,Claim (%),5,11.3
+Table S12,6,Proposed-U,Claim (%),1,0.0
+Table S12,6,Proposed-U,Claim (%),2,0.5
+Table S12,6,Proposed-U,Claim (%),3,69.1
+Table S12,6,Proposed-U,Claim (%),4,9.6
+Table S12,6,Proposed-U,Claim (%),5,0.1
+Table S12,5,Proposed-U,Patients,1,4.5
+Table S12,5,Proposed-U,Patients,2,8.1
+Table S12,5,Proposed-U,Patients,3,20.0
+Table S12,5,Proposed-U,Patients,4,18.0
+Table S12,5,Proposed-U,Patients,5,17.0
+Table S12,6,Proposed-U,Patients,1,10.4
+Table S12,6,Proposed-U,Patients,2,16.2
+Table S12,6,Proposed-U,Patients,3,24.5
+Table S12,6,Proposed-U,Patients,4,12.2
+Table S12,6,Proposed-U,Patients,5,4.0
+Table S12,7,Proposed-E,Selection (%),1,10.1
+Table S12,7,Proposed-E,Selection (%),2,66.0
+Table S12,7,Proposed-E,Selection (%),3,16.4
+Table S12,7,Proposed-E,Selection (%),4,1.4
+Table S12,7,Proposed-E,Selection (%),5,0.0
+Table S12,8,Proposed-E,Selection (%),1,1.5
+Table S12,8,Proposed-E,Selection (%),2,62.7
+Table S12,8,Proposed-E,Selection (%),3,27.5
+Table S12,8,Proposed-E,Selection (%),4,6.4
+Table S12,8,Proposed-E,Selection (%),5,0.1
+Table S12,7,Proposed-E,Claim (%),1,7.2
+Table S12,7,Proposed-E,Claim (%),2,66.0
+Table S12,7,Proposed-E,Claim (%),3,16.2
+Table S12,7,Proposed-E,Claim (%),4,1.2
+Table S12,7,Proposed-E,Claim (%),5,0.0
+Table S12,8,Proposed-E,Claim (%),1,1.1
+Table S12,8,Proposed-E,Claim (%),2,62.7
+Table S12,8,Proposed-E,Claim (%),3,27.3
+Table S12,8,Proposed-E,Claim (%),4,6.3
+Table S12,8,Proposed-E,Claim (%),5,0.1
+Table S12,7,Proposed-E,Patients,1,17.1
+Table S12,7,Proposed-E,Patients,2,21.2
+Table S12,7,Proposed-E,Patients,3,17.2
+Table S12,7,Proposed-E,Patients,4,10.0
+Table S12,7,Proposed-E,Patients,5,3.2
+Table S12,8,Proposed-E,Patients,1,13.4
+Table S12,8,Proposed-E,Patients,2,22.8
+Table S12,8,Proposed-E,Patients,3,19.6
+Table S12,8,Proposed-E,Patients,4,10.7
+Table S12,8,Proposed-E,Patients,5,2.8
+Table S12,7,Proposed-U,Selection (%),1,9.8
+Table S12,7,Proposed-U,Selection (%),2,68.1
+Table S12,7,Proposed-U,Selection (%),3,15.3
+Table S12,7,Proposed-U,Selection (%),4,0.8
+Table S12,7,Proposed-U,Selection (%),5,0.3
+Table S12,8,Proposed-U,Selection (%),1,2.9
+Table S12,8,Proposed-U,Selection (%),2,62.1
+Table S12,8,Proposed-U,Selection (%),3,27.3
+Table S12,8,Proposed-U,Selection (%),4,5.6
+Table S12,8,Proposed-U,Selection (%),5,0.3
+Table S12,7,Proposed-U,Claim (%),1,7.5
+Table S12,7,Proposed-U,Claim (%),2,67.9
+Table S12,7,Proposed-U,Claim (%),3,14.9
+Table S12,7,Proposed-U,Claim (%),4,0.6
+Table S12,7,Proposed-U,Claim (%),5,0.3
+Table S12,8,Proposed-U,Claim (%),1,2.1
+Table S12,8,Proposed-U,Claim (%),2,62.1
+Table S12,8,Proposed-U,Claim (%),3,27.2
+Table S12,8,Proposed-U,Claim (%),4,5.2
+Table S12,8,Proposed-U,Claim (%),5,0.3
+Table S12,7,Proposed-U,Patients,1,15.0
+Table S12,7,Proposed-U,Patients,2,21.3
+Table S12,7,Proposed-U,Patients,3,17.2
+Table S12,7,Proposed-U,Patients,4,10.0
+Table S12,7,Proposed-U,Patients,5,3.4
+Table S12,8,Proposed-U,Patients,1,11.8
+Table S12,8,Proposed-U,Patients,2,22.3
+Table S12,8,Proposed-U,Patients,3,19.6
+Table S12,8,Proposed-U,Patients,4,10.7
+Table S12,8,Proposed-U,Patients,5,3.0
+Table S12,9,Proposed-E,Selection (%),1,71.3
+Table S12,9,Proposed-E,Selection (%),2,20.0
+Table S12,9,Proposed-E,Selection (%),3,4.1
+Table S12,9,Proposed-E,Selection (%),4,1.4
+Table S12,9,Proposed-E,Selection (%),5,0.2
+Table S12,10,Proposed-E,Selection (%),1,76.2
+Table S12,10,Proposed-E,Selection (%),2,11.7
+Table S12,10,Proposed-E,Selection (%),3,0.3
+Table S12,10,Proposed-E,Selection (%),4,0.0
+Table S12,10,Proposed-E,Selection (%),5,0.0
+Table S12,9,Proposed-E,Claim (%),1,70.7
+Table S12,9,Proposed-E,Claim (%),2,19.8
+Table S12,9,Proposed-E,Claim (%),3,4.0
+Table S12,9,Proposed-E,Claim (%),4,1.3
+Table S12,9,Proposed-E,Claim (%),5,0.2
+Table S12,10,Proposed-E,Claim (%),1,75.2
+Table S12,10,Proposed-E,Claim (%),2,11.1
+Table S12,10,Proposed-E,Claim (%),3,0.1
+Table S12,10,Proposed-E,Claim (%),4,0.0
+Table S12,10,Proposed-E,Claim (%),5,0.0
+Table S12,9,Proposed-E,Patients,1,26.7
+Table S12,9,Proposed-E,Patients,2,19.0
+Table S12,9,Proposed-E,Patients,3,8.1
+Table S12,9,Proposed-E,Patients,4,3.5
+Table S12,9,Proposed-E,Patients,5,1.3
+Table S12,10,Proposed-E,Patients,1,30.2
+Table S12,10,Proposed-E,Patients,2,14.3
+Table S12,10,Proposed-E,Patients,3,2.8
+Table S12,10,Proposed-E,Patients,4,0.3
+Table S12,10,Proposed-E,Patients,5,0.0
+Table S12,9,Proposed-U,Selection (%),1,69.9
+Table S12,9,Proposed-U,Selection (%),2,19.5
+Table S12,9,Proposed-U,Selection (%),3,5.6
+Table S12,9,Proposed-U,Selection (%),4,1.8
+Table S12,9,Proposed-U,Selection (%),5,0.3
+Table S12,10,Proposed-U,Selection (%),1,77.2
+Table S12,10,Proposed-U,Selection (%),2,11.7
+Table S12,10,Proposed-U,Selection (%),3,0.0
+Table S12,10,Proposed-U,Selection (%),4,0.1
+Table S12,10,Proposed-U,Selection (%),5,0.0
+Table S12,9,Proposed-U,Claim (%),1,69.0
+Table S12,9,Proposed-U,Claim (%),2,19.3
+Table S12,9,Proposed-U,Claim (%),3,5.3
+Table S12,9,Proposed-U,Claim (%),4,1.7
+Table S12,9,Proposed-U,Claim (%),5,0.2
+Table S12,10,Proposed-U,Claim (%),1,75.8
+Table S12,10,Proposed-U,Claim (%),2,11.1
+Table S12,10,Proposed-U,Claim (%),3,0.0
+Table S12,10,Proposed-U,Claim (%),4,0.0
+Table S12,10,Proposed-U,Claim (%),5,0.0
+Table S12,9,Proposed-U,Patients,1,26.1
+Table S12,9,Proposed-U,Patients,2,19.3
+Table S12,9,Proposed-U,Patients,3,8.2
+Table S12,9,Proposed-U,Patients,4,3.7
+Table S12,9,Proposed-U,Patients,5,1.2
+Table S12,10,Proposed-U,Patients,1,30.2
+Table S12,10,Proposed-U,Patients,2,13.9
+Table S12,10,Proposed-U,Patients,3,2.9
+Table S12,10,Proposed-U,Patients,4,0.3
+Table S12,10,Proposed-U,Patients,5,0.0
+Table S12,11,Proposed-E,Selection (%),1,0.0
+Table S12,11,Proposed-E,Selection (%),2,0.0
+Table S12,11,Proposed-E,Selection (%),3,0.0
+Table S12,11,Proposed-E,Selection (%),4,0.0
+Table S12,11,Proposed-E,Selection (%),5,0.0
+Table S12,12,Proposed-E,Selection (%),1,0.0
+Table S12,12,Proposed-E,Selection (%),2,0.0
+Table S12,12,Proposed-E,Selection (%),3,0.0
+Table S12,12,Proposed-E,Selection (%),4,0.0
+Table S12,12,Proposed-E,Selection (%),5,0.0
+Table S12,11,Proposed-E,Claim (%),1,0.0
+Table S12,11,Proposed-E,Claim (%),2,0.0
+Table S12,11,Proposed-E,Claim (%),3,0.0
+Table S12,11,Proposed-E,Claim (%),4,0.0
+Table S12,11,Proposed-E,Claim (%),5,0.0
+Table S12,12,Proposed-E,Claim (%),1,0.0
+Table S12,12,Proposed-E,Claim (%),2,0.0
+Table S12,12,Proposed-E,Claim (%),3,0.0
+Table S12,12,Proposed-E,Claim (%),4,0.0
+Table S12,12,Proposed-E,Claim (%),5,0.0
+Table S12,11,Proposed-E,Patients,1,14.6
+Table S12,11,Proposed-E,Patients,2,1.5
+Table S12,11,Proposed-E,Patients,3,0.2
+Table S12,11,Proposed-E,Patients,4,0.0
+Table S12,11,Proposed-E,Patients,5,0.0
+Table S12,12,Proposed-E,Patients,1,4.7
+Table S12,12,Proposed-E,Patients,2,5.8
+Table S12,12,Proposed-E,Patients,3,6.9
+Table S12,12,Proposed-E,Patients,4,17.8
+Table S12,12,Proposed-E,Patients,5,23.9
+Table S12,11,Proposed-U,Selection (%),1,0.0
+Table S12,11,Proposed-U,Selection (%),2,0.0
+Table S12,11,Proposed-U,Selection (%),3,0.0
+Table S12,11,Proposed-U,Selection (%),4,0.0
+Table S12,11,Proposed-U,Selection (%),5,0.0
+Table S12,12,Proposed-U,Selection (%),1,0.0
+Table S12,12,Proposed-U,Selection (%),2,0.0
+Table S12,12,Proposed-U,Selection (%),3,0.0
+Table S12,12,Proposed-U,Selection (%),4,0.0
+Table S12,12,Proposed-U,Selection (%),5,0.0
+Table S12,11,Proposed-U,Claim (%),1,0.0
+Table S12,11,Proposed-U,Claim (%),2,0.0
+Table S12,11,Proposed-U,Claim (%),3,0.0
+Table S12,11,Proposed-U,Claim (%),4,0.0
+Table S12,11,Proposed-U,Claim (%),5,0.0
+Table S12,12,Proposed-U,Claim (%),1,0.0
+Table S12,12,Proposed-U,Claim (%),2,0.0
+Table S12,12,Proposed-U,Claim (%),3,0.0
+Table S12,12,Proposed-U,Claim (%),4,0.0
+Table S12,12,Proposed-U,Claim (%),5,0.0
+Table S12,11,Proposed-U,Patients,1,14.6
+Table S12,11,Proposed-U,Patients,2,1.5
+Table S12,11,Proposed-U,Patients,3,0.2
+Table S12,11,Proposed-U,Patients,4,0.0
+Table S12,11,Proposed-U,Patients,5,0.0
+Table S12,12,Proposed-U,Patients,1,4.4
+Table S12,12,Proposed-U,Patients,2,5.6
+Table S12,12,Proposed-U,Patients,3,6.4
+Table S12,12,Proposed-U,Patients,4,17.8
+Table S12,12,Proposed-U,Patients,5,23.9
+Table S13,1,Proposed-E,Duration,,28.2
+Table S13,1,Proposed-E,Duration of Stage 1,,16.6
+Table S13,1,Proposed-E,Duration of Stage 2,,11.6
+Table S13,2,Proposed-E,Duration,,28.0
+Table S13,2,Proposed-E,Duration of Stage 1,,17.2
+Table S13,2,Proposed-E,Duration of Stage 2,,10.8
+Table S13,3,Proposed-E,Duration,,28.9
+Table S13,3,Proposed-E,Duration of Stage 1,,17.5
+Table S13,3,Proposed-E,Duration of Stage 2,,11.4
+Table S13,1,Proposed-U,Duration,,26.9
+Table S13,1,Proposed-U,Duration of Stage 1,,15.9
+Table S13,1,Proposed-U,Duration of Stage 2,,11.0
+Table S13,2,Proposed-U,Duration,,26.8
+Table S13,2,Proposed-U,Duration of Stage 1,,16.5
+Table S13,2,Proposed-U,Duration of Stage 2,,10.3
+Table S13,3,Proposed-U,Duration,,27.6
+Table S13,3,Proposed-U,Duration of Stage 1,,16.5
+Table S13,3,Proposed-U,Duration of Stage 2,,11.0
+Table S13,4,Proposed-E,Duration,,29.8
+Table S13,4,Proposed-E,Duration of Stage 1,,17.0
+Table S13,4,Proposed-E,Duration of Stage 2,,12.8
+Table S13,5,Proposed-E,Duration,,27.9
+Table S13,5,Proposed-E,Duration of Stage 1,,17.2
+Table S13,5,Proposed-E,Duration of Stage 2,,10.7
+Table S13,6,Proposed-E,Duration,,28.3
+Table S13,6,Proposed-E,Duration of Stage 1,,16.0
+Table S13,6,Proposed-E,Duration of Stage 2,,12.3
+Table S13,4,Proposed-U,Duration,,28.2
+Table S13,4,Proposed-U,Duration of Stage 1,,15.9
+Table S13,4,Proposed-U,Duration of Stage 2,,12.3
+Table S13,5,Proposed-U,Duration,,26.7
+Table S13,5,Proposed-U,Duration of Stage 1,,16.5
+Table S13,5,Proposed-U,Duration of Stage 2,,10.2
+Table S13,6,Proposed-U,Duration,,27.6
+Table S13,6,Proposed-U,Duration of Stage 1,,15.1
+Table S13,6,Proposed-U,Duration of Stage 2,,12.6
+Table S13,7,Proposed-E,Duration,,26.9
+Table S13,7,Proposed-E,Duration of Stage 1,,15.6
+Table S13,7,Proposed-E,Duration of Stage 2,,11.3
+Table S13,8,Proposed-E,Duration,,26.7
+Table S13,8,Proposed-E,Duration of Stage 1,,15.6
+Table S13,8,Proposed-E,Duration of Stage 2,,11.2
+Table S13,9,Proposed-E,Duration,,23.1
+Table S13,9,Proposed-E,Duration of Stage 1,,12.5
+Table S13,9,Proposed-E,Duration of Stage 2,,10.7
+Table S13,7,Proposed-U,Duration,,26.0
+Table S13,7,Proposed-U,Duration of Stage 1,,15.2
+Table S13,7,Proposed-U,Duration of Stage 2,,10.9
+Table S13,8,Proposed-U,Duration,,25.9
+Table S13,8,Proposed-U,Duration of Stage 1,,14.8
+Table S13,8,Proposed-U,Duration of Stage 2,,11.0
+Table S13,9,Proposed-U,Duration,,23.3
+Table S13,9,Proposed-U,Duration of Stage 1,,12.2
+Table S13,9,Proposed-U,Duration of Stage 2,,11.1
+Table S13,10,Proposed-E,Duration,,19.9
+Table S13,10,Proposed-E,Duration of Stage 1,,10.0
+Table S13,10,Proposed-E,Duration of Stage 2,,9.9
+Table S13,11,Proposed-E,Duration,,8.3
+Table S13,11,Proposed-E,Duration of Stage 1,,6.2
+Table S13,11,Proposed-E,Duration of Stage 2,,2.1
+Table S13,12,Proposed-E,Duration,,26.4
+Table S13,12,Proposed-E,Duration of Stage 1,,15.4
+Table S13,12,Proposed-E,Duration of Stage 2,,11.0
+Table S13,10,Proposed-U,Duration,,19.8
+Table S13,10,Proposed-U,Duration of Stage 1,,9.8
+Table S13,10,Proposed-U,Duration of Stage 2,,10.0
+Table S13,11,Proposed-U,Duration,,8.3
+Table S13,11,Proposed-U,Duration of Stage 1,,6.1
+Table S13,11,Proposed-U,Duration of Stage 2,,2.2
+Table S13,12,Proposed-U,Duration,,26.2
+Table S13,12,Proposed-U,Duration of Stage 1,,15.3
+Table S13,12,Proposed-U,Duration of Stage 2,,10.9
+Table S14,1,Proposed-E,Duration,,30.3
+Table S14,1,Proposed-E,Duration of Stage 1,,17.5
+Table S14,1,Proposed-E,Duration of Stage 2,,12.8
+Table S14,2,Proposed-E,Duration,,30.0
+Table S14,2,Proposed-E,Duration of Stage 1,,18.1
+Table S14,2,Proposed-E,Duration of Stage 2,,12.0
+Table S14,3,Proposed-E,Duration,,31.2
+Table S14,3,Proposed-E,Duration of Stage 1,,18.5
+Table S14,3,Proposed-E,Duration of Stage 2,,12.7
+Table S14,1,Proposed-U,Duration,,29.3
+Table S14,1,Proposed-U,Duration of Stage 1,,16.9
+Table S14,1,Proposed-U,Duration of Stage 2,,12.4
+Table S14,2,Proposed-U,Duration,,28.8
+Table S14,2,Proposed-U,Duration of Stage 1,,17.4
+Table S14,2,Proposed-U,Duration of Stage 2,,11.4
+Table S14,3,Proposed-U,Duration,,29.6
+Table S14,3,Proposed-U,Duration of Stage 1,,17.4
+Table S14,3,Proposed-U,Duration of Stage 2,,12.2
+Table S14,4,Proposed-E,Duration,,32.2
+Table S14,4,Proposed-E,Duration of Stage 1,,17.9
+Table S14,4,Proposed-E,Duration of Stage 2,,14.2
+Table S14,5,Proposed-E,Duration,,29.8
+Table S14,5,Proposed-E,Duration of Stage 1,,18.1
+Table S14,5,Proposed-E,Duration of Stage 2,,11.7
+Table S14,6,Proposed-E,Duration,,31.0
+Table S14,6,Proposed-E,Duration of Stage 1,,16.9
+Table S14,6,Proposed-E,Duration of Stage 2,,14.1
+Table S14,4,Proposed-U,Duration,,30.8
+Table S14,4,Proposed-U,Duration of Stage 1,,16.8
+Table S14,4,Proposed-U,Duration of Stage 2,,14.0
+Table S14,5,Proposed-U,Duration,,28.6
+Table S14,5,Proposed-U,Duration of Stage 1,,17.4
+Table S14,5,Proposed-U,Duration of Stage 2,,11.1
+Table S14,6,Proposed-U,Duration,,30.3
+Table S14,6,Proposed-U,Duration of Stage 1,,16.0
+Table S14,6,Proposed-U,Duration of Stage 2,,14.3
+Table S14,7,Proposed-E,Duration,,29.4
+Table S14,7,Proposed-E,Duration of Stage 1,,16.4
+Table S14,7,Proposed-E,Duration of Stage 2,,12.9
+Table S14,8,Proposed-E,Duration,,29.0
+Table S14,8,Proposed-E,Duration of Stage 1,,16.4
+Table S14,8,Proposed-E,Duration of Stage 2,,12.6
+Table S14,9,Proposed-E,Duration,,25.7
+Table S14,9,Proposed-E,Duration of Stage 1,,13.3
+Table S14,9,Proposed-E,Duration of Stage 2,,12.3
+Table S14,7,Proposed-U,Duration,,28.6
+Table S14,7,Proposed-U,Duration of Stage 1,,16.1
+Table S14,7,Proposed-U,Duration of Stage 2,,12.5
+Table S14,8,Proposed-U,Duration,,28.2
+Table S14,8,Proposed-U,Duration of Stage 1,,15.7
+Table S14,8,Proposed-U,Duration of Stage 2,,12.5
+Table S14,9,Proposed-U,Duration,,26.0
+Table S14,9,Proposed-U,Duration of Stage 1,,13.1
+Table S14,9,Proposed-U,Duration of Stage 2,,12.9
+Table S14,10,Proposed-E,Duration,,22.7
+Table S14,10,Proposed-E,Duration of Stage 1,,10.9
+Table S14,10,Proposed-E,Duration of Stage 2,,11.8
+Table S14,11,Proposed-E,Duration,,9.7
+Table S14,11,Proposed-E,Duration of Stage 1,,7.1
+Table S14,11,Proposed-E,Duration of Stage 2,,2.6
+Table S14,12,Proposed-E,Duration,,28.4
+Table S14,12,Proposed-E,Duration of Stage 1,,16.4
+Table S14,12,Proposed-E,Duration of Stage 2,,12.0
+Table S14,10,Proposed-U,Duration,,22.6
+Table S14,10,Proposed-U,Duration of Stage 1,,10.7
+Table S14,10,Proposed-U,Duration of Stage 2,,11.9
+Table S14,11,Proposed-U,Duration,,9.7
+Table S14,11,Proposed-U,Duration of Stage 1,,7.1
+Table S14,11,Proposed-U,Duration of Stage 2,,2.6
+Table S14,12,Proposed-U,Duration,,28.2
+Table S14,12,Proposed-U,Duration of Stage 1,,16.4
+Table S14,12,Proposed-U,Duration of Stage 2,,11.8

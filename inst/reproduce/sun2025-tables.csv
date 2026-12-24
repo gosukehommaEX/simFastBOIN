@@ -1,0 +1,1274 @@
+table,scenario,design,quantity,dose,value
+Table 1,,,"n = 3, DLTs = 1",,1.39
+Table 1,,,"n = 6, DLTs = 2",,2.77
+Table 1,,,"n = 9, DLTs = 3",,4.16
+Table 1,,,"n = 12, DLTs = 3",,4.16
+Table 1,,,"n = 12, DLTs = 4",,5.55
+Table 1,,,"n = 12, DLTs = 5",,6.94
+Table 1,,,"n = 15, DLTs = 4",,5.55
+Table 1,,,"n = 15, DLTs = 5",,6.94
+Table 1,,,"n = 15, DLTs = 6",,8.32
+Table 1,,,"n = 18, DLTs = 4",,0.55
+Table 1,,,"n = 18, DLTs = 5",,6.94
+Table 1,,,"n = 18, DLTs = 6",,8.32
+Table 1,,,"n = 18, DLTs = 7",,9.71
+Table 2,1,,Toxicity,1,0.01
+Table 2,1,,Toxicity,2,0.03
+Table 2,1,,Toxicity,3,0.05
+Table 2,1,,Toxicity,4,0.10
+Table 2,1,,Toxicity,5,0.18
+Table 2,1,,Toxicity,6,0.24
+Table 2,2,,Toxicity,1,0.03
+Table 2,2,,Toxicity,2,0.05
+Table 2,2,,Toxicity,3,0.10
+Table 2,2,,Toxicity,4,0.15
+Table 2,2,,Toxicity,5,0.20
+Table 2,2,,Toxicity,6,0.41
+Table 2,1,,Efficacy,1,0.05
+Table 2,1,,Efficacy,2,0.10
+Table 2,1,,Efficacy,3,0.20
+Table 2,1,,Efficacy,4,0.30
+Table 2,1,,Efficacy,5,0.45
+Table 2,1,,Efficacy,6,0.55
+Table 2,2,,Efficacy,1,0.05
+Table 2,2,,Efficacy,2,0.10
+Table 2,2,,Efficacy,3,0.20
+Table 2,2,,Efficacy,4,0.40
+Table 2,2,,Efficacy,5,0.55
+Table 2,2,,Efficacy,6,0.65
+Table 2,1,,PK,1,1000
+Table 2,1,,PK,2,1500
+Table 2,1,,PK,3,2500
+Table 2,1,,PK,4,3600
+Table 2,1,,PK,5,4800
+Table 2,1,,PK,6,6500
+Table 2,2,,PK,1,1000
+Table 2,2,,PK,2,2000
+Table 2,2,,PK,3,3500
+Table 2,2,,PK,4,6000
+Table 2,2,,PK,5,7500
+Table 2,2,,PK,6,8500
+Table 2,1,,Utility,1,42.6
+Table 2,1,,Utility,2,44.8
+Table 2,1,,Utility,3,50.0
+Table 2,1,,Utility,4,54.0
+Table 2,1,,Utility,5,59.8
+Table 2,1,,Utility,6,63.4
+Table 2,2,,Utility,1,41.8
+Table 2,2,,Utility,2,44.0
+Table 2,2,,Utility,3,48.0
+Table 2,2,,Utility,4,58.0
+Table 2,2,,Utility,5,65.0
+Table 2,2,,Utility,6,62.6
+Table 2,3,,Toxicity,1,0.20
+Table 2,3,,Toxicity,2,0.30
+Table 2,3,,Toxicity,3,0.40
+Table 2,3,,Toxicity,4,0.50
+Table 2,3,,Toxicity,5,0.60
+Table 2,3,,Toxicity,6,0.70
+Table 2,4,,Toxicity,1,0.30
+Table 2,4,,Toxicity,2,0.40
+Table 2,4,,Toxicity,3,0.50
+Table 2,4,,Toxicity,4,0.60
+Table 2,4,,Toxicity,5,0.70
+Table 2,4,,Toxicity,6,0.80
+Table 2,3,,Efficacy,1,0.40
+Table 2,3,,Efficacy,2,0.55
+Table 2,3,,Efficacy,3,0.60
+Table 2,3,,Efficacy,4,0.65
+Table 2,3,,Efficacy,5,0.70
+Table 2,3,,Efficacy,6,0.75
+Table 2,4,,Efficacy,1,0.50
+Table 2,4,,Efficacy,2,0.55
+Table 2,4,,Efficacy,3,0.60
+Table 2,4,,Efficacy,4,0.65
+Table 2,4,,Efficacy,5,0.70
+Table 2,4,,Efficacy,6,0.75
+Table 2,3,,PK,1,4500
+Table 2,3,,PK,2,6000
+Table 2,3,,PK,3,7000
+Table 2,3,,PK,4,8000
+Table 2,3,,PK,5,9000
+Table 2,3,,PK,6,9500
+Table 2,4,,PK,1,6500
+Table 2,4,,PK,2,7000
+Table 2,4,,PK,3,7500
+Table 2,4,,PK,4,8000
+Table 2,4,,PK,5,8500
+Table 2,4,,PK,6,9000
+Table 2,3,,Utility,1,56.0
+Table 2,3,,Utility,2,61.0
+Table 2,3,,Utility,3,60.0
+Table 2,3,,Utility,4,59.0
+Table 2,3,,Utility,5,58.0
+Table 2,3,,Utility,6,57.0
+Table 2,4,,Utility,1,58.0
+Table 2,4,,Utility,2,57.0
+Table 2,4,,Utility,3,56.0
+Table 2,4,,Utility,4,55.0
+Table 2,4,,Utility,5,54.0
+Table 2,4,,Utility,6,53.0
+Table 2,5,,Toxicity,1,0.03
+Table 2,5,,Toxicity,2,0.05
+Table 2,5,,Toxicity,3,0.10
+Table 2,5,,Toxicity,4,0.20
+Table 2,5,,Toxicity,5,0.30
+Table 2,5,,Toxicity,6,0.45
+Table 2,6,,Toxicity,1,0.10
+Table 2,6,,Toxicity,2,0.15
+Table 2,6,,Toxicity,3,0.21
+Table 2,6,,Toxicity,4,0.24
+Table 2,6,,Toxicity,5,0.27
+Table 2,6,,Toxicity,6,0.30
+Table 2,5,,Efficacy,1,0.10
+Table 2,5,,Efficacy,2,0.30
+Table 2,5,,Efficacy,3,0.45
+Table 2,5,,Efficacy,4,0.55
+Table 2,5,,Efficacy,5,0.55
+Table 2,5,,Efficacy,6,0.55
+Table 2,6,,Efficacy,1,0.20
+Table 2,6,,Efficacy,2,0.30
+Table 2,6,,Efficacy,3,0.40
+Table 2,6,,Efficacy,4,0.55
+Table 2,6,,Efficacy,5,0.55
+Table 2,6,,Efficacy,6,0.55
+Table 2,5,,PK,1,1000
+Table 2,5,,PK,2,2000
+Table 2,5,,PK,3,4000
+Table 2,5,,PK,4,6000
+Table 2,5,,PK,5,7500
+Table 2,5,,PK,6,9000
+Table 2,6,,PK,1,2000
+Table 2,6,,PK,2,3000
+Table 2,6,,PK,3,4000
+Table 2,6,,PK,4,6000
+Table 2,6,,PK,5,6500
+Table 2,6,,PK,6,7000
+Table 2,5,,Utility,1,44.8
+Table 2,5,,Utility,2,56.0
+Table 2,5,,Utility,3,63.0
+Table 2,5,,Utility,4,65.0
+Table 2,5,,Utility,5,61.0
+Table 2,5,,Utility,6,55.0
+Table 2,6,,Utility,1,48.0
+Table 2,6,,Utility,2,52.0
+Table 2,6,,Utility,3,55.6
+Table 2,6,,Utility,4,63.4
+Table 2,6,,Utility,5,62.2
+Table 2,6,,Utility,6,61.0
+Table 2,7,,Toxicity,1,0.10
+Table 2,7,,Toxicity,2,0.15
+Table 2,7,,Toxicity,3,0.21
+Table 2,7,,Toxicity,4,0.24
+Table 2,7,,Toxicity,5,0.27
+Table 2,7,,Toxicity,6,0.30
+Table 2,8,,Toxicity,1,0.10
+Table 2,8,,Toxicity,2,0.21
+Table 2,8,,Toxicity,3,0.24
+Table 2,8,,Toxicity,4,0.27
+Table 2,8,,Toxicity,5,0.30
+Table 2,8,,Toxicity,6,0.33
+Table 2,7,,Efficacy,1,0.30
+Table 2,7,,Efficacy,2,0.40
+Table 2,7,,Efficacy,3,0.55
+Table 2,7,,Efficacy,4,0.55
+Table 2,7,,Efficacy,5,0.55
+Table 2,7,,Efficacy,6,0.55
+Table 2,8,,Efficacy,1,0.40
+Table 2,8,,Efficacy,2,0.55
+Table 2,8,,Efficacy,3,0.55
+Table 2,8,,Efficacy,4,0.55
+Table 2,8,,Efficacy,5,0.55
+Table 2,8,,Efficacy,6,0.55
+Table 2,7,,PK,1,2000
+Table 2,7,,PK,2,4000
+Table 2,7,,PK,3,6000
+Table 2,7,,PK,4,6500
+Table 2,7,,PK,5,7000
+Table 2,7,,PK,6,7500
+Table 2,8,,PK,1,4000
+Table 2,8,,PK,2,6000
+Table 2,8,,PK,3,6500
+Table 2,8,,PK,4,7000
+Table 2,8,,PK,5,7500
+Table 2,8,,PK,6,8000
+Table 2,7,,Utility,1,54.0
+Table 2,7,,Utility,2,58.0
+Table 2,7,,Utility,3,64.6
+Table 2,7,,Utility,4,63.4
+Table 2,7,,Utility,5,62.2
+Table 2,7,,Utility,6,61.0
+Table 2,8,,Utility,1,60.0
+Table 2,8,,Utility,2,64.6
+Table 2,8,,Utility,3,63.4
+Table 2,8,,Utility,4,62.2
+Table 2,8,,Utility,5,61.0
+Table 2,8,,Utility,6,59.8
+Table 2,9,,Toxicity,1,0.20
+Table 2,9,,Toxicity,2,0.25
+Table 2,9,,Toxicity,3,0.30
+Table 2,9,,Toxicity,4,0.40
+Table 2,9,,Toxicity,5,0.45
+Table 2,9,,Toxicity,6,0.50
+Table 2,10,,Toxicity,1,0.10
+Table 2,10,,Toxicity,2,0.20
+Table 2,10,,Toxicity,3,0.30
+Table 2,10,,Toxicity,4,0.45
+Table 2,10,,Toxicity,5,0.50
+Table 2,10,,Toxicity,6,0.55
+Table 2,9,,Efficacy,1,0.30
+Table 2,9,,Efficacy,2,0.50
+Table 2,9,,Efficacy,3,0.45
+Table 2,9,,Efficacy,4,0.40
+Table 2,9,,Efficacy,5,0.35
+Table 2,9,,Efficacy,6,0.30
+Table 2,10,,Efficacy,1,0.30
+Table 2,10,,Efficacy,2,0.40
+Table 2,10,,Efficacy,3,0.55
+Table 2,10,,Efficacy,4,0.60
+Table 2,10,,Efficacy,5,0.55
+Table 2,10,,Efficacy,6,0.45
+Table 2,9,,PK,1,5000
+Table 2,9,,PK,2,6500
+Table 2,9,,PK,3,7500
+Table 2,9,,PK,4,8000
+Table 2,9,,PK,5,8500
+Table 2,9,,PK,6,9000
+Table 2,10,,PK,1,4000
+Table 2,10,,PK,2,5000
+Table 2,10,,PK,3,6000
+Table 2,10,,PK,4,7000
+Table 2,10,,PK,5,7500
+Table 2,10,,PK,6,8000
+Table 2,9,,Utility,1,50.0
+Table 2,9,,Utility,2,60.0
+Table 2,9,,Utility,3,55.0
+Table 2,9,,Utility,4,48.0
+Table 2,9,,Utility,5,43.0
+Table 2,9,,Utility,6,38.0
+Table 2,10,,Utility,1,54.0
+Table 2,10,,Utility,2,56.0
+Table 2,10,,Utility,3,61.0
+Table 2,10,,Utility,4,58.0
+Table 2,10,,Utility,5,53.0
+Table 2,10,,Utility,6,45.0
+Table 2,11,,Toxicity,1,0.03
+Table 2,11,,Toxicity,2,0.05
+Table 2,11,,Toxicity,3,0.10
+Table 2,11,,Toxicity,4,0.15
+Table 2,11,,Toxicity,5,0.20
+Table 2,11,,Toxicity,6,0.25
+Table 2,12,,Toxicity,1,0.05
+Table 2,12,,Toxicity,2,0.10
+Table 2,12,,Toxicity,3,0.20
+Table 2,12,,Toxicity,4,0.45
+Table 2,12,,Toxicity,5,0.55
+Table 2,12,,Toxicity,6,0.65
+Table 2,11,,Efficacy,1,0.10
+Table 2,11,,Efficacy,2,0.30
+Table 2,11,,Efficacy,3,0.40
+Table 2,11,,Efficacy,4,0.50
+Table 2,11,,Efficacy,5,0.65
+Table 2,11,,Efficacy,6,0.55
+Table 2,12,,Efficacy,1,0.50
+Table 2,12,,Efficacy,2,0.50
+Table 2,12,,Efficacy,3,0.50
+Table 2,12,,Efficacy,4,0.50
+Table 2,12,,Efficacy,5,0.50
+Table 2,12,,Efficacy,6,0.50
+Table 2,11,,PK,1,1500
+Table 2,11,,PK,2,3000
+Table 2,11,,PK,3,4500
+Table 2,11,,PK,4,6000
+Table 2,11,,PK,5,7500
+Table 2,11,,PK,6,9000
+Table 2,12,,PK,1,6000
+Table 2,12,,PK,2,7000
+Table 2,12,,PK,3,7500
+Table 2,12,,PK,4,8000
+Table 2,12,,PK,5,8500
+Table 2,12,,PK,6,9000
+Table 2,11,,Utility,1,44.8
+Table 2,11,,Utility,2,56.0
+Table 2,11,,Utility,3,60.0
+Table 2,11,,Utility,4,64.0
+Table 2,11,,Utility,5,71.0
+Table 2,11,,Utility,6,63.0
+Table 2,12,,Utility,1,68.0
+Table 2,12,,Utility,2,66.0
+Table 2,12,,Utility,3,62.0
+Table 2,12,,Utility,4,52.0
+Table 2,12,,Utility,5,48.0
+Table 2,12,,Utility,6,44.0
+Table 2,13,,Toxicity,1,0.01
+Table 2,13,,Toxicity,2,0.03
+Table 2,13,,Toxicity,3,0.05
+Table 2,13,,Toxicity,4,0.10
+Table 2,13,,Toxicity,5,0.12
+Table 2,13,,Toxicity,6,0.14
+Table 2,14,,Toxicity,1,0.45
+Table 2,14,,Toxicity,2,0.50
+Table 2,14,,Toxicity,3,0.55
+Table 2,14,,Toxicity,4,0.60
+Table 2,14,,Toxicity,5,0.65
+Table 2,14,,Toxicity,6,0.70
+Table 2,13,,Efficacy,1,0.03
+Table 2,13,,Efficacy,2,0.05
+Table 2,13,,Efficacy,3,0.10
+Table 2,13,,Efficacy,4,0.20
+Table 2,13,,Efficacy,5,0.20
+Table 2,13,,Efficacy,6,0.20
+Table 2,14,,Efficacy,1,0.30
+Table 2,14,,Efficacy,2,0.40
+Table 2,14,,Efficacy,3,0.55
+Table 2,14,,Efficacy,4,0.55
+Table 2,14,,Efficacy,5,0.55
+Table 2,14,,Efficacy,6,0.55
+Table 2,13,,PK,1,500
+Table 2,13,,PK,2,900
+Table 2,13,,PK,3,1500
+Table 2,13,,PK,4,2600
+Table 2,13,,PK,5,3600
+Table 2,13,,PK,6,4600
+Table 2,14,,PK,1,6000
+Table 2,14,,PK,2,6500
+Table 2,14,,PK,3,7000
+Table 2,14,,PK,4,7500
+Table 2,14,,PK,5,8000
+Table 2,14,,PK,6,8500
+Table 2,13,,Utility,1,41.4
+Table 2,13,,Utility,2,41.8
+Table 2,13,,Utility,3,44.0
+Table 2,13,,Utility,4,48.0
+Table 2,13,,Utility,5,47.2
+Table 2,13,,Utility,6,46.4
+Table 2,14,,Utility,1,40.0
+Table 2,14,,Utility,2,44.0
+Table 2,14,,Utility,3,51.0
+Table 2,14,,Utility,4,49.0
+Table 2,14,,Utility,5,47.0
+Table 2,14,,Utility,6,45.0
+Table 3,1,BOIN12,Selection (%),1,1.7
+Table 3,1,BOIN12,Selection (%),2,2.5
+Table 3,1,BOIN12,Selection (%),3,8.9
+Table 3,1,BOIN12,Selection (%),4,19.1
+Table 3,1,BOIN12,Selection (%),5,30.8
+Table 3,1,BOIN12,Selection (%),6,36.9
+Table 3,1,BOIN12,No OBD (%),,0.1
+Table 3,1,BOIN12,Patients,1,3.8
+Table 3,1,BOIN12,Patients,2,4.4
+Table 3,1,BOIN12,Patients,3,5.8
+Table 3,1,BOIN12,Patients,4,8.2
+Table 3,1,BOIN12,Patients,5,11.5
+Table 3,1,BOIN12,Patients,6,11.4
+Table 3,1,BOIN12,Duration (months),,38.4
+Table 3,1,PKBOIN-12,Selection (%),1,0.0
+Table 3,1,PKBOIN-12,Selection (%),2,0.0
+Table 3,1,PKBOIN-12,Selection (%),3,0.1
+Table 3,1,PKBOIN-12,Selection (%),4,3.3
+Table 3,1,PKBOIN-12,Selection (%),5,40.9
+Table 3,1,PKBOIN-12,Selection (%),6,53.8
+Table 3,1,PKBOIN-12,No OBD (%),,1.9
+Table 3,1,PKBOIN-12,Patients,1,3.0
+Table 3,1,PKBOIN-12,Patients,2,3.3
+Table 3,1,PKBOIN-12,Patients,3,5.1
+Table 3,1,PKBOIN-12,Patients,4,8.2
+Table 3,1,PKBOIN-12,Patients,5,12.6
+Table 3,1,PKBOIN-12,Patients,6,12.6
+Table 3,1,PKBOIN-12,Duration (months),,38.1
+Table 3,1,TITE-BOIN12,Selection (%),1,1.3
+Table 3,1,TITE-BOIN12,Selection (%),2,2.5
+Table 3,1,TITE-BOIN12,Selection (%),3,8.6
+Table 3,1,TITE-BOIN12,Selection (%),4,18.3
+Table 3,1,TITE-BOIN12,Selection (%),5,32.0
+Table 3,1,TITE-BOIN12,Selection (%),6,37.2
+Table 3,1,TITE-BOIN12,No OBD (%),,0.1
+Table 3,1,TITE-BOIN12,Patients,1,3.7
+Table 3,1,TITE-BOIN12,Patients,2,4.4
+Table 3,1,TITE-BOIN12,Patients,3,6.0
+Table 3,1,TITE-BOIN12,Patients,4,8.4
+Table 3,1,TITE-BOIN12,Patients,5,11.5
+Table 3,1,TITE-BOIN12,Patients,6,10.9
+Table 3,1,TITE-BOIN12,Duration (months),,25.2
+Table 3,1,TITE-PKBOIN-12,Selection (%),1,0.0
+Table 3,1,TITE-PKBOIN-12,Selection (%),2,0.0
+Table 3,1,TITE-PKBOIN-12,Selection (%),3,0.0
+Table 3,1,TITE-PKBOIN-12,Selection (%),4,3.2
+Table 3,1,TITE-PKBOIN-12,Selection (%),5,41.9
+Table 3,1,TITE-PKBOIN-12,Selection (%),6,52.8
+Table 3,1,TITE-PKBOIN-12,No OBD (%),,2.0
+Table 3,1,TITE-PKBOIN-12,Patients,1,3.2
+Table 3,1,TITE-PKBOIN-12,Patients,2,3.6
+Table 3,1,TITE-PKBOIN-12,Patients,3,5.4
+Table 3,1,TITE-PKBOIN-12,Patients,4,8.5
+Table 3,1,TITE-PKBOIN-12,Patients,5,12.7
+Table 3,1,TITE-PKBOIN-12,Patients,6,11.4
+Table 3,1,TITE-PKBOIN-12,Duration (months),,25.0
+Table 3,2,BOIN12,Selection (%),1,1.6
+Table 3,2,BOIN12,Selection (%),2,2.5
+Table 3,2,BOIN12,Selection (%),3,6.0
+Table 3,2,BOIN12,Selection (%),4,22.7
+Table 3,2,BOIN12,Selection (%),5,50.0
+Table 3,2,BOIN12,Selection (%),6,17.2
+Table 3,2,BOIN12,No OBD (%),,0.1
+Table 3,2,BOIN12,Patients,1,3.9
+Table 3,2,BOIN12,Patients,2,4.5
+Table 3,2,BOIN12,Patients,3,5.5
+Table 3,2,BOIN12,Patients,4,9.5
+Table 3,2,BOIN12,Patients,5,14.5
+Table 3,2,BOIN12,Patients,6,7.0
+Table 3,2,BOIN12,Duration (months),,37.9
+Table 3,2,PKBOIN-12,Selection (%),1,0.0
+Table 3,2,PKBOIN-12,Selection (%),2,0.0
+Table 3,2,PKBOIN-12,Selection (%),3,2.4
+Table 3,2,PKBOIN-12,Selection (%),4,28.5
+Table 3,2,PKBOIN-12,Selection (%),5,53.2
+Table 3,2,PKBOIN-12,Selection (%),6,15.7
+Table 3,2,PKBOIN-12,No OBD (%),,0.3
+Table 3,2,PKBOIN-12,Patients,1,3.1
+Table 3,2,PKBOIN-12,Patients,2,4.1
+Table 3,2,PKBOIN-12,Patients,3,6.1
+Table 3,2,PKBOIN-12,Patients,4,10.9
+Table 3,2,PKBOIN-12,Patients,5,14.2
+Table 3,2,PKBOIN-12,Patients,6,6.6
+Table 3,2,PKBOIN-12,Duration (months),,37.9
+Table 3,2,TITE-BOIN12,Selection (%),1,1.2
+Table 3,2,TITE-BOIN12,Selection (%),2,2.4
+Table 3,2,TITE-BOIN12,Selection (%),3,6.3
+Table 3,2,TITE-BOIN12,Selection (%),4,23.8
+Table 3,2,TITE-BOIN12,Selection (%),5,47.9
+Table 3,2,TITE-BOIN12,Selection (%),6,18.2
+Table 3,2,TITE-BOIN12,No OBD (%),,0.1
+Table 3,2,TITE-BOIN12,Patients,1,4.0
+Table 3,2,TITE-BOIN12,Patients,2,4.5
+Table 3,2,TITE-BOIN12,Patients,3,5.7
+Table 3,2,TITE-BOIN12,Patients,4,10.0
+Table 3,2,TITE-BOIN12,Patients,5,13.8
+Table 3,2,TITE-BOIN12,Patients,6,6.9
+Table 3,2,TITE-BOIN12,Duration (months),,24.7
+Table 3,2,TITE-PKBOIN-12,Selection (%),1,0.0
+Table 3,2,TITE-PKBOIN-12,Selection (%),2,0.0
+Table 3,2,TITE-PKBOIN-12,Selection (%),3,2.5
+Table 3,2,TITE-PKBOIN-12,Selection (%),4,28.1
+Table 3,2,TITE-PKBOIN-12,Selection (%),5,52.0
+Table 3,2,TITE-PKBOIN-12,Selection (%),6,17.1
+Table 3,2,TITE-PKBOIN-12,No OBD (%),,0.3
+Table 3,2,TITE-PKBOIN-12,Patients,1,3.3
+Table 3,2,TITE-PKBOIN-12,Patients,2,4.2
+Table 3,2,TITE-PKBOIN-12,Patients,3,6.1
+Table 3,2,TITE-PKBOIN-12,Patients,4,11.0
+Table 3,2,TITE-PKBOIN-12,Patients,5,13.9
+Table 3,2,TITE-PKBOIN-12,Patients,6,6.5
+Table 3,2,TITE-PKBOIN-12,Duration (months),,24.7
+Table 3,3,BOIN12,Selection (%),1,35.9
+Table 3,3,BOIN12,Selection (%),2,45.9
+Table 3,3,BOIN12,Selection (%),3,14.3
+Table 3,3,BOIN12,Selection (%),4,2.3
+Table 3,3,BOIN12,Selection (%),5,0.0
+Table 3,3,BOIN12,Selection (%),6,0.0
+Table 3,3,BOIN12,No OBD (%),,1.5
+Table 3,3,BOIN12,Patients,1,17.3
+Table 3,3,BOIN12,Patients,2,17.5
+Table 3,3,BOIN12,Patients,3,7.5
+Table 3,3,BOIN12,Patients,4,1.9
+Table 3,3,BOIN12,Patients,5,0.3
+Table 3,3,BOIN12,Patients,6,0.0
+Table 3,3,BOIN12,Duration (months),,36.7
+Table 3,3,PKBOIN-12,Selection (%),1,18.7
+Table 3,3,PKBOIN-12,Selection (%),2,59.2
+Table 3,3,PKBOIN-12,Selection (%),3,17.0
+Table 3,3,PKBOIN-12,Selection (%),4,2.4
+Table 3,3,PKBOIN-12,Selection (%),5,0.2
+Table 3,3,PKBOIN-12,Selection (%),6,0.0
+Table 3,3,PKBOIN-12,No OBD (%),,2.4
+Table 3,3,PKBOIN-12,Patients,1,16.2
+Table 3,3,PKBOIN-12,Patients,2,18.6
+Table 3,3,PKBOIN-12,Patients,3,7.4
+Table 3,3,PKBOIN-12,Patients,4,1.8
+Table 3,3,PKBOIN-12,Patients,5,0.3
+Table 3,3,PKBOIN-12,Patients,6,0.0
+Table 3,3,PKBOIN-12,Duration (months),,36.5
+Table 3,3,TITE-BOIN12,Selection (%),1,35.9
+Table 3,3,TITE-BOIN12,Selection (%),2,44.3
+Table 3,3,TITE-BOIN12,Selection (%),3,15.3
+Table 3,3,TITE-BOIN12,Selection (%),4,2.5
+Table 3,3,TITE-BOIN12,Selection (%),5,0.2
+Table 3,3,TITE-BOIN12,Selection (%),6,0.0
+Table 3,3,TITE-BOIN12,No OBD (%),,1.7
+Table 3,3,TITE-BOIN12,Patients,1,17.0
+Table 3,3,TITE-BOIN12,Patients,2,16.9
+Table 3,3,TITE-BOIN12,Patients,3,7.8
+Table 3,3,TITE-BOIN12,Patients,4,2.3
+Table 3,3,TITE-BOIN12,Patients,5,0.4
+Table 3,3,TITE-BOIN12,Patients,6,0.0
+Table 3,3,TITE-BOIN12,Duration (months),,20.8
+Table 3,3,TITE-PKBOIN-12,Selection (%),1,19.4
+Table 3,3,TITE-PKBOIN-12,Selection (%),2,59.2
+Table 3,3,TITE-PKBOIN-12,Selection (%),3,16.1
+Table 3,3,TITE-PKBOIN-12,Selection (%),4,2.8
+Table 3,3,TITE-PKBOIN-12,Selection (%),5,0.2
+Table 3,3,TITE-PKBOIN-12,Selection (%),6,0.0
+Table 3,3,TITE-PKBOIN-12,No OBD (%),,2.2
+Table 3,3,TITE-PKBOIN-12,Patients,1,16.1
+Table 3,3,TITE-PKBOIN-12,Patients,2,18.3
+Table 3,3,TITE-PKBOIN-12,Patients,3,7.6
+Table 3,3,TITE-PKBOIN-12,Patients,4,2.0
+Table 3,3,TITE-PKBOIN-12,Patients,5,0.4
+Table 3,3,TITE-PKBOIN-12,Patients,6,0.0
+Table 3,3,TITE-PKBOIN-12,Duration (months),,20.7
+Table 3,4,BOIN12,Selection (%),1,69.8
+Table 3,4,BOIN12,Selection (%),2,19.2
+Table 3,4,BOIN12,Selection (%),3,2.5
+Table 3,4,BOIN12,Selection (%),4,0.1
+Table 3,4,BOIN12,Selection (%),5,0.0
+Table 3,4,BOIN12,Selection (%),6,0.0
+Table 3,4,BOIN12,No OBD (%),,8.3
+Table 3,4,BOIN12,Patients,1,27.8
+Table 3,4,BOIN12,Patients,2,10.8
+Table 3,4,BOIN12,Patients,3,3.1
+Table 3,4,BOIN12,Patients,4,0.5
+Table 3,4,BOIN12,Patients,5,0.0
+Table 3,4,BOIN12,Patients,6,0.0
+Table 3,4,BOIN12,Duration (months),,34.8
+Table 3,4,PKBOIN-12,Selection (%),1,70.2
+Table 3,4,PKBOIN-12,Selection (%),2,18.2
+Table 3,4,PKBOIN-12,Selection (%),3,2.6
+Table 3,4,PKBOIN-12,Selection (%),4,0.2
+Table 3,4,PKBOIN-12,Selection (%),5,0.0
+Table 3,4,PKBOIN-12,Selection (%),6,0.0
+Table 3,4,PKBOIN-12,No OBD (%),,8.7
+Table 3,4,PKBOIN-12,Patients,1,28.3
+Table 3,4,PKBOIN-12,Patients,2,10.5
+Table 3,4,PKBOIN-12,Patients,3,2.9
+Table 3,4,PKBOIN-12,Patients,4,0.5
+Table 3,4,PKBOIN-12,Patients,5,0.1
+Table 3,4,PKBOIN-12,Patients,6,0.0
+Table 3,4,PKBOIN-12,Duration (months),,34.9
+Table 3,4,TITE-BOIN12,Selection (%),1,69.4
+Table 3,4,TITE-BOIN12,Selection (%),2,20.6
+Table 3,4,TITE-BOIN12,Selection (%),3,2.8
+Table 3,4,TITE-BOIN12,Selection (%),4,0.5
+Table 3,4,TITE-BOIN12,Selection (%),5,0.0
+Table 3,4,TITE-BOIN12,Selection (%),6,0.0
+Table 3,4,TITE-BOIN12,No OBD (%),,6.6
+Table 3,4,TITE-BOIN12,Patients,1,27.0
+Table 3,4,TITE-BOIN12,Patients,2,11.5
+Table 3,4,TITE-BOIN12,Patients,3,3.5
+Table 3,4,TITE-BOIN12,Patients,4,0.7
+Table 3,4,TITE-BOIN12,Patients,5,0.1
+Table 3,4,TITE-BOIN12,Patients,6,0.0
+Table 3,4,TITE-BOIN12,Duration (months),,19.4
+Table 3,4,TITE-PKBOIN-12,Selection (%),1,70.4
+Table 3,4,TITE-PKBOIN-12,Selection (%),2,19.7
+Table 3,4,TITE-PKBOIN-12,Selection (%),3,2.8
+Table 3,4,TITE-PKBOIN-12,Selection (%),4,0.2
+Table 3,4,TITE-PKBOIN-12,Selection (%),5,0.0
+Table 3,4,TITE-PKBOIN-12,Selection (%),6,0.0
+Table 3,4,TITE-PKBOIN-12,No OBD (%),,6.8
+Table 3,4,TITE-PKBOIN-12,Patients,1,28.0
+Table 3,4,TITE-PKBOIN-12,Patients,2,10.9
+Table 3,4,TITE-PKBOIN-12,Patients,3,3.2
+Table 3,4,TITE-PKBOIN-12,Patients,4,0.7
+Table 3,4,TITE-PKBOIN-12,Patients,5,0.1
+Table 3,4,TITE-PKBOIN-12,Patients,6,0.0
+Table 3,4,TITE-PKBOIN-12,Duration (months),,19.3
+Table 3,5,BOIN12,Selection (%),1,1.0
+Table 3,5,BOIN12,Selection (%),2,11.1
+Table 3,5,BOIN12,Selection (%),3,32.6
+Table 3,5,BOIN12,Selection (%),4,37.7
+Table 3,5,BOIN12,Selection (%),5,15.3
+Table 3,5,BOIN12,Selection (%),6,2.1
+Table 3,5,BOIN12,No OBD (%),,0.0
+Table 3,5,BOIN12,Patients,1,3.7
+Table 3,5,BOIN12,Patients,2,7.3
+Table 3,5,BOIN12,Patients,3,12.6
+Table 3,5,BOIN12,Patients,4,12.6
+Table 3,5,BOIN12,Patients,5,6.6
+Table 3,5,BOIN12,Patients,6,2.1
+Table 3,5,BOIN12,Duration (months),,37.7
+Table 3,5,PKBOIN-12,Selection (%),1,0.0
+Table 3,5,PKBOIN-12,Selection (%),2,0.0
+Table 3,5,PKBOIN-12,Selection (%),3,19.7
+Table 3,5,PKBOIN-12,Selection (%),4,58.0
+Table 3,5,PKBOIN-12,Selection (%),5,19.2
+Table 3,5,PKBOIN-12,Selection (%),6,2.9
+Table 3,5,PKBOIN-12,No OBD (%),,0.1
+Table 3,5,PKBOIN-12,Patients,1,3.2
+Table 3,5,PKBOIN-12,Patients,2,6.3
+Table 3,5,PKBOIN-12,Patients,3,13.3
+Table 3,5,PKBOIN-12,Patients,4,13.8
+Table 3,5,PKBOIN-12,Patients,5,6.5
+Table 3,5,PKBOIN-12,Patients,6,1.9
+Table 3,5,PKBOIN-12,Duration (months),,37.6
+Table 3,5,TITE-BOIN12,Selection (%),1,0.6
+Table 3,5,TITE-BOIN12,Selection (%),2,10.9
+Table 3,5,TITE-BOIN12,Selection (%),3,31.7
+Table 3,5,TITE-BOIN12,Selection (%),4,37.9
+Table 3,5,TITE-BOIN12,Selection (%),5,16.2
+Table 3,5,TITE-BOIN12,Selection (%),6,2.7
+Table 3,5,TITE-BOIN12,No OBD (%),,0.0
+Table 3,5,TITE-BOIN12,Patients,1,3.9
+Table 3,5,TITE-BOIN12,Patients,2,7.8
+Table 3,5,TITE-BOIN12,Patients,3,12.7
+Table 3,5,TITE-BOIN12,Patients,4,12.3
+Table 3,5,TITE-BOIN12,Patients,5,6.4
+Table 3,5,TITE-BOIN12,Patients,6,2.0
+Table 3,5,TITE-BOIN12,Duration (months),,23.4
+Table 3,5,TITE-PKBOIN-12,Selection (%),1,0.0
+Table 3,5,TITE-PKBOIN-12,Selection (%),2,0.0
+Table 3,5,TITE-PKBOIN-12,Selection (%),3,18.4
+Table 3,5,TITE-PKBOIN-12,Selection (%),4,58.2
+Table 3,5,TITE-PKBOIN-12,Selection (%),5,20.3
+Table 3,5,TITE-PKBOIN-12,Selection (%),6,2.8
+Table 3,5,TITE-PKBOIN-12,No OBD (%),,0.1
+Table 3,5,TITE-PKBOIN-12,Patients,1,3.5
+Table 3,5,TITE-PKBOIN-12,Patients,2,7.2
+Table 3,5,TITE-PKBOIN-12,Patients,3,13.1
+Table 3,5,TITE-PKBOIN-12,Patients,4,12.9
+Table 3,5,TITE-PKBOIN-12,Patients,5,6.4
+Table 3,5,TITE-PKBOIN-12,Patients,6,1.9
+Table 3,5,TITE-PKBOIN-12,Duration (months),,23.4
+Table 3,6,BOIN12,Selection (%),1,7.3
+Table 3,6,BOIN12,Selection (%),2,14.4
+Table 3,6,BOIN12,Selection (%),3,18.7
+Table 3,6,BOIN12,Selection (%),4,34.0
+Table 3,6,BOIN12,Selection (%),5,18.6
+Table 3,6,BOIN12,Selection (%),6,6.7
+Table 3,6,BOIN12,No OBD (%),,0.3
+Table 3,6,BOIN12,Patients,1,7.1
+Table 3,6,BOIN12,Patients,2,8.9
+Table 3,6,BOIN12,Patients,3,9.2
+Table 3,6,BOIN12,Patients,4,10.7
+Table 3,6,BOIN12,Patients,5,6.2
+Table 3,6,BOIN12,Patients,6,2.7
+Table 3,6,BOIN12,Duration (months),,37.9
+Table 3,6,PKBOIN-12,Selection (%),1,0.1
+Table 3,6,PKBOIN-12,Selection (%),2,1.7
+Table 3,6,PKBOIN-12,Selection (%),3,17.2
+Table 3,6,PKBOIN-12,Selection (%),4,47.1
+Table 3,6,PKBOIN-12,Selection (%),5,21.6
+Table 3,6,PKBOIN-12,Selection (%),6,9.7
+Table 3,6,PKBOIN-12,No OBD (%),,2.5
+Table 3,6,PKBOIN-12,Patients,1,4.6
+Table 3,6,PKBOIN-12,Patients,2,7.9
+Table 3,6,PKBOIN-12,Patients,3,10.7
+Table 3,6,PKBOIN-12,Patients,4,11.9
+Table 3,6,PKBOIN-12,Patients,5,6.3
+Table 3,6,PKBOIN-12,Patients,6,3.0
+Table 3,6,PKBOIN-12,Duration (months),,37.4
+Table 3,6,TITE-BOIN12,Selection (%),1,6.9
+Table 3,6,TITE-BOIN12,Selection (%),2,14.1
+Table 3,6,TITE-BOIN12,Selection (%),3,17.2
+Table 3,6,TITE-BOIN12,Selection (%),4,35.7
+Table 3,6,TITE-BOIN12,Selection (%),5,17.7
+Table 3,6,TITE-BOIN12,Selection (%),6,8.1
+Table 3,6,TITE-BOIN12,No OBD (%),,0.3
+Table 3,6,TITE-BOIN12,Patients,1,7.3
+Table 3,6,TITE-BOIN12,Patients,2,9.0
+Table 3,6,TITE-BOIN12,Patients,3,9.2
+Table 3,6,TITE-BOIN12,Patients,4,10.6
+Table 3,6,TITE-BOIN12,Patients,5,6.0
+Table 3,6,TITE-BOIN12,Patients,6,2.8
+Table 3,6,TITE-BOIN12,Duration (months),,23.4
+Table 3,6,TITE-PKBOIN-12,Selection (%),1,0.2
+Table 3,6,TITE-PKBOIN-12,Selection (%),2,1.5
+Table 3,6,TITE-PKBOIN-12,Selection (%),3,16.6
+Table 3,6,TITE-PKBOIN-12,Selection (%),4,46.1
+Table 3,6,TITE-PKBOIN-12,Selection (%),5,23.4
+Table 3,6,TITE-PKBOIN-12,Selection (%),6,9.9
+Table 3,6,TITE-PKBOIN-12,No OBD (%),,2.3
+Table 3,6,TITE-PKBOIN-12,Patients,1,5.1
+Table 3,6,TITE-PKBOIN-12,Patients,2,8.0
+Table 3,6,TITE-PKBOIN-12,Patients,3,10.8
+Table 3,6,TITE-PKBOIN-12,Patients,4,11.5
+Table 3,6,TITE-PKBOIN-12,Patients,5,6.3
+Table 3,6,TITE-PKBOIN-12,Patients,6,2.8
+Table 3,6,TITE-PKBOIN-12,Duration (months),,23.4
+Table 3,7,BOIN12,Selection (%),1,9.1
+Table 3,7,BOIN12,Selection (%),2,17.0
+Table 3,7,BOIN12,Selection (%),3,34.8
+Table 3,7,BOIN12,Selection (%),4,23.2
+Table 3,7,BOIN12,Selection (%),5,11.3
+Table 3,7,BOIN12,Selection (%),6,4.5
+Table 3,7,BOIN12,No OBD (%),,0.1
+Table 3,7,BOIN12,Patients,1,7.9
+Table 3,7,BOIN12,Patients,2,10.0
+Table 3,7,BOIN12,Patients,3,12.9
+Table 3,7,BOIN12,Patients,4,8.2
+Table 3,7,BOIN12,Patients,5,4.1
+Table 3,7,BOIN12,Patients,6,1.8
+Table 3,7,BOIN12,Duration (months),,37.5
+Table 3,7,PKBOIN-12,Selection (%),1,0.2
+Table 3,7,PKBOIN-12,Selection (%),2,10.2
+Table 3,7,PKBOIN-12,Selection (%),3,45.1
+Table 3,7,PKBOIN-12,Selection (%),4,26.0
+Table 3,7,PKBOIN-12,Selection (%),5,12.4
+Table 3,7,PKBOIN-12,Selection (%),6,4.9
+Table 3,7,PKBOIN-12,No OBD (%),,1.0
+Table 3,7,PKBOIN-12,Patients,1,6.0
+Table 3,7,PKBOIN-12,Patients,2,10.8
+Table 3,7,PKBOIN-12,Patients,3,14.3
+Table 3,7,PKBOIN-12,Patients,4,8.1
+Table 3,7,PKBOIN-12,Patients,5,3.9
+Table 3,7,PKBOIN-12,Patients,6,1.6
+Table 3,7,PKBOIN-12,Duration (months),,37.3
+Table 3,7,TITE-BOIN12,Selection (%),1,9.0
+Table 3,7,TITE-BOIN12,Selection (%),2,18.2
+Table 3,7,TITE-BOIN12,Selection (%),3,35.9
+Table 3,7,TITE-BOIN12,Selection (%),4,20.7
+Table 3,7,TITE-BOIN12,Selection (%),5,10.8
+Table 3,7,TITE-BOIN12,Selection (%),6,5.2
+Table 3,7,TITE-BOIN12,No OBD (%),,0.2
+Table 3,7,TITE-BOIN12,Patients,1,8.4
+Table 3,7,TITE-BOIN12,Patients,2,10.7
+Table 3,7,TITE-BOIN12,Patients,3,13.0
+Table 3,7,TITE-BOIN12,Patients,4,7.6
+Table 3,7,TITE-BOIN12,Patients,5,3.6
+Table 3,7,TITE-BOIN12,Patients,6,1.7
+Table 3,7,TITE-BOIN12,Duration (months),,22.6
+Table 3,7,TITE-PKBOIN-12,Selection (%),1,0.4
+Table 3,7,TITE-PKBOIN-12,Selection (%),2,10.6
+Table 3,7,TITE-PKBOIN-12,Selection (%),3,46.3
+Table 3,7,TITE-PKBOIN-12,Selection (%),4,25.1
+Table 3,7,TITE-PKBOIN-12,Selection (%),5,11.7
+Table 3,7,TITE-PKBOIN-12,Selection (%),6,5.3
+Table 3,7,TITE-PKBOIN-12,No OBD (%),,0.7
+Table 3,7,TITE-PKBOIN-12,Patients,1,6.7
+Table 3,7,TITE-PKBOIN-12,Patients,2,11.1
+Table 3,7,TITE-PKBOIN-12,Patients,3,14.1
+Table 3,7,TITE-PKBOIN-12,Patients,4,7.9
+Table 3,7,TITE-PKBOIN-12,Patients,5,3.5
+Table 3,7,TITE-PKBOIN-12,Patients,6,1.5
+Table 3,7,TITE-PKBOIN-12,Duration (months),,22.5
+Table 3,8,BOIN12,Selection (%),1,20.2
+Table 3,8,BOIN12,Selection (%),2,37.9
+Table 3,8,BOIN12,Selection (%),3,21.4
+Table 3,8,BOIN12,Selection (%),4,12.2
+Table 3,8,BOIN12,Selection (%),5,5.6
+Table 3,8,BOIN12,Selection (%),6,2.6
+Table 3,8,BOIN12,No OBD (%),,0.2
+Table 3,8,BOIN12,Patients,1,12.0
+Table 3,8,BOIN12,Patients,2,15.9
+Table 3,8,BOIN12,Patients,3,8.9
+Table 3,8,BOIN12,Patients,4,4.7
+Table 3,8,BOIN12,Patients,5,2.2
+Table 3,8,BOIN12,Patients,6,1.1
+Table 3,8,BOIN12,Duration (months),,37.1
+Table 3,8,PKBOIN-12,Selection (%),1,8.7
+Table 3,8,PKBOIN-12,Selection (%),2,47.0
+Table 3,8,PKBOIN-12,Selection (%),3,25.3
+Table 3,8,PKBOIN-12,Selection (%),4,12.3
+Table 3,8,PKBOIN-12,Selection (%),5,4.8
+Table 3,8,PKBOIN-12,Selection (%),6,1.8
+Table 3,8,PKBOIN-12,No OBD (%),,0.1
+Table 3,8,PKBOIN-12,Patients,1,11.8
+Table 3,8,PKBOIN-12,Patients,2,17.0
+Table 3,8,PKBOIN-12,Patients,3,9.3
+Table 3,8,PKBOIN-12,Patients,4,4.4
+Table 3,8,PKBOIN-12,Patients,5,1.7
+Table 3,8,PKBOIN-12,Patients,6,0.7
+Table 3,8,PKBOIN-12,Duration (months),,37.1
+Table 3,8,TITE-BOIN12,Selection (%),1,19.2
+Table 3,8,TITE-BOIN12,Selection (%),2,37.6
+Table 3,8,TITE-BOIN12,Selection (%),3,22.8
+Table 3,8,TITE-BOIN12,Selection (%),4,12.7
+Table 3,8,TITE-BOIN12,Selection (%),5,5.2
+Table 3,8,TITE-BOIN12,Selection (%),6,2.3
+Table 3,8,TITE-BOIN12,No OBD (%),,0.2
+Table 3,8,TITE-BOIN12,Patients,1,12.5
+Table 3,8,TITE-BOIN12,Patients,2,15.8
+Table 3,8,TITE-BOIN12,Patients,3,9.0
+Table 3,8,TITE-BOIN12,Patients,4,4.7
+Table 3,8,TITE-BOIN12,Patients,5,2.1
+Table 3,8,TITE-BOIN12,Patients,6,0.9
+Table 3,8,TITE-BOIN12,Duration (months),,21.6
+Table 3,8,TITE-PKBOIN-12,Selection (%),1,8.8
+Table 3,8,TITE-PKBOIN-12,Selection (%),2,48.3
+Table 3,8,TITE-PKBOIN-12,Selection (%),3,24.3
+Table 3,8,TITE-PKBOIN-12,Selection (%),4,12.2
+Table 3,8,TITE-PKBOIN-12,Selection (%),5,4.6
+Table 3,8,TITE-PKBOIN-12,Selection (%),6,1.7
+Table 3,8,TITE-PKBOIN-12,No OBD (%),,0.2
+Table 3,8,TITE-PKBOIN-12,Patients,1,12.2
+Table 3,8,TITE-PKBOIN-12,Patients,2,17.1
+Table 3,8,TITE-PKBOIN-12,Patients,3,9.2
+Table 3,8,TITE-PKBOIN-12,Patients,4,4.2
+Table 3,8,TITE-PKBOIN-12,Patients,5,1.6
+Table 3,8,TITE-PKBOIN-12,Patients,6,0.6
+Table 3,8,TITE-PKBOIN-12,Duration (months),,21.5
+Table 3,9,BOIN12,Selection (%),1,18.0
+Table 3,9,BOIN12,Selection (%),2,55.6
+Table 3,9,BOIN12,Selection (%),3,19.7
+Table 3,9,BOIN12,Selection (%),4,3.8
+Table 3,9,BOIN12,Selection (%),5,0.9
+Table 3,9,BOIN12,Selection (%),6,0.1
+Table 3,9,BOIN12,No OBD (%),,2.0
+Table 3,9,BOIN12,Patients,1,12.3
+Table 3,9,BOIN12,Patients,2,18.0
+Table 3,9,BOIN12,Patients,3,8.8
+Table 3,9,BOIN12,Patients,4,3.4
+Table 3,9,BOIN12,Patients,5,1.4
+Table 3,9,BOIN12,Patients,6,0.5
+Table 3,9,BOIN12,Duration (months),,37.4
+Table 3,9,PKBOIN-12,Selection (%),1,9.8
+Table 3,9,PKBOIN-12,Selection (%),2,61.2
+Table 3,9,PKBOIN-12,Selection (%),3,20.8
+Table 3,9,PKBOIN-12,Selection (%),4,4.4
+Table 3,9,PKBOIN-12,Selection (%),5,0.5
+Table 3,9,PKBOIN-12,Selection (%),6,0.2
+Table 3,9,PKBOIN-12,No OBD (%),,3.0
+Table 3,9,PKBOIN-12,Patients,1,12.6
+Table 3,9,PKBOIN-12,Patients,2,18.8
+Table 3,9,PKBOIN-12,Patients,3,8.4
+Table 3,9,PKBOIN-12,Patients,4,3.0
+Table 3,9,PKBOIN-12,Patients,5,1.0
+Table 3,9,PKBOIN-12,Patients,6,0.4
+Table 3,9,PKBOIN-12,Duration (months),,37.3
+Table 3,9,TITE-BOIN12,Selection (%),1,17.3
+Table 3,9,TITE-BOIN12,Selection (%),2,54.5
+Table 3,9,TITE-BOIN12,Selection (%),3,20.8
+Table 3,9,TITE-BOIN12,Selection (%),4,4.3
+Table 3,9,TITE-BOIN12,Selection (%),5,0.9
+Table 3,9,TITE-BOIN12,Selection (%),6,0.2
+Table 3,9,TITE-BOIN12,No OBD (%),,1.9
+Table 3,9,TITE-BOIN12,Patients,1,12.1
+Table 3,9,TITE-BOIN12,Patients,2,17.9
+Table 3,9,TITE-BOIN12,Patients,3,9.0
+Table 3,9,TITE-BOIN12,Patients,4,3.5
+Table 3,9,TITE-BOIN12,Patients,5,1.4
+Table 3,9,TITE-BOIN12,Patients,6,0.5
+Table 3,9,TITE-BOIN12,Duration (months),,22.1
+Table 3,9,TITE-PKBOIN-12,Selection (%),1,9.8
+Table 3,9,TITE-PKBOIN-12,Selection (%),2,62.2
+Table 3,9,TITE-PKBOIN-12,Selection (%),3,20.4
+Table 3,9,TITE-PKBOIN-12,Selection (%),4,4.2
+Table 3,9,TITE-PKBOIN-12,Selection (%),5,0.8
+Table 3,9,TITE-PKBOIN-12,Selection (%),6,0.1
+Table 3,9,TITE-PKBOIN-12,No OBD (%),,2.5
+Table 3,9,TITE-PKBOIN-12,Patients,1,12.7
+Table 3,9,TITE-PKBOIN-12,Patients,2,18.7
+Table 3,9,TITE-PKBOIN-12,Patients,3,8.5
+Table 3,9,TITE-PKBOIN-12,Patients,4,3.1
+Table 3,9,TITE-PKBOIN-12,Patients,5,1.0
+Table 3,9,TITE-PKBOIN-12,Patients,6,0.3
+Table 3,9,TITE-PKBOIN-12,Duration (months),,21.9
+Table 3,10,BOIN12,Selection (%),1,23.8
+Table 3,10,BOIN12,Selection (%),2,28.2
+Table 3,10,BOIN12,Selection (%),3,38.4
+Table 3,10,BOIN12,Selection (%),4,8.8
+Table 3,10,BOIN12,Selection (%),5,0.5
+Table 3,10,BOIN12,Selection (%),6,0.0
+Table 3,10,BOIN12,No OBD (%),,0.3
+Table 3,10,BOIN12,Patients,1,12.2
+Table 3,10,BOIN12,Patients,2,13.3
+Table 3,10,BOIN12,Patients,3,13.3
+Table 3,10,BOIN12,Patients,4,5.0
+Table 3,10,BOIN12,Patients,5,1.0
+Table 3,10,BOIN12,Patients,6,0.2
+Table 3,10,BOIN12,Duration (months),,37.7
+Table 3,10,PKBOIN-12,Selection (%),1,0.9
+Table 3,10,PKBOIN-12,Selection (%),2,25.9
+Table 3,10,PKBOIN-12,Selection (%),3,57.5
+Table 3,10,PKBOIN-12,Selection (%),4,12.7
+Table 3,10,PKBOIN-12,Selection (%),5,1.2
+Table 3,10,PKBOIN-12,Selection (%),6,0.1
+Table 3,10,PKBOIN-12,No OBD (%),,1.8
+Table 3,10,PKBOIN-12,Patients,1,8.3
+Table 3,10,PKBOIN-12,Patients,2,15.1
+Table 3,10,PKBOIN-12,Patients,3,14.9
+Table 3,10,PKBOIN-12,Patients,4,5.2
+Table 3,10,PKBOIN-12,Patients,5,1.0
+Table 3,10,PKBOIN-12,Patients,6,0.2
+Table 3,10,PKBOIN-12,Duration (months),,37.3
+Table 3,10,TITE-BOIN12,Selection (%),1,22.2
+Table 3,10,TITE-BOIN12,Selection (%),2,28.6
+Table 3,10,TITE-BOIN12,Selection (%),3,38.4
+Table 3,10,TITE-BOIN12,Selection (%),4,9.4
+Table 3,10,TITE-BOIN12,Selection (%),5,1.0
+Table 3,10,TITE-BOIN12,Selection (%),6,0.0
+Table 3,10,TITE-BOIN12,No OBD (%),,0.3
+Table 3,10,TITE-BOIN12,Patients,1,11.8
+Table 3,10,TITE-BOIN12,Patients,2,13.3
+Table 3,10,TITE-BOIN12,Patients,3,13.2
+Table 3,10,TITE-BOIN12,Patients,4,5.3
+Table 3,10,TITE-BOIN12,Patients,5,1.1
+Table 3,10,TITE-BOIN12,Patients,6,0.2
+Table 3,10,TITE-BOIN12,Duration (months),,22.1
+Table 3,10,TITE-PKBOIN-12,Selection (%),1,1.2
+Table 3,10,TITE-PKBOIN-12,Selection (%),2,25.9
+Table 3,10,TITE-PKBOIN-12,Selection (%),3,57.0
+Table 3,10,TITE-PKBOIN-12,Selection (%),4,12.7
+Table 3,10,TITE-PKBOIN-12,Selection (%),5,1.6
+Table 3,10,TITE-PKBOIN-12,Selection (%),6,0.1
+Table 3,10,TITE-PKBOIN-12,No OBD (%),,1.5
+Table 3,10,TITE-PKBOIN-12,Patients,1,8.7
+Table 3,10,TITE-PKBOIN-12,Patients,2,14.9
+Table 3,10,TITE-PKBOIN-12,Patients,3,14.5
+Table 3,10,TITE-PKBOIN-12,Patients,4,5.3
+Table 3,10,TITE-PKBOIN-12,Patients,5,1.2
+Table 3,10,TITE-PKBOIN-12,Patients,6,0.2
+Table 3,10,TITE-PKBOIN-12,Duration (months),,22.0
+Table 3,11,BOIN12,Selection (%),1,0.4
+Table 3,11,BOIN12,Selection (%),2,10.1
+Table 3,11,BOIN12,Selection (%),3,15.0
+Table 3,11,BOIN12,Selection (%),4,21.2
+Table 3,11,BOIN12,Selection (%),5,43.1
+Table 3,11,BOIN12,Selection (%),6,10.2
+Table 3,11,BOIN12,No OBD (%),,0.0
+Table 3,11,BOIN12,Patients,1,3.7
+Table 3,11,BOIN12,Patients,2,7.2
+Table 3,11,BOIN12,Patients,3,8.4
+Table 3,11,BOIN12,Patients,4,9.9
+Table 3,11,BOIN12,Patients,5,11.6
+Table 3,11,BOIN12,Patients,6,4.2
+Table 3,11,BOIN12,Duration (months),,37.5
+Table 3,11,PKBOIN-12,Selection (%),1,0.0
+Table 3,11,PKBOIN-12,Selection (%),2,0.0
+Table 3,11,PKBOIN-12,Selection (%),3,10.4
+Table 3,11,PKBOIN-12,Selection (%),4,33.2
+Table 3,11,PKBOIN-12,Selection (%),5,45.1
+Table 3,11,PKBOIN-12,Selection (%),6,10.9
+Table 3,11,PKBOIN-12,No OBD (%),,0.2
+Table 3,11,PKBOIN-12,Patients,1,3.2
+Table 3,11,PKBOIN-12,Patients,2,6.1
+Table 3,11,PKBOIN-12,Patients,3,9.7
+Table 3,11,PKBOIN-12,Patients,4,10.6
+Table 3,11,PKBOIN-12,Patients,5,11.3
+Table 3,11,PKBOIN-12,Patients,6,4.1
+Table 3,11,PKBOIN-12,Duration (months),,37.5
+Table 3,11,TITE-BOIN12,Selection (%),1,0.4
+Table 3,11,TITE-BOIN12,Selection (%),2,9.8
+Table 3,11,TITE-BOIN12,Selection (%),3,15.6
+Table 3,11,TITE-BOIN12,Selection (%),4,22.6
+Table 3,11,TITE-BOIN12,Selection (%),5,42.9
+Table 3,11,TITE-BOIN12,Selection (%),6,8.8
+Table 3,11,TITE-BOIN12,No OBD (%),,0.0
+Table 3,11,TITE-BOIN12,Patients,1,3.9
+Table 3,11,TITE-BOIN12,Patients,2,7.7
+Table 3,11,TITE-BOIN12,Patients,3,9.2
+Table 3,11,TITE-BOIN12,Patients,4,10.1
+Table 3,11,TITE-BOIN12,Patients,5,10.6
+Table 3,11,TITE-BOIN12,Patients,6,3.6
+Table 3,11,TITE-BOIN12,Duration (months),,23.7
+Table 3,11,TITE-PKBOIN-12,Selection (%),1,0.0
+Table 3,11,TITE-PKBOIN-12,Selection (%),2,0.0
+Table 3,11,TITE-PKBOIN-12,Selection (%),3,12.3
+Table 3,11,TITE-PKBOIN-12,Selection (%),4,33.4
+Table 3,11,TITE-PKBOIN-12,Selection (%),5,43.6
+Table 3,11,TITE-PKBOIN-12,Selection (%),6,10.5
+Table 3,11,TITE-PKBOIN-12,No OBD (%),,0.1
+Table 3,11,TITE-PKBOIN-12,Patients,1,3.5
+Table 3,11,TITE-PKBOIN-12,Patients,2,7.0
+Table 3,11,TITE-PKBOIN-12,Patients,3,10.3
+Table 3,11,TITE-PKBOIN-12,Patients,4,10.4
+Table 3,11,TITE-PKBOIN-12,Patients,5,10.2
+Table 3,11,TITE-PKBOIN-12,Patients,6,3.6
+Table 3,11,TITE-PKBOIN-12,Duration (months),,23.7
+Table 3,12,BOIN12,Selection (%),1,41.6
+Table 3,12,BOIN12,Selection (%),2,37.2
+Table 3,12,BOIN12,Selection (%),3,19.0
+Table 3,12,BOIN12,Selection (%),4,1.8
+Table 3,12,BOIN12,Selection (%),5,0.3
+Table 3,12,BOIN12,Selection (%),6,0.0
+Table 3,12,BOIN12,No OBD (%),,0.0
+Table 3,12,BOIN12,Patients,1,17.2
+Table 3,12,BOIN12,Patients,2,14.8
+Table 3,12,BOIN12,Patients,3,9.0
+Table 3,12,BOIN12,Patients,4,3.0
+Table 3,12,BOIN12,Patients,5,0.8
+Table 3,12,BOIN12,Patients,6,0.1
+Table 3,12,BOIN12,Duration (months),,37.3
+Table 3,12,PKBOIN-12,Selection (%),1,44.5
+Table 3,12,PKBOIN-12,Selection (%),2,36.5
+Table 3,12,PKBOIN-12,Selection (%),3,17.0
+Table 3,12,PKBOIN-12,Selection (%),4,1.8
+Table 3,12,PKBOIN-12,Selection (%),5,0.1
+Table 3,12,PKBOIN-12,Selection (%),6,0.0
+Table 3,12,PKBOIN-12,No OBD (%),,0.0
+Table 3,12,PKBOIN-12,Patients,1,18.6
+Table 3,12,PKBOIN-12,Patients,2,15.3
+Table 3,12,PKBOIN-12,Patients,3,8.0
+Table 3,12,PKBOIN-12,Patients,4,2.5
+Table 3,12,PKBOIN-12,Patients,5,0.5
+Table 3,12,PKBOIN-12,Patients,6,0.1
+Table 3,12,PKBOIN-12,Duration (months),,37.3
+Table 3,12,TITE-BOIN12,Selection (%),1,43.6
+Table 3,12,TITE-BOIN12,Selection (%),2,34.3
+Table 3,12,TITE-BOIN12,Selection (%),3,19.7
+Table 3,12,TITE-BOIN12,Selection (%),4,2.1
+Table 3,12,TITE-BOIN12,Selection (%),5,0.2
+Table 3,12,TITE-BOIN12,Selection (%),6,0.0
+Table 3,12,TITE-BOIN12,No OBD (%),,0.0
+Table 3,12,TITE-BOIN12,Patients,1,18.1
+Table 3,12,TITE-BOIN12,Patients,2,14.8
+Table 3,12,TITE-BOIN12,Patients,3,8.6
+Table 3,12,TITE-BOIN12,Patients,4,2.7
+Table 3,12,TITE-BOIN12,Patients,5,0.7
+Table 3,12,TITE-BOIN12,Patients,6,0.2
+Table 3,12,TITE-BOIN12,Duration (months),,21.1
+Table 3,12,TITE-PKBOIN-12,Selection (%),1,45.1
+Table 3,12,TITE-PKBOIN-12,Selection (%),2,35.5
+Table 3,12,TITE-PKBOIN-12,Selection (%),3,17.2
+Table 3,12,TITE-PKBOIN-12,Selection (%),4,2.1
+Table 3,12,TITE-PKBOIN-12,Selection (%),5,0.1
+Table 3,12,TITE-PKBOIN-12,Selection (%),6,0.0
+Table 3,12,TITE-PKBOIN-12,No OBD (%),,0.0
+Table 3,12,TITE-PKBOIN-12,Patients,1,20.1
+Table 3,12,TITE-PKBOIN-12,Patients,2,14.7
+Table 3,12,TITE-PKBOIN-12,Patients,3,7.4
+Table 3,12,TITE-PKBOIN-12,Patients,4,2.2
+Table 3,12,TITE-PKBOIN-12,Patients,5,0.5
+Table 3,12,TITE-PKBOIN-12,Patients,6,0.1
+Table 3,12,TITE-PKBOIN-12,Duration (months),,21.0
+Table 3,13,BOIN12,Selection (%),1,6.9
+Table 3,13,BOIN12,Selection (%),2,8.3
+Table 3,13,BOIN12,Selection (%),3,13.7
+Table 3,13,BOIN12,Selection (%),4,31.5
+Table 3,13,BOIN12,Selection (%),5,23.8
+Table 3,13,BOIN12,Selection (%),6,15.5
+Table 3,13,BOIN12,No OBD (%),,0.3
+Table 3,13,BOIN12,Patients,1,5.2
+Table 3,13,BOIN12,Patients,2,6.1
+Table 3,13,BOIN12,Patients,3,7.1
+Table 3,13,BOIN12,Patients,4,9.6
+Table 3,13,BOIN12,Patients,5,9.5
+Table 3,13,BOIN12,Patients,6,7.5
+Table 3,13,BOIN12,Duration (months),,39.8
+Table 3,13,PKBOIN-12,Selection (%),1,0.0
+Table 3,13,PKBOIN-12,Selection (%),2,0.0
+Table 3,13,PKBOIN-12,Selection (%),3,0.0
+Table 3,13,PKBOIN-12,Selection (%),4,0.5
+Table 3,13,PKBOIN-12,Selection (%),5,4.8
+Table 3,13,PKBOIN-12,Selection (%),6,10.0
+Table 3,13,PKBOIN-12,No OBD (%),,84.7
+Table 3,13,PKBOIN-12,Patients,1,3.0
+Table 3,13,PKBOIN-12,Patients,2,3.3
+Table 3,13,PKBOIN-12,Patients,3,4.3
+Table 3,13,PKBOIN-12,Patients,4,6.7
+Table 3,13,PKBOIN-12,Patients,5,7.2
+Table 3,13,PKBOIN-12,Patients,6,5.8
+Table 3,13,PKBOIN-12,Duration (months),,26.9
+Table 3,13,TITE-BOIN12,Selection (%),1,5.8
+Table 3,13,TITE-BOIN12,Selection (%),2,6.5
+Table 3,13,TITE-BOIN12,Selection (%),3,13.9
+Table 3,13,TITE-BOIN12,Selection (%),4,31.8
+Table 3,13,TITE-BOIN12,Selection (%),5,25.2
+Table 3,13,TITE-BOIN12,Selection (%),6,16.8
+Table 3,13,TITE-BOIN12,No OBD (%),,0.2
+Table 3,13,TITE-BOIN12,Patients,1,5.0
+Table 3,13,TITE-BOIN12,Patients,2,5.8
+Table 3,13,TITE-BOIN12,Patients,3,6.9
+Table 3,13,TITE-BOIN12,Patients,4,9.7
+Table 3,13,TITE-BOIN12,Patients,5,9.8
+Table 3,13,TITE-BOIN12,Patients,6,7.9
+Table 3,13,TITE-BOIN12,Duration (months),,27.5
+Table 3,13,TITE-PKBOIN-12,Selection (%),1,0.0
+Table 3,13,TITE-PKBOIN-12,Selection (%),2,0.0
+Table 3,13,TITE-PKBOIN-12,Selection (%),3,0.0
+Table 3,13,TITE-PKBOIN-12,Selection (%),4,0.7
+Table 3,13,TITE-PKBOIN-12,Selection (%),5,4.0
+Table 3,13,TITE-PKBOIN-12,Selection (%),6,10.2
+Table 3,13,TITE-PKBOIN-12,No OBD (%),,85.0
+Table 3,13,TITE-PKBOIN-12,Patients,1,3.1
+Table 3,13,TITE-PKBOIN-12,Patients,2,3.4
+Table 3,13,TITE-PKBOIN-12,Patients,3,4.4
+Table 3,13,TITE-PKBOIN-12,Patients,4,6.9
+Table 3,13,TITE-PKBOIN-12,Patients,5,7.3
+Table 3,13,TITE-PKBOIN-12,Patients,6,5.8
+Table 3,13,TITE-PKBOIN-12,Duration (months),,20.8
+Table 3,14,BOIN12,Selection (%),1,39.0
+Table 3,14,BOIN12,Selection (%),2,3.8
+Table 3,14,BOIN12,Selection (%),3,0.8
+Table 3,14,BOIN12,Selection (%),4,0.2
+Table 3,14,BOIN12,Selection (%),5,0.0
+Table 3,14,BOIN12,Selection (%),6,0.0
+Table 3,14,BOIN12,No OBD (%),,56.3
+Table 3,14,BOIN12,Patients,1,22.9
+Table 3,14,BOIN12,Patients,2,5.5
+Table 3,14,BOIN12,Patients,3,1.8
+Table 3,14,BOIN12,Patients,4,0.4
+Table 3,14,BOIN12,Patients,5,0.0
+Table 3,14,BOIN12,Patients,6,0.0
+Table 3,14,BOIN12,Duration (months),,26.3
+Table 3,14,PKBOIN-12,Selection (%),1,40.5
+Table 3,14,PKBOIN-12,Selection (%),2,3.7
+Table 3,14,PKBOIN-12,Selection (%),3,0.9
+Table 3,14,PKBOIN-12,Selection (%),4,0.1
+Table 3,14,PKBOIN-12,Selection (%),5,0.0
+Table 3,14,PKBOIN-12,Selection (%),6,0.0
+Table 3,14,PKBOIN-12,No OBD (%),,54.8
+Table 3,14,PKBOIN-12,Patients,1,23.1
+Table 3,14,PKBOIN-12,Patients,2,5.5
+Table 3,14,PKBOIN-12,Patients,3,1.8
+Table 3,14,PKBOIN-12,Patients,4,0.3
+Table 3,14,PKBOIN-12,Patients,5,0.0
+Table 3,14,PKBOIN-12,Patients,6,0.0
+Table 3,14,PKBOIN-12,Duration (months),,26.5
+Table 3,14,TITE-BOIN12,Selection (%),1,45.8
+Table 3,14,TITE-BOIN12,Selection (%),2,3.3
+Table 3,14,TITE-BOIN12,Selection (%),3,0.6
+Table 3,14,TITE-BOIN12,Selection (%),4,0.1
+Table 3,14,TITE-BOIN12,Selection (%),5,0.0
+Table 3,14,TITE-BOIN12,Selection (%),6,0.0
+Table 3,14,TITE-BOIN12,No OBD (%),,50.2
+Table 3,14,TITE-BOIN12,Patients,1,24.3
+Table 3,14,TITE-BOIN12,Patients,2,6.0
+Table 3,14,TITE-BOIN12,Patients,3,1.9
+Table 3,14,TITE-BOIN12,Patients,4,0.4
+Table 3,14,TITE-BOIN12,Patients,5,0.1
+Table 3,14,TITE-BOIN12,Patients,6,0.0
+Table 3,14,TITE-BOIN12,Duration (months),,15.9
+Table 3,14,TITE-PKBOIN-12,Selection (%),1,44.5
+Table 3,14,TITE-PKBOIN-12,Selection (%),2,4.6
+Table 3,14,TITE-PKBOIN-12,Selection (%),3,0.9
+Table 3,14,TITE-PKBOIN-12,Selection (%),4,0.1
+Table 3,14,TITE-PKBOIN-12,Selection (%),5,0.0
+Table 3,14,TITE-PKBOIN-12,Selection (%),6,0.0
+Table 3,14,TITE-PKBOIN-12,No OBD (%),,49.9
+Table 3,14,TITE-PKBOIN-12,Patients,1,24.2
+Table 3,14,TITE-PKBOIN-12,Patients,2,6.0
+Table 3,14,TITE-PKBOIN-12,Patients,3,2.0
+Table 3,14,TITE-PKBOIN-12,Patients,4,0.5
+Table 3,14,TITE-PKBOIN-12,Patients,5,0.1
+Table 3,14,TITE-PKBOIN-12,Patients,6,0.0
+Table 3,14,TITE-PKBOIN-12,Duration (months),,15.9
+Table 4,1,"BOIN12, gP = 0",True OBD selected (%),,37.1
+Table 4,1,"PKBOIN-12, gP = 0",True OBD selected (%),,51.6
+Table 4,1,"BOIN12, gP = 0.5",True OBD selected (%),,37.4
+Table 4,1,"PKBOIN-12, gP = 0.5",True OBD selected (%),,51.8
+Table 4,1,"BOIN12, gP = 1",True OBD selected (%),,36.9
+Table 4,1,"PKBOIN-12, gP = 1",True OBD selected (%),,53.8
+Table 4,1,"BOIN12, gP = 1.5",True OBD selected (%),,38.2
+Table 4,1,"PKBOIN-12, gP = 1.5",True OBD selected (%),,56.0
+Table 4,1,"BOIN12, gP = 2",True OBD selected (%),,37.4
+Table 4,1,"PKBOIN-12, gP = 2",True OBD selected (%),,57.0
+Table 4,2,"BOIN12, gP = 0",True OBD selected (%),,49.6
+Table 4,2,"PKBOIN-12, gP = 0",True OBD selected (%),,51.4
+Table 4,2,"BOIN12, gP = 0.5",True OBD selected (%),,45.6
+Table 4,2,"PKBOIN-12, gP = 0.5",True OBD selected (%),,52.3
+Table 4,2,"BOIN12, gP = 1",True OBD selected (%),,50.0
+Table 4,2,"PKBOIN-12, gP = 1",True OBD selected (%),,53.2
+Table 4,2,"BOIN12, gP = 1.5",True OBD selected (%),,51.6
+Table 4,2,"PKBOIN-12, gP = 1.5",True OBD selected (%),,51.5
+Table 4,2,"BOIN12, gP = 2",True OBD selected (%),,50.6
+Table 4,2,"PKBOIN-12, gP = 2",True OBD selected (%),,52.7
+Table 4,3,"BOIN12, gP = 0",True OBD selected (%),,46.1
+Table 4,3,"PKBOIN-12, gP = 0",True OBD selected (%),,58.2
+Table 4,3,"BOIN12, gP = 0.5",True OBD selected (%),,44.8
+Table 4,3,"PKBOIN-12, gP = 0.5",True OBD selected (%),,58.3
+Table 4,3,"BOIN12, gP = 1",True OBD selected (%),,45.9
+Table 4,3,"PKBOIN-12, gP = 1",True OBD selected (%),,59.2
+Table 4,3,"BOIN12, gP = 1.5",True OBD selected (%),,46.5
+Table 4,3,"PKBOIN-12, gP = 1.5",True OBD selected (%),,57.2
+Table 4,3,"BOIN12, gP = 2",True OBD selected (%),,46.5
+Table 4,3,"PKBOIN-12, gP = 2",True OBD selected (%),,58.3
+Table 4,4,"BOIN12, gP = 0",True OBD selected (%),,69.7
+Table 4,4,"PKBOIN-12, gP = 0",True OBD selected (%),,70.1
+Table 4,4,"BOIN12, gP = 0.5",True OBD selected (%),,69.8
+Table 4,4,"PKBOIN-12, gP = 0.5",True OBD selected (%),,69.3
+Table 4,4,"BOIN12, gP = 1",True OBD selected (%),,69.8
+Table 4,4,"PKBOIN-12, gP = 1",True OBD selected (%),,70.2
+Table 4,4,"BOIN12, gP = 1.5",True OBD selected (%),,69.2
+Table 4,4,"PKBOIN-12, gP = 1.5",True OBD selected (%),,70.8
+Table 4,4,"BOIN12, gP = 2",True OBD selected (%),,70.8
+Table 4,4,"PKBOIN-12, gP = 2",True OBD selected (%),,70.3
+Table 4,5,"BOIN12, gP = 0",True OBD selected (%),,40.5
+Table 4,5,"PKBOIN-12, gP = 0",True OBD selected (%),,56.9
+Table 4,5,"BOIN12, gP = 0.5",True OBD selected (%),,38.0
+Table 4,5,"PKBOIN-12, gP = 0.5",True OBD selected (%),,56.6
+Table 4,5,"BOIN12, gP = 1",True OBD selected (%),,37.7
+Table 4,5,"PKBOIN-12, gP = 1",True OBD selected (%),,58.0
+Table 4,5,"BOIN12, gP = 1.5",True OBD selected (%),,37.2
+Table 4,5,"PKBOIN-12, gP = 1.5",True OBD selected (%),,58.0
+Table 4,5,"BOIN12, gP = 2",True OBD selected (%),,41.1
+Table 4,5,"PKBOIN-12, gP = 2",True OBD selected (%),,61.0
+Table 4,6,"BOIN12, gP = 0",True OBD selected (%),,32.8
+Table 4,6,"PKBOIN-12, gP = 0",True OBD selected (%),,44.4
+Table 4,6,"BOIN12, gP = 0.5",True OBD selected (%),,31.9
+Table 4,6,"PKBOIN-12, gP = 0.5",True OBD selected (%),,43.9
+Table 4,6,"BOIN12, gP = 1",True OBD selected (%),,34.0
+Table 4,6,"PKBOIN-12, gP = 1",True OBD selected (%),,47.1
+Table 4,6,"BOIN12, gP = 1.5",True OBD selected (%),,34.4
+Table 4,6,"PKBOIN-12, gP = 1.5",True OBD selected (%),,46.8
+Table 4,6,"BOIN12, gP = 2",True OBD selected (%),,34.8
+Table 4,6,"PKBOIN-12, gP = 2",True OBD selected (%),,47.0
+Table 4,7,"BOIN12, gP = 0",True OBD selected (%),,35.7
+Table 4,7,"PKBOIN-12, gP = 0",True OBD selected (%),,44.6
+Table 4,7,"BOIN12, gP = 0.5",True OBD selected (%),,36.7
+Table 4,7,"PKBOIN-12, gP = 0.5",True OBD selected (%),,44.2
+Table 4,7,"BOIN12, gP = 1",True OBD selected (%),,34.8
+Table 4,7,"PKBOIN-12, gP = 1",True OBD selected (%),,45.1
+Table 4,7,"BOIN12, gP = 1.5",True OBD selected (%),,35.9
+Table 4,7,"PKBOIN-12, gP = 1.5",True OBD selected (%),,45.9
+Table 4,7,"BOIN12, gP = 2",True OBD selected (%),,34.3
+Table 4,7,"PKBOIN-12, gP = 2",True OBD selected (%),,47.9
+Table 4,8,"BOIN12, gP = 0",True OBD selected (%),,37.5
+Table 4,8,"PKBOIN-12, gP = 0",True OBD selected (%),,47.2
+Table 4,8,"BOIN12, gP = 0.5",True OBD selected (%),,35.0
+Table 4,8,"PKBOIN-12, gP = 0.5",True OBD selected (%),,44.4
+Table 4,8,"BOIN12, gP = 1",True OBD selected (%),,37.9
+Table 4,8,"PKBOIN-12, gP = 1",True OBD selected (%),,47.0
+Table 4,8,"BOIN12, gP = 1.5",True OBD selected (%),,36.4
+Table 4,8,"PKBOIN-12, gP = 1.5",True OBD selected (%),,45.8
+Table 4,8,"BOIN12, gP = 2",True OBD selected (%),,37.0
+Table 4,8,"PKBOIN-12, gP = 2",True OBD selected (%),,45.6
+Table 4,9,"BOIN12, gP = 0",True OBD selected (%),,55.9
+Table 4,9,"PKBOIN-12, gP = 0",True OBD selected (%),,59.9
+Table 4,9,"BOIN12, gP = 0.5",True OBD selected (%),,55.8
+Table 4,9,"PKBOIN-12, gP = 0.5",True OBD selected (%),,61.3
+Table 4,9,"BOIN12, gP = 1",True OBD selected (%),,55.6
+Table 4,9,"PKBOIN-12, gP = 1",True OBD selected (%),,61.2
+Table 4,9,"BOIN12, gP = 1.5",True OBD selected (%),,56.9
+Table 4,9,"PKBOIN-12, gP = 1.5",True OBD selected (%),,61.6
+Table 4,9,"BOIN12, gP = 2",True OBD selected (%),,57.0
+Table 4,9,"PKBOIN-12, gP = 2",True OBD selected (%),,62.5
+Table 4,10,"BOIN12, gP = 0",True OBD selected (%),,38.7
+Table 4,10,"PKBOIN-12, gP = 0",True OBD selected (%),,57.6
+Table 4,10,"BOIN12, gP = 0.5",True OBD selected (%),,38.0
+Table 4,10,"PKBOIN-12, gP = 0.5",True OBD selected (%),,55.3
+Table 4,10,"BOIN12, gP = 1",True OBD selected (%),,38.4
+Table 4,10,"PKBOIN-12, gP = 1",True OBD selected (%),,57.5
+Table 4,10,"BOIN12, gP = 1.5",True OBD selected (%),,38.2
+Table 4,10,"PKBOIN-12, gP = 1.5",True OBD selected (%),,59.5
+Table 4,10,"BOIN12, gP = 2",True OBD selected (%),,38.6
+Table 4,10,"PKBOIN-12, gP = 2",True OBD selected (%),,57.8
+Table 4,11,"BOIN12, gP = 0",True OBD selected (%),,43.4
+Table 4,11,"PKBOIN-12, gP = 0",True OBD selected (%),,44.6
+Table 4,11,"BOIN12, gP = 0.5",True OBD selected (%),,44.8
+Table 4,11,"PKBOIN-12, gP = 0.5",True OBD selected (%),,45.8
+Table 4,11,"BOIN12, gP = 1",True OBD selected (%),,43.1
+Table 4,11,"PKBOIN-12, gP = 1",True OBD selected (%),,45.1
+Table 4,11,"BOIN12, gP = 1.5",True OBD selected (%),,44.5
+Table 4,11,"PKBOIN-12, gP = 1.5",True OBD selected (%),,46.0
+Table 4,11,"BOIN12, gP = 2",True OBD selected (%),,42.8
+Table 4,11,"PKBOIN-12, gP = 2",True OBD selected (%),,43.0
+Table 4,12,"BOIN12, gP = 0",True OBD selected (%),,42.8
+Table 4,12,"PKBOIN-12, gP = 0",True OBD selected (%),,42.4
+Table 4,12,"BOIN12, gP = 0.5",True OBD selected (%),,41.1
+Table 4,12,"PKBOIN-12, gP = 0.5",True OBD selected (%),,44.8
+Table 4,12,"BOIN12, gP = 1",True OBD selected (%),,41.6
+Table 4,12,"PKBOIN-12, gP = 1",True OBD selected (%),,44.5
+Table 4,12,"BOIN12, gP = 1.5",True OBD selected (%),,43.6
+Table 4,12,"PKBOIN-12, gP = 1.5",True OBD selected (%),,46.1
+Table 4,12,"BOIN12, gP = 2",True OBD selected (%),,41.1
+Table 4,12,"PKBOIN-12, gP = 2",True OBD selected (%),,45.6
+Table 4,13,"BOIN12, gP = 0",True OBD selected (%),,0.1
+Table 4,13,"PKBOIN-12, gP = 0",True OBD selected (%),,84.5
+Table 4,13,"BOIN12, gP = 0.5",True OBD selected (%),,0.4
+Table 4,13,"PKBOIN-12, gP = 0.5",True OBD selected (%),,85.0
+Table 4,13,"BOIN12, gP = 1",True OBD selected (%),,0.3
+Table 4,13,"PKBOIN-12, gP = 1",True OBD selected (%),,84.7
+Table 4,13,"BOIN12, gP = 1.5",True OBD selected (%),,0.2
+Table 4,13,"PKBOIN-12, gP = 1.5",True OBD selected (%),,85.8
+Table 4,13,"BOIN12, gP = 2",True OBD selected (%),,0.2
+Table 4,13,"PKBOIN-12, gP = 2",True OBD selected (%),,86.2
+Table 4,14,"BOIN12, gP = 0",True OBD selected (%),,57.0
+Table 4,14,"PKBOIN-12, gP = 0",True OBD selected (%),,56.9
+Table 4,14,"BOIN12, gP = 0.5",True OBD selected (%),,55.5
+Table 4,14,"PKBOIN-12, gP = 0.5",True OBD selected (%),,57.0
+Table 4,14,"BOIN12, gP = 1",True OBD selected (%),,56.4
+Table 4,14,"PKBOIN-12, gP = 1",True OBD selected (%),,54.8
+Table 4,14,"BOIN12, gP = 1.5",True OBD selected (%),,55.3
+Table 4,14,"PKBOIN-12, gP = 1.5",True OBD selected (%),,55.5
+Table 4,14,"BOIN12, gP = 2",True OBD selected (%),,56.5
+Table 4,14,"PKBOIN-12, gP = 2",True OBD selected (%),,59.2

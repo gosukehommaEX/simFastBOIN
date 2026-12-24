@@ -59,10 +59,23 @@ print.boin12_oc_multi <- function(x, digits = 1, percent = FALSE,
   cat("  response limit       : ", format(first$target_resp), "\n", sep = "")
   cat("  trials each          : ", first$n_trials, "\n", sep = "")
   cat("  max sample size      : ", first$settings$max_total_pts, "\n", sep = "")
-  cat("  ties / no candidate  : ", first$settings$tie_break, " / ",
-      first$settings$no_candidate, "\n", sep = "")
-  cat("  exploration from     : ", first$settings$explore_from, "\n", sep = "")
+  has_pk <- !is.null(first$pk_true)
+  if (has_pk) {
+    cat("  PK target / cutoff   : ", format(first$pk_target), " / ",
+        format(first$pk_cut), "\n", sep = "")
+    cat("  ties                 : ", first$settings$tie_break, "\n", sep = "")
+  } else {
+    cat("  ties / no candidate  : ", first$settings$tie_break, " / ",
+        first$settings$no_candidate, "\n", sep = "")
+    cat("  exploration from     : ", first$settings$explore_from, "\n",
+        sep = "")
+  }
   cat("  OBD selection        : utility by ", first$est_method, "\n", sep = "")
+  if (has_pk) {
+    cat("  lowest candidate     : mean PK value closest ",
+        if (first$pk_min_rule == "closest_below") "below" else "to",
+        " the target\n", sep = "")
+  }
   cat("\n")
 
   print(tab, row.names = FALSE, right = TRUE)

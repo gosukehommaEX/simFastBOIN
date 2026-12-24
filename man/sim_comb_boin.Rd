@@ -19,6 +19,8 @@ sim_comb_boin(
   offset = 0.05,
   titration = FALSE,
   bound_mtd = FALSE,
+  dose_set = NULL,
+  explore_deescalation = FALSE,
   overdose_cutoff = NULL,
   keep_trials = FALSE,
   verbose = FALSE,
@@ -30,7 +32,8 @@ sim_comb_boin(
 
 \item{p_true}{Numeric matrix. True DLT probability of each dose combination, with one row
 per dose level of drug A and one column per dose level of drug B, both in
-increasing dose order.}
+increasing dose order. Combinations outside \code{dose_set} may be
+\code{NA}.}
 
 \item{n_cohort}{Integer scalar. Number of cohorts in a trial.}
 
@@ -70,6 +73,19 @@ Defaults to \code{FALSE}.}
 \item{bound_mtd}{Logical scalar. Require the isotonic estimate at the selected combination
 to be below the de-escalation boundary. Defaults to \code{FALSE}.}
 
+\item{dose_set}{Logical matrix or \code{NULL}. The combinations that belong to the trial,
+\code{TRUE} for those that can be given, with the shape of \code{p_true}.
+Defaults to \code{NULL}, the full matrix. A smaller set gives the BOIN-CS
+design of Chen, Zhou and colleagues (2026). The set must hold the lowest
+combination and the starting one, and every combination above the lowest
+must have one of the set one level lower of drug A or of drug B, to which
+the design can de-escalate.}
+
+\item{explore_deescalation}{Logical scalar. When a de-escalation can go to a combination that has
+treated patients and to one that has not, go to the latter, as in the
+BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
+\code{FALSE}.}
+
 \item{overdose_cutoff}{Numeric scalar or \code{NULL}. Combinations whose true DLT probability
 exceeds this value count as overdoses in the \code{overdose} component of
 the result. Defaults to \code{NULL}, which uses \code{target}.}
@@ -91,10 +107,16 @@ An object of class \code{comb_boin_oc}, which is a list with components
   \item{n_tox_dose}{Matrix of the average number of DLTs observed at each combination.}
   \item{total_n_pts}{Average total number of patients per trial.}
   \item{total_n_tox}{Average total number of DLTs per trial.}
-  \item{true_mtd}{Two-column matrix of the dose levels of drug A and drug B of the combinations whose true DLT probability is closest to \code{target}.}
+  \item{true_mtd}{Two-column matrix of the dose levels of drug A and drug B
+    of the combinations whose true DLT probability is closest to
+    \code{target}, among all combinations of \code{p_true} that are not
+    \code{NA}.}
   \item{pct_true_mtd_selected}{Percentage of trials selecting one of these combinations.}
   \item{pct_patients_true_mtd}{Percentage of all patients treated at one of them.}
-  \item{overdose}{List describing the exposure to combinations above \code{overdose_cutoff}, with the components of the same list returned by \code{\link{sim_boin}}; \code{combinations} gives the dose levels of the combinations above the cutoff.}
+  \item{overdose}{List describing the exposure to combinations above
+    \code{overdose_cutoff}, with the components of the same list returned by
+    \code{\link{sim_boin}}; \code{combinations} gives the dose levels of the
+    combinations of the trial above the cutoff.}
   \item{stop_reason_percent}{Percentage of trials by reason for stopping.}
   \item{trials}{Trial level data when \code{keep_trials} is \code{TRUE}, otherwise \code{NULL}.}
   together with the design parameters and the call.
@@ -118,6 +140,15 @@ The trials are simulated with \code{\link{comb_boin_simulate}} and the MTD
 
   Note that \code{n_earlystop} defaults to 18 here, whereas the reference
   implementation defaults to 100, which in practice switches the rule off.
+
+  \code{dose_set} restricts the trial to a selected set of combinations, the
+  BOIN-CS design of Chen, Zhou and colleagues (2026), and
+  \code{explore_deescalation} adds the de-escalation rule of their BOIN-CE
+  design; see \code{\link{comb_boin_simulate}}. When \code{p_true} gives the
+  DLT probability of a combination outside the set and that one is closest
+  to the target, \code{true_mtd} holds it, and no trial can select it, as in
+  the article. Set the combinations outside the set to \code{NA} to measure
+  the trials against the best combination of the set instead.
 
   This design searches for a single MTD combination; the waterfall design of
   Zhang and Yuan (2016), which searches for the MTD contour, is provided by
@@ -154,9 +185,30 @@ oc_jss <- sim_comb_boin(
 oc_jss$pct_true_mtd_selected
 }
 
+# The BOIN-CS design: eight of the sixteen combinations, Scenario 8 of Chen
+# and colleagues (2026)
+p_cs <- matrix(c(0.05, 0.10,   NA,   NA,
+                   NA, 0.12, 0.20,   NA,
+                   NA,   NA, 0.22, 0.30,
+                   NA,   NA, 0.50, 0.55), nrow = 4, byrow = TRUE)
+sim_comb_boin(
+  target = 0.30,
+  p_true = p_cs,
+  n_cohort = 15,
+  cohort_size = 3,
+  n_earlystop = 9,
+  dose_set = !is.na(p_cs),
+  n_trials = 500,
+  seed = 123
+)
+
 }
 \references{
-Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
+Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for Dose
+  Escalation With Selected Dose Combinations in Oncology Phase I Trials.
+  arXiv. \doi{10.48550/arXiv.2605.04212}
+
+  Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
   Finding in Drug-Combination Trials. Statistical Methods in Medical
   Research, 26(5), 2155-2167.
 

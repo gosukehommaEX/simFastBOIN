@@ -9,12 +9,15 @@
 #' @param est_method The estimate of the utility used.
 #' @param keep_trials Logical scalar. Keep the trials and the OBDs.
 #' @param call_expr The matched call.
+#' @param pk_min_rule The rule of the lowest dose of the selection of
+#'   \code{\link{pkboin12_select_obd}}, or \code{NULL} for the designs
+#'   without a PK outcome.
 #'
 #' @return An object of class \code{boin12_oc}.
 #'
 #' @noRd
 boin12_summarize <- function(trials, selection, est_method, keep_trials,
-                             call_expr) {
+                             call_expr, pk_min_rule = NULL) {
 
   set <- trials$settings
   n_doses <- length(set$p_true)
@@ -32,7 +35,8 @@ boin12_summarize <- function(trials, selection, est_method, keep_trials,
   names(n_tox_dose) <- dose_names
   names(n_resp_dose) <- dose_names
 
-  reasons <- boin12_stop_reasons()
+  has_pk <- !is.null(set$pk_true)
+  reasons <- if (has_pk) pkboin12_stop_reasons() else boin12_stop_reasons()
   stop_reason_percent <- as.numeric(table(factor(trials$stop_reason,
                                                  levels = reasons))) /
     n_trials * 100
@@ -63,6 +67,13 @@ boin12_summarize <- function(trials, selection, est_method, keep_trials,
     settings = c(set, list(est_method = est_method)),
     call = call_expr
   )
+  if (has_pk) {
+    out$pk_true <- set$pk_true
+    out$pk_target <- set$pk_target
+    out$pk_cut <- trials$boundary$pk_cut
+    out$pk_min_rule <- pk_min_rule
+    out$settings$pk_min_rule <- pk_min_rule
+  }
   if (!is.null(trials$duration)) out$duration <- mean(trials$duration)
   if (keep_trials) {
     out$trials <- trials

@@ -57,16 +57,19 @@ print.boin12_oc <- function(x, digits = 1, percent = FALSE, kable = FALSE,
     labels <- paste(labels, "(%)")
   }
 
+  has_pk <- !is.null(x$pk_true)
   tab <- rbind(
     c(x$p_true * 100, NA_real_),
     c(x$p_resp * 100, NA_real_),
+    if (has_pk) c(x$pk_true, NA_real_),
     c(x$sel_percent, x$percent_no_obd),
     c(pts, x$total_n_pts),
     c(tox, x$total_n_tox),
     c(resp, x$total_n_resp)
   )
   rownames(tab) <- c("True DLT rate (%)", "True response rate (%)",
-                     "OBD selected (%)", labels)
+                     if (has_pk) "True mean PK value", "OBD selected (%)",
+                     labels)
   colnames(tab) <- c(dose_names, "Total / No OBD")
   tab <- round(tab, digits)
 
@@ -92,10 +95,21 @@ print.boin12_oc <- function(x, digits = 1, percent = FALSE, kable = FALSE,
   cat("  utility scores       : 100, ", format(set$psi00), ", ",
       format(set$psi11), ", 0; benchmark ", format(round(x$u_benchmark, 2)),
       "\n", sep = "")
-  cat("  ties / no candidate  : ", set$tie_break, " / ", set$no_candidate, "\n",
-      sep = "")
-  cat("  exploration from     : ", set$explore_from, "\n", sep = "")
+  if (has_pk) {
+    cat("  PK target / cutoff   : ", format(x$pk_target), " / ",
+        format(x$pk_cut), "\n", sep = "")
+    cat("  ties                 : ", set$tie_break, "\n", sep = "")
+  } else {
+    cat("  ties / no candidate  : ", set$tie_break, " / ", set$no_candidate,
+        "\n", sep = "")
+    cat("  exploration from     : ", set$explore_from, "\n", sep = "")
+  }
   cat("  OBD selection        : utility by ", x$est_method, "\n", sep = "")
+  if (has_pk) {
+    cat("  lowest candidate     : mean PK value closest ",
+        if (x$pk_min_rule == "closest_below") "below" else "to",
+        " the target\n", sep = "")
+  }
   cat("\n")
 
   print(tab, na.print = "")

@@ -13,3 +13,15 @@ test_that("the operating characteristics print as a table", {
   skip_if_not_installed("knitr")
   expect_output(print(oc, kable = TRUE), "\\|")
 })
+
+test_that("the PK values print for PKBOIN-12", {
+  oc <- do.call(sim_pkboin12, pkboin12_args("A"))
+  expect_output(print(oc), "PKBOIN-12 operating characteristics")
+  expect_output(print(oc), "PK target / cutoff   : 6000 / 4800")
+  expect_output(print(oc), "True mean PK value")
+  expect_output(print(oc), "mean PK value closest to the target")
+  out <- capture.output(print(oc))
+  expect_false(any(grepl("no candidate|exploration", out)))
+  oc$pk_min_rule <- "closest_below"
+  expect_output(print(oc), "closest below the target")
+})

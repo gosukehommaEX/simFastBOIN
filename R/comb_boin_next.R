@@ -51,6 +51,17 @@
 #'   Numeric scalar between 0 and 0.5. Amount by which \code{cutoff_eli} is
 #'   relaxed for the safety stopping rule. Defaults to 0.05.
 #'
+#' @param dose_set
+#'   Logical matrix or \code{NULL}. The combinations that belong to the trial,
+#'   \code{TRUE} for those that can be given, with the shape of \code{n_pts}
+#'   (BOIN-CS); see \code{\link{comb_boin_simulate}}. Defaults to \code{NULL},
+#'   the full matrix. A combination outside the set must have no patients.
+#'
+#' @param explore_deescalation
+#'   Logical scalar. When a de-escalation can go to a combination that has
+#'   treated patients and to one that has not, go to the latter (BOIN-CE).
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{comb_boin_next}, which is a list with components
 #'   \item{decision}{One of \code{"escalate"}, \code{"de-escalate"}, \code{"stay"} and \code{"stop"}.}
@@ -59,7 +70,8 @@
 #'   \item{stop_reason}{\code{NA}, or why the trial stops: \code{"lowest_dose_eliminated"}, \code{"lowest_dose_too_toxic"} or \code{"n_earlystop"}.}
 #'   \item{note}{A sentence explaining a decision to stay when the rule called for a move that is not available, otherwise \code{NA}.}
 #'   \item{candidates}{Data frame of the two combinations considered for an escalation or a de-escalation, one level of drug A and one level of drug B away, with their data, the posterior probability that their DLT rate lies between \code{lambda_e} and \code{lambda_d}, the score used to choose between them and whether they are available; \code{NULL} when no move was considered.}
-#'   \item{eliminated}{Logical matrix of the combinations eliminated by the data.}
+#'   \item{eliminated}{Logical matrix of the combinations of the trial
+#'     eliminated by the data.}
 #'   \item{boundary}{The escalation, de-escalation and elimination boundaries at the number of patients treated at the current combination.}
 #'   together with the data, the current combination and the design parameters.
 #'
@@ -78,7 +90,10 @@
 #'   that its DLT rate lies between \code{lambda_e} and \code{lambda_d}, plus
 #'   0.0005 per patient already treated there. An eliminated combination is not
 #'   a candidate for escalation. When the two scores are equal the design
-#'   chooses at random, and the function returns both.
+#'   chooses at random, and the function returns both. A combination outside
+#'   \code{dose_set} is not a candidate for any move, and with
+#'   \code{explore_deescalation} neither is a treated combination when the
+#'   other candidate for the de-escalation is untried.
 #'
 #'   During a simulated trial a combination is eliminated as soon as its data
 #'   reach the boundary and is never treated again, so the combinations
@@ -96,6 +111,10 @@
 #'   evaluated. Where the rules coincide, the two functions agree.
 #'
 #' @references
+#'   Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for Dose
+#'   Escalation With Selected Dose Combinations in Oncology Phase I Trials.
+#'   arXiv. \doi{10.48550/arXiv.2605.04212}
+#'
 #'   Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
 #'   Finding in Drug-Combination Trials. Statistical Methods in Medical
 #'   Research, 26(5), 2155-2167.
@@ -115,13 +134,22 @@
 #' nxt
 #' nxt$next_dose
 #'
+#' # The same data when A2B1 does not belong to the trial (BOIN-CS)
+#' n_pts[2, 1] <- 0
+#' n_tox[2, 1] <- 0
+#' dose_set <- matrix(TRUE, 3, 4)
+#' dose_set[2:3, 1] <- FALSE
+#' comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+#'                current = c(2, 2), dose_set = dose_set)
+#'
 #' @seealso \code{\link{plot.comb_boin_next}}, \code{\link{boin_decision_table}},
 #'   \code{\link{sim_comb_boin}}
 #'
 #' @export
 comb_boin_next <- function(target, n_pts, n_tox, current, n_earlystop = 18,
                            p_saf = NULL, p_tox = NULL, cutoff_eli = 0.95,
-                           extrasafe = FALSE, offset = 0.05) {
+                           extrasafe = FALSE, offset = 0.05,
+                           dose_set = NULL, explore_deescalation = FALSE) {
 
   if (!is.matrix(n_pts) || !is.matrix(n_tox)) {
     stop("'n_pts' and 'n_tox' must be matrices, with one row per level of ",
@@ -154,6 +182,12 @@ comb_boin_next <- function(target, n_pts, n_tox, current, n_earlystop = 18,
   }
   check_count(n_earlystop, "n_earlystop", 1L)
   check_flag(extrasafe, "extrasafe")
+  check_flag(explore_deescalation, "explore_deescalation")
+  dose_set <- check_dose_set(dose_set, n_rows, n_cols)
+  if (any(n_pts[!dose_set] > 0L)) {
+    stop("'n_pts' has patients at a combination outside 'dose_set'",
+         call. = FALSE)
+  }
 
   bound <- boin_boundary(target, max(n_pts), p_saf = p_saf, p_tox = p_tox,
                          cutoff_eli = cutoff_eli, extrasafe = extrasafe,
@@ -167,7 +201,9 @@ comb_boin_next <- function(target, n_pts, n_tox, current, n_earlystop = 18,
     target = as.numeric(target), cutoff_eli = as.numeric(cutoff_eli),
     offset = as.numeric(offset), lambda_e = bound$lambda_e,
     lambda_d = bound$lambda_d, b_esc = bound$b_esc, b_deesc = bound$b_deesc,
-    b_elim = as.integer(b_elim)
+    b_elim = as.integer(b_elim),
+    dose_set = as.logical(dose_set),
+    explore_deesc = explore_deescalation
   )
 
   stop_reasons <- c("lowest_dose_eliminated", "lowest_dose_too_toxic",
@@ -232,7 +268,7 @@ comb_boin_next <- function(target, n_pts, n_tox, current, n_earlystop = 18,
   dimnames(next_dose) <- list(NULL, c("dose_a", "dose_b"))
 
   labels <- list(paste0("A", seq_len(n_rows)), paste0("B", seq_len(n_cols)))
-  eliminated <- res$eliminated
+  eliminated <- res$eliminated & dose_set
   dimnames(eliminated) <- labels
   dimnames(n_pts) <- labels
   dimnames(n_tox) <- labels
@@ -265,7 +301,9 @@ comb_boin_next <- function(target, n_pts, n_tox, current, n_earlystop = 18,
         p_tox = bound$p_tox,
         cutoff_eli = cutoff_eli,
         extrasafe = extrasafe,
-        offset = offset
+        offset = offset,
+        dose_set = dose_set,
+        explore_deescalation = explore_deescalation
       )
     ),
     class = "comb_boin_next"

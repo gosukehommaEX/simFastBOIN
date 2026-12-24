@@ -92,9 +92,15 @@ print.boin_et_oc <- function(x, digits = 1, percent = FALSE, kable = FALSE,
   cat("  cohorts              : ", set$n_cohort, " of size ",
       paste(unique(set$cohort_size), collapse = "/"), "\n", sep = "")
   cat("  max sample size      : ", set$max_total_pts, "\n", sep = "")
-  cat("  lambda1 / lambda2    : ", format(round(x$lambda1, 4)), " / ",
-      format(round(x$lambda2, 4)), "\n", sep = "")
-  cat("  eta1                 : ", format(round(x$eta1, 4)), "\n", sep = "")
+  if (is.null(x$boundary)) {
+    cat("  lambda1 / lambda2    : ", format(round(x$lambda1, 4)), " / ",
+        format(round(x$lambda2, 4)), "\n", sep = "")
+    cat("  eta1                 : ", format(round(x$eta1, 4)), "\n", sep = "")
+  } else {
+    cat("  boundaries           : by dose and number of patients\n")
+    cat("  prior ESS            : ", paste(set$prior_ess, collapse = ", "),
+        if (set$robust) " (robust prior)", "\n", sep = "")
+  }
   cat("  OBD selection        : ", x$obd_method, " with ", x$est_method,
       lab$estimate, "\n", sep = "")
   if (isTRUE(set$boinet_compatible)) {

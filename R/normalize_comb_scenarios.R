@@ -8,12 +8,16 @@
 #' @param scenarios
 #'   A non-empty list of scenarios.
 #'
+#' @param dose_set
+#'   \code{NULL} or a logical matrix marking the combinations of the trial; see
+#'   \code{check_p_true_matrix()}.
+#'
 #' @return
 #'   A list of \code{list(name, p_true)} elements.
 #'
 #' @keywords internal
 #' @noRd
-normalize_comb_scenarios <- function(scenarios) {
+normalize_comb_scenarios <- function(scenarios, dose_set = NULL) {
   if (!is.list(scenarios) || length(scenarios) == 0L) {
     stop("'scenarios' must be a non-empty list", call. = FALSE)
   }
@@ -37,7 +41,7 @@ normalize_comb_scenarios <- function(scenarios) {
       stop("each scenario must be a matrix or a list with a 'p_true' element",
            call. = FALSE)
     }
-    check_p_true_matrix(out[[i]]$p_true)
+    check_p_true_matrix(out[[i]]$p_true, dose_set)
   }
   first_dim <- dim(out[[1L]]$p_true)
   same_dim <- vapply(out, function(z) identical(dim(z$p_true), first_dim),

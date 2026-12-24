@@ -35,6 +35,10 @@ print.boin12_trials <- function(x, ...) {
   cat("  doses                : ", n_doses, "\n", sep = "")
   cat("  DLT limit            : ", format(set$target), "\n", sep = "")
   cat("  response limit       : ", format(set$target_resp), "\n", sep = "")
+  if (!is.null(set$pk_true)) {
+    cat("  PK target / cutoff   : ", format(set$pk_target), " / ",
+        format(x$boundary$pk_cut), "\n", sep = "")
+  }
   cat("  cohorts              : ", set$n_cohort, " of size ",
       paste(unique(set$cohort_size), collapse = "/"), "\n", sep = "")
   cat("  max sample size      : ", set$max_total_pts, "\n", sep = "")

@@ -58,8 +58,9 @@ print.comb_boin_oc_multi <- function(x, digits = 1, kable = FALSE,
   }
 
   first <- x$results[[1L]]
-  cat("BOIN drug-combination operating characteristics across ",
-      length(x$scenario_names), " scenarios\n", sep = "")
+  cat(comb_design_name(first$settings),
+      " operating characteristics across ", length(x$scenario_names),
+      " scenarios\n", sep = "")
   cat("  target DLT rate : ", format(first$target), "\n", sep = "")
   cat("  dose levels     : ", x$n_rows, " of drug A, ", x$n_cols,
       " of drug B\n", sep = "")

@@ -1,0 +1,1071 @@
+table,scenario,design,quantity,dose,dlt,resp,value
+Table 1,1,True,DLT probability,1,,,0.05
+Table 1,1,True,Response probability,1,,,0.20
+Table 1,1,True,DLT probability,2,,,0.15
+Table 1,1,True,Response probability,2,,,0.35
+Table 1,1,True,DLT probability,3,,,0.30
+Table 1,1,True,Response probability,3,,,0.50
+Table 1,1,True,DLT probability,4,,,0.45
+Table 1,1,True,Response probability,4,,,0.60
+Table 1,1,True,DLT probability,5,,,0.55
+Table 1,1,True,Response probability,5,,,0.70
+Table 1,1,Prior,DLT probability,1,,,0.06
+Table 1,1,Prior,Response probability,1,,,0.22
+Table 1,1,Prior,DLT probability,2,,,0.18
+Table 1,1,Prior,Response probability,2,,,0.33
+Table 1,1,Prior,DLT probability,3,,,0.30
+Table 1,1,Prior,Response probability,3,,,0.50
+Table 1,1,Prior,DLT probability,4,,,0.47
+Table 1,1,Prior,Response probability,4,,,0.61
+Table 1,1,Prior,DLT probability,5,,,0.52
+Table 1,1,Prior,Response probability,5,,,0.72
+Table 1,2,True,DLT probability,1,,,0.15
+Table 1,2,True,Response probability,1,,,0.35
+Table 1,2,True,DLT probability,2,,,0.30
+Table 1,2,True,Response probability,2,,,0.50
+Table 1,2,True,DLT probability,3,,,0.45
+Table 1,2,True,Response probability,3,,,0.52
+Table 1,2,True,DLT probability,4,,,0.55
+Table 1,2,True,Response probability,4,,,0.54
+Table 1,2,True,DLT probability,5,,,0.60
+Table 1,2,True,Response probability,5,,,0.56
+Table 1,2,Prior,DLT probability,1,,,0.13
+Table 1,2,Prior,Response probability,1,,,0.30
+Table 1,2,Prior,DLT probability,2,,,0.31
+Table 1,2,Prior,Response probability,2,,,0.50
+Table 1,2,Prior,DLT probability,3,,,0.47
+Table 1,2,Prior,Response probability,3,,,0.50
+Table 1,2,Prior,DLT probability,4,,,0.60
+Table 1,2,Prior,Response probability,4,,,0.50
+Table 1,2,Prior,DLT probability,5,,,0.65
+Table 1,2,Prior,Response probability,5,,,0.50
+Table 1,3,True,DLT probability,1,,,0.28
+Table 1,3,True,Response probability,1,,,0.55
+Table 1,3,True,DLT probability,2,,,0.35
+Table 1,3,True,Response probability,2,,,0.45
+Table 1,3,True,DLT probability,3,,,0.40
+Table 1,3,True,Response probability,3,,,0.35
+Table 1,3,True,DLT probability,4,,,0.45
+Table 1,3,True,Response probability,4,,,0.25
+Table 1,3,True,DLT probability,5,,,0.50
+Table 1,3,True,Response probability,5,,,0.15
+Table 1,3,Prior,DLT probability,1,,,0.30
+Table 1,3,Prior,Response probability,1,,,0.55
+Table 1,3,Prior,DLT probability,2,,,0.35
+Table 1,3,Prior,Response probability,2,,,0.42
+Table 1,3,Prior,DLT probability,3,,,0.41
+Table 1,3,Prior,Response probability,3,,,0.33
+Table 1,3,Prior,DLT probability,4,,,0.44
+Table 1,3,Prior,Response probability,4,,,0.21
+Table 1,3,Prior,DLT probability,5,,,0.51
+Table 1,3,Prior,Response probability,5,,,0.16
+Table 1,4,True,DLT probability,1,,,0.05
+Table 1,4,True,Response probability,1,,,0.05
+Table 1,4,True,DLT probability,2,,,0.10
+Table 1,4,True,Response probability,2,,,0.15
+Table 1,4,True,DLT probability,3,,,0.15
+Table 1,4,True,Response probability,3,,,0.25
+Table 1,4,True,DLT probability,4,,,0.30
+Table 1,4,True,Response probability,4,,,0.60
+Table 1,4,True,DLT probability,5,,,0.40
+Table 1,4,True,Response probability,5,,,0.40
+Table 1,4,Prior,DLT probability,1,,,0.05
+Table 1,4,Prior,Response probability,1,,,0.09
+Table 1,4,Prior,DLT probability,2,,,0.13
+Table 1,4,Prior,Response probability,2,,,0.18
+Table 1,4,Prior,DLT probability,3,,,0.20
+Table 1,4,Prior,Response probability,3,,,0.20
+Table 1,4,Prior,DLT probability,4,,,0.28
+Table 1,4,Prior,Response probability,4,,,0.58
+Table 1,4,Prior,DLT probability,5,,,0.42
+Table 1,4,Prior,Response probability,5,,,0.40
+Table 1,5,True,DLT probability,1,,,0.03
+Table 1,5,True,Response probability,1,,,0.05
+Table 1,5,True,DLT probability,2,,,0.08
+Table 1,5,True,Response probability,2,,,0.10
+Table 1,5,True,DLT probability,3,,,0.13
+Table 1,5,True,Response probability,3,,,0.15
+Table 1,5,True,DLT probability,4,,,0.18
+Table 1,5,True,Response probability,4,,,0.25
+Table 1,5,True,DLT probability,5,,,0.30
+Table 1,5,True,Response probability,5,,,0.70
+Table 1,5,Prior,DLT probability,1,,,0.02
+Table 1,5,Prior,Response probability,1,,,0.02
+Table 1,5,Prior,DLT probability,2,,,0.05
+Table 1,5,Prior,Response probability,2,,,0.10
+Table 1,5,Prior,DLT probability,3,,,0.13
+Table 1,5,Prior,Response probability,3,,,0.20
+Table 1,5,Prior,DLT probability,4,,,0.15
+Table 1,5,Prior,Response probability,4,,,0.28
+Table 1,5,Prior,DLT probability,5,,,0.28
+Table 1,5,Prior,Response probability,5,,,0.72
+Table 1,6,True,DLT probability,1,,,0.05
+Table 1,6,True,Response probability,1,,,0.05
+Table 1,6,True,DLT probability,2,,,0.10
+Table 1,6,True,Response probability,2,,,0.20
+Table 1,6,True,DLT probability,3,,,0.20
+Table 1,6,True,Response probability,3,,,0.35
+Table 1,6,True,DLT probability,4,,,0.30
+Table 1,6,True,Response probability,4,,,0.50
+Table 1,6,True,DLT probability,5,,,0.40
+Table 1,6,True,Response probability,5,,,0.40
+Table 1,6,Prior,DLT probability,1,,,0.01
+Table 1,6,Prior,Response probability,1,,,0.10
+Table 1,6,Prior,DLT probability,2,,,0.05
+Table 1,6,Prior,Response probability,2,,,0.20
+Table 1,6,Prior,DLT probability,3,,,0.15
+Table 1,6,Prior,Response probability,3,,,0.30
+Table 1,6,Prior,DLT probability,4,,,0.20
+Table 1,6,Prior,Response probability,4,,,0.40
+Table 1,6,Prior,DLT probability,5,,,0.30
+Table 1,6,Prior,Response probability,5,,,0.50
+Table 1,7,True,DLT probability,1,,,0.10
+Table 1,7,True,Response probability,1,,,0.15
+Table 1,7,True,DLT probability,2,,,0.20
+Table 1,7,True,Response probability,2,,,0.25
+Table 1,7,True,DLT probability,3,,,0.30
+Table 1,7,True,Response probability,3,,,0.50
+Table 1,7,True,DLT probability,4,,,0.40
+Table 1,7,True,Response probability,4,,,0.52
+Table 1,7,True,DLT probability,5,,,0.45
+Table 1,7,True,Response probability,5,,,0.54
+Table 1,7,Prior,DLT probability,1,,,0.20
+Table 1,7,Prior,Response probability,1,,,0.20
+Table 1,7,Prior,DLT probability,2,,,0.30
+Table 1,7,Prior,Response probability,2,,,0.50
+Table 1,7,Prior,DLT probability,3,,,0.47
+Table 1,7,Prior,Response probability,3,,,0.51
+Table 1,7,Prior,DLT probability,4,,,0.55
+Table 1,7,Prior,Response probability,4,,,0.52
+Table 1,7,Prior,DLT probability,5,,,0.60
+Table 1,7,Prior,Response probability,5,,,0.53
+Table 1,8,True,DLT probability,1,,,0.10
+Table 1,8,True,Response probability,1,,,0.25
+Table 1,8,True,DLT probability,2,,,0.20
+Table 1,8,True,Response probability,2,,,0.40
+Table 1,8,True,DLT probability,3,,,0.30
+Table 1,8,True,Response probability,3,,,0.50
+Table 1,8,True,DLT probability,4,,,0.40
+Table 1,8,True,Response probability,4,,,0.60
+Table 1,8,True,DLT probability,5,,,0.50
+Table 1,8,True,Response probability,5,,,0.70
+Table 1,8,Prior,DLT probability,1,,,0.05
+Table 1,8,Prior,Response probability,1,,,0.10
+Table 1,8,Prior,DLT probability,2,,,0.10
+Table 1,8,Prior,Response probability,2,,,0.20
+Table 1,8,Prior,DLT probability,3,,,0.15
+Table 1,8,Prior,Response probability,3,,,0.30
+Table 1,8,Prior,DLT probability,4,,,0.20
+Table 1,8,Prior,Response probability,4,,,0.40
+Table 1,8,Prior,DLT probability,5,,,0.30
+Table 1,8,Prior,Response probability,5,,,0.50
+Table 1,9,True,DLT probability,1,,,0.05
+Table 1,9,True,Response probability,1,,,0.05
+Table 1,9,True,DLT probability,2,,,0.10
+Table 1,9,True,Response probability,2,,,0.10
+Table 1,9,True,DLT probability,3,,,0.20
+Table 1,9,True,Response probability,3,,,0.20
+Table 1,9,True,DLT probability,4,,,0.25
+Table 1,9,True,Response probability,4,,,0.35
+Table 1,9,True,DLT probability,5,,,0.30
+Table 1,9,True,Response probability,5,,,0.50
+Table 1,9,Prior,DLT probability,1,,,0.05
+Table 1,9,Prior,Response probability,1,,,0.10
+Table 1,9,Prior,DLT probability,2,,,0.20
+Table 1,9,Prior,Response probability,2,,,0.35
+Table 1,9,Prior,DLT probability,3,,,0.30
+Table 1,9,Prior,Response probability,3,,,0.50
+Table 1,9,Prior,DLT probability,4,,,0.40
+Table 1,9,Prior,Response probability,4,,,0.55
+Table 1,9,Prior,DLT probability,5,,,0.50
+Table 1,9,Prior,Response probability,5,,,0.60
+Table 1,10,True,DLT probability,1,,,0.05
+Table 1,10,True,Response probability,1,,,0.10
+Table 1,10,True,DLT probability,2,,,0.15
+Table 1,10,True,Response probability,2,,,0.30
+Table 1,10,True,DLT probability,3,,,0.30
+Table 1,10,True,Response probability,3,,,0.50
+Table 1,10,True,DLT probability,4,,,0.40
+Table 1,10,True,Response probability,4,,,0.53
+Table 1,10,True,DLT probability,5,,,0.45
+Table 1,10,True,Response probability,5,,,0.55
+Table 1,10,Prior,DLT probability,1,,,0.20
+Table 1,10,Prior,Response probability,1,,,0.50
+Table 1,10,Prior,DLT probability,2,,,0.25
+Table 1,10,Prior,Response probability,2,,,0.45
+Table 1,10,Prior,DLT probability,3,,,0.30
+Table 1,10,Prior,Response probability,3,,,0.40
+Table 1,10,Prior,DLT probability,4,,,0.35
+Table 1,10,Prior,Response probability,4,,,0.35
+Table 1,10,Prior,DLT probability,5,,,0.40
+Table 1,10,Prior,Response probability,5,,,0.25
+Table 2,1,BOIN-ET,Decision,,1,0,E/S/D
+Table 2,1,BOIN-ET,Decision,,1,1,E/S/D
+Table 2,1,BOIN-ET,Decision,,1,2,E/S/D
+Table 2,1,BOIN-ET,Decision,,1,3,S
+Table 2,1,BOIN-ET,Decision,,1,4,S
+Table 2,1,BOIN-ET,Decision,,1,5,S
+Table 2,1,BOIN-ET,Decision,,1,6,S
+Table 2,1,BOIN-ET,Decision,,2,0,E/S/D
+Table 2,1,BOIN-ET,Decision,,2,1,E/S/D
+Table 2,1,BOIN-ET,Decision,,2,2,E/S/D
+Table 2,1,BOIN-ET,Decision,,2,3,S
+Table 2,1,BOIN-ET,Decision,,2,4,S
+Table 2,1,BOIN-ET,Decision,,2,5,S
+Table 2,1,BOIN-ET,Decision,,2,6,S
+Table 2,1,BOIN-ET,Decision,,3,0,D
+Table 2,1,BOIN-ET,Decision,,3,1,D
+Table 2,1,BOIN-ET,Decision,,3,2,D
+Table 2,1,BOIN-ET,Decision,,3,3,D
+Table 2,1,BOIN-ET,Decision,,3,4,D
+Table 2,1,BOIN-ET,Decision,,3,5,D
+Table 2,1,BOIN-ET,Decision,,3,6,D
+Table 2,1,BOIN-ET,Decision,,4,0,D
+Table 2,1,BOIN-ET,Decision,,4,1,D
+Table 2,1,BOIN-ET,Decision,,4,2,D
+Table 2,1,BOIN-ET,Decision,,4,3,D
+Table 2,1,BOIN-ET,Decision,,4,4,D
+Table 2,1,BOIN-ET,Decision,,4,5,D
+Table 2,1,BOIN-ET,Decision,,4,6,D
+Table 2,1,BOIN-ET,Decision,,5,0,D
+Table 2,1,BOIN-ET,Decision,,5,1,D
+Table 2,1,BOIN-ET,Decision,,5,2,D
+Table 2,1,BOIN-ET,Decision,,5,3,D
+Table 2,1,BOIN-ET,Decision,,5,4,D
+Table 2,1,BOIN-ET,Decision,,5,5,D
+Table 2,1,BOIN-ET,Decision,,5,6,D
+Table 2,1,BOIN-ET,Decision,,6,0,D
+Table 2,1,BOIN-ET,Decision,,6,1,D
+Table 2,1,BOIN-ET,Decision,,6,2,D
+Table 2,1,BOIN-ET,Decision,,6,3,D
+Table 2,1,BOIN-ET,Decision,,6,4,D
+Table 2,1,BOIN-ET,Decision,,6,5,D
+Table 2,1,BOIN-ET,Decision,,6,6,D
+Table 2,1,J-iBOIN-ET,Decision,1,1,0,E
+Table 2,1,J-iBOIN-ET,Decision,1,1,1,E
+Table 2,1,J-iBOIN-ET,Decision,1,1,2,E
+Table 2,1,J-iBOIN-ET,Decision,1,1,3,S
+Table 2,1,J-iBOIN-ET,Decision,1,1,4,S
+Table 2,1,J-iBOIN-ET,Decision,1,1,5,S
+Table 2,1,J-iBOIN-ET,Decision,1,1,6,S
+Table 2,1,J-iBOIN-ET,Decision,1,2,0,E/S/D
+Table 2,1,J-iBOIN-ET,Decision,1,2,1,E/S/D
+Table 2,1,J-iBOIN-ET,Decision,1,2,2,E/S/D
+Table 2,1,J-iBOIN-ET,Decision,1,2,3,S
+Table 2,1,J-iBOIN-ET,Decision,1,2,4,S
+Table 2,1,J-iBOIN-ET,Decision,1,2,5,S
+Table 2,1,J-iBOIN-ET,Decision,1,2,6,S
+Table 2,1,J-iBOIN-ET,Decision,1,3,0,D
+Table 2,1,J-iBOIN-ET,Decision,1,3,1,D
+Table 2,1,J-iBOIN-ET,Decision,1,3,2,D
+Table 2,1,J-iBOIN-ET,Decision,1,3,3,D
+Table 2,1,J-iBOIN-ET,Decision,1,3,4,D
+Table 2,1,J-iBOIN-ET,Decision,1,3,5,D
+Table 2,1,J-iBOIN-ET,Decision,1,3,6,D
+Table 2,1,J-iBOIN-ET,Decision,1,4,0,D
+Table 2,1,J-iBOIN-ET,Decision,1,4,1,D
+Table 2,1,J-iBOIN-ET,Decision,1,4,2,D
+Table 2,1,J-iBOIN-ET,Decision,1,4,3,D
+Table 2,1,J-iBOIN-ET,Decision,1,4,4,D
+Table 2,1,J-iBOIN-ET,Decision,1,4,5,D
+Table 2,1,J-iBOIN-ET,Decision,1,4,6,D
+Table 2,1,J-iBOIN-ET,Decision,1,5,0,D
+Table 2,1,J-iBOIN-ET,Decision,1,5,1,D
+Table 2,1,J-iBOIN-ET,Decision,1,5,2,D
+Table 2,1,J-iBOIN-ET,Decision,1,5,3,D
+Table 2,1,J-iBOIN-ET,Decision,1,5,4,D
+Table 2,1,J-iBOIN-ET,Decision,1,5,5,D
+Table 2,1,J-iBOIN-ET,Decision,1,5,6,D
+Table 2,1,J-iBOIN-ET,Decision,1,6,0,D
+Table 2,1,J-iBOIN-ET,Decision,1,6,1,D
+Table 2,1,J-iBOIN-ET,Decision,1,6,2,D
+Table 2,1,J-iBOIN-ET,Decision,1,6,3,D
+Table 2,1,J-iBOIN-ET,Decision,1,6,4,D
+Table 2,1,J-iBOIN-ET,Decision,1,6,5,D
+Table 2,1,J-iBOIN-ET,Decision,1,6,6,D
+Table 2,1,J-iBOIN-ET,Decision,5,1,0,E/S/D
+Table 2,1,J-iBOIN-ET,Decision,5,1,1,E/S/D
+Table 2,1,J-iBOIN-ET,Decision,5,1,2,S
+Table 2,1,J-iBOIN-ET,Decision,5,1,3,S
+Table 2,1,J-iBOIN-ET,Decision,5,1,4,S
+Table 2,1,J-iBOIN-ET,Decision,5,1,5,S
+Table 2,1,J-iBOIN-ET,Decision,5,1,6,S
+Table 2,1,J-iBOIN-ET,Decision,5,2,0,D
+Table 2,1,J-iBOIN-ET,Decision,5,2,1,D
+Table 2,1,J-iBOIN-ET,Decision,5,2,2,D
+Table 2,1,J-iBOIN-ET,Decision,5,2,3,D
+Table 2,1,J-iBOIN-ET,Decision,5,2,4,D
+Table 2,1,J-iBOIN-ET,Decision,5,2,5,D
+Table 2,1,J-iBOIN-ET,Decision,5,2,6,D
+Table 2,1,J-iBOIN-ET,Decision,5,3,0,D
+Table 2,1,J-iBOIN-ET,Decision,5,3,1,D
+Table 2,1,J-iBOIN-ET,Decision,5,3,2,D
+Table 2,1,J-iBOIN-ET,Decision,5,3,3,D
+Table 2,1,J-iBOIN-ET,Decision,5,3,4,D
+Table 2,1,J-iBOIN-ET,Decision,5,3,5,D
+Table 2,1,J-iBOIN-ET,Decision,5,3,6,D
+Table 2,1,J-iBOIN-ET,Decision,5,4,0,D
+Table 2,1,J-iBOIN-ET,Decision,5,4,1,D
+Table 2,1,J-iBOIN-ET,Decision,5,4,2,D
+Table 2,1,J-iBOIN-ET,Decision,5,4,3,D
+Table 2,1,J-iBOIN-ET,Decision,5,4,4,D
+Table 2,1,J-iBOIN-ET,Decision,5,4,5,D
+Table 2,1,J-iBOIN-ET,Decision,5,4,6,D
+Table 2,1,J-iBOIN-ET,Decision,5,5,0,D
+Table 2,1,J-iBOIN-ET,Decision,5,5,1,D
+Table 2,1,J-iBOIN-ET,Decision,5,5,2,D
+Table 2,1,J-iBOIN-ET,Decision,5,5,3,D
+Table 2,1,J-iBOIN-ET,Decision,5,5,4,D
+Table 2,1,J-iBOIN-ET,Decision,5,5,5,D
+Table 2,1,J-iBOIN-ET,Decision,5,5,6,D
+Table 2,1,J-iBOIN-ET,Decision,5,6,0,D
+Table 2,1,J-iBOIN-ET,Decision,5,6,1,D
+Table 2,1,J-iBOIN-ET,Decision,5,6,2,D
+Table 2,1,J-iBOIN-ET,Decision,5,6,3,D
+Table 2,1,J-iBOIN-ET,Decision,5,6,4,D
+Table 2,1,J-iBOIN-ET,Decision,5,6,5,D
+Table 2,1,J-iBOIN-ET,Decision,5,6,6,D
+Table 2,1,M-iBOIN-ET,Decision,1,1,0,E
+Table 2,1,M-iBOIN-ET,Decision,1,1,1,E
+Table 2,1,M-iBOIN-ET,Decision,1,1,2,E
+Table 2,1,M-iBOIN-ET,Decision,1,1,3,E
+Table 2,1,M-iBOIN-ET,Decision,1,1,4,S
+Table 2,1,M-iBOIN-ET,Decision,1,1,5,S
+Table 2,1,M-iBOIN-ET,Decision,1,1,6,S
+Table 2,1,M-iBOIN-ET,Decision,1,2,0,E/S/D
+Table 2,1,M-iBOIN-ET,Decision,1,2,1,E/S/D
+Table 2,1,M-iBOIN-ET,Decision,1,2,2,E/S/D
+Table 2,1,M-iBOIN-ET,Decision,1,2,3,E/S/D
+Table 2,1,M-iBOIN-ET,Decision,1,2,4,S
+Table 2,1,M-iBOIN-ET,Decision,1,2,5,S
+Table 2,1,M-iBOIN-ET,Decision,1,2,6,S
+Table 2,1,M-iBOIN-ET,Decision,1,3,0,E/S/D
+Table 2,1,M-iBOIN-ET,Decision,1,3,1,E/S/D
+Table 2,1,M-iBOIN-ET,Decision,1,3,2,E/S/D
+Table 2,1,M-iBOIN-ET,Decision,1,3,3,E/S/D
+Table 2,1,M-iBOIN-ET,Decision,1,3,4,S
+Table 2,1,M-iBOIN-ET,Decision,1,3,5,S
+Table 2,1,M-iBOIN-ET,Decision,1,3,6,S
+Table 2,1,M-iBOIN-ET,Decision,1,4,0,D
+Table 2,1,M-iBOIN-ET,Decision,1,4,1,D
+Table 2,1,M-iBOIN-ET,Decision,1,4,2,D
+Table 2,1,M-iBOIN-ET,Decision,1,4,3,D
+Table 2,1,M-iBOIN-ET,Decision,1,4,4,D
+Table 2,1,M-iBOIN-ET,Decision,1,4,5,D
+Table 2,1,M-iBOIN-ET,Decision,1,4,6,D
+Table 2,1,M-iBOIN-ET,Decision,1,5,0,D
+Table 2,1,M-iBOIN-ET,Decision,1,5,1,D
+Table 2,1,M-iBOIN-ET,Decision,1,5,2,D
+Table 2,1,M-iBOIN-ET,Decision,1,5,3,D
+Table 2,1,M-iBOIN-ET,Decision,1,5,4,D
+Table 2,1,M-iBOIN-ET,Decision,1,5,5,D
+Table 2,1,M-iBOIN-ET,Decision,1,5,6,D
+Table 2,1,M-iBOIN-ET,Decision,1,6,0,D
+Table 2,1,M-iBOIN-ET,Decision,1,6,1,D
+Table 2,1,M-iBOIN-ET,Decision,1,6,2,D
+Table 2,1,M-iBOIN-ET,Decision,1,6,3,D
+Table 2,1,M-iBOIN-ET,Decision,1,6,4,D
+Table 2,1,M-iBOIN-ET,Decision,1,6,5,D
+Table 2,1,M-iBOIN-ET,Decision,1,6,6,D
+Table 2,1,M-iBOIN-ET,Decision,5,1,0,E/S/D
+Table 2,1,M-iBOIN-ET,Decision,5,1,1,S
+Table 2,1,M-iBOIN-ET,Decision,5,1,2,S
+Table 2,1,M-iBOIN-ET,Decision,5,1,3,S
+Table 2,1,M-iBOIN-ET,Decision,5,1,4,S
+Table 2,1,M-iBOIN-ET,Decision,5,1,5,S
+Table 2,1,M-iBOIN-ET,Decision,5,1,6,S
+Table 2,1,M-iBOIN-ET,Decision,5,2,0,D
+Table 2,1,M-iBOIN-ET,Decision,5,2,1,D
+Table 2,1,M-iBOIN-ET,Decision,5,2,2,D
+Table 2,1,M-iBOIN-ET,Decision,5,2,3,D
+Table 2,1,M-iBOIN-ET,Decision,5,2,4,D
+Table 2,1,M-iBOIN-ET,Decision,5,2,5,D
+Table 2,1,M-iBOIN-ET,Decision,5,2,6,D
+Table 2,1,M-iBOIN-ET,Decision,5,3,0,D
+Table 2,1,M-iBOIN-ET,Decision,5,3,1,D
+Table 2,1,M-iBOIN-ET,Decision,5,3,2,D
+Table 2,1,M-iBOIN-ET,Decision,5,3,3,D
+Table 2,1,M-iBOIN-ET,Decision,5,3,4,D
+Table 2,1,M-iBOIN-ET,Decision,5,3,5,D
+Table 2,1,M-iBOIN-ET,Decision,5,3,6,D
+Table 2,1,M-iBOIN-ET,Decision,5,4,0,D
+Table 2,1,M-iBOIN-ET,Decision,5,4,1,D
+Table 2,1,M-iBOIN-ET,Decision,5,4,2,D
+Table 2,1,M-iBOIN-ET,Decision,5,4,3,D
+Table 2,1,M-iBOIN-ET,Decision,5,4,4,D
+Table 2,1,M-iBOIN-ET,Decision,5,4,5,D
+Table 2,1,M-iBOIN-ET,Decision,5,4,6,D
+Table 2,1,M-iBOIN-ET,Decision,5,5,0,D
+Table 2,1,M-iBOIN-ET,Decision,5,5,1,D
+Table 2,1,M-iBOIN-ET,Decision,5,5,2,D
+Table 2,1,M-iBOIN-ET,Decision,5,5,3,D
+Table 2,1,M-iBOIN-ET,Decision,5,5,4,D
+Table 2,1,M-iBOIN-ET,Decision,5,5,5,D
+Table 2,1,M-iBOIN-ET,Decision,5,5,6,D
+Table 2,1,M-iBOIN-ET,Decision,5,6,0,D
+Table 2,1,M-iBOIN-ET,Decision,5,6,1,D
+Table 2,1,M-iBOIN-ET,Decision,5,6,2,D
+Table 2,1,M-iBOIN-ET,Decision,5,6,3,D
+Table 2,1,M-iBOIN-ET,Decision,5,6,4,D
+Table 2,1,M-iBOIN-ET,Decision,5,6,5,D
+Table 2,1,M-iBOIN-ET,Decision,5,6,6,D
+Table 3,1,EffTox,OD selected (%),0,,,29
+Table 3,1,EffTox,OD selected (%),1,,,2
+Table 3,1,EffTox,OD selected (%),2,,,13
+Table 3,1,EffTox,OD selected (%),3,,,42
+Table 3,1,EffTox,OD selected (%),4,,,11
+Table 3,1,EffTox,OD selected (%),5,,,3
+Table 3,1,BOIN-ET,OD selected (%),0,,,1
+Table 3,1,BOIN-ET,OD selected (%),1,,,5
+Table 3,1,BOIN-ET,OD selected (%),2,,,29
+Table 3,1,BOIN-ET,OD selected (%),3,,,54
+Table 3,1,BOIN-ET,OD selected (%),4,,,10
+Table 3,1,BOIN-ET,OD selected (%),5,,,1
+Table 3,1,J-iBOIN-ET,OD selected (%),0,,,1
+Table 3,1,J-iBOIN-ET,OD selected (%),1,,,3
+Table 3,1,J-iBOIN-ET,OD selected (%),2,,,33
+Table 3,1,J-iBOIN-ET,OD selected (%),3,,,60
+Table 3,1,J-iBOIN-ET,OD selected (%),4,,,3
+Table 3,1,J-iBOIN-ET,OD selected (%),5,,,0
+Table 3,1,J-iBOIN-ETR,OD selected (%),0,,,2
+Table 3,1,J-iBOIN-ETR,OD selected (%),1,,,4
+Table 3,1,J-iBOIN-ETR,OD selected (%),2,,,33
+Table 3,1,J-iBOIN-ETR,OD selected (%),3,,,59
+Table 3,1,J-iBOIN-ETR,OD selected (%),4,,,3
+Table 3,1,J-iBOIN-ETR,OD selected (%),5,,,0
+Table 3,1,M-iBOIN-ET,OD selected (%),0,,,0
+Table 3,1,M-iBOIN-ET,OD selected (%),1,,,6
+Table 3,1,M-iBOIN-ET,OD selected (%),2,,,29
+Table 3,1,M-iBOIN-ET,OD selected (%),3,,,61
+Table 3,1,M-iBOIN-ET,OD selected (%),4,,,4
+Table 3,1,M-iBOIN-ET,OD selected (%),5,,,0
+Table 3,1,M-iBOIN-ETR,OD selected (%),0,,,0
+Table 3,1,M-iBOIN-ETR,OD selected (%),1,,,6
+Table 3,1,M-iBOIN-ETR,OD selected (%),2,,,28
+Table 3,1,M-iBOIN-ETR,OD selected (%),3,,,61
+Table 3,1,M-iBOIN-ETR,OD selected (%),4,,,5
+Table 3,1,M-iBOIN-ETR,OD selected (%),5,,,1
+Table 3,1,EffTox,Patients,1,,,5
+Table 3,1,EffTox,Patients,2,,,7
+Table 3,1,EffTox,Patients,3,,,10
+Table 3,1,EffTox,Patients,4,,,3
+Table 3,1,EffTox,Patients,5,,,1
+Table 3,1,BOIN-ET,Patients,1,,,4
+Table 3,1,BOIN-ET,Patients,2,,,10
+Table 3,1,BOIN-ET,Patients,3,,,12
+Table 3,1,BOIN-ET,Patients,4,,,3
+Table 3,1,BOIN-ET,Patients,5,,,0
+Table 3,1,J-iBOIN-ET,Patients,1,,,4
+Table 3,1,J-iBOIN-ET,Patients,2,,,11
+Table 3,1,J-iBOIN-ET,Patients,3,,,14
+Table 3,1,J-iBOIN-ET,Patients,4,,,1
+Table 3,1,J-iBOIN-ET,Patients,5,,,0
+Table 3,1,J-iBOIN-ETR,Patients,1,,,4
+Table 3,1,J-iBOIN-ETR,Patients,2,,,11
+Table 3,1,J-iBOIN-ETR,Patients,3,,,14
+Table 3,1,J-iBOIN-ETR,Patients,4,,,1
+Table 3,1,J-iBOIN-ETR,Patients,5,,,0
+Table 3,1,M-iBOIN-ET,Patients,1,,,4
+Table 3,1,M-iBOIN-ET,Patients,2,,,10
+Table 3,1,M-iBOIN-ET,Patients,3,,,14
+Table 3,1,M-iBOIN-ET,Patients,4,,,1
+Table 3,1,M-iBOIN-ET,Patients,5,,,0
+Table 3,1,M-iBOIN-ETR,Patients,1,,,4
+Table 3,1,M-iBOIN-ETR,Patients,2,,,10
+Table 3,1,M-iBOIN-ETR,Patients,3,,,14
+Table 3,1,M-iBOIN-ETR,Patients,4,,,2
+Table 3,1,M-iBOIN-ETR,Patients,5,,,0
+Table 3,2,EffTox,OD selected (%),0,,,34
+Table 3,2,EffTox,OD selected (%),1,,,23
+Table 3,2,EffTox,OD selected (%),2,,,32
+Table 3,2,EffTox,OD selected (%),3,,,9
+Table 3,2,EffTox,OD selected (%),4,,,2
+Table 3,2,EffTox,OD selected (%),5,,,1
+Table 3,2,BOIN-ET,OD selected (%),0,,,7
+Table 3,2,BOIN-ET,OD selected (%),1,,,28
+Table 3,2,BOIN-ET,OD selected (%),2,,,53
+Table 3,2,BOIN-ET,OD selected (%),3,,,10
+Table 3,2,BOIN-ET,OD selected (%),4,,,1
+Table 3,2,BOIN-ET,OD selected (%),5,,,0
+Table 3,2,J-iBOIN-ET,OD selected (%),0,,,7
+Table 3,2,J-iBOIN-ET,OD selected (%),1,,,32
+Table 3,2,J-iBOIN-ET,OD selected (%),2,,,57
+Table 3,2,J-iBOIN-ET,OD selected (%),3,,,4
+Table 3,2,J-iBOIN-ET,OD selected (%),4,,,0
+Table 3,2,J-iBOIN-ET,OD selected (%),5,,,0
+Table 3,2,J-iBOIN-ETR,OD selected (%),0,,,7
+Table 3,2,J-iBOIN-ETR,OD selected (%),1,,,32
+Table 3,2,J-iBOIN-ETR,OD selected (%),2,,,57
+Table 3,2,J-iBOIN-ETR,OD selected (%),3,,,4
+Table 3,2,J-iBOIN-ETR,OD selected (%),4,,,0
+Table 3,2,J-iBOIN-ETR,OD selected (%),5,,,0
+Table 3,2,M-iBOIN-ET,OD selected (%),0,,,6
+Table 3,2,M-iBOIN-ET,OD selected (%),1,,,30
+Table 3,2,M-iBOIN-ET,OD selected (%),2,,,61
+Table 3,2,M-iBOIN-ET,OD selected (%),3,,,4
+Table 3,2,M-iBOIN-ET,OD selected (%),4,,,0
+Table 3,2,M-iBOIN-ET,OD selected (%),5,,,0
+Table 3,2,M-iBOIN-ETR,OD selected (%),0,,,6
+Table 3,2,M-iBOIN-ETR,OD selected (%),1,,,30
+Table 3,2,M-iBOIN-ETR,OD selected (%),2,,,61
+Table 3,2,M-iBOIN-ETR,OD selected (%),3,,,4
+Table 3,2,M-iBOIN-ETR,OD selected (%),4,,,0
+Table 3,2,M-iBOIN-ETR,OD selected (%),5,,,0
+Table 3,2,EffTox,Patients,1,,,13
+Table 3,2,EffTox,Patients,2,,,8
+Table 3,2,EffTox,Patients,3,,,3
+Table 3,2,EffTox,Patients,4,,,1
+Table 3,2,EffTox,Patients,5,,,0
+Table 3,2,BOIN-ET,Patients,1,,,10
+Table 3,2,BOIN-ET,Patients,2,,,13
+Table 3,2,BOIN-ET,Patients,3,,,4
+Table 3,2,BOIN-ET,Patients,4,,,1
+Table 3,2,BOIN-ET,Patients,5,,,0
+Table 3,2,J-iBOIN-ET,Patients,1,,,10
+Table 3,2,J-iBOIN-ET,Patients,2,,,16
+Table 3,2,J-iBOIN-ET,Patients,3,,,1
+Table 3,2,J-iBOIN-ET,Patients,4,,,0
+Table 3,2,J-iBOIN-ET,Patients,5,,,0
+Table 3,2,J-iBOIN-ETR,Patients,1,,,10
+Table 3,2,J-iBOIN-ETR,Patients,2,,,16
+Table 3,2,J-iBOIN-ETR,Patients,3,,,1
+Table 3,2,J-iBOIN-ETR,Patients,4,,,0
+Table 3,2,J-iBOIN-ETR,Patients,5,,,0
+Table 3,2,M-iBOIN-ET,Patients,1,,,11
+Table 3,2,M-iBOIN-ET,Patients,2,,,16
+Table 3,2,M-iBOIN-ET,Patients,3,,,1
+Table 3,2,M-iBOIN-ET,Patients,4,,,0
+Table 3,2,M-iBOIN-ET,Patients,5,,,0
+Table 3,2,M-iBOIN-ETR,Patients,1,,,11
+Table 3,2,M-iBOIN-ETR,Patients,2,,,16
+Table 3,2,M-iBOIN-ETR,Patients,3,,,1
+Table 3,2,M-iBOIN-ETR,Patients,4,,,0
+Table 3,2,M-iBOIN-ETR,Patients,5,,,0
+Table 3,3,EffTox,OD selected (%),0,,,27
+Table 3,3,EffTox,OD selected (%),1,,,71
+Table 3,3,EffTox,OD selected (%),2,,,1
+Table 3,3,EffTox,OD selected (%),3,,,1
+Table 3,3,EffTox,OD selected (%),4,,,0
+Table 3,3,EffTox,OD selected (%),5,,,0
+Table 3,3,BOIN-ET,OD selected (%),0,,,42
+Table 3,3,BOIN-ET,OD selected (%),1,,,41
+Table 3,3,BOIN-ET,OD selected (%),2,,,10
+Table 3,3,BOIN-ET,OD selected (%),3,,,6
+Table 3,3,BOIN-ET,OD selected (%),4,,,2
+Table 3,3,BOIN-ET,OD selected (%),5,,,0
+Table 3,3,J-iBOIN-ET,OD selected (%),0,,,20
+Table 3,3,J-iBOIN-ET,OD selected (%),1,,,75
+Table 3,3,J-iBOIN-ET,OD selected (%),2,,,4
+Table 3,3,J-iBOIN-ET,OD selected (%),3,,,0
+Table 3,3,J-iBOIN-ET,OD selected (%),4,,,0
+Table 3,3,J-iBOIN-ET,OD selected (%),5,,,0
+Table 3,3,J-iBOIN-ETR,OD selected (%),0,,,20
+Table 3,3,J-iBOIN-ETR,OD selected (%),1,,,75
+Table 3,3,J-iBOIN-ETR,OD selected (%),2,,,4
+Table 3,3,J-iBOIN-ETR,OD selected (%),3,,,0
+Table 3,3,J-iBOIN-ETR,OD selected (%),4,,,0
+Table 3,3,J-iBOIN-ETR,OD selected (%),5,,,0
+Table 3,3,M-iBOIN-ET,OD selected (%),0,,,20
+Table 3,3,M-iBOIN-ET,OD selected (%),1,,,76
+Table 3,3,M-iBOIN-ET,OD selected (%),2,,,4
+Table 3,3,M-iBOIN-ET,OD selected (%),3,,,1
+Table 3,3,M-iBOIN-ET,OD selected (%),4,,,0
+Table 3,3,M-iBOIN-ET,OD selected (%),5,,,0
+Table 3,3,M-iBOIN-ETR,OD selected (%),0,,,20
+Table 3,3,M-iBOIN-ETR,OD selected (%),1,,,76
+Table 3,3,M-iBOIN-ETR,OD selected (%),2,,,4
+Table 3,3,M-iBOIN-ETR,OD selected (%),3,,,1
+Table 3,3,M-iBOIN-ETR,OD selected (%),4,,,0
+Table 3,3,M-iBOIN-ETR,OD selected (%),5,,,0
+Table 3,3,EffTox,Patients,1,,,24
+Table 3,3,EffTox,Patients,2,,,1
+Table 3,3,EffTox,Patients,3,,,0
+Table 3,3,EffTox,Patients,4,,,0
+Table 3,3,EffTox,Patients,5,,,0
+Table 3,3,BOIN-ET,Patients,1,,,15
+Table 3,3,BOIN-ET,Patients,2,,,4
+Table 3,3,BOIN-ET,Patients,3,,,2
+Table 3,3,BOIN-ET,Patients,4,,,1
+Table 3,3,BOIN-ET,Patients,5,,,0
+Table 3,3,J-iBOIN-ET,Patients,1,,,18
+Table 3,3,J-iBOIN-ET,Patients,2,,,1
+Table 3,3,J-iBOIN-ET,Patients,3,,,0
+Table 3,3,J-iBOIN-ET,Patients,4,,,0
+Table 3,3,J-iBOIN-ET,Patients,5,,,0
+Table 3,3,J-iBOIN-ETR,Patients,1,,,18
+Table 3,3,J-iBOIN-ETR,Patients,2,,,1
+Table 3,3,J-iBOIN-ETR,Patients,3,,,0
+Table 3,3,J-iBOIN-ETR,Patients,4,,,0
+Table 3,3,J-iBOIN-ETR,Patients,5,,,0
+Table 3,3,M-iBOIN-ET,Patients,1,,,19
+Table 3,3,M-iBOIN-ET,Patients,2,,,1
+Table 3,3,M-iBOIN-ET,Patients,3,,,0
+Table 3,3,M-iBOIN-ET,Patients,4,,,0
+Table 3,3,M-iBOIN-ET,Patients,5,,,0
+Table 3,3,M-iBOIN-ETR,Patients,1,,,19
+Table 3,3,M-iBOIN-ETR,Patients,2,,,1
+Table 3,3,M-iBOIN-ETR,Patients,3,,,0
+Table 3,3,M-iBOIN-ETR,Patients,4,,,0
+Table 3,3,M-iBOIN-ETR,Patients,5,,,0
+Table 3,4,EffTox,OD selected (%),0,,,41
+Table 3,4,EffTox,OD selected (%),1,,,0
+Table 3,4,EffTox,OD selected (%),2,,,0
+Table 3,4,EffTox,OD selected (%),3,,,3
+Table 3,4,EffTox,OD selected (%),4,,,30
+Table 3,4,EffTox,OD selected (%),5,,,26
+Table 3,4,BOIN-ET,OD selected (%),0,,,1
+Table 3,4,BOIN-ET,OD selected (%),1,,,0
+Table 3,4,BOIN-ET,OD selected (%),2,,,2
+Table 3,4,BOIN-ET,OD selected (%),3,,,22
+Table 3,4,BOIN-ET,OD selected (%),4,,,69
+Table 3,4,BOIN-ET,OD selected (%),5,,,5
+Table 3,4,J-iBOIN-ET,OD selected (%),0,,,2
+Table 3,4,J-iBOIN-ET,OD selected (%),1,,,0
+Table 3,4,J-iBOIN-ET,OD selected (%),2,,,3
+Table 3,4,J-iBOIN-ET,OD selected (%),3,,,21
+Table 3,4,J-iBOIN-ET,OD selected (%),4,,,72
+Table 3,4,J-iBOIN-ET,OD selected (%),5,,,1
+Table 3,4,J-iBOIN-ETR,OD selected (%),0,,,1
+Table 3,4,J-iBOIN-ETR,OD selected (%),1,,,0
+Table 3,4,J-iBOIN-ETR,OD selected (%),2,,,3
+Table 3,4,J-iBOIN-ETR,OD selected (%),3,,,22
+Table 3,4,J-iBOIN-ETR,OD selected (%),4,,,72
+Table 3,4,J-iBOIN-ETR,OD selected (%),5,,,1
+Table 3,4,M-iBOIN-ET,OD selected (%),0,,,1
+Table 3,4,M-iBOIN-ET,OD selected (%),1,,,0
+Table 3,4,M-iBOIN-ET,OD selected (%),2,,,2
+Table 3,4,M-iBOIN-ET,OD selected (%),3,,,20
+Table 3,4,M-iBOIN-ET,OD selected (%),4,,,75
+Table 3,4,M-iBOIN-ET,OD selected (%),5,,,2
+Table 3,4,M-iBOIN-ETR,OD selected (%),0,,,0
+Table 3,4,M-iBOIN-ETR,OD selected (%),1,,,0
+Table 3,4,M-iBOIN-ETR,OD selected (%),2,,,2
+Table 3,4,M-iBOIN-ETR,OD selected (%),3,,,22
+Table 3,4,M-iBOIN-ETR,OD selected (%),4,,,74
+Table 3,4,M-iBOIN-ETR,OD selected (%),5,,,2
+Table 3,4,EffTox,Patients,1,,,3
+Table 3,4,EffTox,Patients,2,,,3
+Table 3,4,EffTox,Patients,3,,,4
+Table 3,4,EffTox,Patients,4,,,7
+Table 3,4,EffTox,Patients,5,,,7
+Table 3,4,BOIN-ET,Patients,1,,,3
+Table 3,4,BOIN-ET,Patients,2,,,4
+Table 3,4,BOIN-ET,Patients,3,,,8
+Table 3,4,BOIN-ET,Patients,4,,,13
+Table 3,4,BOIN-ET,Patients,5,,,2
+Table 3,4,J-iBOIN-ET,Patients,1,,,3
+Table 3,4,J-iBOIN-ET,Patients,2,,,4
+Table 3,4,J-iBOIN-ET,Patients,3,,,7
+Table 3,4,J-iBOIN-ET,Patients,4,,,15
+Table 3,4,J-iBOIN-ET,Patients,5,,,0
+Table 3,4,J-iBOIN-ETR,Patients,1,,,3
+Table 3,4,J-iBOIN-ETR,Patients,2,,,4
+Table 3,4,J-iBOIN-ETR,Patients,3,,,7
+Table 3,4,J-iBOIN-ETR,Patients,4,,,15
+Table 3,4,J-iBOIN-ETR,Patients,5,,,0
+Table 3,4,M-iBOIN-ET,Patients,1,,,3
+Table 3,4,M-iBOIN-ET,Patients,2,,,4
+Table 3,4,M-iBOIN-ET,Patients,3,,,7
+Table 3,4,M-iBOIN-ET,Patients,4,,,16
+Table 3,4,M-iBOIN-ET,Patients,5,,,0
+Table 3,4,M-iBOIN-ETR,Patients,1,,,3
+Table 3,4,M-iBOIN-ETR,Patients,2,,,4
+Table 3,4,M-iBOIN-ETR,Patients,3,,,6
+Table 3,4,M-iBOIN-ETR,Patients,4,,,16
+Table 3,4,M-iBOIN-ETR,Patients,5,,,1
+Table 3,5,EffTox,OD selected (%),0,,,23
+Table 3,5,EffTox,OD selected (%),1,,,0
+Table 3,5,EffTox,OD selected (%),2,,,0
+Table 3,5,EffTox,OD selected (%),3,,,0
+Table 3,5,EffTox,OD selected (%),4,,,6
+Table 3,5,EffTox,OD selected (%),5,,,71
+Table 3,5,BOIN-ET,OD selected (%),0,,,1
+Table 3,5,BOIN-ET,OD selected (%),1,,,0
+Table 3,5,BOIN-ET,OD selected (%),2,,,2
+Table 3,5,BOIN-ET,OD selected (%),3,,,4
+Table 3,5,BOIN-ET,OD selected (%),4,,,28
+Table 3,5,BOIN-ET,OD selected (%),5,,,65
+Table 3,5,J-iBOIN-ET,OD selected (%),0,,,1
+Table 3,5,J-iBOIN-ET,OD selected (%),1,,,1
+Table 3,5,J-iBOIN-ET,OD selected (%),2,,,1
+Table 3,5,J-iBOIN-ET,OD selected (%),3,,,3
+Table 3,5,J-iBOIN-ET,OD selected (%),4,,,26
+Table 3,5,J-iBOIN-ET,OD selected (%),5,,,69
+Table 3,5,J-iBOIN-ETR,OD selected (%),0,,,1
+Table 3,5,J-iBOIN-ETR,OD selected (%),1,,,1
+Table 3,5,J-iBOIN-ETR,OD selected (%),2,,,1
+Table 3,5,J-iBOIN-ETR,OD selected (%),3,,,3
+Table 3,5,J-iBOIN-ETR,OD selected (%),4,,,26
+Table 3,5,J-iBOIN-ETR,OD selected (%),5,,,69
+Table 3,5,M-iBOIN-ET,OD selected (%),0,,,1
+Table 3,5,M-iBOIN-ET,OD selected (%),1,,,0
+Table 3,5,M-iBOIN-ET,OD selected (%),2,,,1
+Table 3,5,M-iBOIN-ET,OD selected (%),3,,,4
+Table 3,5,M-iBOIN-ET,OD selected (%),4,,,25
+Table 3,5,M-iBOIN-ET,OD selected (%),5,,,69
+Table 3,5,M-iBOIN-ETR,OD selected (%),0,,,1
+Table 3,5,M-iBOIN-ETR,OD selected (%),1,,,0
+Table 3,5,M-iBOIN-ETR,OD selected (%),2,,,1
+Table 3,5,M-iBOIN-ETR,OD selected (%),3,,,4
+Table 3,5,M-iBOIN-ETR,OD selected (%),4,,,25
+Table 3,5,M-iBOIN-ETR,OD selected (%),5,,,69
+Table 3,5,EffTox,Patients,1,,,3
+Table 3,5,EffTox,Patients,2,,,3
+Table 3,5,EffTox,Patients,3,,,3
+Table 3,5,EffTox,Patients,4,,,4
+Table 3,5,EffTox,Patients,5,,,13
+Table 3,5,BOIN-ET,Patients,1,,,3
+Table 3,5,BOIN-ET,Patients,2,,,3
+Table 3,5,BOIN-ET,Patients,3,,,4
+Table 3,5,BOIN-ET,Patients,4,,,7
+Table 3,5,BOIN-ET,Patients,5,,,12
+Table 3,5,J-iBOIN-ET,Patients,1,,,3
+Table 3,5,J-iBOIN-ET,Patients,2,,,3
+Table 3,5,J-iBOIN-ET,Patients,3,,,4
+Table 3,5,J-iBOIN-ET,Patients,4,,,7
+Table 3,5,J-iBOIN-ET,Patients,5,,,12
+Table 3,5,J-iBOIN-ETR,Patients,1,,,3
+Table 3,5,J-iBOIN-ETR,Patients,2,,,3
+Table 3,5,J-iBOIN-ETR,Patients,3,,,4
+Table 3,5,J-iBOIN-ETR,Patients,4,,,7
+Table 3,5,J-iBOIN-ETR,Patients,5,,,12
+Table 3,5,M-iBOIN-ET,Patients,1,,,3
+Table 3,5,M-iBOIN-ET,Patients,2,,,3
+Table 3,5,M-iBOIN-ET,Patients,3,,,4
+Table 3,5,M-iBOIN-ET,Patients,4,,,7
+Table 3,5,M-iBOIN-ET,Patients,5,,,13
+Table 3,5,M-iBOIN-ETR,Patients,1,,,3
+Table 3,5,M-iBOIN-ETR,Patients,2,,,3
+Table 3,5,M-iBOIN-ETR,Patients,3,,,4
+Table 3,5,M-iBOIN-ETR,Patients,4,,,7
+Table 3,5,M-iBOIN-ETR,Patients,5,,,13
+Table 3,6,EffTox,OD selected (%),0,,,41
+Table 3,6,EffTox,OD selected (%),1,,,0
+Table 3,6,EffTox,OD selected (%),2,,,0
+Table 3,6,EffTox,OD selected (%),3,,,12
+Table 3,6,EffTox,OD selected (%),4,,,25
+Table 3,6,EffTox,OD selected (%),5,,,21
+Table 3,6,BOIN-ET,OD selected (%),0,,,2
+Table 3,6,BOIN-ET,OD selected (%),1,,,1
+Table 3,6,BOIN-ET,OD selected (%),2,,,6
+Table 3,6,BOIN-ET,OD selected (%),3,,,38
+Table 3,6,BOIN-ET,OD selected (%),4,,,45
+Table 3,6,BOIN-ET,OD selected (%),5,,,8
+Table 3,6,J-iBOIN-ET,OD selected (%),0,,,2
+Table 3,6,J-iBOIN-ET,OD selected (%),1,,,0
+Table 3,6,J-iBOIN-ET,OD selected (%),2,,,4
+Table 3,6,J-iBOIN-ET,OD selected (%),3,,,38
+Table 3,6,J-iBOIN-ET,OD selected (%),4,,,51
+Table 3,6,J-iBOIN-ET,OD selected (%),5,,,6
+Table 3,6,J-iBOIN-ETR,OD selected (%),0,,,2
+Table 3,6,J-iBOIN-ETR,OD selected (%),1,,,0
+Table 3,6,J-iBOIN-ETR,OD selected (%),2,,,4
+Table 3,6,J-iBOIN-ETR,OD selected (%),3,,,38
+Table 3,6,J-iBOIN-ETR,OD selected (%),4,,,51
+Table 3,6,J-iBOIN-ETR,OD selected (%),5,,,6
+Table 3,6,M-iBOIN-ET,OD selected (%),0,,,2
+Table 3,6,M-iBOIN-ET,OD selected (%),1,,,0
+Table 3,6,M-iBOIN-ET,OD selected (%),2,,,4
+Table 3,6,M-iBOIN-ET,OD selected (%),3,,,37
+Table 3,6,M-iBOIN-ET,OD selected (%),4,,,49
+Table 3,6,M-iBOIN-ET,OD selected (%),5,,,8
+Table 3,6,M-iBOIN-ETR,OD selected (%),0,,,2
+Table 3,6,M-iBOIN-ETR,OD selected (%),1,,,0
+Table 3,6,M-iBOIN-ETR,OD selected (%),2,,,4
+Table 3,6,M-iBOIN-ETR,OD selected (%),3,,,37
+Table 3,6,M-iBOIN-ETR,OD selected (%),4,,,49
+Table 3,6,M-iBOIN-ETR,OD selected (%),5,,,8
+Table 3,6,EffTox,Patients,1,,,3
+Table 3,6,EffTox,Patients,2,,,3
+Table 3,6,EffTox,Patients,3,,,6
+Table 3,6,EffTox,Patients,4,,,7
+Table 3,6,EffTox,Patients,5,,,5
+Table 3,6,BOIN-ET,Patients,1,,,3
+Table 3,6,BOIN-ET,Patients,2,,,5
+Table 3,6,BOIN-ET,Patients,3,,,9
+Table 3,6,BOIN-ET,Patients,4,,,10
+Table 3,6,BOIN-ET,Patients,5,,,3
+Table 3,6,J-iBOIN-ET,Patients,1,,,3
+Table 3,6,J-iBOIN-ET,Patients,2,,,4
+Table 3,6,J-iBOIN-ET,Patients,3,,,10
+Table 3,6,J-iBOIN-ET,Patients,4,,,11
+Table 3,6,J-iBOIN-ET,Patients,5,,,2
+Table 3,6,J-iBOIN-ETR,Patients,1,,,3
+Table 3,6,J-iBOIN-ETR,Patients,2,,,4
+Table 3,6,J-iBOIN-ETR,Patients,3,,,10
+Table 3,6,J-iBOIN-ETR,Patients,4,,,11
+Table 3,6,J-iBOIN-ETR,Patients,5,,,2
+Table 3,6,M-iBOIN-ET,Patients,1,,,3
+Table 3,6,M-iBOIN-ET,Patients,2,,,4
+Table 3,6,M-iBOIN-ET,Patients,3,,,9
+Table 3,6,M-iBOIN-ET,Patients,4,,,10
+Table 3,6,M-iBOIN-ET,Patients,5,,,3
+Table 3,6,M-iBOIN-ETR,Patients,1,,,3
+Table 3,6,M-iBOIN-ETR,Patients,2,,,4
+Table 3,6,M-iBOIN-ETR,Patients,3,,,9
+Table 3,6,M-iBOIN-ETR,Patients,4,,,10
+Table 3,6,M-iBOIN-ETR,Patients,5,,,3
+Table 3,7,EffTox,OD selected (%),0,,,44
+Table 3,7,EffTox,OD selected (%),1,,,1
+Table 3,7,EffTox,OD selected (%),2,,,4
+Table 3,7,EffTox,OD selected (%),3,,,29
+Table 3,7,EffTox,OD selected (%),4,,,14
+Table 3,7,EffTox,OD selected (%),5,,,9
+Table 3,7,BOIN-ET,OD selected (%),0,,,4
+Table 3,7,BOIN-ET,OD selected (%),1,,,7
+Table 3,7,BOIN-ET,OD selected (%),2,,,22
+Table 3,7,BOIN-ET,OD selected (%),3,,,53
+Table 3,7,BOIN-ET,OD selected (%),4,,,14
+Table 3,7,BOIN-ET,OD selected (%),5,,,1
+Table 3,7,J-iBOIN-ET,OD selected (%),0,,,3
+Table 3,7,J-iBOIN-ET,OD selected (%),1,,,6
+Table 3,7,J-iBOIN-ET,OD selected (%),2,,,31
+Table 3,7,J-iBOIN-ET,OD selected (%),3,,,58
+Table 3,7,J-iBOIN-ET,OD selected (%),4,,,3
+Table 3,7,J-iBOIN-ET,OD selected (%),5,,,0
+Table 3,7,J-iBOIN-ETR,OD selected (%),0,,,3
+Table 3,7,J-iBOIN-ETR,OD selected (%),1,,,6
+Table 3,7,J-iBOIN-ETR,OD selected (%),2,,,31
+Table 3,7,J-iBOIN-ETR,OD selected (%),3,,,58
+Table 3,7,J-iBOIN-ETR,OD selected (%),4,,,3
+Table 3,7,J-iBOIN-ETR,OD selected (%),5,,,0
+Table 3,7,M-iBOIN-ET,OD selected (%),0,,,2
+Table 3,7,M-iBOIN-ET,OD selected (%),1,,,6
+Table 3,7,M-iBOIN-ET,OD selected (%),2,,,35
+Table 3,7,M-iBOIN-ET,OD selected (%),3,,,54
+Table 3,7,M-iBOIN-ET,OD selected (%),4,,,2
+Table 3,7,M-iBOIN-ET,OD selected (%),5,,,0
+Table 3,7,M-iBOIN-ETR,OD selected (%),0,,,2
+Table 3,7,M-iBOIN-ETR,OD selected (%),1,,,6
+Table 3,7,M-iBOIN-ETR,OD selected (%),2,,,35
+Table 3,7,M-iBOIN-ETR,OD selected (%),3,,,54
+Table 3,7,M-iBOIN-ETR,OD selected (%),4,,,2
+Table 3,7,M-iBOIN-ETR,OD selected (%),5,,,0
+Table 3,7,EffTox,Patients,1,,,5
+Table 3,7,EffTox,Patients,2,,,5
+Table 3,7,EffTox,Patients,3,,,8
+Table 3,7,EffTox,Patients,4,,,3
+Table 3,7,EffTox,Patients,5,,,3
+Table 3,7,BOIN-ET,Patients,1,,,4
+Table 3,7,BOIN-ET,Patients,2,,,8
+Table 3,7,BOIN-ET,Patients,3,,,12
+Table 3,7,BOIN-ET,Patients,4,,,4
+Table 3,7,BOIN-ET,Patients,5,,,1
+Table 3,7,J-iBOIN-ET,Patients,1,,,4
+Table 3,7,J-iBOIN-ET,Patients,2,,,13
+Table 3,7,J-iBOIN-ET,Patients,3,,,11
+Table 3,7,J-iBOIN-ET,Patients,4,,,1
+Table 3,7,J-iBOIN-ET,Patients,5,,,0
+Table 3,7,J-iBOIN-ETR,Patients,1,,,4
+Table 3,7,J-iBOIN-ETR,Patients,2,,,13
+Table 3,7,J-iBOIN-ETR,Patients,3,,,11
+Table 3,7,J-iBOIN-ETR,Patients,4,,,1
+Table 3,7,J-iBOIN-ETR,Patients,5,,,0
+Table 3,7,M-iBOIN-ET,Patients,1,,,5
+Table 3,7,M-iBOIN-ET,Patients,2,,,14
+Table 3,7,M-iBOIN-ET,Patients,3,,,10
+Table 3,7,M-iBOIN-ET,Patients,4,,,1
+Table 3,7,M-iBOIN-ET,Patients,5,,,0
+Table 3,7,M-iBOIN-ETR,Patients,1,,,5
+Table 3,7,M-iBOIN-ETR,Patients,2,,,14
+Table 3,7,M-iBOIN-ETR,Patients,3,,,10
+Table 3,7,M-iBOIN-ETR,Patients,4,,,1
+Table 3,7,M-iBOIN-ETR,Patients,5,,,0
+Table 3,8,EffTox,OD selected (%),0,,,25
+Table 3,8,EffTox,OD selected (%),1,,,3
+Table 3,8,EffTox,OD selected (%),2,,,13
+Table 3,8,EffTox,OD selected (%),3,,,32
+Table 3,8,EffTox,OD selected (%),4,,,16
+Table 3,8,EffTox,OD selected (%),5,,,11
+Table 3,8,BOIN-ET,OD selected (%),0,,,3
+Table 3,8,BOIN-ET,OD selected (%),1,,,7
+Table 3,8,BOIN-ET,OD selected (%),2,,,41
+Table 3,8,BOIN-ET,OD selected (%),3,,,37
+Table 3,8,BOIN-ET,OD selected (%),4,,,12
+Table 3,8,BOIN-ET,OD selected (%),5,,,1
+Table 3,8,J-iBOIN-ET,OD selected (%),0,,,3
+Table 3,8,J-iBOIN-ET,OD selected (%),1,,,7
+Table 3,8,J-iBOIN-ET,OD selected (%),2,,,32
+Table 3,8,J-iBOIN-ET,OD selected (%),3,,,44
+Table 3,8,J-iBOIN-ET,OD selected (%),4,,,13
+Table 3,8,J-iBOIN-ET,OD selected (%),5,,,1
+Table 3,8,J-iBOIN-ETR,OD selected (%),0,,,3
+Table 3,8,J-iBOIN-ETR,OD selected (%),1,,,7
+Table 3,8,J-iBOIN-ETR,OD selected (%),2,,,32
+Table 3,8,J-iBOIN-ETR,OD selected (%),3,,,44
+Table 3,8,J-iBOIN-ETR,OD selected (%),4,,,13
+Table 3,8,J-iBOIN-ETR,OD selected (%),5,,,1
+Table 3,8,M-iBOIN-ET,OD selected (%),0,,,2
+Table 3,8,M-iBOIN-ET,OD selected (%),1,,,5
+Table 3,8,M-iBOIN-ET,OD selected (%),2,,,27
+Table 3,8,M-iBOIN-ET,OD selected (%),3,,,50
+Table 3,8,M-iBOIN-ET,OD selected (%),4,,,15
+Table 3,8,M-iBOIN-ET,OD selected (%),5,,,2
+Table 3,8,M-iBOIN-ETR,OD selected (%),0,,,2
+Table 3,8,M-iBOIN-ETR,OD selected (%),1,,,5
+Table 3,8,M-iBOIN-ETR,OD selected (%),2,,,27
+Table 3,8,M-iBOIN-ETR,OD selected (%),3,,,50
+Table 3,8,M-iBOIN-ETR,OD selected (%),4,,,15
+Table 3,8,M-iBOIN-ETR,OD selected (%),5,,,2
+Table 3,8,EffTox,Patients,1,,,6
+Table 3,8,EffTox,Patients,2,,,6
+Table 3,8,EffTox,Patients,3,,,8
+Table 3,8,EffTox,Patients,4,,,4
+Table 3,8,EffTox,Patients,5,,,3
+Table 3,8,BOIN-ET,Patients,1,,,6
+Table 3,8,BOIN-ET,Patients,2,,,12
+Table 3,8,BOIN-ET,Patients,3,,,9
+Table 3,8,BOIN-ET,Patients,4,,,3
+Table 3,8,BOIN-ET,Patients,5,,,1
+Table 3,8,J-iBOIN-ET,Patients,1,,,5
+Table 3,8,J-iBOIN-ET,Patients,2,,,9
+Table 3,8,J-iBOIN-ET,Patients,3,,,11
+Table 3,8,J-iBOIN-ET,Patients,4,,,4
+Table 3,8,J-iBOIN-ET,Patients,5,,,0
+Table 3,8,J-iBOIN-ETR,Patients,1,,,5
+Table 3,8,J-iBOIN-ETR,Patients,2,,,9
+Table 3,8,J-iBOIN-ETR,Patients,3,,,11
+Table 3,8,J-iBOIN-ETR,Patients,4,,,4
+Table 3,8,J-iBOIN-ETR,Patients,5,,,0
+Table 3,8,M-iBOIN-ET,Patients,1,,,4
+Table 3,8,M-iBOIN-ET,Patients,2,,,8
+Table 3,8,M-iBOIN-ET,Patients,3,,,12
+Table 3,8,M-iBOIN-ET,Patients,4,,,5
+Table 3,8,M-iBOIN-ET,Patients,5,,,1
+Table 3,8,M-iBOIN-ETR,Patients,1,,,4
+Table 3,8,M-iBOIN-ETR,Patients,2,,,8
+Table 3,8,M-iBOIN-ETR,Patients,3,,,12
+Table 3,8,M-iBOIN-ETR,Patients,4,,,5
+Table 3,8,M-iBOIN-ETR,Patients,5,,,1
+Table 3,9,EffTox,OD selected (%),0,,,44
+Table 3,9,EffTox,OD selected (%),1,,,0
+Table 3,9,EffTox,OD selected (%),2,,,0
+Table 3,9,EffTox,OD selected (%),3,,,2
+Table 3,9,EffTox,OD selected (%),4,,,10
+Table 3,9,EffTox,OD selected (%),5,,,45
+Table 3,9,BOIN-ET,OD selected (%),0,,,1
+Table 3,9,BOIN-ET,OD selected (%),1,,,1
+Table 3,9,BOIN-ET,OD selected (%),2,,,4
+Table 3,9,BOIN-ET,OD selected (%),3,,,15
+Table 3,9,BOIN-ET,OD selected (%),4,,,38
+Table 3,9,BOIN-ET,OD selected (%),5,,,40
+Table 3,9,J-iBOIN-ET,OD selected (%),0,,,1
+Table 3,9,J-iBOIN-ET,OD selected (%),1,,,1
+Table 3,9,J-iBOIN-ET,OD selected (%),2,,,5
+Table 3,9,J-iBOIN-ET,OD selected (%),3,,,22
+Table 3,9,J-iBOIN-ET,OD selected (%),4,,,50
+Table 3,9,J-iBOIN-ET,OD selected (%),5,,,20
+Table 3,9,J-iBOIN-ETR,OD selected (%),0,,,1
+Table 3,9,J-iBOIN-ETR,OD selected (%),1,,,2
+Table 3,9,J-iBOIN-ETR,OD selected (%),2,,,5
+Table 3,9,J-iBOIN-ETR,OD selected (%),3,,,25
+Table 3,9,J-iBOIN-ETR,OD selected (%),4,,,34
+Table 3,9,J-iBOIN-ETR,OD selected (%),5,,,34
+Table 3,9,M-iBOIN-ET,OD selected (%),0,,,0
+Table 3,9,M-iBOIN-ET,OD selected (%),1,,,2
+Table 3,9,M-iBOIN-ET,OD selected (%),2,,,7
+Table 3,9,M-iBOIN-ET,OD selected (%),3,,,28
+Table 3,9,M-iBOIN-ET,OD selected (%),4,,,52
+Table 3,9,M-iBOIN-ET,OD selected (%),5,,,10
+Table 3,9,M-iBOIN-ETR,OD selected (%),0,,,1
+Table 3,9,M-iBOIN-ETR,OD selected (%),1,,,1
+Table 3,9,M-iBOIN-ETR,OD selected (%),2,,,3
+Table 3,9,M-iBOIN-ETR,OD selected (%),3,,,20
+Table 3,9,M-iBOIN-ETR,OD selected (%),4,,,36
+Table 3,9,M-iBOIN-ETR,OD selected (%),5,,,39
+Table 3,9,EffTox,Patients,1,,,3
+Table 3,9,EffTox,Patients,2,,,3
+Table 3,9,EffTox,Patients,3,,,4
+Table 3,9,EffTox,Patients,4,,,5
+Table 3,9,EffTox,Patients,5,,,9
+Table 3,9,BOIN-ET,Patients,1,,,3
+Table 3,9,BOIN-ET,Patients,2,,,4
+Table 3,9,BOIN-ET,Patients,3,,,6
+Table 3,9,BOIN-ET,Patients,4,,,8
+Table 3,9,BOIN-ET,Patients,5,,,8
+Table 3,9,J-iBOIN-ET,Patients,1,,,3
+Table 3,9,J-iBOIN-ET,Patients,2,,,5
+Table 3,9,J-iBOIN-ET,Patients,3,,,8
+Table 3,9,J-iBOIN-ET,Patients,4,,,10
+Table 3,9,J-iBOIN-ET,Patients,5,,,3
+Table 3,9,J-iBOIN-ETR,Patients,1,,,3
+Table 3,9,J-iBOIN-ETR,Patients,2,,,5
+Table 3,9,J-iBOIN-ETR,Patients,3,,,8
+Table 3,9,J-iBOIN-ETR,Patients,4,,,7
+Table 3,9,J-iBOIN-ETR,Patients,5,,,6
+Table 3,9,M-iBOIN-ET,Patients,1,,,3
+Table 3,9,M-iBOIN-ET,Patients,2,,,5
+Table 3,9,M-iBOIN-ET,Patients,3,,,11
+Table 3,9,M-iBOIN-ET,Patients,4,,,9
+Table 3,9,M-iBOIN-ET,Patients,5,,,2
+Table 3,9,M-iBOIN-ETR,Patients,1,,,3
+Table 3,9,M-iBOIN-ETR,Patients,2,,,4
+Table 3,9,M-iBOIN-ETR,Patients,3,,,8
+Table 3,9,M-iBOIN-ETR,Patients,4,,,8
+Table 3,9,M-iBOIN-ETR,Patients,5,,,7
+Table 3,10,EffTox,OD selected (%),0,,,34
+Table 3,10,EffTox,OD selected (%),1,,,0
+Table 3,10,EffTox,OD selected (%),2,,,4
+Table 3,10,EffTox,OD selected (%),3,,,35
+Table 3,10,EffTox,OD selected (%),4,,,14
+Table 3,10,EffTox,OD selected (%),5,,,12
+Table 3,10,BOIN-ET,OD selected (%),0,,,2
+Table 3,10,BOIN-ET,OD selected (%),1,,,2
+Table 3,10,BOIN-ET,OD selected (%),2,,,25
+Table 3,10,BOIN-ET,OD selected (%),3,,,57
+Table 3,10,BOIN-ET,OD selected (%),4,,,12
+Table 3,10,BOIN-ET,OD selected (%),5,,,2
+Table 3,10,J-iBOIN-ET,OD selected (%),0,,,0
+Table 3,10,J-iBOIN-ET,OD selected (%),1,,,1
+Table 3,10,J-iBOIN-ET,OD selected (%),2,,,34
+Table 3,10,J-iBOIN-ET,OD selected (%),3,,,57
+Table 3,10,J-iBOIN-ET,OD selected (%),4,,,7
+Table 3,10,J-iBOIN-ET,OD selected (%),5,,,0
+Table 3,10,J-iBOIN-ETR,OD selected (%),0,,,0
+Table 3,10,J-iBOIN-ETR,OD selected (%),1,,,1
+Table 3,10,J-iBOIN-ETR,OD selected (%),2,,,34
+Table 3,10,J-iBOIN-ETR,OD selected (%),3,,,57
+Table 3,10,J-iBOIN-ETR,OD selected (%),4,,,7
+Table 3,10,J-iBOIN-ETR,OD selected (%),5,,,0
+Table 3,10,M-iBOIN-ET,OD selected (%),0,,,1
+Table 3,10,M-iBOIN-ET,OD selected (%),1,,,2
+Table 3,10,M-iBOIN-ET,OD selected (%),2,,,28
+Table 3,10,M-iBOIN-ET,OD selected (%),3,,,58
+Table 3,10,M-iBOIN-ET,OD selected (%),4,,,11
+Table 3,10,M-iBOIN-ET,OD selected (%),5,,,0
+Table 3,10,M-iBOIN-ETR,OD selected (%),0,,,1
+Table 3,10,M-iBOIN-ETR,OD selected (%),1,,,2
+Table 3,10,M-iBOIN-ETR,OD selected (%),2,,,28
+Table 3,10,M-iBOIN-ETR,OD selected (%),3,,,58
+Table 3,10,M-iBOIN-ETR,OD selected (%),4,,,11
+Table 3,10,M-iBOIN-ETR,OD selected (%),5,,,0
+Table 3,10,EffTox,Patients,1,,,5
+Table 3,10,EffTox,Patients,2,,,4
+Table 3,10,EffTox,Patients,3,,,10
+Table 3,10,EffTox,Patients,4,,,4
+Table 3,10,EffTox,Patients,5,,,3
+Table 3,10,BOIN-ET,Patients,1,,,4
+Table 3,10,BOIN-ET,Patients,2,,,9
+Table 3,10,BOIN-ET,Patients,3,,,13
+Table 3,10,BOIN-ET,Patients,4,,,4
+Table 3,10,BOIN-ET,Patients,5,,,1
+Table 3,10,J-iBOIN-ET,Patients,1,,,5
+Table 3,10,J-iBOIN-ET,Patients,2,,,13
+Table 3,10,J-iBOIN-ET,Patients,3,,,11
+Table 3,10,J-iBOIN-ET,Patients,4,,,1
+Table 3,10,J-iBOIN-ET,Patients,5,,,0
+Table 3,10,J-iBOIN-ETR,Patients,1,,,5
+Table 3,10,J-iBOIN-ETR,Patients,2,,,13
+Table 3,10,J-iBOIN-ETR,Patients,3,,,11
+Table 3,10,J-iBOIN-ETR,Patients,4,,,1
+Table 3,10,J-iBOIN-ETR,Patients,5,,,0
+Table 3,10,M-iBOIN-ET,Patients,1,,,5
+Table 3,10,M-iBOIN-ET,Patients,2,,,11
+Table 3,10,M-iBOIN-ET,Patients,3,,,12
+Table 3,10,M-iBOIN-ET,Patients,4,,,3
+Table 3,10,M-iBOIN-ET,Patients,5,,,0
+Table 3,10,M-iBOIN-ETR,Patients,1,,,5
+Table 3,10,M-iBOIN-ETR,Patients,2,,,11
+Table 3,10,M-iBOIN-ETR,Patients,3,,,12
+Table 3,10,M-iBOIN-ETR,Patients,4,,,3
+Table 3,10,M-iBOIN-ETR,Patients,5,,,0

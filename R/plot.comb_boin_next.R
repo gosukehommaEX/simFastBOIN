@@ -34,7 +34,8 @@
 #'   candidates of an escalation or a de-escalation also show the posterior
 #'   probability that their DLT rate lies between \code{lambda_e} and
 #'   \code{lambda_d}. The levels of drug A run up the vertical axis and those of
-#'   drug B along the horizontal axis.
+#'   drug B along the horizontal axis. Combinations outside the \code{dose_set}
+#'   of the trial are left blank.
 #'
 #'   Requires the \pkg{ggplot2} package, which is only suggested by
 #'   \pkg{simFastBOIN} rather than required.
@@ -88,6 +89,10 @@ plot.comb_boin_next <- function(x, text_size = 1, colors = NULL, ...) {
     eliminated = as.vector(x$eliminated),
     stringsAsFactors = FALSE
   )
+  # Combinations that do not belong to the trial are not drawn.
+  dose_set <- x$settings$dose_set
+  partial <- !is.null(dose_set) && !all(dose_set)
+  if (partial) cells <- cells[as.vector(dose_set), ]
   is_next <- rep(FALSE, nrow(cells))
   if (x$decision %in% c("escalate", "de-escalate")) {
     for (r in seq_len(nrow(x$next_dose))) {
@@ -162,9 +167,11 @@ plot.comb_boin_next <- function(x, text_size = 1, colors = NULL, ...) {
                                drop = FALSE, name = NULL) +
     ggplot2::scale_x_continuous(breaks = seq_len(n_cols),
                                 labels = paste0("B", seq_len(n_cols)),
+                                limits = if (partial) c(0.5, n_cols + 0.5),
                                 expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = seq_len(n_rows),
                                 labels = paste0("A", seq_len(n_rows)),
+                                limits = if (partial) c(0.5, n_rows + 0.5),
                                 expand = c(0, 0)) +
     ggplot2::labs(
       title = title,

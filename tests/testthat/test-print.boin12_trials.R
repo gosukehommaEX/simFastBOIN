@@ -9,3 +9,11 @@ test_that("simulated trials print their summary", {
   out <- capture.output(res <- print(trials))
   expect_identical(res, trials)
 })
+
+test_that("the PK target prints for TITE-PKBOIN-12", {
+  trials <- do.call(tite_pkboin12_simulate,
+                    c(pkboin12_args("A"), pkboin12_timing("A")))
+  expect_output(print(trials), "Simulated TITE-PKBOIN-12 trials")
+  expect_output(print(trials), "PK target / cutoff   : 6000 / 4800")
+  expect_output(print(trials), "Average trial duration")
+})

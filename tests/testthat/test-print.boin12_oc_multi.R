@@ -17,3 +17,15 @@ test_that("the scenarios print in one table", {
   expect_identical(res, oc)
   expect_error(capture.output(print(oc, percent = NA)), "percent")
 })
+
+test_that("the PK values print for PKBOIN-12", {
+  args <- pkboin12_args("A")
+  sc <- args[c("p_true", "p_resp", "pk_true")]
+  oc <- sim_pkboin12_multi(0.35, 0.25, list(sc), pk_target = 6000,
+                           n_cohort = 5, cohort_size = 3, n_trials = 50)
+  expect_output(print(oc), "PK target / cutoff   : 6000 / 4800")
+  expect_output(print(oc), "True mean PK value")
+  expect_output(print(oc), "mean PK value closest to the target")
+  out <- capture.output(print(oc))
+  expect_false(any(grepl("no candidate|exploration", out)))
+})

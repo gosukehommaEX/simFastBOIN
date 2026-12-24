@@ -59,10 +59,15 @@ print.comb_boin_oc <- function(x, digits = 1, kable = FALSE,
   }
 
   set <- x$settings
-  cat("BOIN drug-combination operating characteristics\n")
+  cat(comb_design_name(set), " operating characteristics\n", sep = "")
   cat("  target DLT rate : ", format(x$target), "\n", sep = "")
   cat("  dose levels     : ", x$n_rows, " of drug A, ", x$n_cols,
       " of drug B\n", sep = "")
+  n_set <- comb_set_size(x)
+  if (n_set < x$n_rows * x$n_cols) {
+    cat("  combinations    : ", n_set, " of ", x$n_rows * x$n_cols,
+        " in the trial\n", sep = "")
+  }
   cat("  trials          : ", x$n_trials, "\n", sep = "")
   cat("  cohorts         : ", set$n_cohort, " of size ",
       paste(unique(set$cohort_size), collapse = "/"), "\n", sep = "")
@@ -90,7 +95,7 @@ print.comb_boin_oc <- function(x, digits = 1, kable = FALSE,
 
   overdose <- x$overdose
   cat("\nCombinations above a true DLT rate of ", format(overdose$cutoff),
-      ": ", nrow(overdose$combinations), " of ", x$n_rows * x$n_cols, "\n",
+      ": ", nrow(overdose$combinations), " of ", n_set, "\n",
       sep = "")
   cat("  Patients treated there             : ",
       format(round(overdose$pct_patients, digits)), "%\n", sep = "")

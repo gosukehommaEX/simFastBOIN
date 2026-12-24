@@ -20,12 +20,15 @@
 // Table layouts, with M the largest number of patients at one dose:
 //   dec[(n - 1) * (M + 1) * (M + 1) + y * (M + 1) + x], n = 1..M
 //       decision for y DLTs and x responses among n patients (EtDecision);
+//       a design whose rule depends on the dose, such as iBOIN-ET, holds one
+//       such table per dose, one after the other, dec_stride elements apart;
 //   tox_ok[n * (M + 1) + y], n = 0..M
 //       1 when the DLT data do not exclude the dose;
 //   resp_ok[n * (M + 1) + x], n = 0..M
 //       1 when the response data do not exclude the dose.
 
 #include <vector>
+#include <cstddef>
 #include <cmath>
 #include <algorithm>
 #include "backfill_core.h"
@@ -87,6 +90,8 @@ struct EtDesign {
   std::vector<int> tox_ok;
   std::vector<int> resp_ok;
   int compat;                      // 1 for the rules of boinet 1.6.0
+  std::size_t dec_stride = 0;      // elements of dec per dose, 0 when every
+                                   // dose shares one table
 };
 
 // Rounds to ten decimals. In the selection of the OBD the response estimates
@@ -192,7 +197,8 @@ inline int et_next_dose(int cur, const std::vector<int>& nn,
   const int n_doses = static_cast<int>(nn.size());
   const int w = des.max_n + 1;
   const int c = cur - 1;
-  const int code = des.dec[(nn[c] - 1) * w * w + yy[c] * w + xx[c]];
+  const int code = des.dec[c * des.dec_stride +
+                           (nn[c] - 1) * w * w + yy[c] * w + xx[c]];
   if (code == ET_ESCALATE) return cur + 1;
   if (code == ET_STAY) return cur;
   if (code == ET_DEESCALATE) return cur - 1;

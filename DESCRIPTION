@@ -32,21 +32,26 @@ Description: Design and evaluate phase I dose-finding trials that use the
     the suspension rules of Chen and colleagues (2025)
     <doi:10.1158/1078-0432.CCR-24-3669>. Trials of two drugs given together
     are handled by the drug-combination design of Lin and Yin (2017)
-    <doi:10.1177/0962280215594494>, and the contour of maximum tolerated
-    doses of a combination is found with the waterfall design of Zhang and
-    Yuan (2016) <doi:10.1002/sim.7095>. The optimal biological dose, which
+    <doi:10.1177/0962280215594494>, also for selected dose combinations (Chen
+    and colleagues, 2026) <doi:10.48550/arXiv.2605.04212>, and the contour of
+    maximum tolerated doses of a combination is found with the waterfall design
+    of Zhang and Yuan (2016) <doi:10.1002/sim.7095>. The optimal biological dose, which
     weighs the response against the toxicity, is found with the BOIN-ET design
     of Takeda and colleagues (2018) <doi:10.1002/pst.1864>, with the estimators
     and selection rules of the 'boinet' package, its time-to-event version
     (Takeda and colleagues, 2020) <doi:10.1002/pst.1995>, its backfill
-    version (Takeda and colleagues, 2025) <doi:10.1002/pst.2470> and its
-    version for graded toxicity and efficacy, gBOIN-ET (Takeda and
+    version (Takeda and colleagues, 2025) <doi:10.1002/pst.2470>, also followed
+    by a second stage that compares two doses (Takeda and colleagues, 2026)
+    <doi:10.1002/pst.70092>, its version with prior information, iBOIN-ET
+    (Zhao and colleagues, 2023) <doi:10.1002/pst.2281>, and its version for graded toxicity and efficacy, gBOIN-ET (Takeda and
     colleagues, 2022) <doi:10.1002/bimj.202100263>, also for outcomes
     that are observed late (Takeda and colleagues, 2023)
     <doi:10.1002/bimj.202200265>, and with
     the BOIN12 design of Lin and colleagues (2020) <doi:10.1200/PO.20.00257>,
-    which weighs them by a utility, and its time-to-event version (Zhou and
-    colleagues, 2022) <doi:10.1002/sim.9337>, and with the U-BOIN design of
+    which weighs them by a utility, its time-to-event version (Zhou and
+    colleagues, 2022) <doi:10.1002/sim.9337> and its version with
+    pharmacokinetic outcomes, PKBOIN-12 (Sun and Tu, 2025)
+    <doi:10.1002/pst.2444>, and with the U-BOIN design of
     Zhou, Lee and Yuan (2019) <doi:10.1002/sim.8361>, which weighs them by
     the utility of the joint outcome of a patient. For two drugs given together,
     the optimal dose combination is found with the Comb-BOIN12 design of Lu

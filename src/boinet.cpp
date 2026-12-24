@@ -34,7 +34,8 @@ List boin_et_simulate_cpp(int n_trials,
                           IntegerVector tox_ok,
                           IntegerVector resp_ok,
                           int max_n,
-                          int boinet_compatible) {
+                          int boinet_compatible,
+                          bool dec_by_dose) {
 
   simfastboin::EtDesign des;
   des.p_true.assign(p_true.begin(), p_true.end());
@@ -53,6 +54,7 @@ List boin_et_simulate_cpp(int n_trials,
   des.compat = boinet_compatible;
 
   const int n_doses = p_true.size();
+  des.dec_stride = dec_by_dose ? des.dec.size() / n_doses : 0;
 
   IntegerMatrix n_pts(n_trials, n_doses);
   IntegerMatrix n_tox(n_trials, n_doses);

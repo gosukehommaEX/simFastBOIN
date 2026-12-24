@@ -222,3 +222,55 @@ test_that("invalid input is rejected", {
   expect_error(comb_boin_next(0.25, n_pts, n_tox, current = c(1, 1)),
                "must not exceed")
 })
+
+test_that("a combination outside dose_set is not a candidate", {
+  n_pts <- rbind(c(6, 6, 0, 0), c(0, 3, 0, 0), c(0, 0, 0, 0))
+  n_tox <- rbind(c(0, 1, 0, 0), c(0, 2, 0, 0), c(0, 0, 0, 0))
+  dose_set <- matrix(TRUE, 3, 4)
+  dose_set[2:3, 1] <- FALSE
+
+  down <- comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+                         current = c(2, 2), dose_set = dose_set)
+  expect_equal(down$decision, "de-escalate")
+  expect_equal(unname(down$next_dose), matrix(c(1L, 2L), nrow = 1))
+  expect_equal(down$candidates$available, c(TRUE, FALSE))
+
+  n_tox[2, 2] <- 0
+  dose_set[2, 3] <- FALSE
+  up <- comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+                       current = c(2, 2), dose_set = dose_set)
+  expect_equal(up$decision, "escalate")
+  expect_equal(unname(up$next_dose), matrix(c(3L, 2L), nrow = 1))
+
+  # No escalation is left within the set, so the trial stops at n_earlystop.
+  dose_set[3, ] <- FALSE
+  last <- comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+                         current = c(2, 2), n_earlystop = 3,
+                         dose_set = dose_set)
+  expect_equal(last$stop_reason, "n_earlystop")
+
+  n_pts[3, 4] <- 3
+  expect_error(comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+                              current = c(2, 2), dose_set = dose_set),
+               "outside 'dose_set'")
+})
+
+test_that("explore_deescalation goes to the untried combination", {
+  n_pts <- rbind(c(6, 6, 0, 0), c(0, 3, 0, 0), c(0, 0, 0, 0))
+  n_tox <- rbind(c(0, 2, 0, 0), c(0, 2, 0, 0), c(0, 0, 0, 0))
+  known <- comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+                          current = c(2, 2))
+  expect_equal(unname(known$next_dose), matrix(c(1L, 2L), nrow = 1))
+  untried <- comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+                            current = c(2, 2), explore_deescalation = TRUE)
+  expect_equal(unname(untried$next_dose), matrix(c(2L, 1L), nrow = 1))
+  expect_false(untried$tie)
+
+  # With both candidates tried the usual rule applies.
+  n_pts[2, 1] <- 3
+  both <- comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+                         current = c(2, 2), explore_deescalation = TRUE)
+  expect_equal(both$next_dose,
+               comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+                              current = c(2, 2))$next_dose)
+})

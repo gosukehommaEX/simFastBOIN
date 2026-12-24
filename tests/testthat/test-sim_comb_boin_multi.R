@@ -101,3 +101,27 @@ test_that("scenarios of different sizes or with repeated names are rejected", {
     "matrix"
   )
 })
+
+test_that("a selected set applies to every scenario", {
+  p_true <- matrix(c(0.05, 0.15,   NA,
+                       NA, 0.25, 0.40), nrow = 2, byrow = TRUE)
+  oc <- sim_comb_boin_multi(
+    target = 0.25, scenarios = list(One = p_true, Two = p_true / 2),
+    n_cohort = 5, cohort_size = 3, n_trials = 50,
+    dose_set = !is.na(p_true), explore_deescalation = TRUE, seed = 4
+  )
+  own <- sim_comb_boin(target = 0.25, p_true = p_true / 2, n_cohort = 5,
+                       cohort_size = 3, n_trials = 50,
+                       dose_set = !is.na(p_true), explore_deescalation = TRUE,
+                       seed = 4)
+  expect_equal(oc$results$Two$sel_percent, own$sel_percent)
+  out <- capture.output(print(oc))
+  expect_match(out[1L], "^BOIN-CE drug-combination")
+  expect_identical(as.character(oc_results(oc)$design[1L]),
+                   "BOIN-CE combination")
+  expect_error(
+    sim_comb_boin_multi(target = 0.25, scenarios = list(One = p_true),
+                        n_cohort = 5, cohort_size = 3, n_trials = 5),
+    "p_true"
+  )
+})

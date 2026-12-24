@@ -76,3 +76,17 @@ test_that("print.comb_boin_next reports ties, notes and stops", {
                         fixed = TRUE)))
   expect_true(any(grepl("comb_boin_select_mtd()", out, fixed = TRUE)))
 })
+
+test_that("the number of combinations in the trial is shown for a set", {
+  n_pts <- zero_matrix()
+  n_pts[1, 1] <- 3
+  dose_set <- matrix(TRUE, 3, 4)
+  dose_set[3, ] <- FALSE
+  out <- capture.output(print(
+    comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = zero_matrix(),
+                   current = c(1, 1), dose_set = dose_set)
+  ))
+  expect_identical(out[1L],
+                   "BOIN-CS drug-combination design: dose for the next cohort")
+  expect_true(any(out == "Combinations in the trial: 8 of 12"))
+})

@@ -87,51 +87,16 @@ boin12_select_obd <- function(n_pts, n_tox, n_resp, n_tox_resp = NULL,
   check_scalar_prob(cutoff_eli, "cutoff_eli")
   check_scalar_prob(cutoff_eli_resp, "cutoff_eli_resp")
 
-  n_pts <- as_count_matrix(n_pts, "n_pts")
-  n_tox <- as_count_matrix(n_tox, "n_tox")
-  n_resp <- as_count_matrix(n_resp, "n_resp")
-  if (is.null(n_tox_resp)) {
-    if (abs(psi00 + psi11 - 100) > 1e-9) {
-      stop("'n_tox_resp' is needed unless psi00 + psi11 is 100",
-           call. = FALSE)
-    }
-    n_tox_resp <- n_pts
-    n_tox_resp[] <- pmax(0L, n_tox + n_resp - n_pts)
-  }
-  n_tox_resp <- as_count_matrix(n_tox_resp, "n_tox_resp")
-  if (!identical(dim(n_pts), dim(n_tox)) ||
-      !identical(dim(n_pts), dim(n_resp)) ||
-      !identical(dim(n_pts), dim(n_tox_resp))) {
-    stop("'n_pts', 'n_tox', 'n_resp' and 'n_tox_resp' must have the same ",
-         "dimensions", call. = FALSE)
-  }
-  if (any(n_tox > n_pts) || any(n_resp > n_pts) ||
-      any(n_tox_resp > pmin(n_tox, n_resp)) ||
-      any(n_resp - n_tox_resp > n_pts - n_tox)) {
-    stop("the counts are not consistent: 'n_tox' and 'n_resp' must not ",
-         "exceed 'n_pts', and 'n_tox_resp' must fit both", call. = FALSE)
-  }
-  if (any(rowSums(n_pts) == 0L)) {
-    stop("every trial must have treated at least one patient", call. = FALSE)
-  }
-  n_trials <- nrow(n_pts)
-  if (is.null(early_stop)) early_stop <- rep(FALSE, n_trials)
-  if (!is.logical(early_stop) || length(early_stop) != n_trials ||
-      anyNA(early_stop)) {
-    stop("'early_stop' must be TRUE or FALSE for every trial", call. = FALSE)
-  }
+  dat <- boin12_check_data(n_pts, n_tox, n_resp, n_tox_resp, psi00, psi11,
+                           early_stop)
 
-  max_n <- max(n_pts)
+  max_n <- max(dat$n_pts)
   adm <- boin12_admissible_table(target, target_resp, cutoff_eli,
                                  cutoff_eli_resp, max_n)
-  storage.mode(n_pts) <- "integer"
-  storage.mode(n_tox) <- "integer"
-  storage.mode(n_resp) <- "integer"
-  storage.mode(n_tox_resp) <- "integer"
-
   res <- boin12_select_obd_cpp(
-    n_pts = n_pts, n_tox = n_tox, n_resp = n_resp, n_tox_resp = n_tox_resp,
-    early_stop = early_stop, target = as.numeric(target),
+    n_pts = dat$n_pts, n_tox = dat$n_tox, n_resp = dat$n_resp,
+    n_tox_resp = dat$n_tox_resp, early_stop = dat$early_stop,
+    target = as.numeric(target),
     psi00 = as.numeric(psi00), psi11 = as.numeric(psi11),
     alpha = des$utility_prior[1L], beta = des$utility_prior[2L],
     u_benchmark = des$u_benchmark / 100,
@@ -141,7 +106,7 @@ boin12_select_obd <- function(n_pts, n_tox, n_resp, n_tox_resp = NULL,
   )
 
   utility <- res$utility
-  colnames(utility) <- paste0("DL", seq_len(ncol(n_pts)))
+  colnames(utility) <- paste0("DL", seq_len(ncol(utility)))
   list(
     obd = res$obd,
     reason = c("selected", "early_stop", "no_admissible_dose")[

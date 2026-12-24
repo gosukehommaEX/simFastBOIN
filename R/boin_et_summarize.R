@@ -1,8 +1,8 @@
 #' Summarize Simulated BOIN-ET Trials and Their OBDs
 #'
 #' @description
-#'   Build the \code{boin_et_oc} object of \code{\link{sim_boin_et}} and
-#'   \code{\link{sim_tite_boin_et}} from the simulated trials and the OBD
+#'   Build the \code{boin_et_oc} object of \code{\link{sim_boin_et}} and of
+#'   the other designs of its family from the simulated trials and the OBD
 #'   selection.
 #'
 #' @param trials A \code{boin_et_trials} object.
@@ -42,6 +42,10 @@ boin_et_summarize <- function(trials, selection, est_method, obd_method, rule,
 
   settings <- c(set, rule)
 
+  # The boundaries of the iBOIN-ET design depend on the dose and on the number
+  # of patients; they are kept as a whole, not as three numbers.
+  by_dose <- inherits(trials$boundary, "iboin_et_boundary")
+
   out <- list(
     design = trials$design,
     target = set$target,
@@ -50,9 +54,9 @@ boin_et_summarize <- function(trials, selection, est_method, obd_method, rule,
     p_resp = set$p_resp,
     n_doses = n_doses,
     n_trials = n_trials,
-    lambda1 = trials$boundary$lambda1,
-    lambda2 = trials$boundary$lambda2,
-    eta1 = trials$boundary$eta1,
+    lambda1 = if (!by_dose) trials$boundary$lambda1,
+    lambda2 = if (!by_dose) trials$boundary$lambda2,
+    eta1 = if (!by_dose) trials$boundary$eta1,
     sel_percent = sel_percent,
     percent_no_obd = mean(is.na(selection$obd)) * 100,
     percent_early_stop = mean(trials$early_stop) * 100,
@@ -68,6 +72,10 @@ boin_et_summarize <- function(trials, selection, est_method, obd_method, rule,
     settings = settings,
     call = call_expr
   )
+  if (by_dose) {
+    out[c("lambda1", "lambda2", "eta1")] <- NULL
+    out$boundary <- trials$boundary
+  }
   if (!is.null(trials$duration)) out$duration <- mean(trials$duration)
   if (keep_trials) {
     out$trials <- trials

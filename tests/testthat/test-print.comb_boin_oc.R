@@ -58,3 +58,25 @@ test_that("kable output is available", {
   expect_false(any(grepl("BOIN drug-combination operating characteristics",
                          out, fixed = TRUE)))
 })
+
+test_that("a selected set of combinations is shown as BOIN-CS or BOIN-CE", {
+  p_true <- matrix(c(0.05, 0.15,   NA,
+                       NA, 0.25, 0.40), nrow = 2, byrow = TRUE)
+  run <- function(...) {
+    sim_comb_boin(target = 0.25, p_true = p_true, n_cohort = 5,
+                  cohort_size = 3, n_trials = 20, seed = 3,
+                  dose_set = !is.na(p_true), ...)
+  }
+  out <- capture.output(print(run()))
+  expect_identical(out[1L],
+                   "BOIN-CS drug-combination operating characteristics")
+  expect_true(any(grepl("4 of 6 in the trial", out, fixed = TRUE)))
+  expect_true(any(grepl("true DLT rate of 0.25: 1 of 4", out, fixed = TRUE)))
+  expect_false(any(grepl("NA", out, fixed = TRUE)))
+  tab <- comb_oc_table(run(), digits = 1)
+  expect_identical(tab$B3[c(1, 3, 5, 7)], rep("-", 4))
+
+  out <- capture.output(print(run(explore_deescalation = TRUE)))
+  expect_identical(out[1L],
+                   "BOIN-CE drug-combination operating characteristics")
+})

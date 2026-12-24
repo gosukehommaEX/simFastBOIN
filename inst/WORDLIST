@@ -10,6 +10,7 @@ Biopharmaceutical
 Biostatistics
 CCR
 CMD
+CX
 Cauchy
 Chappell
 Chen
@@ -23,12 +24,15 @@ EES
 ESS
 ET
 ETC
+ETR
 ETS
+EffTox
 Elim
 Freidlin
 Gelman
 Gibbs
 Halton
+Hashimoto
 Hessian
 Hirakawa
 Iso
@@ -50,6 +54,7 @@ Mandrekar
 Maruo
 Morita
 Mu
+Nakajima
 Nie
 OBD
 OBDC
@@ -60,6 +65,8 @@ ODCs
 ORCID
 PAVA
 PESS
+PKBOIN
+Pharmacokinetics
 Pittau
 Pre
 Pts
@@ -85,6 +92,7 @@ Xcode
 Xu
 Yamaguchi
 Yan
+Yimer
 Yin
 Yoshida
 Zhang
@@ -92,6 +100,7 @@ Zhao
 Zhou
 Zhu
 al
+arXiv
 backfill
 backfilled
 backfilling
@@ -127,6 +136,8 @@ misspecified
 mtd
 nODC
 noninformative
+pharmacokinetic
+pharmacokinetics
 phi
 pkgdown
 pre

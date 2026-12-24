@@ -186,27 +186,19 @@ sim_bf_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
   check_flag(keep_trials, "keep_trials")
   check_flag(verbose, "verbose")
 
-  check_p_true(p_true)
+  bounds <- bf_boin_et_check_design(
+    target = target, target_resp = target_resp, p_true = p_true,
+    p_resp = p_resp, p_saf = p_saf, p_tox = p_tox, p_saf_resp = p_saf_resp,
+    psi00 = psi00, psi11 = psi11, psi_resp_no_dlt = psi_resp_no_dlt,
+    psi_dlt_no_resp = psi_dlt_no_resp
+  )
+  p_saf <- bounds$p_saf
+  p_tox <- bounds$p_tox
+  p_saf_resp <- bounds$p_saf_resp
+  lambda1 <- bounds$lambda1
+  lambda2 <- bounds$lambda2
+  eta1 <- bounds$eta1
   n_doses <- length(p_true)
-  if (!is.numeric(p_resp) || length(p_resp) != n_doses ||
-      any(!is.finite(p_resp)) || any(p_resp < 0) || any(p_resp > 1)) {
-    stop("'p_resp' must hold one response probability between 0 and 1 ",
-         "per dose in 'p_true'", call. = FALSE)
-  }
-  check_scalar_prob(target, "target")
-  check_scalar_prob(target_resp, "target_resp")
-  if (is.null(p_saf)) p_saf <- 0.6 * target
-  if (is.null(p_tox)) p_tox <- 1.4 * target
-  if (is.null(p_saf_resp)) p_saf_resp <- 0.6 * target_resp
-  check_scalar_prob(p_saf, "p_saf")
-  check_scalar_prob(p_tox, "p_tox")
-  check_scalar_prob(p_saf_resp, "p_saf_resp")
-  if (!(p_saf < target && target < p_tox)) {
-    stop("'p_saf' < 'target' < 'p_tox' must hold", call. = FALSE)
-  }
-  if (!(p_saf_resp < target_resp)) {
-    stop("'p_saf_resp' must be below 'target_resp'", call. = FALSE)
-  }
   check_count(n_cohort, "n_cohort", 1L)
   check_count(n_trials, "n_trials", 1L)
   check_count(start_dose, "start_dose", 1L)
@@ -228,12 +220,6 @@ sim_bf_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
   check_scalar_prob(cutoff_eli, "cutoff_eli")
   check_scalar_prob(cutoff_eli_resp, "cutoff_eli_resp")
   check_scalar_prob(resp_cor, "resp_cor", lower = -1, upper = 1)
-  for (nm in c("psi00", "psi11", "psi_resp_no_dlt", "psi_dlt_no_resp")) {
-    value <- get(nm)
-    if (!is.numeric(value) || length(value) != 1L || !is.finite(value)) {
-      stop("'", nm, "' must be a single finite number", call. = FALSE)
-    }
-  }
   boin_et_check_timing(window, resp_window, accrual_rate, late_fraction,
                        resp_late_fraction)
   par_t <- boin_et_event_params(p_true, window, late_fraction, event_time,
@@ -243,15 +229,6 @@ sim_bf_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
 
   cohort_size_vec <- expand_cohort_size(cohort_size, n_cohort)
   max_total_pts <- sum(cohort_size_vec)
-
-  # Boundaries of BOIN for the DLT rate and the same formula for the
-  # response rate, written as in bfboinet::get.oc.backboinet().
-  lambda1 <- log((1 - p_saf) / (1 - target)) /
-    log(target * (1 - p_saf) / (p_saf * (1 - target)))
-  lambda2 <- log((1 - target) / (1 - p_tox)) /
-    log(p_tox * (1 - target) / (target * (1 - p_tox)))
-  eta1 <- log((1 - p_saf_resp) / (1 - target_resp)) /
-    log(target_resp * (1 - p_saf_resp) / (p_saf_resp * (1 - target_resp)))
 
   max_n <- max_total_pts + n_earlystop
   adm <- boin_et_admissible_table(target, target_resp, cutoff_eli,

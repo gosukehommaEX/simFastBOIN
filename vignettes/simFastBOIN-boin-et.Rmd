@@ -22,7 +22,7 @@ the response against the toxicity. The BOIN-ET design of Takeda, Taguri and
 Morita (2018) decides the next dose from both the DLT rate and the response
 rate at the current dose, and selects the OBD at the end of the trial.
 
-The package provides six designs of this family:
+The package provides eight designs of this family:
 
 * **BOIN-ET** (Takeda et al., 2018), in which every cohort is assessed before
   the next one is dosed: `sim_boin_et()` and `sim_boin_et_multi()`;
@@ -40,13 +40,20 @@ The package provides six designs of this family:
   `sim_gboin_et_multi()`;
 * **TITE-gBOIN-ET** (Takeda, Yamaguchi, Taguri and Morita, 2023), its
   time-to-event version: `sim_tite_gboin_et()` and
-  `sim_tite_gboin_et_multi()`.
+  `sim_tite_gboin_et_multi()`;
+* **iBOIN-ET** (Zhao, Liu and Takeda, 2023), which brings prior information on
+  both probabilities into the boundaries: `sim_iboin_et()` and
+  `sim_iboin_et_multi()`;
+* a **seamless two-stage design** (Takeda, Zhu, Yimer and Hirakawa, 2026),
+  which starts as BF-BOIN-ET and compares two doses in a second stage:
+  `sim_two_stage_bf_boin_et()` and `sim_two_stage_bf_boin_et_multi()`.
 
 The rules follow the R packages of the authors, 'boinet' (Yamaguchi, Takeda
 and Maruo, 2025) for BOIN-ET, TITE-BOIN-ET, gBOIN-ET and TITE-gBOIN-ET and
 'bfboinet' for BF-BOIN-ET, with the changes described below, and the article
-for BOIN-ETC, with the rules of the code of the authors as options. The
-trials and the selection of the OBD run in C++.
+for BOIN-ETC, iBOIN-ET and the two-stage design, with the rules of the code
+of the authors as options for the first and the last. The trials and the
+selection of the OBD run in C++.
 
 ## The boundaries and the decision table
 
@@ -538,6 +545,119 @@ dose has the highest mean efficacy score among the current dose and its
 neighbors, it can move to any lower dose at random, and it excludes doses
 with the effective numbers of patients.
 
+## iBOIN-ET
+
+Doses are often studied with some knowledge of their toxicity and activity,
+from an earlier trial of the drug or from a related population. The iBOIN-ET
+design of Zhao, Liu and Takeda (2023) brings it into BOIN-ET as iBOIN does
+for BOIN: a skeleton of prior DLT probabilities (`skeleton`), one of prior
+response probabilities (`skeleton_resp`) and a prior effective sample size
+(`prior_ess`), the number of patients that this information is worth at each
+dose. The boundaries then depend on the dose and on the number of patients
+treated there. There are two versions: the boundaries of J-iBOIN-ET
+(`method = "joint"`, the default) minimize the joint probability of an
+incorrect decision, and those of M-iBOIN-ET (`method = "marginal"`) minimize
+it for the toxicity and the efficacy separately. With `robust = TRUE` the
+doses above the prior OBD get no prior information when the prior OBD is in
+the upper half of the doses.
+
+`iboin_et_boundary()` tabulates the boundaries, here for Scenario 1 of the
+article with a prior worth 5 patients:
+
+```{r}
+skeleton <- c(0.06, 0.18, 0.30, 0.47, 0.52)
+skeleton_resp <- c(0.22, 0.33, 0.50, 0.61, 0.72)
+bd_prior <- iboin_et_boundary(target = 0.30, target_resp = 0.50,
+                              skeleton = skeleton,
+                              skeleton_resp = skeleton_resp, prior_ess = 5,
+                              max_n = 30)
+print(bd_prior, cohort_size = 6)
+```
+
+After six patients the design de-escalates from the lowest dose with
+`r bd_prior$b_deesc[1, 6]` DLTs and from the highest dose with
+`r bd_prior$b_deesc[5, 6]`. The trials run as BOIN-ET trials with these
+boundaries, and the OBD is selected in the same way:
+
+```{r}
+oc_i <- sim_iboin_et(target = 0.30, target_resp = 0.50,
+                     p_true = c(0.05, 0.15, 0.30, 0.45, 0.55),
+                     p_resp = c(0.20, 0.35, 0.50, 0.60, 0.70),
+                     skeleton = skeleton, skeleton_resp = skeleton_resp,
+                     prior_ess = 5, n_cohort = 10, cohort_size = 3,
+                     cutoff_eli_resp = 0.99, n_trials = 1000, seed = 123)
+oc_i
+```
+
+The article excludes a dose when the posterior probability that its response
+probability exceeds the target is below 0.10, which are the defaults
+(`p_eli_resp = target_resp` and `cutoff_eli_resp = 0.90`). As the target
+response probability is the one the design aims at, not the lowest acceptable
+one, this rule excludes many low doses early in the trial. In the example
+the cutoff is 0.99 instead; `p_eli_resp` gives a lower probability to compare
+with.
+
+## A seamless two-stage design with backfill
+
+A dose-finding trial treats few patients at each dose, which is seldom enough
+to choose between two doses for the later development. The design of Takeda,
+Zhu, Yimer and Hirakawa (2026) goes on, in the same trial, with a second
+stage that treats more patients at two doses. Stage 1 finds them with the
+dose escalation and the backfilling of BF-BOIN-ET: the estimated MTD, and the
+dose below it with the highest utility. In stage 2 new patients are
+randomized to the two doses, and both outcomes are monitored at a few looks.
+A dose stops for futility when it has too few responses or too many DLTs. The
+trial stops for efficacy when a dose has enough responses and few enough DLTs
+and the higher utility of the two. Otherwise the dose with the higher utility
+at the last look is the OBD.
+
+The boundaries of the looks are those of the BOP2-FE design (Xu, Hashimoto,
+Yimer and Takeda, 2025). `two_stage_boundary()` takes the probabilities of
+the four outcomes of a patient, (response and DLT, response only, DLT only,
+neither), under a null hypothesis `h0` of a dose not worth developing and
+under an alternative `h1`. It searches the parameters `lambda`, `gamma` and
+`eta` of the cutoffs of the posterior probabilities that give the highest
+power under a limit on the type I error rate. Both are computed exactly, not
+by simulation. The hypotheses of the article have response rates of 0.25 and
+0.50 and DLT rates of 0.40 and 0.20:
+
+```{r}
+limits <- two_stage_boundary(h0 = c(0.10, 0.15, 0.30, 0.45),
+                             h1 = c(0.05, 0.45, 0.15, 0.35),
+                             looks = c(24, 30, 36, 42, 48),
+                             type1_error = 0.10)
+limits
+```
+
+A look counts the patients of both stages at a dose. The trials are then
+simulated for Scenario 4 of the article, with a unit of time of one month:
+
+```{r}
+two <- sim_two_stage_bf_boin_et(target = 0.30, target_resp = 0.25,
+                                p_true = c(0.03, 0.06, 0.10, 0.30, 0.45),
+                                p_resp = c(0.10, 0.20, 0.40, 0.45, 0.50),
+                                boundary = limits, window = 1,
+                                accrual_rate = 3, n_trials = 1000, seed = 123)
+two
+```
+
+```{r, include = FALSE}
+best_two <- which.max(two$sel_percent)
+```
+
+Dose `r best_two` is the OBD in `r round(two$sel_percent[[best_two]], 1)`
+percent of the trials, which treat `r round(two$total_n_pts, 1)` patients on
+average, `r round(two$total_n_stage2, 1)` of them in stage 2.
+`backfill = "utility"`, the default, treats a backfilled patient at the dose
+with the highest utility, the Proposed-U design of the article, and
+`backfill = "equal"` at one of the doses open for backfilling with equal
+probability, the Proposed-E design.
+
+The article was written with the function `get.oc.backboinet_rp2()` of the
+'bfboinet' package, which departs from the text of the article in a few
+rules, listed in the help of `sim_two_stage_bf_boin_et()`. The function
+follows the text, and `bfboinet_compatible = TRUE` follows the package.
+
 ## How the implementation is checked
 
 ```{r checks, include = FALSE}
@@ -609,6 +729,16 @@ cg <- read_result("validation", "compare-with-gboinet.csv")
 cg <- cg[cg$design == "gBOIN-ET", ]
 ctg <- read_result("validation", "compare-with-tite-gboinet.csv")
 ctg <- ctg[ctg$design == "TITE-gBOIN-ET", ]
+
+ziu <- read_result("reproduce", "reproduce_Zhao2023.csv")
+ziu_t2 <- ziu[startsWith(ziu$item, "Table 2"), ]
+ziu_t3 <- ziu[startsWith(ziu$item, "Table 3") & ziu$judgement != "INFO", ]
+ziu_fail <- ziu_t3[ziu_t3$judgement == "FAIL", ]
+ziu_fail_scenario <- unique(sub("^.*(Scenario [0-9]+).*$", "\\1",
+                                ziu_fail$item))
+t26 <- read_result("reproduce", "reproduce_Takeda2026.csv")
+t26_bd <- t26[t26$design == "Boundaries", ]
+t26_sim <- t26[t26$design != "Boundaries" & t26$judgement != "INFO", ]
 ```
 
 The scripts in `inst/reproduce/` and `inst/validation/` compare the package
@@ -707,13 +837,34 @@ the published value.
   `boinet::tite.gboinet()` pass, in `r length(unique(cg$scenario))` and
   `r length(unique(ctg$scenario))` scenarios of the two articles, under the
   four selection rules.
-* **Separate implementations.** The trials of the six engines agree
+* **Zhao, Liu and Takeda (2023).** The `r nrow(ziu_t2)` decisions of Table 2
+  for BOIN-ET, J-iBOIN-ET and M-iBOIN-ET with six patients
+  `r if (n_pass(ziu_t2) == nrow(ziu_t2)) "are all reproduced" else paste("are reproduced in", n_pass(ziu_t2), "cases")`.
+  The published simulations of Table 3 do not agree with the exclusion rules
+  of the article, under which about 30 to 75 percent of the trials select no
+  dose, against 0 to 3 percent in most of the table, so the
+  cells are judged without exclusions: `r n_pass(ziu_t3)` of the
+  `r nrow(ziu_t3)` cells pass. `r n_explained(ziu_t3)` others agree with a
+  rule that ends the trial only when the lowest dose is too toxic, and
+  `r n_fail(ziu_t3)`, all of `r paste(ziu_fail_scenario, collapse = " and ")`,
+  agree with neither.
+* **Takeda et al. (2026).** `r n_pass(t26_bd)` of the `r nrow(t26_bd)`
+  boundaries of Tables 1 and S4 are found by the exact search. The other one
+  differs by one DLT, because the program of the authors searches by
+  simulation. With `bfboinet_compatible = TRUE` and the published
+  boundaries, `r format(n_pass(t26_sim), big.mark = ",")` of the
+  `r format(nrow(t26_sim), big.mark = ",")` simulated cells of Tables 2 and 3
+  and of Tables S2, S3 and S5 to S16 pass. The trials with
+  `bfboinet_compatible = TRUE` also agree, trial by trial, with
+  `bfboinet::get.oc.backboinet_rp2()` fed with the same random numbers.
+* **Separate implementations.** The trials of the eight engines agree
   exactly, trial by trial, with implementations written in Python, from the
-  R code of 'boinet' and 'bfboinet' and, for BOIN-ETC, gBOIN-ET and
-  TITE-gBOIN-ET, from the rules described above, and fed with the same
-  random numbers; so does the selection of BOIN-ETC. With two categories
-  scored 0 and 1, the trials of gBOIN-ET and TITE-gBOIN-ET are those of
-  BOIN-ET and TITE-BOIN-ET.
+  R code of 'boinet' and 'bfboinet' and, for BOIN-ETC, gBOIN-ET,
+  TITE-gBOIN-ET, iBOIN-ET and the two-stage design, from the rules described
+  above, and fed with the same random numbers; so does the selection of
+  BOIN-ETC. With two categories scored 0 and 1, the trials of gBOIN-ET and
+  TITE-gBOIN-ET are those of BOIN-ET and TITE-BOIN-ET, and without prior
+  information the trials of iBOIN-ET are those of BOIN-ET.
 
 ## References
 
@@ -738,6 +889,18 @@ dose-finding accounting for ordinal graded efficacy and toxicity outcomes.
 Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A backfill Bayesian
 optimal interval design using efficacy and toxicity outcomes for dose
 optimization. *Pharmaceutical Statistics*, 24(2), e2470.
+
+Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
+two-stage phase I/II trial design with backfill and joint monitoring for dose
+optimization. *Pharmaceutical Statistics*, 25, e70092.
+
+Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2025). BOP2-FE: Bayesian
+optimal phase II design with futility and efficacy stopping boundaries.
+*Journal of Biopharmaceutical Statistics*.
+
+Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical information
+to improve dose optimization design with toxicity and efficacy endpoints:
+iBOIN-ET. *Pharmaceutical Statistics*, 22(3), 440-460.
 
 Yamaguchi, Y., Takeda, K. and Maruo, K. (2025). boinet: An R package for
 Bayesian optimal interval design for dose finding based on both efficacy and

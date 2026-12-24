@@ -13,6 +13,7 @@
 #'   \code{p_true} matrix, or a plain matrix of true DLT probabilities in which
 #'   case the list names are used as scenario names. Every matrix must have the
 #'   same numbers of rows (levels of drug A) and columns (levels of drug B).
+#'   Combinations outside \code{dose_set} may be \code{NA}.
 #'
 #' @param n_cohort
 #'   Integer scalar. Number of cohorts in a trial.
@@ -57,6 +58,15 @@
 #' @param bound_mtd
 #'   Logical scalar. Require the isotonic estimate at the selected combination
 #'   to be below the de-escalation boundary.
+#'
+#' @param dose_set
+#'   Logical matrix or \code{NULL}. The combinations that belong to the trial
+#'   in every scenario; see \code{\link{sim_comb_boin}}. Defaults to
+#'   \code{NULL}, the full matrix.
+#'
+#' @param explore_deescalation
+#'   Logical scalar. Prefer an untried combination for a de-escalation; see
+#'   \code{\link{sim_comb_boin}}. Defaults to \code{FALSE}.
 #'
 #' @param overdose_cutoff
 #'   Numeric scalar or \code{NULL}. Combinations whose true DLT probability
@@ -114,13 +124,15 @@ sim_comb_boin_multi <- function(target, scenarios, n_cohort, cohort_size,
                                 n_earlystop = 18, p_saf = NULL, p_tox = NULL,
                                 cutoff_eli = 0.95, extrasafe = FALSE,
                                 offset = 0.05, titration = FALSE,
-                                bound_mtd = FALSE, overdose_cutoff = NULL,
+                                bound_mtd = FALSE, dose_set = NULL,
+                                explore_deescalation = FALSE,
+                                overdose_cutoff = NULL,
                                 keep_trials = FALSE, verbose = FALSE,
                                 seed = 123) {
 
   call_expr <- match.call()
 
-  scenarios <- normalize_comb_scenarios(scenarios)
+  scenarios <- normalize_comb_scenarios(scenarios, dose_set)
   scenario_names <- vapply(scenarios, function(z) z$name, character(1))
   n_scenarios <- length(scenarios)
 
@@ -136,7 +148,8 @@ sim_comb_boin_multi <- function(target, scenarios, n_cohort, cohort_size,
       cohort_size = cohort_size, n_trials = n_trials, start_dose = start_dose,
       n_earlystop = n_earlystop, p_saf = p_saf, p_tox = p_tox,
       cutoff_eli = cutoff_eli, extrasafe = extrasafe, offset = offset,
-      titration = titration, bound_mtd = bound_mtd,
+      titration = titration, bound_mtd = bound_mtd, dose_set = dose_set,
+      explore_deescalation = explore_deescalation,
       overdose_cutoff = overdose_cutoff, keep_trials = keep_trials,
       verbose = FALSE, seed = seed
     )

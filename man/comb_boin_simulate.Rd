@@ -18,6 +18,8 @@ comb_boin_simulate(
   extrasafe = FALSE,
   offset = 0.05,
   titration = FALSE,
+  dose_set = NULL,
+  explore_deescalation = FALSE,
   seed = 123
 )
 }
@@ -26,7 +28,8 @@ comb_boin_simulate(
 
 \item{p_true}{Numeric matrix. True DLT probability of each dose combination, with one row
 per dose level of drug A and one column per dose level of drug B, both in
-increasing dose order.}
+increasing dose order. Combinations outside \code{dose_set} may be
+\code{NA}.}
 
 \item{n_cohort}{Integer scalar. Number of cohorts in a trial.}
 
@@ -63,6 +66,19 @@ relaxed for the safety stopping rule. Defaults to 0.05.}
 \item{titration}{Logical scalar. Treat one patient per combination, moving up one level of
 either drug, until the first DLT, before switching to full cohorts. Ignored
 when the first cohort size is one. Defaults to \code{FALSE}.}
+
+\item{dose_set}{Logical matrix or \code{NULL}. The combinations that belong to the trial,
+\code{TRUE} for those that can be given, with the shape of \code{p_true}.
+Defaults to \code{NULL}, the full matrix. A smaller set gives the BOIN-CS
+design of Chen, Zhou and colleagues (2026). The set must hold the lowest
+combination and the starting one, and every combination above the lowest
+must have one of the set one level lower of drug A or of drug B, to which
+the design can de-escalate.}
+
+\item{explore_deescalation}{Logical scalar. When a de-escalation can go to a combination that has
+treated patients and to one that has not, go to the latter, as in the
+BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
+\code{FALSE}.}
 
 \item{seed}{Integer scalar or \code{NULL}. Random seed. When \code{NULL} the current
 state of the random number generator is used. The state of the calling
@@ -108,6 +124,23 @@ The decision boundaries are those of the single-agent design, from
   one. With the same seed and matching arguments a run therefore reproduces
   the reference implementation trial by trial.
 
+  With \code{dose_set}, the rules are applied within the set (BOIN-CS): a
+  combination outside it is never a candidate for an escalation or a
+  de-escalation, the dose stays when the rule calls for a move that the set
+  does not offer, and a combination from which every escalation leads out of
+  the set or to an eliminated combination counts as the highest one for
+  \code{n_earlystop}. With the full matrix the trials are those of the
+  design of Lin and Yin (2017), and with a set that forms a single path they
+  are those of a single-agent design along it. \code{explore_deescalation}
+  (BOIN-CE) changes only the choice between two combinations when the design
+  de-escalates. Chen, Zhou and colleagues (2026) also describe BOIN-CB, which
+  breaks ties with a Bayesian logistic regression model; it is not provided.
+
+  The program published with the article, the 'BOIN.CX' package, can escalate
+  to an eliminated combination when that is the only one that the set or the
+  matrix offers. This function applies the elimination rule of the article,
+  under which an eliminated combination is not given again.
+
   During titration the patients treated before the first DLT are added to
   the planned cohorts, as in the reference implementation: the first full
   cohort only tops up the combination reached. A trial can therefore treat a
@@ -135,9 +168,27 @@ trials
 # Patients treated at each combination in the first trial
 trials$n_pts[1, , ]
 
+# Only seven of the twelve combinations belong to the trial (BOIN-CS)
+dose_set <- matrix(c(TRUE,  TRUE,  FALSE, FALSE,
+                     TRUE,  TRUE,  TRUE,  FALSE,
+                     FALSE, TRUE,  TRUE,  FALSE), nrow = 3, byrow = TRUE)
+comb_boin_simulate(
+  target = 0.25,
+  p_true = p_true,
+  n_cohort = 16,
+  cohort_size = 3,
+  n_trials = 200,
+  dose_set = dose_set,
+  seed = 123
+)
+
 }
 \references{
-Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
+Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for Dose
+  Escalation With Selected Dose Combinations in Oncology Phase I Trials.
+  arXiv. \doi{10.48550/arXiv.2605.04212}
+
+  Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
   Finding in Drug-Combination Trials. Statistical Methods in Medical
   Research, 26(5), 2155-2167.
 

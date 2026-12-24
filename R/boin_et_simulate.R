@@ -209,7 +209,8 @@ boin_et_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
     tox_ok = as.integer(adm$tox_ok),
     resp_ok = as.integer(adm$resp_ok),
     max_n = as.integer(max_total_pts),
-    boinet_compatible = as.integer(boinet_compatible)
+    boinet_compatible = as.integer(boinet_compatible),
+    dec_by_dose = FALSE
   )
 
   reasons <- boin_et_stop_reasons()

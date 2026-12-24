@@ -82,6 +82,9 @@ reference:
   - print.backfill_oc_multi
   - print.backfill_trials
 - title: Drug combinations
+  desc: >
+    The drug-combination design, on the full matrix or on selected
+    combinations (BOIN-CS and BOIN-CE).
   contents:
   - sim_comb_boin
   - sim_comb_boin_multi
@@ -128,6 +131,28 @@ reference:
   - sim_bf_boin_et_multi
   - print.bf_boin_et_oc
   - print.bf_boin_et_oc_multi
+- title: Prior information for the optimal biological dose (iBOIN-ET)
+  desc: >
+    Boundaries, simulated trials and operating characteristics of the
+    iBOIN-ET design, which brings prior information on the DLT and the
+    response into BOIN-ET.
+  contents:
+  - iboin_et_boundary
+  - print.iboin_et_boundary
+  - sim_iboin_et
+  - sim_iboin_et_multi
+  - iboin_et_simulate
+- title: Two-stage design with backfill
+  desc: >
+    Boundaries and operating characteristics of the seamless design that
+    goes on after BF-BOIN-ET with a second stage of two doses.
+  contents:
+  - two_stage_boundary
+  - print.two_stage_boundary
+  - sim_two_stage_bf_boin_et
+  - sim_two_stage_bf_boin_et_multi
+  - print.two_stage_bf_boin_et_oc
+  - print.two_stage_bf_boin_et_oc_multi
 - title: Optimal biological dose from grades (gBOIN-ET and TITE-gBOIN-ET)
   desc: >
     Simulated trials, selection of the OBD and operating characteristics of
@@ -158,6 +183,18 @@ reference:
   - sim_tite_boin12
   - sim_tite_boin12_multi
   - tite_boin12_simulate
+- title: Optimal biological dose with pharmacokinetic outcomes (PKBOIN-12)
+  desc: >
+    Simulated trials, selection of the OBD and operating characteristics of
+    the PKBOIN-12 design and of its time-to-event version, TITE-PKBOIN-12.
+  contents:
+  - sim_pkboin12
+  - sim_pkboin12_multi
+  - pkboin12_simulate
+  - sim_tite_pkboin12
+  - sim_tite_pkboin12_multi
+  - tite_pkboin12_simulate
+  - pkboin12_select_obd
 - title: Optimal biological dose (U-BOIN)
   desc: >
     Utility tables, simulated trials, selection of the OBD and operating

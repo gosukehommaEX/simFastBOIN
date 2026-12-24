@@ -19,32 +19,40 @@ n_of <- function(x, j) sum(x$judgement == j)
 show <- function(df) knitr::kable(df, row.names = FALSE)
 
 scripts <- data.frame(
-  design = c("iBOIN", "gBOIN", "gBOIN", "Accelerated BOIN", "Waterfall",
-             "Waterfall", "BOIN-ET", "TITE-BOIN-ET",
-             "BOIN-ET, TITE-BOIN-ET", "BF-BOIN-ET", "BF-BOIN-ET",
-             "BOIN-ETC", "BOIN-ETC", "gBOIN-ET", "gBOIN-ET",
-             "TITE-gBOIN-ET", "TITE-gBOIN-ET", "BOIN12", "BOIN12",
-             "TITE-BOIN12", "Comb-BOIN12, TITE-Comb-BOIN12", "U-BOIN"),
+  design = c("iBOIN", "gBOIN", "gBOIN", "Accelerated BOIN",
+             "BOIN-CS, BOIN-CE", "Waterfall", "Waterfall", "BOIN-ET",
+             "TITE-BOIN-ET", "BOIN-ET, TITE-BOIN-ET", "BF-BOIN-ET",
+             "BF-BOIN-ET", "BOIN-ETC", "BOIN-ETC", "gBOIN-ET", "gBOIN-ET",
+             "TITE-gBOIN-ET", "TITE-gBOIN-ET", "iBOIN-ET",
+             "Two-stage BF-BOIN-ET", "BOIN12", "BOIN12", "TITE-BOIN12",
+             "Comb-BOIN12, TITE-Comb-BOIN12", "PKBOIN-12, TITE-PKBOIN-12",
+             "U-BOIN"),
   script = c("reproduce_Zhou2021.R", "reproduce_Mu2019.R",
              "compare-with-UnifiedDoseFinding.R", "reproduce_Kojima2024.R",
-             "reproduce_Zhang2016.R", "compare-waterfall-with-BOIN.R",
+             "reproduce_Chen2026.R", "reproduce_Zhang2016.R",
+             "compare-waterfall-with-BOIN.R",
              "reproduce_Takeda2018.R", "reproduce_Takeda2020.R",
              "compare-with-boinet.R", "reproduce_Takeda2025.R",
              "compare-with-bfboinet.R", "reproduce_Kakizume2024.R",
              "compare-with-BOINETC.R", "reproduce_Takeda2022.R",
              "compare-with-gboinet.R", "reproduce_Takeda2023.R",
-             "compare-with-tite-gboinet.R", "reproduce_Lin2020.R",
+             "compare-with-tite-gboinet.R", "reproduce_Zhao2023.R",
+             "reproduce_Takeda2026.R", "reproduce_Lin2020.R",
              "compare-with-escalation.R", "reproduce_Zhou2022.R",
-             "reproduce_Lu2025.R", "reproduce_Zhou2019.R"),
+             "reproduce_Lu2025.R", "reproduce_Sun2025.R",
+             "reproduce_Zhou2019.R"),
   against = c("Zhou et al. (2021)", "Mu et al. (2019)",
               "'UnifiedDoseFinding'", "Kojima et al. (2024)",
-              "Zhang and Yuan (2016)", "'BOIN'", "Takeda et al. (2018)",
+              "Chen et al. (2026)", "Zhang and Yuan (2016)",
+              "'BOIN'", "Takeda et al. (2018)",
               "Takeda et al. (2020)", "'boinet'", "Takeda et al. (2025)",
               "'bfboinet'", "Kakizume et al. (2024)",
               "Code of Kakizume et al. (2024)", "Takeda et al. (2022)",
               "'boinet'", "Takeda et al. (2023)", "'boinet'",
+              "Zhao, Liu and Takeda (2023)", "Takeda et al. (2026)",
               "Lin et al. (2020)", "'escalation'", "Zhou et al. (2022)",
-              "Lu et al. (2025)", "Zhou, Lee and Yuan (2019)"),
+              "Lu et al. (2025)", "Sun and Tu (2025)",
+              "Zhou, Lee and Yuan (2019)"),
   stringsAsFactors = FALSE
 )
 scripts$dir <- ifelse(startsWith(scripts$script, "reproduce"), "reproduce",
@@ -74,6 +82,9 @@ part <- list(
   "compare-with-UnifiedDoseFinding.R" = function(x) x$design,
   "reproduce_Kojima2024.R" = function(x) {
     paste0("Target ", sub("^target ", "", x$table), ", ", x$design)
+  },
+  "reproduce_Chen2026.R" = function(x) {
+    paste0(sub(",.*$", "", x$item), ", ", x$design)
   },
   "reproduce_Zhang2016.R" = function(x) {
     paste0(sub(",.*$", "", x$item), ", ", x$design)
@@ -105,12 +116,22 @@ part <- list(
                          "Tables S2 to S6"), ", ", x$design))
   },
   "compare-with-tite-gboinet.R" = function(x) x$design,
+  "reproduce_Zhao2023.R" = function(x) {
+    paste0(sub(",.*$", "", x$item), ", ", x$design)
+  },
+  "reproduce_Takeda2026.R" = function(x) {
+    ifelse(x$design == "Boundaries", "Boundaries of Tables 1 and S4",
+           x$design)
+  },
   "reproduce_Lin2020.R" = function(x) x$source,
   "compare-with-escalation.R" = function(x) {
     rep("Nine scenarios", nrow(x))
   },
   "reproduce_Zhou2022.R" = function(x) x$source,
   "reproduce_Lu2025.R" = function(x) x$source,
+  "reproduce_Sun2025.R" = function(x) {
+    paste0(sub(",.*$", "", x$item), ", ", x$design)
+  },
   "reproduce_Zhou2019.R" = function(x) {
     paste0(sub(",.*$", "", x$item), ", ", x$design)
   }
@@ -303,6 +324,19 @@ of TITE-BOIN are reproduced by the tests entry by entry.
 and Yin (2017), as INFO, since the package follows the 'BOIN' package where
 it differs from the article. Neither keeps a results file.
 
+**BOIN-CS and BOIN-CE.** `reproduce_Chen2026.R` compares the design of Lin
+and Yin on the full matrix (BOIN-C), BOIN-CS and BOIN-CE with Tables S1 and
+S2 of the supplement of Chen et al. (2026), within four standard errors plus
+the rounding. The values that differ come from a rule of the program of the
+authors, which escalates to an eliminated combination when it is the only
+candidate. The correct selections of Scenario 14, where every combination is
+overly toxic, are INFO, because the article counts them as 0. The BOIN-CB
+design of the article is not part of the package.
+
+```{r}
+by_part("reproduce_Chen2026.R")
+```
+
 **Waterfall.** `reproduce_Zhang2016.R` compares `sim_waterfall()` with
 Tables IV, V and S1 of Zhang and Yuan (2016) with `boin_compatible = TRUE`,
 the seed 6 and 1,000 trials, by equality with the printed digits: the
@@ -412,6 +446,35 @@ by_part("reproduce_Takeda2023.R")
 by_part("compare-with-tite-gboinet.R")
 ```
 
+**iBOIN-ET.** `reproduce_Zhao2023.R` compares the decisions of Table 2 of
+Zhao, Liu and Takeda (2023) for BOIN-ET, J-iBOIN-ET and M-iBOIN-ET, exactly,
+and the simulations of Table 3 with those designs and the robust versions
+J-iBOIN-ETR and M-iBOIN-ETR, within four standard errors plus the rounding.
+Under the exclusion rules of the article many more trials end without a dose
+than in Table 3, so the judged rows simulate without exclusions, and the
+rows with the rules of the article are INFO. The
+values that are explained follow a rule that ends the trial only when the
+lowest dose is too toxic. The EffTox design of Table 3 is not compared.
+
+```{r}
+by_part("reproduce_Zhao2023.R")
+```
+
+**Two-stage design with backfill.** `reproduce_Takeda2026.R` compares the
+futility and efficacy boundaries of Tables 1 and S4 of Takeda et al. (2026),
+exactly, and the simulations of Tables 2 and 3 and of Tables S2, S3 and S5 to
+S16 with `bfboinet_compatible = TRUE` and the published boundaries, within
+four standard errors plus 0.05. The article was produced with
+`get.oc.backboinet_rp2()` of the 'bfboinet' package, with which the trials
+of this option agree one by one when both are fed with the same random
+numbers. The rows with the rules of the text of the article, the default of
+the package, are INFO, and so are the claims at the end of stage 1, which the
+article does not define.
+
+```{r}
+by_part("reproduce_Takeda2026.R")
+```
+
 ## Utility-based designs
 
 **BOIN12.** `reproduce_Lin2020.R` compares the desirability scores of
@@ -458,6 +521,19 @@ of Comb-BOIN12, for a reason that was not found.
 by_part("reproduce_Lu2025.R")
 ```
 
+**PKBOIN-12 and TITE-PKBOIN-12.** `reproduce_Sun2025.R` compares BOIN12,
+PKBOIN-12, TITE-BOIN12 and TITE-PKBOIN-12 with Tables 1, 3 and 4 of Sun and
+Tu (2025), within four standard errors plus 0.05 for the simulations, with
+the lowest dose of the selection as in the program of the authors
+(`pk_min_rule = "closest_below"`). The rule of the article, the default of
+the package, and the durations, which the article does not define, are INFO.
+The values that are explained come mostly from Scenarios 13 and 14, where the
+program and the package differ in what follows the exclusion of a dose.
+
+```{r}
+by_part("reproduce_Sun2025.R")
+```
+
 **U-BOIN.** There is no reference implementation. `reproduce_Zhou2019.R`
 compares the boundaries of Table 2 and Table S2 of Zhou, Lee and Yuan
 (2019), the utility tables S4 to S6 of its supporting information and the
@@ -494,13 +570,18 @@ fail_table <- do.call(rbind, lapply(scripts$script, fails))
 The `r nrow(fail_table)` values that fail, by script. For Kojima et al.
 (2024), Mu et al. (2019), Takeda et al. (2022) and Zhou et al. (2022) no
 reason was found; for Takeda et al. (2018) and (2020) and Lu et al. (2025)
-the sections above describe them.
+the sections above describe them. Those of Zhao, Liu and Takeda (2023) belong
+to one scenario of Table 3, whose exclusion rule the article does not give.
 
 ```{r}
 show(fail_table)
 ```
 
 ## References
+
+Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for Dose
+Escalation With Selected Dose Combinations in Oncology Phase I Trials.
+arXiv:2605.04212.
 
 Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC: A
 Bayesian optimal interval design considering efficacy and toxicity to
@@ -529,6 +610,10 @@ unified model-assisted phase I trial design accounting for toxicity grades,
 and binary or continuous end points. *Journal of the Royal Statistical
 Society: Series C*, 68, 289-308.
 
+Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase I/II
+design incorporating pharmacokinetics outcomes to find the optimal biological
+dose. *Pharmaceutical Statistics*, 24(1), e2444.
+
 Takeda, K., Taguri, M. and Morita, S. (2018). BOIN-ET: Bayesian optimal
 interval design for dose finding based on both efficacy and toxicity
 outcomes. *Pharmaceutical Statistics*, 17(4), 383-395.
@@ -551,9 +636,17 @@ Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A backfill Bayesian
 optimal interval design using efficacy and toxicity outcomes for dose
 optimization. *Pharmaceutical Statistics*, 24(2), e2470.
 
+Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
+two-stage phase I/II trial design with backfill and joint monitoring for dose
+optimization. *Pharmaceutical Statistics*, 25, e70092.
+
 Zhang, L. and Yuan, Y. (2016). A Practical Bayesian Design to Identify the
 Maximum Tolerated Dose Contour for Drug Combination Trials. *Statistics in
 Medicine*, 35(27), 4924-4936.
+
+Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical information
+to improve dose optimization design with toxicity and efficacy endpoints:
+iBOIN-ET. *Pharmaceutical Statistics*, 22(3), 440-460.
 
 Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 patients in phase I dose-escalation trials using Bayesian optimal interval

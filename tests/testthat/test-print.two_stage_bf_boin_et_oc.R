@@ -1,0 +1,17 @@
+test_that("print.two_stage_bf_boin_et_oc shows the table and the stages", {
+  oc <- do.call(sim_two_stage_bf_boin_et, two_stage_args("A"))
+  out <- capture.output(res <- print(oc))
+  expect_identical(res, oc)
+  expect_true(any(grepl("Two-stage BF-BOIN-ET", out)))
+  expect_true(any(grepl("OBD with efficacy claimed", out)))
+  expect_true(any(grepl("Patients in Stage 2", out)))
+  expect_true(any(grepl("Trials stopped for futility", out)))
+  expect_true(any(grepl("Average duration (Stage 1 + Stage 2)", out,
+                        fixed = TRUE)))
+  out <- capture.output(print(oc, percent = TRUE))
+  expect_true(any(grepl("Patients backfilled \\(%\\)", out)))
+  expect_error(print(oc, percent = NA), "percent")
+  skip_if_not_installed("knitr")
+  out <- capture.output(print(oc, kable = TRUE))
+  expect_true(any(grepl("^\\|", out)))
+})

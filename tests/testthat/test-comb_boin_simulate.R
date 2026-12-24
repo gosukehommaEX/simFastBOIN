@@ -194,3 +194,120 @@ test_that("invalid arguments are rejected", {
     "non-decreasing"
   )
 })
+
+# The scenario and the selected set of the BOIN-CS tests.
+cs_p_true <- function() {
+  matrix(c(0.05, 0.08, 0.12, 0.20,
+           0.08, 0.12, 0.20, 0.30,
+           0.12, 0.20, 0.30, 0.45,
+           0.20, 0.30, 0.45, 0.60), nrow = 4, byrow = TRUE)
+}
+cs_dose_set <- function() {
+  matrix(c(1, 1, 0, 0,
+           0, 1, 1, 0,
+           0, 0, 1, 1,
+           0, 0, 1, 1) == 1, nrow = 4, byrow = TRUE)
+}
+
+test_that("a selected set agrees with a separate implementation in Python", {
+  # Totals over 300 trials of a program written from Chen, Zhou, Nakajima and
+  # He (2026), run on a replica of R's Mersenne-Twister stream, in
+  # column-major order.
+  totals <- function(x) as.integer(apply(x, c(2L, 3L), sum))
+  cs <- comb_boin_simulate(
+    target = 0.30, p_true = cs_p_true(), n_cohort = 15, cohort_size = 3,
+    n_earlystop = 9, dose_set = cs_dose_set(), n_trials = 300, seed = 21
+  )
+  expect_equal(totals(cs$n_pts),
+               c(1071, 0, 0, 0, 1206, 1530, 0, 0, 0, 2013, 2046, 756, 0, 0,
+                 582, 186))
+  expect_equal(totals(cs$n_tox),
+               c(55, 0, 0, 0, 98, 168, 0, 0, 0, 418, 587, 328, 0, 0, 278,
+                 109))
+
+  ce <- comb_boin_simulate(
+    target = 0.30, p_true = cs_p_true(), n_cohort = 15, cohort_size = 3,
+    n_earlystop = 9, start_dose = c(3, 3), dose_set = cs_dose_set(),
+    explore_deescalation = TRUE, n_trials = 300, seed = 22
+  )
+  expect_equal(totals(ce$n_pts),
+               c(0, 0, 0, 0, 21, 117, 0, 0, 0, 987, 3057, 1026, 0, 0, 1125,
+                 234))
+  expect_equal(totals(ce$n_tox),
+               c(0, 0, 0, 0, 4, 18, 0, 0, 0, 193, 893, 472, 0, 0, 511, 152))
+
+  full <- comb_boin_simulate(
+    target = 0.30, p_true = cs_p_true(), n_cohort = 15, cohort_size = 3,
+    n_earlystop = 12, explore_deescalation = TRUE, n_trials = 300, seed = 23
+  )
+  expect_equal(totals(full$n_pts),
+               c(1098, 642, 390, 522, 639, 831, 858, 816, 480, 1023, 1155,
+                 618, 408, 837, 654, 198))
+  expect_equal(totals(full$n_tox),
+               c(60, 58, 36, 100, 48, 109, 154, 265, 42, 215, 348, 286, 72,
+                 246, 293, 121))
+})
+
+test_that("the full set gives the trials of the design without a set", {
+  args <- list(target = 0.30, p_true = cs_p_true(), n_cohort = 10,
+               cohort_size = 3, titration = TRUE, n_trials = 100, seed = 5)
+  without <- do.call(comb_boin_simulate, args)
+  with <- do.call(comb_boin_simulate,
+                  c(args, list(dose_set = matrix(TRUE, 4, 4))))
+  expect_identical(with$n_pts, without$n_pts)
+  expect_identical(with$n_tox, without$n_tox)
+  expect_identical(with$stop_reason, without$stop_reason)
+})
+
+test_that("no patient is treated and nothing is eliminated outside the set", {
+  p_true <- cs_p_true()
+  p_true[!cs_dose_set()] <- NA
+  for (titration in c(FALSE, TRUE)) {
+    trials <- comb_boin_simulate(
+      target = 0.20, p_true = p_true, n_cohort = 12, cohort_size = 3,
+      titration = titration, dose_set = cs_dose_set(), n_trials = 200,
+      seed = 6
+    )
+    outside <- rep(!cs_dose_set(), each = 200L)
+    expect_equal(sum(trials$n_pts[outside]), 0L)
+    expect_false(any(trials$eliminated[outside]))
+    expect_true(any(trials$eliminated))
+    expect_true(all(apply(trials$n_pts, 1L, sum) > 0L))
+  }
+})
+
+test_that("an invalid dose_set is rejected", {
+  run <- function(dose_set, ...) {
+    comb_boin_simulate(target = 0.30, p_true = cs_p_true(), n_cohort = 2,
+                       cohort_size = 3, n_trials = 2, dose_set = dose_set, ...)
+  }
+  expect_error(run(matrix(1, 4, 4)), "logical matrix")
+  expect_error(run(matrix(TRUE, 3, 4)), "logical matrix")
+  expect_error(run(rep(TRUE, 16)), "logical matrix")
+  set <- cs_dose_set()
+  set[1, 1] <- NA
+  expect_error(run(set), "logical matrix")
+  set[1, 1] <- FALSE
+  expect_error(run(set), "lowest combination")
+  expect_error(run(cs_dose_set(), start_dose = c(4, 1)),
+               "starting combination")
+  only <- matrix(FALSE, 4, 4)
+  only[1, 1] <- TRUE
+  expect_error(run(only), "at least two")
+  # A2B4 can only be reached from above.
+  set <- cs_dose_set()
+  set[2, 4] <- TRUE
+  expect_silent(run(set))
+  set[2, 3] <- FALSE
+  set[3, 2] <- TRUE
+  expect_error(run(set), "A2B4")
+  expect_error(run(NULL, explore_deescalation = NA), "explore_deescalation")
+
+  p_true <- cs_p_true()
+  p_true[2, 2] <- NA
+  expect_error(
+    comb_boin_simulate(target = 0.30, p_true = p_true, n_cohort = 2,
+                       cohort_size = 3, dose_set = cs_dose_set()),
+    "p_true"
+  )
+})
