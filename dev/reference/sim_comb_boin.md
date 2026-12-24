@@ -24,6 +24,8 @@ sim_comb_boin(
   offset = 0.05,
   titration = FALSE,
   bound_mtd = FALSE,
+  dose_set = NULL,
+  explore_deescalation = FALSE,
   overdose_cutoff = NULL,
   keep_trials = FALSE,
   verbose = FALSE,
@@ -41,7 +43,8 @@ sim_comb_boin(
 
   Numeric matrix. True DLT probability of each dose combination, with
   one row per dose level of drug A and one column per dose level of drug
-  B, both in increasing dose order.
+  B, both in increasing dose order. Combinations outside `dose_set` may
+  be `NA`.
 
 - n_cohort:
 
@@ -106,6 +109,23 @@ sim_comb_boin(
   combination to be below the de-escalation boundary. Defaults to
   `FALSE`.
 
+- dose_set:
+
+  Logical matrix or `NULL`. The combinations that belong to the trial,
+  `TRUE` for those that can be given, with the shape of `p_true`.
+  Defaults to `NULL`, the full matrix. A smaller set gives the BOIN-CS
+  design of Chen, Zhou and colleagues (2026). The set must hold the
+  lowest combination and the starting one, and every combination above
+  the lowest must have one of the set one level lower of drug A or of
+  drug B, to which the design can de-escalate.
+
+- explore_deescalation:
+
+  Logical scalar. When a de-escalation can go to a combination that has
+  treated patients and to one that has not, go to the latter, as in the
+  BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
+  `FALSE`.
+
 - overdose_cutoff:
 
   Numeric scalar or `NULL`. Combinations whose true DLT probability
@@ -159,7 +179,8 @@ An object of class `comb_boin_oc`, which is a list with components
 - true_mtd:
 
   Two-column matrix of the dose levels of drug A and drug B of the
-  combinations whose true DLT probability is closest to `target`.
+  combinations whose true DLT probability is closest to `target`, among
+  all combinations of `p_true` that are not `NA`.
 
 - pct_true_mtd_selected:
 
@@ -174,8 +195,8 @@ An object of class `comb_boin_oc`, which is a list with components
   List describing the exposure to combinations above `overdose_cutoff`,
   with the components of the same list returned by
   [`sim_boin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin.md);
-  `combinations` gives the dose levels of the combinations above the
-  cutoff.
+  `combinations` gives the dose levels of the combinations of the trial
+  above the cutoff.
 
 - stop_reason_percent:
 
@@ -205,12 +226,28 @@ percentage of patients treated at the MTD.
 Note that `n_earlystop` defaults to 18 here, whereas the reference
 implementation defaults to 100, which in practice switches the rule off.
 
+`dose_set` restricts the trial to a selected set of combinations, the
+BOIN-CS design of Chen, Zhou and colleagues (2026), and
+`explore_deescalation` adds the de-escalation rule of their BOIN-CE
+design; see
+[`comb_boin_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_simulate.md).
+When `p_true` gives the DLT probability of a combination outside the set
+and that one is closest to the target, `true_mtd` holds it, and no trial
+can select it, as in the article. Set the combinations outside the set
+to `NA` to measure the trials against the best combination of the set
+instead.
+
 This design searches for a single MTD combination; the waterfall design
 of Zhang and Yuan (2016), which searches for the MTD contour, is
 provided by
 [`sim_waterfall`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_waterfall.md).
 
 ## References
+
+Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for
+Dose Escalation With Selected Dose Combinations in Oncology Phase I
+Trials. arXiv.
+[doi:10.48550/arXiv.2605.04212](https://doi.org/10.48550/arXiv.2605.04212)
 
 Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
 Finding in Drug-Combination Trials. Statistical Methods in Medical
@@ -300,4 +337,62 @@ oc_jss <- sim_comb_boin(
 oc_jss$pct_true_mtd_selected
 #> [1] 59.4
 # }
+
+# The BOIN-CS design: eight of the sixteen combinations, Scenario 8 of Chen
+# and colleagues (2026)
+p_cs <- matrix(c(0.05, 0.10,   NA,   NA,
+                   NA, 0.12, 0.20,   NA,
+                   NA,   NA, 0.22, 0.30,
+                   NA,   NA, 0.50, 0.55), nrow = 4, byrow = TRUE)
+sim_comb_boin(
+  target = 0.30,
+  p_true = p_cs,
+  n_cohort = 15,
+  cohort_size = 3,
+  n_earlystop = 9,
+  dose_set = !is.na(p_cs),
+  n_trials = 500,
+  seed = 123
+)
+#> BOIN-CS drug-combination operating characteristics
+#>   target DLT rate : 0.3
+#>   dose levels     : 4 of drug A, 4 of drug B
+#>   combinations    : 8 of 16 in the trial
+#>   trials          : 500
+#>   cohorts         : 15 of size 3
+#>   max sample size : 45
+#>   lambda_e / _d   : 0.2365 / 0.3585
+#> 
+#>               Item Drug A  B1  B2   B3   B4
+#>  True DLT rate (%)     A1   5  10    -    -
+#>                        A2   -  12   20    -
+#>                        A3   -   -   22   30
+#>                        A4   -   -   50   55
+#>   MTD selected (%)     A1 0.8 4.0    -    -
+#>                        A2   - 7.6 18.8    -
+#>                        A3   -   - 30.2 26.8
+#>                        A4   -   -  9.0  2.8
+#>   Patients treated     A1 3.7 4.2    -    -
+#>                        A2   - 4.9  5.8    -
+#>                        A3   -   -  6.5  3.6
+#>                        A4   -   -  2.6  1.4
+#>  Patients with DLT     A1 0.2 0.4    -    -
+#>                        A2   - 0.6  1.1    -
+#>                        A3   -   -  1.4  1.1
+#>                        A4   -   -  1.4  0.8
+#> 
+#> No MTD selected                      : 0%
+#> Average number of patients           : 32.7
+#> Average number of DLTs               : 7
+#> 
+#> True MTD (closest to the target)     : A3B4
+#>   Selected as the MTD                : 26.8%
+#>   Patients treated there             : 10.9%
+#> 
+#> Combinations above a true DLT rate of 0.3: 2 of 8
+#>   Patients treated there             : 12.2%
+#>   Trials treating any patient there  : 48%
+#>   Trials treating over 60% there     : 0%
+#>   Trials treating over 80% there     : 0%
+#>   Trials selecting an MTD there      : 11.8%
 ```

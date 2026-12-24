@@ -23,7 +23,9 @@ comb_boin_next(
   p_tox = NULL,
   cutoff_eli = 0.95,
   extrasafe = FALSE,
-  offset = 0.05
+  offset = 0.05,
+  dose_set = NULL,
+  explore_deescalation = FALSE
 )
 ```
 
@@ -81,6 +83,21 @@ comb_boin_next(
   Numeric scalar between 0 and 0.5. Amount by which `cutoff_eli` is
   relaxed for the safety stopping rule. Defaults to 0.05.
 
+- dose_set:
+
+  Logical matrix or `NULL`. The combinations that belong to the trial,
+  `TRUE` for those that can be given, with the shape of `n_pts`
+  (BOIN-CS); see
+  [`comb_boin_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_simulate.md).
+  Defaults to `NULL`, the full matrix. A combination outside the set
+  must have no patients.
+
+- explore_deescalation:
+
+  Logical scalar. When a de-escalation can go to a combination that has
+  treated patients and to one that has not, go to the latter (BOIN-CE).
+  Defaults to `FALSE`.
+
 ## Value
 
 An object of class `comb_boin_next`, which is a list with components
@@ -120,7 +137,8 @@ An object of class `comb_boin_next`, which is a list with components
 
 - eliminated:
 
-  Logical matrix of the combinations eliminated by the data.
+  Logical matrix of the combinations of the trial eliminated by the
+  data.
 
 - boundary:
 
@@ -148,7 +166,10 @@ probability, under a Beta(0.5, 0.5) prior, that its DLT rate lies
 between `lambda_e` and `lambda_d`, plus 0.0005 per patient already
 treated there. An eliminated combination is not a candidate for
 escalation. When the two scores are equal the design chooses at random,
-and the function returns both.
+and the function returns both. A combination outside `dose_set` is not a
+candidate for any move, and with `explore_deescalation` neither is a
+treated combination when the other candidate for the de-escalation is
+untried.
 
 During a simulated trial a combination is eliminated as soon as its data
 reach the boundary and is never treated again, so the combinations
@@ -168,6 +189,11 @@ operating characteristics were evaluated. Where the rules coincide, the
 two functions agree.
 
 ## References
+
+Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for
+Dose Escalation With Selected Dose Combinations in Oncology Phase I
+Trials. arXiv.
+[doi:10.48550/arXiv.2605.04212](https://doi.org/10.48550/arXiv.2605.04212)
 
 Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
 Finding in Drug-Combination Trials. Statistical Methods in Medical
@@ -210,4 +236,27 @@ nxt
 nxt$next_dose
 #>      dose_a dose_b
 #> [1,]      1      2
+
+# The same data when A2B1 does not belong to the trial (BOIN-CS)
+n_pts[2, 1] <- 0
+n_tox[2, 1] <- 0
+dose_set <- matrix(TRUE, 3, 4)
+dose_set[2:3, 1] <- FALSE
+comb_boin_next(target = 0.25, n_pts = n_pts, n_tox = n_tox,
+               current = c(2, 2), dose_set = dose_set)
+#> BOIN-CS drug-combination design: dose for the next cohort
+#>   target DLT rate : 0.25
+#>   current         : A2B2, 2 DLTs out of 3 patients (0.667)
+#>   boundaries      : escalate if DLTs <= 0, de-escalate if DLTs >= 1, eliminate if DLTs >= 3 (3 patients)
+#> 
+#> Decision: de-escalate to A1B2
+#> 
+#> Candidates (interval 0.1968 to 0.2984):
+#>  Direction Combination Patients DLTs Pr(in interval)  Score Available
+#>     drug A        A1B2        6    1           0.218 0.2211       yes
+#>     drug B        A2B1        0    0           0.075      -        no
+#> 
+#> Combinations in the trial: 10 of 12
+#> 
+#> Eliminated combinations: none
 ```

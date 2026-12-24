@@ -40,7 +40,7 @@ Every compared value receives one of four judgments.
 - **EXPLAINED.** The value lies outside the tolerance for a reason that
   was found, such as a misprint in the article, or a rule of the program
   of the authors that the article does not describe. The reason is
-  registered in `inst/validation/explained.csv`, which has 400 rows.
+  registered in `inst/validation/explained.csv`, which has 446 rows.
   Some reasons rest on transcriptions of the programs of the authors
   into Python or C++, which, like the separate implementations, are
   development files and are not part of the package.
@@ -75,6 +75,7 @@ with other packages need these packages.
 | gBOIN | reproduce_Mu2019.R | Mu et al. (2019) | 115 | 3 | 16 | 120 |
 | gBOIN | compare-with-UnifiedDoseFinding.R | ‘UnifiedDoseFinding’ | 130 | 0 | 0 | 130 |
 | Accelerated BOIN | reproduce_Kojima2024.R | Kojima et al. (2024) | 165 | 0 | 3 | 168 |
+| BOIN-CS, BOIN-CE | reproduce_Chen2026.R | Chen et al. (2026) | 327 | 5 | 0 | 4 |
 | Waterfall | reproduce_Zhang2016.R | Zhang and Yuan (2016) | 398 | 0 | 0 | 426 |
 | Waterfall | compare-waterfall-with-BOIN.R | ‘BOIN’ | 870 | 0 | 0 | 870 |
 | BOIN-ET | reproduce_Takeda2018.R | Takeda et al. (2018) | 220 | 0 | 4 | 13 |
@@ -88,14 +89,17 @@ with other packages need these packages.
 | gBOIN-ET | compare-with-gboinet.R | ‘boinet’ | 156 | 0 | 0 | 156 |
 | TITE-gBOIN-ET | reproduce_Takeda2023.R | Takeda et al. (2023) | 846 | 297 | 0 | 190 |
 | TITE-gBOIN-ET | compare-with-tite-gboinet.R | ‘boinet’ | 168 | 0 | 0 | 168 |
+| iBOIN-ET | reproduce_Zhao2023.R | Zhao, Liu and Takeda (2023) | 738 | 16 | 6 | 550 |
+| Two-stage BF-BOIN-ET | reproduce_Takeda2026.R | Takeda et al. (2026) | 3227 | 1 | 0 | 736 |
 | BOIN12 | reproduce_Lin2020.R | Lin et al. (2020) | 242 | 1 | 0 | 66 |
 | BOIN12 | compare-with-escalation.R | ‘escalation’ | 93 | 6 | 0 | 0 |
 | TITE-BOIN12 | reproduce_Zhou2022.R | Zhou et al. (2022) | 121 | 4 | 1 | 162 |
 | Comb-BOIN12, TITE-Comb-BOIN12 | reproduce_Lu2025.R | Lu et al. (2025) | 1508 | 0 | 56 | 190 |
+| PKBOIN-12, TITE-PKBOIN-12 | reproduce_Sun2025.R | Sun and Tu (2025) | 857 | 24 | 0 | 420 |
 | U-BOIN | reproduce_Zhou2019.R | Zhou, Lee and Yuan (2019) | 1340 | 36 | 0 | 0 |
 
-Of the 11,456 values judged by the 22 scripts, 10,957 pass, 400 are
-explained and 99 fail, and 4,186 more are listed for information. The
+Of the 16,657 values judged by the 26 scripts, 16,106 pass, 446 are
+explained and 105 fail, and 5,896 more are listed for information. The
 sections below describe what each script compares.
 
 ## Designs that select the MTD
@@ -180,6 +184,25 @@ by equality, and `compare-with-LinYin2017.R` sets the results beside
 Tables 2 and 3 of Lin and Yin (2017), as INFO, since the package follows
 the ‘BOIN’ package where it differs from the article. Neither keeps a
 results file.
+
+**BOIN-CS and BOIN-CE.** `reproduce_Chen2026.R` compares the design of
+Lin and Yin on the full matrix (BOIN-C), BOIN-CS and BOIN-CE with Tables
+S1 and S2 of the supplement of Chen et al. (2026), within four standard
+errors plus the rounding. The values that differ come from a rule of the
+program of the authors, which escalates to an eliminated combination
+when it is the only candidate. The correct selections of Scenario 14,
+where every combination is overly toxic, are INFO, because the article
+counts them as 0. The BOIN-CB design of the article is not part of the
+package.
+
+| Part              | PASS | EXPLAINED | FAIL | INFO |
+|:------------------|-----:|----------:|-----:|-----:|
+| Table S1, BOIN-CS |   41 |         0 |    0 |    1 |
+| Table S2, BOIN-CS |   42 |         0 |    0 |    0 |
+| Table S1, BOIN-CE |   82 |         0 |    0 |    2 |
+| Table S2, BOIN-CE |   82 |         2 |    0 |    0 |
+| Table S1, BOIN-C  |   41 |         0 |    0 |    1 |
+| Table S2, BOIN-C  |   39 |         3 |    0 |    0 |
 
 **Waterfall.** `reproduce_Zhang2016.R` compares
 [`sim_waterfall()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_waterfall.md)
@@ -376,6 +399,52 @@ within four standard errors plus 0.05.
 | TITE-gBOIN-ET                        |  168 |         0 |    0 |    0 |
 | TITE-gBOIN-ET (rules of the package) |    0 |         0 |    0 |  168 |
 
+**iBOIN-ET.** `reproduce_Zhao2023.R` compares the decisions of Table 2
+of Zhao, Liu and Takeda (2023) for BOIN-ET, J-iBOIN-ET and M-iBOIN-ET,
+exactly, and the simulations of Table 3 with those designs and the
+robust versions J-iBOIN-ETR and M-iBOIN-ETR, within four standard errors
+plus the rounding. Under the exclusion rules of the article many more
+trials end without a dose than in Table 3, so the judged rows simulate
+without exclusions, and the rows with the rules of the article are INFO.
+The values that are explained follow a rule that ends the trial only
+when the lowest dose is too toxic. The EffTox design of Table 3 is not
+compared.
+
+| Part | PASS | EXPLAINED | FAIL | INFO |
+|:---|---:|---:|---:|---:|
+| Table 2, BOIN-ET | 42 | 0 | 0 | 0 |
+| Table 2, J-iBOIN-ET | 84 | 0 | 0 | 0 |
+| Table 2, M-iBOIN-ET | 84 | 0 | 0 | 0 |
+| Table 3, BOIN-ET | 106 | 2 | 2 | 0 |
+| Table 3, J-iBOIN-ET | 105 | 4 | 1 | 0 |
+| Table 3, M-iBOIN-ET | 106 | 3 | 1 | 0 |
+| Table 3, J-iBOIN-ETR | 105 | 4 | 1 | 0 |
+| Table 3, M-iBOIN-ETR | 106 | 3 | 1 | 0 |
+| Table 3, BOIN-ET (exclusion rule of the article) | 0 | 0 | 0 | 110 |
+| Table 3, J-iBOIN-ET (exclusion rule of the article) | 0 | 0 | 0 | 110 |
+| Table 3, M-iBOIN-ET (exclusion rule of the article) | 0 | 0 | 0 | 110 |
+| Table 3, J-iBOIN-ETR (exclusion rule of the article) | 0 | 0 | 0 | 110 |
+| Table 3, M-iBOIN-ETR (exclusion rule of the article) | 0 | 0 | 0 | 110 |
+
+**Two-stage design with backfill.** `reproduce_Takeda2026.R` compares
+the futility and efficacy boundaries of Tables 1 and S4 of Takeda et
+al. (2026), exactly, and the simulations of Tables 2 and 3 and of Tables
+S2, S3 and S5 to S16 with `bfboinet_compatible = TRUE` and the published
+boundaries, within four standard errors plus 0.05. The article was
+produced with `get.oc.backboinet_rp2()` of the ‘bfboinet’ package, with
+which the trials of this option agree one by one when both are fed with
+the same random numbers. The rows with the rules of the text of the
+article, the default of the package, are INFO, and so are the claims at
+the end of stage 1, which the article does not define.
+
+| Part                              | PASS | EXPLAINED | FAIL | INFO |
+|:----------------------------------|-----:|----------:|-----:|-----:|
+| Boundaries of Tables 1 and S4     |   35 |         1 |    0 |    0 |
+| Proposed-E                        | 1596 |         0 |    0 |   20 |
+| Proposed-E (rules of the article) |    0 |         0 |    0 |  348 |
+| Proposed-U                        | 1596 |         0 |    0 |   20 |
+| Proposed-U (rules of the article) |    0 |         0 |    0 |  348 |
+
 ## Utility-based designs
 
 **BOIN12.** `reproduce_Lin2020.R` compares the desirability scores of
@@ -443,6 +512,28 @@ was not found.
 | Lu 2025 Figure 2     |  259 |         0 |   45 |   76 |
 | Lu 2025 Table 4      |   30 |         0 |    0 |   60 |
 
+**PKBOIN-12 and TITE-PKBOIN-12.** `reproduce_Sun2025.R` compares BOIN12,
+PKBOIN-12, TITE-BOIN12 and TITE-PKBOIN-12 with Tables 1, 3 and 4 of Sun
+and Tu (2025), within four standard errors plus 0.05 for the
+simulations, with the lowest dose of the selection as in the program of
+the authors (`pk_min_rule = "closest_below"`). The rule of the article,
+the default of the package, and the durations, which the article does
+not define, are INFO. The values that are explained come mostly from
+Scenarios 13 and 14, where the program and the package differ in what
+follows the exclusion of a dose.
+
+| Part                                             | PASS | EXPLAINED | FAIL | INFO |
+|:-------------------------------------------------|-----:|----------:|-----:|-----:|
+| Table 1, TITE-PKBOIN-12                          |   12 |         1 |    0 |    0 |
+| Table 3, BOIN12                                  |  178 |         4 |    0 |   14 |
+| Table 3, PKBOIN-12                               |  178 |         4 |    0 |   14 |
+| Table 3, TITE-BOIN12                             |  177 |         5 |    0 |   14 |
+| Table 3, TITE-PKBOIN-12                          |  176 |         6 |    0 |   14 |
+| Table 3, PKBOIN-12 (PK rule of the article)      |    0 |         0 |    0 |  182 |
+| Table 3, TITE-PKBOIN-12 (PK rule of the article) |    0 |         0 |    0 |  182 |
+| Table 4, BOIN12                                  |   70 |         0 |    0 |    0 |
+| Table 4, PKBOIN-12                               |   66 |         4 |    0 |    0 |
+
 **U-BOIN.** There is no reference implementation. `reproduce_Zhou2019.R`
 compares the boundaries of Table 2 and Table S2 of Zhou, Lee and Yuan
 (2019), the utility tables S4 to S6 of its supporting information and
@@ -482,6 +573,11 @@ reason.
 | reproduce_Mu2019.R | 1 | The published 8.5 patients at dose 4 appear to be a misprint of 7.5 (reproduced: about 7.47; ‘UnifiedDoseFinding’: about 7.49), the counterpart of the misprint of 2.7 at dose 1: the published row sums to 30.0, and 3.7 at dose 1 and 7.5 at dose 4 keep that sum and lie within the allowance |
 | reproduce_Mu2019.R | 1 | The published average of 2.7 patients at dose 1 is impossible: every trial starts at dose 1 with a cohort of three, so that the average is at least 3 (reproduced: about 3.65). The published row sums to 30.0, so that another cell of the row must be off as well: dose 4, printed as 8.5 (reproduced: about 7.47), appears to be a misprint of 7.5, and 3.7 and 7.5 keep the sum of 30.0 and lie within the allowance |
 | reproduce_Mu2019.R | 1 | The published row of selection proportions sums to 0.91 (0.91 at dose 2 and 0.00 elsewhere) although 4.1 patients are treated at dose 3 on average and no trial is reported as stopped early; the reproduced value is about 9.9, which completes the row to 100. The printed 0.00 appears to be a misprint of 0.09 |
+| reproduce_Chen2026.R | 1 | The authors’ program escalates to an eliminated combination when the set or the edge of the matrix offers no other, so more patients are treated at overly toxic combinations than under the rule of the article. With that rule, written again in Python (10000 trials), the value is 10.4, against 9.6 with the rule of the article |
+| reproduce_Chen2026.R | 1 | The authors’ program escalates to an eliminated combination when the set or the edge of the matrix offers no other, so more patients are treated at overly toxic combinations than under the rule of the article. With that rule, written again in Python (10000 trials), the value is 11.0, against 10.0 with the rule of the article |
+| reproduce_Chen2026.R | 1 | The authors’ program escalates to an eliminated combination when the set or the edge of the matrix offers no other, so more patients are treated at overly toxic combinations than under the rule of the article. With that rule, written again in Python (10000 trials), the value is 7.7, against 7.4 with the rule of the article |
+| reproduce_Chen2026.R | 1 | The authors’ program escalates to an eliminated combination when the set or the edge of the matrix offers no other, so more patients are treated at overly toxic combinations than under the rule of the article. With that rule, written again in Python (10000 trials), the value is 8.0, against 7.5 with the rule of the article |
+| reproduce_Chen2026.R | 1 | The authors’ program escalates to an eliminated combination when the set or the edge of the matrix offers no other, so more patients are treated at overly toxic combinations than under the rule of the article. With that rule, written again in Python (10000 trials), the value is 8.7, against 8.1 with the rule of the article |
 | reproduce_Kakizume2024.R | 2 | Tables S8 and S9 apply other utility scores to the trials of Table S1, so that their %nODC and \#N are those of Table S1: Table S1 and Table S8 give a %nODC of 39.8 and a \#N of 54.6 for this setting. Table S9 prints 54.6 as %nODC and, as \#N, 38.6, the \#N of the same scenario and design with n_stop = 6 (Table 3). |
 | reproduce_Kakizume2024.R | 1 | Tables S6 and S7 apply other utility scores to the trials of Table 3, so that their %nODC and \#N are those of Table 3: Table 3 and Table S7 give 17.8 for this setting. The value 26.1 is the \#N of the same scenario and design with n_stop = 9 (Table S1). |
 | reproduce_Kakizume2024.R | 1 | Tables S6 and S7 apply other utility scores to the trials of Table 3, so that their %nODC and \#N are those of Table 3: Table 3 and Table S7 give 22.3 for this setting. The value 32.1 is the \#N of the same scenario and design with n_stop = 9 (Table S1). |
@@ -509,10 +605,42 @@ reason.
 | reproduce_Takeda2022.R | 1 | The difference is at the edge of the allowance (about 2.5 against a published 1, allowance about 1.5). A transcription of the SAS program of the authors in Python gives about 1.9 (10,000 trials), within the allowance. The program differs from the package in the points listed in inst/reproduce/reproduce_Takeda2022.R (no posterior probability rules during the trial or at the selection, the fractional polynomial with the largest deviance); which of them accounts for this cell was not isolated |
 | reproduce_Takeda2022.R | 1 | The SAS program of the authors has no posterior probability rules. It ends a trial at the lowest dose when the design would stay or de-escalate there and the mean efficacy score is at most half the target or the toxicity score reaches a count boundary, and it recommends no dose when no dose up to the MTD has six patients; the package ends a trial when its posterior probability rules, those of ‘boinet’ (Pr(mean toxicity score \> target) \> 0.95 or Pr(mean efficacy score \> 0.6 target_resp) \< 0.01), exclude every dose, which happens less often here (about 0.6 against a published 2). A transcription of the program in Python gives about 1.7 (10,000 trials), within the allowance |
 | reproduce_Takeda2023.R | 297 | The program of the supporting information of the article passes the dose with the highest mean efficacy score to sample(), which draws from all doses up to it when it is a single dose, and excludes doses with the effective numbers of patients; neither is in the article or in boinet::tite.gboinet(). A transcription of the program reproduces all its published summaries exactly, and with these two points removed it gives the value of the package within simulation error (row ‘TITE-gBOIN-ET against the corrected program’) |
+| reproduce_Zhao2023.R | 2 | The published numbers follow another rule than the one of the article: a trial ends when Pr(DLT probability \< 0.30) \< 0.10 at the lowest dose while it is the current dose, no other exclusion is applied, and the optimal dose is still selected. With that rule, written again in Python (20000 trials), the value is 19.3, against 0.1 without any exclusion |
+| reproduce_Zhao2023.R | 2 | The published numbers follow another rule than the one of the article: a trial ends when Pr(DLT probability \< 0.30) \< 0.10 at the lowest dose while it is the current dose, no other exclusion is applied, and the optimal dose is still selected. With that rule, written again in Python (20000 trials), the value is 19.4, against 0.1 without any exclusion |
+| reproduce_Zhao2023.R | 2 | The published numbers follow another rule than the one of the article: a trial ends when Pr(DLT probability \< 0.30) \< 0.10 at the lowest dose while it is the current dose, no other exclusion is applied, and the optimal dose is still selected. With that rule, written again in Python (20000 trials), the value is 2.8, against 0.3 without any exclusion |
+| reproduce_Zhao2023.R | 2 | The published numbers follow another rule than the one of the article: a trial ends when Pr(DLT probability \< 0.30) \< 0.10 at the lowest dose while it is the current dose, no other exclusion is applied, and the optimal dose is still selected. With that rule, written again in Python (20000 trials), the value is 6.5, against 0.2 without any exclusion |
+| reproduce_Zhao2023.R | 2 | The published numbers follow another rule than the one of the article: a trial ends when Pr(DLT probability \< 0.30) \< 0.10 at the lowest dose while it is the current dose, no other exclusion is applied, and the optimal dose is still selected. With that rule, written again in Python (20000 trials), the value is 6.5, against 0.4 without any exclusion |
+| reproduce_Zhao2023.R | 2 | The published numbers follow another rule than the one of the article: a trial ends when Pr(DLT probability \< 0.30) \< 0.10 at the lowest dose while it is the current dose, no other exclusion is applied, and the optimal dose is still selected. With that rule, written again in Python (20000 trials), the value is 75.1, against 94.7 without any exclusion |
+| reproduce_Zhao2023.R | 2 | The published numbers follow another rule than the one of the article: a trial ends when Pr(DLT probability \< 0.30) \< 0.10 at the lowest dose while it is the current dose, no other exclusion is applied, and the optimal dose is still selected. With that rule, written again in Python (20000 trials), the value is 76.0, against 94.4 without any exclusion |
+| reproduce_Zhao2023.R | 1 | The published numbers follow another rule than the one of the article: a trial ends when Pr(DLT probability \< 0.30) \< 0.10 at the lowest dose while it is the current dose, no other exclusion is applied, and the optimal dose is still selected. With that rule, written again in Python (20000 trials), the value is 15.3, against 22.8 without any exclusion |
+| reproduce_Zhao2023.R | 1 | The published numbers follow another rule than the one of the article: a trial ends when Pr(DLT probability \< 0.30) \< 0.10 at the lowest dose while it is the current dose, no other exclusion is applied, and the optimal dose is still selected. With that rule, written again in Python (20000 trials), the value is 7.1, against 0.9 without any exclusion |
+| reproduce_Takeda2026.R | 1 | The program of the authors searches the parameters of the boundaries by simulation, and the package computes the type I error rate and the power exactly. The published boundaries have an exact type I error rate of 0.0965 and those of the package of 0.0978, both below 0.10, with the same power of 0.9893 to four decimals |
 | reproduce_Lin2020.R | 1 | Six patients with two DLTs and three responses give 0.191. The same row of Table S.3 reports a response rate of 0.50 for dose 4, whose three patients had no response, so the row appears to hold a misprint |
 | compare-with-escalation.R | 6 | Doses 1 and 2 have low response rates and become inadmissible. The rules of ‘escalation’ (admissibility of the neighbouring doses only, de-escalation to the dose below whatever its data, end of the trial when no neighbouring dose is admissible, OBD selected without the admissibility check) were written again in Python and give the values of ‘escalation’ within simulation error, and the rules of simFastBOIN written in Python give those of sim_boin12() (8000 trials each; Scenario 2: DL1 20.8 and 14.8, DL3 19.1 and 27.3, no OBD 13.0 and 4.7; Scenario 4: no OBD 1.3 and 0.4) |
 | reproduce_Zhou2022.R | 3 | Table 2 gives 0.118 when a pending outcome is replaced by pi_hat and 0.117 by Equation (11), with pi_hat = (0.43, 0.44). The table reports pi_hat = (0.37, 0.55), but at day 315 two responses are observed and two patients have completed the response window without response at dose 3, so that pi_E is at most 0.50 whatever the convention; the row was computed from data other than Table 2 |
 | reproduce_Zhou2022.R | 1 | The three patients at dose 4 had no response, so pi_E is 0. The value 0.56 repeats that of dose 3, as in the BOIN12 row of the same analysis, and appears to be a misprint |
+| reproduce_Sun2025.R | 2 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses, and also a dose that it has just excluded for its PK value, as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 85.4, against 88.9 in the package |
+| reproduce_Sun2025.R | 2 | The program of the authors, run with its own seeds 1 to 2000, gives 14.8 for PKBOIN-12 with the probabilities of Table 2, so that the published value does not follow from them |
+| reproduce_Sun2025.R | 1 | Misprint: 4 (1 / 0.4189 - 1) = 5.55, the value printed for 4 DLTs with 12 and with 15 patients |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 4.7, against 4.6 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 4.9, against 4.8 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 8.0, against 8.1 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses, and also a dose that it has just excluded for its PK value, as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 4.3, against 3.9 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses, and also a dose that it has just excluded for its PK value, as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 7.7, against 6.9 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses, and also a dose that it has just excluded for its PK value, as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 85.3, against 89.0 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses, and also a dose that it has just excluded for its PK value, as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 85.6, against 89.4 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses, and also a dose that it has just excluded for its PK value, as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 85.7, against 89.4 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses, and also a dose that it has just excluded for its PK value, as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 85.8, against 88.6 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: after an exclusion it takes the nearest remaining doses, and also a dose that it has just excluded for its PK value, as candidates for the next cohort. With its rules, written again in Python (20000 trials), the value is 9.3, against 6.9 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: among doses with the same isotonic DLT rate above the limit it takes the lowest one as the MTD, and with pending outcomes it compares the estimated number of DLTs with the whole-number limits of the exclusion rule. With its rules, written again in Python (20000 trials), the value is 0.7, against 2.0 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: among doses with the same isotonic DLT rate above the limit it takes the lowest one as the MTD, and with pending outcomes it compares the estimated number of DLTs with the whole-number limits of the exclusion rule. With its rules, written again in Python (20000 trials), the value is 23.7, against 22.7 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: among doses with the same isotonic DLT rate above the limit it takes the lowest one as the MTD, and with pending outcomes it compares the estimated number of DLTs with the whole-number limits of the exclusion rule. With its rules, written again in Python (20000 trials), the value is 3.1, against 8.2 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: among doses with the same isotonic DLT rate above the limit it takes the lowest one as the MTD, and with pending outcomes it compares the estimated number of DLTs with the whole-number limits of the exclusion rule. With its rules, written again in Python (20000 trials), the value is 3.7, against 8.8 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: among doses with the same isotonic DLT rate above the limit it takes the lowest one as the MTD, and with pending outcomes it compares the estimated number of DLTs with the whole-number limits of the exclusion rule. With its rules, written again in Python (20000 trials), the value is 39.4, against 33.9 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: among doses with the same isotonic DLT rate above the limit it takes the lowest one as the MTD, and with pending outcomes it compares the estimated number of DLTs with the whole-number limits of the exclusion rule. With its rules, written again in Python (20000 trials), the value is 44.2, against 35.6 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: with pending outcomes it compares the estimated number of DLTs with the whole-number limits of the exclusion rule. With its rules, written again in Python (20000 trials), the value is 23.8, against 22.1 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: with pending outcomes it compares the estimated number of DLTs with the whole-number limits of the exclusion rule. With its rules, written again in Python (20000 trials), the value is 43.2, against 37.9 in the package |
+| reproduce_Sun2025.R | 1 | The program of the authors differs from the package: with pending outcomes it compares the estimated number of DLTs with the whole-number limits of the exclusion rule. With its rules, written again in Python (20000 trials), the value is 51.7, against 56.9 in the package |
 | reproduce_Zhou2019.R | 16 | The supporting information gives s1 = 9 for Table S8, but its U-BOIN-CD rows agree with s1 = 12, which the rows of the design U-BOIN use. |
 | reproduce_Zhou2019.R | 12 | Tables S4 to S6 mark a dose without any response inadmissible, which the efficacy prior Beta(0.05, 0.05) reproduces (rows U-BOIN, efficacy prior Beta(0.05, 0.05)). The simulations of the article agree with the default Beta(1, 1) prior, under which these counts are admissible. |
 | reproduce_Zhou2019.R | 7 | The results of Scenario 7 of Table 3 agree with the rates of Scenario 7 of Table S8 (DLT 0.03, 0.08, 0.25, 0.40, 0.55; efficacy 0.05, 0.25, 0.35, 0.40, 0.45), not with the rates printed in Table 3; the rows of the design U-BOIN use the rates of Table S8. |
@@ -520,10 +648,12 @@ reason.
 
 ## Values that fail
 
-The 99 values that fail, by script. For Kojima et al. (2024), Mu et
+The 105 values that fail, by script. For Kojima et al. (2024), Mu et
 al. (2019), Takeda et al. (2022) and Zhou et al. (2022) no reason was
 found; for Takeda et al. (2018) and (2020) and Lu et al. (2025) the
-sections above describe them.
+sections above describe them. Those of Zhao, Liu and Takeda (2023)
+belong to one scenario of Table 3, whose exclusion rule the article does
+not give.
 
 | Script | Value | Published | Reproduced | Tolerance |
 |:---|:---|:---|:---|:---|
@@ -569,6 +699,12 @@ sections above describe them.
 | reproduce_Takeda2022.R | gBOIN-ET, Scenario 7, Patients DL1 | 18.7 | 20.075 | 0.887 |
 | reproduce_Takeda2022.R | gBOIN-ET, Scenario 8, Patients DL5 | 1.3 | 0.815 | 0.244 |
 | reproduce_Takeda2022.R | gBOIN-ET, Scenario 8, Patients DL6 | 0.2 | 0.06 | 0.091 |
+| reproduce_Zhao2023.R | BOIN-ET, Table 3, Scenario 3, No OD (%) | 42 | 0.9 | 6.86 |
+| reproduce_Zhao2023.R | BOIN-ET, Table 3, Scenario 3, Selection (%) DL1 | 41 | 80.7 | 8.06 |
+| reproduce_Zhao2023.R | J-iBOIN-ET, Table 3, Scenario 3, Patients DL1 | 18 | 28.3 | 1.3 |
+| reproduce_Zhao2023.R | M-iBOIN-ET, Table 3, Scenario 3, Patients DL1 | 19 | 28.28 | 1.29 |
+| reproduce_Zhao2023.R | J-iBOIN-ETR, Table 3, Scenario 3, Patients DL1 | 18 | 28.3 | 1.3 |
+| reproduce_Zhao2023.R | M-iBOIN-ETR, Table 3, Scenario 3, Patients DL1 | 19 | 28.28 | 1.29 |
 | reproduce_Zhou2022.R | Zhou 2022 Figure 3, Scenario 7, TITE-BOIN12AL, n_pts_obd | 14.3 | 15.44 | 0.94 |
 | reproduce_Lu2025.R | Lu 2025 SI Figure S2, Scenario 3, sel_overtox, wT = 0.05 | 6.54 | 4.66 | 1.53 |
 | reproduce_Lu2025.R | Lu 2025 SI Figure S2, Scenario 4, sel_overtox, wT = 0.11 | 23.64 | 20.22 | 2.6 |
@@ -629,6 +765,10 @@ sections above describe them.
 
 ## References
 
+Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for
+Dose Escalation With Selected Dose Combinations in Oncology Phase I
+Trials. arXiv:2605.04212.
+
 Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC: A
 Bayesian optimal interval design considering efficacy and toxicity to
 identify the optimal dose combinations. *Statistical Methods in Medical
@@ -656,6 +796,10 @@ unified model-assisted phase I trial design accounting for toxicity
 grades, and binary or continuous end points. *Journal of the Royal
 Statistical Society: Series C*, 68, 289-308.
 
+Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
+I/II design incorporating pharmacokinetics outcomes to find the optimal
+biological dose. *Pharmaceutical Statistics*, 24(1), e2444.
+
 Takeda, K., Taguri, M. and Morita, S. (2018). BOIN-ET: Bayesian optimal
 interval design for dose finding based on both efficacy and toxicity
 outcomes. *Pharmaceutical Statistics*, 17(4), 383-395.
@@ -679,9 +823,18 @@ Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A backfill
 Bayesian optimal interval design using efficacy and toxicity outcomes
 for dose optimization. *Pharmaceutical Statistics*, 24(2), e2470.
 
+Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
+two-stage phase I/II trial design with backfill and joint monitoring for
+dose optimization. *Pharmaceutical Statistics*, 25, e70092.
+
 Zhang, L. and Yuan, Y. (2016). A Practical Bayesian Design to Identify
 the Maximum Tolerated Dose Contour for Drug Combination Trials.
 *Statistics in Medicine*, 35(27), 4924-4936.
+
+Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical
+information to improve dose optimization design with toxicity and
+efficacy endpoints: iBOIN-ET. *Pharmaceutical Statistics*, 22(3),
+440-460.
 
 Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 patients in phase I dose-escalation trials using Bayesian optimal

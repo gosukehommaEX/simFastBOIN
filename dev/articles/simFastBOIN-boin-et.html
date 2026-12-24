@@ -89,7 +89,7 @@ dose (OBD), which weighs the response against the toxicity. The BOIN-ET
 design of Takeda, Taguri and Morita (2018) decides the next dose from
 both the DLT rate and the response rate at the current dose, and selects
 the OBD at the end of the trial.</p>
-<p>The package provides six designs of this family:</p>
+<p>The package provides eight designs of this family:</p>
 <ul>
 <li>
 <strong>BOIN-ET</strong> (Takeda et al., 2018), in which every
@@ -118,14 +118,22 @@ toxicity and efficacy outcomes graded in categories that carry scores:
 <strong>TITE-gBOIN-ET</strong> (Takeda, Yamaguchi, Taguri and
 Morita, 2023), its time-to-event version:
 <code><a href="../reference/sim_tite_gboin_et.html">sim_tite_gboin_et()</a></code> and
-<code><a href="../reference/sim_tite_gboin_et_multi.html">sim_tite_gboin_et_multi()</a></code>.</li>
+<code><a href="../reference/sim_tite_gboin_et_multi.html">sim_tite_gboin_et_multi()</a></code>;</li>
+<li>
+<strong>iBOIN-ET</strong> (Zhao, Liu and Takeda, 2023), which brings
+prior information on both probabilities into the boundaries:
+<code><a href="../reference/sim_iboin_et.html">sim_iboin_et()</a></code> and <code><a href="../reference/sim_iboin_et_multi.html">sim_iboin_et_multi()</a></code>;</li>
+<li>a <strong>seamless two-stage design</strong> (Takeda, Zhu, Yimer and
+Hirakawa, 2026), which starts as BF-BOIN-ET and compares two doses in a
+second stage: <code><a href="../reference/sim_two_stage_bf_boin_et.html">sim_two_stage_bf_boin_et()</a></code> and
+<code><a href="../reference/sim_two_stage_bf_boin_et_multi.html">sim_two_stage_bf_boin_et_multi()</a></code>.</li>
 </ul>
 <p>The rules follow the R packages of the authors, ‘boinet’ (Yamaguchi,
 Takeda and Maruo, 2025) for BOIN-ET, TITE-BOIN-ET, gBOIN-ET and
 TITE-gBOIN-ET and ‘bfboinet’ for BF-BOIN-ET, with the changes described
-below, and the article for BOIN-ETC, with the rules of the code of the
-authors as options. The trials and the selection of the OBD run in
-C++.</p>
+below, and the article for BOIN-ETC, iBOIN-ET and the two-stage design,
+with the rules of the code of the authors as options for the first and
+the last. The trials and the selection of the OBD run in C++.</p>
 </div>
 <div class="section level2">
 <h2 id="the-boundaries-and-the-decision-table">The boundaries and the decision table<a class="anchor" aria-label="anchor" href="#the-boundaries-and-the-decision-table"></a>
@@ -830,6 +838,207 @@ current dose and its neighbors, it can move to any lower dose at random,
 and it excludes doses with the effective numbers of patients.</p>
 </div>
 <div class="section level2">
+<h2 id="iboin-et">iBOIN-ET<a class="anchor" aria-label="anchor" href="#iboin-et"></a>
+</h2>
+<p>Doses are often studied with some knowledge of their toxicity and
+activity, from an earlier trial of the drug or from a related
+population. The iBOIN-ET design of Zhao, Liu and Takeda (2023) brings it
+into BOIN-ET as iBOIN does for BOIN: a skeleton of prior DLT
+probabilities (<code>skeleton</code>), one of prior response
+probabilities (<code>skeleton_resp</code>) and a prior effective sample
+size (<code>prior_ess</code>), the number of patients that this
+information is worth at each dose. The boundaries then depend on the
+dose and on the number of patients treated there. There are two
+versions: the boundaries of J-iBOIN-ET (<code>method = "joint"</code>,
+the default) minimize the joint probability of an incorrect decision,
+and those of M-iBOIN-ET (<code>method = "marginal"</code>) minimize it
+for the toxicity and the efficacy separately. With
+<code>robust = TRUE</code> the doses above the prior OBD get no prior
+information when the prior OBD is in the upper half of the doses.</p>
+<p><code><a href="../reference/iboin_et_boundary.html">iboin_et_boundary()</a></code> tabulates the boundaries, here for
+Scenario 1 of the article with a prior worth 5 patients:</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">skeleton</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.06</span>, <span class="fl">0.18</span>, <span class="fl">0.30</span>, <span class="fl">0.47</span>, <span class="fl">0.52</span><span class="op">)</span></span>
+<span><span class="va">skeleton_resp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.22</span>, <span class="fl">0.33</span>, <span class="fl">0.50</span>, <span class="fl">0.61</span>, <span class="fl">0.72</span><span class="op">)</span></span>
+<span><span class="va">bd_prior</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/iboin_et_boundary.html">iboin_et_boundary</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, target_resp <span class="op">=</span> <span class="fl">0.50</span>,</span>
+<span>                              skeleton <span class="op">=</span> <span class="va">skeleton</span>,</span>
+<span>                              skeleton_resp <span class="op">=</span> <span class="va">skeleton_resp</span>, prior_ess <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>                              max_n <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bd_prior</span>, cohort_size <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
+<span><span class="co">#&gt; J-iBOIN-ET decision boundaries</span></span>
+<span><span class="co">#&gt;   target DLT rate      : 0.3</span></span>
+<span><span class="co">#&gt;   target response rate : 0.5</span></span>
+<span><span class="co">#&gt;   p_saf / p_tox        : 0.03 / 0.42</span></span>
+<span><span class="co">#&gt;   p_saf_resp           : 0.3</span></span>
+<span><span class="co">#&gt;   prior OBD            : DL3</span></span>
+<span><span class="co">#&gt;   robust prior         : no</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Prior information:</span></span>
+<span><span class="co">#&gt;     Skeleton (DLT) Skeleton (response) Prior ESS Pr(p_saf) Pr(target) Pr(p_tox)</span></span>
+<span><span class="co">#&gt; DL1           0.06                0.22         5     0.620      0.243     0.137</span></span>
+<span><span class="co">#&gt; DL2           0.18                0.33         5     0.368      0.356     0.277</span></span>
+<span><span class="co">#&gt; DL3           0.30                0.50         5     0.202      0.401     0.398</span></span>
+<span><span class="co">#&gt; DL4           0.47                0.61         5     0.071      0.387     0.542</span></span>
+<span><span class="co">#&gt; DL5           0.52                0.72         5     0.049      0.372     0.579</span></span>
+<span><span class="co">#&gt;     Pr(target_resp)</span></span>
+<span><span class="co">#&gt; DL1           0.338</span></span>
+<span><span class="co">#&gt; DL2           0.437</span></span>
+<span><span class="co">#&gt; DL3           0.590</span></span>
+<span><span class="co">#&gt; DL4           0.683</span></span>
+<span><span class="co">#&gt; DL5           0.768</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Number of patients treated at the current dose (columns):</span></span>
+<span><span class="co">#&gt;                                6 12 18 24 30</span></span>
+<span><span class="co">#&gt; DL1 escalate if # of DLT &lt;=    1  2  3  4  5</span></span>
+<span><span class="co">#&gt; DL1 de-escalate if # of DLT &gt;= 3  5  7  9 12</span></span>
+<span><span class="co">#&gt; DL1 stay if # of responses &gt;   2  5  7 10 12</span></span>
+<span><span class="co">#&gt; DL2 escalate if # of DLT &lt;=    0  1  2  3  4</span></span>
+<span><span class="co">#&gt; DL2 de-escalate if # of DLT &gt;= 3  5  7  9 11</span></span>
+<span><span class="co">#&gt; DL2 stay if # of responses &gt;   2  4  7  9 11</span></span>
+<span><span class="co">#&gt; DL3 escalate if # of DLT &lt;=    0  1  2  3  4</span></span>
+<span><span class="co">#&gt; DL3 de-escalate if # of DLT &gt;= 3  5  7  9 11</span></span>
+<span><span class="co">#&gt; DL3 stay if # of responses &gt;   1  3  6  8 10</span></span>
+<span><span class="co">#&gt; DL4 escalate if # of DLT &lt;=    0  1  2  3  3</span></span>
+<span><span class="co">#&gt; DL4 de-escalate if # of DLT &gt;= 2  4  7  9 11</span></span>
+<span><span class="co">#&gt; DL4 stay if # of responses &gt;   1  3  5  7 10</span></span>
+<span><span class="co">#&gt; DL5 escalate if # of DLT &lt;=    0  0  1  2  3</span></span>
+<span><span class="co">#&gt; DL5 de-escalate if # of DLT &gt;= 2  4  7  9 11</span></span>
+<span><span class="co">#&gt; DL5 stay if # of responses &gt;   1  3  5  7  9</span></span></code></pre></div>
+<p>After six patients the design de-escalates from the lowest dose with
+3 DLTs and from the highest dose with 2. The trials run as BOIN-ET
+trials with these boundaries, and the OBD is selected in the same
+way:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">oc_i</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_iboin_et.html">sim_iboin_et</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, target_resp <span class="op">=</span> <span class="fl">0.50</span>,</span>
+<span>                     p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.55</span><span class="op">)</span>,</span>
+<span>                     p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.20</span>, <span class="fl">0.35</span>, <span class="fl">0.50</span>, <span class="fl">0.60</span>, <span class="fl">0.70</span><span class="op">)</span>,</span>
+<span>                     skeleton <span class="op">=</span> <span class="va">skeleton</span>, skeleton_resp <span class="op">=</span> <span class="va">skeleton_resp</span>,</span>
+<span>                     prior_ess <span class="op">=</span> <span class="fl">5</span>, n_cohort <span class="op">=</span> <span class="fl">10</span>, cohort_size <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>                     cutoff_eli_resp <span class="op">=</span> <span class="fl">0.99</span>, n_trials <span class="op">=</span> <span class="fl">1000</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
+<span><span class="va">oc_i</span></span>
+<span><span class="co">#&gt; J-iBOIN-ET operating characteristics</span></span>
+<span><span class="co">#&gt;   target DLT rate      : 0.3</span></span>
+<span><span class="co">#&gt;   target response rate : 0.5</span></span>
+<span><span class="co">#&gt;   trials               : 1000</span></span>
+<span><span class="co">#&gt;   cohorts              : 10 of size 3</span></span>
+<span><span class="co">#&gt;   max sample size      : 30</span></span>
+<span><span class="co">#&gt;   boundaries           : by dose and number of patients</span></span>
+<span><span class="co">#&gt;   prior ESS            : 5, 5, 5, 5, 5</span></span>
+<span><span class="co">#&gt;   OBD selection        : max_resp with observed response rates</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;                         DL1  DL2  DL3  DL4 DL5 Total / No OBD</span></span>
+<span><span class="co">#&gt; True DLT rate (%)       5.0 15.0 30.0 45.0  55               </span></span>
+<span><span class="co">#&gt; True response rate (%) 20.0 35.0 50.0 60.0  70               </span></span>
+<span><span class="co">#&gt; OBD selected (%)        5.0 35.3 44.8  3.6   0           11.3</span></span>
+<span><span class="co">#&gt; Patients treated        4.4 11.9 11.9  1.0   0           29.2</span></span>
+<span><span class="co">#&gt; Patients with DLT       0.2  1.8  3.7  0.5   0            6.2</span></span>
+<span><span class="co">#&gt; Patients with response  0.9  4.2  6.0  0.6   0           11.7</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Trials stopped early: 6%</span></span></code></pre></div>
+<p>The article excludes a dose when the posterior probability that its
+response probability exceeds the target is below 0.10, which are the
+defaults (<code>p_eli_resp = target_resp</code> and
+<code>cutoff_eli_resp = 0.90</code>). As the target response probability
+is the one the design aims at, not the lowest acceptable one, this rule
+excludes many low doses early in the trial. In the example the cutoff is
+0.99 instead; <code>p_eli_resp</code> gives a lower probability to
+compare with.</p>
+</div>
+<div class="section level2">
+<h2 id="a-seamless-two-stage-design-with-backfill">A seamless two-stage design with backfill<a class="anchor" aria-label="anchor" href="#a-seamless-two-stage-design-with-backfill"></a>
+</h2>
+<p>A dose-finding trial treats few patients at each dose, which is
+seldom enough to choose between two doses for the later development. The
+design of Takeda, Zhu, Yimer and Hirakawa (2026) goes on, in the same
+trial, with a second stage that treats more patients at two doses. Stage
+1 finds them with the dose escalation and the backfilling of BF-BOIN-ET:
+the estimated MTD, and the dose below it with the highest utility. In
+stage 2 new patients are randomized to the two doses, and both outcomes
+are monitored at a few looks. A dose stops for futility when it has too
+few responses or too many DLTs. The trial stops for efficacy when a dose
+has enough responses and few enough DLTs and the higher utility of the
+two. Otherwise the dose with the higher utility at the last look is the
+OBD.</p>
+<p>The boundaries of the looks are those of the BOP2-FE design (Xu,
+Hashimoto, Yimer and Takeda, 2025). <code><a href="../reference/two_stage_boundary.html">two_stage_boundary()</a></code>
+takes the probabilities of the four outcomes of a patient, (response and
+DLT, response only, DLT only, neither), under a null hypothesis
+<code>h0</code> of a dose not worth developing and under an alternative
+<code>h1</code>. It searches the parameters <code>lambda</code>,
+<code>gamma</code> and <code>eta</code> of the cutoffs of the posterior
+probabilities that give the highest power under a limit on the type I
+error rate. Both are computed exactly, not by simulation. The hypotheses
+of the article have response rates of 0.25 and 0.50 and DLT rates of
+0.40 and 0.20:</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">limits</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/two_stage_boundary.html">two_stage_boundary</a></span><span class="op">(</span>h0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span><span class="op">)</span>,</span>
+<span>                             h1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.45</span>, <span class="fl">0.15</span>, <span class="fl">0.35</span><span class="op">)</span>,</span>
+<span>                             looks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">24</span>, <span class="fl">30</span>, <span class="fl">36</span>, <span class="fl">42</span>, <span class="fl">48</span><span class="op">)</span>,</span>
+<span>                             type1_error <span class="op">=</span> <span class="fl">0.10</span><span class="op">)</span></span>
+<span><span class="va">limits</span></span>
+<span><span class="co">#&gt; Futility and efficacy boundaries of Stage 2</span></span>
+<span><span class="co">#&gt;   response / DLT rate, null        : 0.25 / 0.4</span></span>
+<span><span class="co">#&gt;   response / DLT rate, alternative : 0.5 / 0.2</span></span>
+<span><span class="co">#&gt;   lambda / gamma / eta             : 0.62 / 1 / 2.36</span></span>
+<span><span class="co">#&gt;   type I error rate / power        : 0.098 / 0.989</span></span>
+<span><span class="co">#&gt;   expected patients, null / alt.   : 29.6 / 26.5</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Number of patients at the dose (columns):</span></span>
+<span><span class="co">#&gt;                               24 30 36 42 48</span></span>
+<span><span class="co">#&gt; futility if # of responses &lt;=  5  6  8 10 13</span></span>
+<span><span class="co">#&gt;   or # of DLTs &gt;=             11 13 15 17 19</span></span>
+<span><span class="co">#&gt; efficacy if # of responses &gt;= 10 11 12 13 14</span></span>
+<span><span class="co">#&gt;   and # of DLTs &lt;=             6  9 11 14 18</span></span></code></pre></div>
+<p>A look counts the patients of both stages at a dose. The trials are
+then simulated for Scenario 4 of the article, with a unit of time of one
+month:</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">two</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_two_stage_bf_boin_et.html">sim_two_stage_bf_boin_et</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, target_resp <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>                                p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.03</span>, <span class="fl">0.06</span>, <span class="fl">0.10</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span><span class="op">)</span>,</span>
+<span>                                p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.40</span>, <span class="fl">0.45</span>, <span class="fl">0.50</span><span class="op">)</span>,</span>
+<span>                                boundary <span class="op">=</span> <span class="va">limits</span>, window <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>                                accrual_rate <span class="op">=</span> <span class="fl">3</span>, n_trials <span class="op">=</span> <span class="fl">1000</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
+<span><span class="va">two</span></span>
+<span><span class="co">#&gt; Two-stage BF-BOIN-ET operating characteristics</span></span>
+<span><span class="co">#&gt;   target DLT rate      : 0.3</span></span>
+<span><span class="co">#&gt;   target response rate : 0.25</span></span>
+<span><span class="co">#&gt;   trials               : 1000</span></span>
+<span><span class="co">#&gt;   Stage 1              : 36 patients in cohorts of 3, 12 per dose with backfill</span></span>
+<span><span class="co">#&gt;   backfill dose        : highest utility</span></span>
+<span><span class="co">#&gt;   Stage 2              : 2 doses, looks at 24/30/36/42/48 patients</span></span>
+<span><span class="co">#&gt;   lambda1 / lambda2    : 0.2365 / 0.3585</span></span>
+<span><span class="co">#&gt;   eta1                 : 0.1968</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;                                DL1  DL2  DL3  DL4  DL5 Total / No OBD</span></span>
+<span><span class="co">#&gt; True DLT rate (%)              3.0  6.0 10.0 30.0 45.0               </span></span>
+<span><span class="co">#&gt; True response rate (%)        10.0 20.0 40.0 45.0 50.0               </span></span>
+<span><span class="co">#&gt; OBD selected (%)               0.0  2.5 60.4 30.5  2.3            4.3</span></span>
+<span><span class="co">#&gt; OBD with efficacy claimed (%)  0.0  2.1 60.2 30.0  2.1               </span></span>
+<span><span class="co">#&gt; Patients treated               6.3 11.4 22.3 21.8  7.9           69.7</span></span>
+<span><span class="co">#&gt; Patients in Stage 1            4.9  6.7 10.3 10.1  4.9           37.0</span></span>
+<span><span class="co">#&gt; Patients backfilled            1.6  3.0  5.0  2.0  0.2           11.8</span></span>
+<span><span class="co">#&gt; Patients in Stage 2            1.4  4.6 12.0 11.7  3.0           32.7</span></span>
+<span><span class="co">#&gt; Patients with DLT              0.2  0.7  2.2  6.3  3.5           12.9</span></span>
+<span><span class="co">#&gt; Patients with response         0.7  2.3  9.0  9.7  3.9           25.6</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Trials without Stage 2                : 0%</span></span>
+<span><span class="co">#&gt; Trials stopped for futility           : 4.3%</span></span>
+<span><span class="co">#&gt; Trials stopped for efficacy           : 91.7%</span></span>
+<span><span class="co">#&gt; Average duration (Stage 1 + Stage 2)  : 28 (16 + 12)</span></span></code></pre></div>
+<p>Dose 3 is the OBD in 60.4 percent of the trials, which treat 69.7
+patients on average, 32.7 of them in stage 2.
+<code>backfill = "utility"</code>, the default, treats a backfilled
+patient at the dose with the highest utility, the Proposed-U design of
+the article, and <code>backfill = "equal"</code> at one of the doses
+open for backfilling with equal probability, the Proposed-E design.</p>
+<p>The article was written with the function
+<code>get.oc.backboinet_rp2()</code> of the ‘bfboinet’ package, which
+departs from the text of the article in a few rules, listed in the help
+of <code><a href="../reference/sim_two_stage_bf_boin_et.html">sim_two_stage_bf_boin_et()</a></code>. The function follows the
+text, and <code>bfboinet_compatible = TRUE</code> follows the
+package.</p>
+</div>
+<div class="section level2">
 <h2 id="how-the-implementation-is-checked">How the implementation is checked<a class="anchor" aria-label="anchor" href="#how-the-implementation-is-checked"></a>
 </h2>
 <p>The scripts in <code>inst/reproduce/</code> and
@@ -937,13 +1146,34 @@ of the 168 comparing <code><a href="../reference/sim_tite_gboin_et.html">sim_tit
 <code><a href="https://rdrr.io/pkg/boinet/man/tite.gboinet.html" class="external-link">boinet::tite.gboinet()</a></code> pass, in 6 and 6 scenarios of the
 two articles, under the four selection rules.</li>
 <li>
-<strong>Separate implementations.</strong> The trials of the six
+<strong>Zhao, Liu and Takeda (2023).</strong> The 210 decisions of
+Table 2 for BOIN-ET, J-iBOIN-ET and M-iBOIN-ET with six patients are all
+reproduced. The published simulations of Table 3 do not agree with the
+exclusion rules of the article, under which about 30 to 75 percent of
+the trials select no dose, against 0 to 3 percent in most of the table,
+so the cells are judged without exclusions: 528 of the 550 cells pass.
+16 others agree with a rule that ends the trial only when the lowest
+dose is too toxic, and 6, all of Scenario 3, agree with neither.</li>
+<li>
+<strong>Takeda et al. (2026).</strong> 35 of the 36 boundaries of
+Tables 1 and S4 are found by the exact search. The other one differs by
+one DLT, because the program of the authors searches by simulation. With
+<code>bfboinet_compatible = TRUE</code> and the published boundaries,
+3,192 of the 3,192 simulated cells of Tables 2 and 3 and of Tables S2,
+S3 and S5 to S16 pass. The trials with
+<code>bfboinet_compatible = TRUE</code> also agree, trial by trial, with
+<code><a href="https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet_rp2.html" class="external-link">bfboinet::get.oc.backboinet_rp2()</a></code> fed with the same random
+numbers.</li>
+<li>
+<strong>Separate implementations.</strong> The trials of the eight
 engines agree exactly, trial by trial, with implementations written in
 Python, from the R code of ‘boinet’ and ‘bfboinet’ and, for BOIN-ETC,
-gBOIN-ET and TITE-gBOIN-ET, from the rules described above, and fed with
-the same random numbers; so does the selection of BOIN-ETC. With two
-categories scored 0 and 1, the trials of gBOIN-ET and TITE-gBOIN-ET are
-those of BOIN-ET and TITE-BOIN-ET.</li>
+gBOIN-ET, TITE-gBOIN-ET, iBOIN-ET and the two-stage design, from the
+rules described above, and fed with the same random numbers; so does the
+selection of BOIN-ETC. With two categories scored 0 and 1, the trials of
+gBOIN-ET and TITE-gBOIN-ET are those of BOIN-ET and TITE-BOIN-ET, and
+without prior information the trials of iBOIN-ET are those of
+BOIN-ET.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -969,6 +1199,16 @@ and toxicity outcomes. <em>Biometrical Journal</em>, 65(7), 2200265.</p>
 Bayesian optimal interval design using efficacy and toxicity outcomes
 for dose optimization. <em>Pharmaceutical Statistics</em>, 24(2),
 e2470.</p>
+<p>Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
+two-stage phase I/II trial design with backfill and joint monitoring for
+dose optimization. <em>Pharmaceutical Statistics</em>, 25, e70092.</p>
+<p>Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2025). BOP2-FE:
+Bayesian optimal phase II design with futility and efficacy stopping
+boundaries. <em>Journal of Biopharmaceutical Statistics</em>.</p>
+<p>Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical
+information to improve dose optimization design with toxicity and
+efficacy endpoints: iBOIN-ET. <em>Pharmaceutical Statistics</em>, 22(3),
+440-460.</p>
 <p>Yamaguchi, Y., Takeda, K. and Maruo, K. (2025). boinet: An R package
 for Bayesian optimal interval design for dose finding based on both
 efficacy and toxicity outcomes. <em>The R Journal</em>, 17(2),

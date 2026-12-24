@@ -23,6 +23,8 @@ sim_comb_boin_multi(
   offset = 0.05,
   titration = FALSE,
   bound_mtd = FALSE,
+  dose_set = NULL,
+  explore_deescalation = FALSE,
   overdose_cutoff = NULL,
   keep_trials = FALSE,
   verbose = FALSE,
@@ -42,7 +44,7 @@ sim_comb_boin_multi(
   `p_true` matrix, or a plain matrix of true DLT probabilities in which
   case the list names are used as scenario names. Every matrix must have
   the same numbers of rows (levels of drug A) and columns (levels of
-  drug B).
+  drug B). Combinations outside `dose_set` may be `NA`.
 
 - n_cohort:
 
@@ -99,6 +101,19 @@ sim_comb_boin_multi(
 
   Logical scalar. Require the isotonic estimate at the selected
   combination to be below the de-escalation boundary.
+
+- dose_set:
+
+  Logical matrix or `NULL`. The combinations that belong to the trial in
+  every scenario; see
+  [`sim_comb_boin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md).
+  Defaults to `NULL`, the full matrix.
+
+- explore_deescalation:
+
+  Logical scalar. Prefer an untried combination for a de-escalation; see
+  [`sim_comb_boin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md).
+  Defaults to `FALSE`.
 
 - overdose_cutoff:
 

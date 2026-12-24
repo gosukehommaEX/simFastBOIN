@@ -400,6 +400,122 @@ all.equal(round(unname(ours$sel_percent), 2), unname(reference$selpercent))
 all.equal(round(unname(ours$n_pts_dose), 2), unname(reference$npatients))
 ```
 
+## Selected combinations: BOIN-CS and BOIN-CE
+
+A protocol often allows only some of the combinations of the matrix, for
+instance because the highest doses of both drugs together are ruled out
+from the start, or because the drug supply limits the number of
+combinations. The BOIN-CS design of Chen, Zhou and colleagues (2026)
+runs the design of the previous sections on such a selected set.
+`dose_set` is a logical matrix with the shape of `p_true` that marks the
+combinations of the trial. A decision to escalate or to de-escalate
+considers only the candidates in the set. When only one of them is in
+the set the trial goes there, and when an escalation has none it stays.
+The MTD is selected as on the full matrix, among the combinations that
+treated patients. The set must hold the lowest combination, and every
+other combination of the set needs one of the set one level lower of
+drug A or of drug B, to which the trial can de-escalate.
+
+In Scenario 8 of the article, eight of the sixteen combinations of four
+levels of each drug belong to the trial, the target is 0.30, and a trial
+ends with 9 patients at a combination. The DLT rates of the combinations
+outside the set are given as `NA` here.
+
+``` r
+
+p_cs <- matrix(c(0.05, 0.10,   NA,   NA,
+                   NA, 0.12, 0.20,   NA,
+                   NA,   NA, 0.22, 0.30,
+                   NA,   NA, 0.50, 0.55), nrow = 4, byrow = TRUE)
+cs <- sim_comb_boin(target = 0.30, p_true = p_cs, n_cohort = 15,
+                    cohort_size = 3, n_earlystop = 9,
+                    dose_set = !is.na(p_cs), n_trials = 2000, seed = 123)
+cs
+#> BOIN-CS drug-combination operating characteristics
+#>   target DLT rate : 0.3
+#>   dose levels     : 4 of drug A, 4 of drug B
+#>   combinations    : 8 of 16 in the trial
+#>   trials          : 2000
+#>   cohorts         : 15 of size 3
+#>   max sample size : 45
+#>   lambda_e / _d   : 0.2365 / 0.3585
+#> 
+#>               Item Drug A  B1  B2   B3   B4
+#>  True DLT rate (%)     A1   5  10    -    -
+#>                        A2   -  12   20    -
+#>                        A3   -   -   22   30
+#>                        A4   -   -   50   55
+#>   MTD selected (%)     A1 0.8 3.9    -    -
+#>                        A2   - 8.6 20.0    -
+#>                        A3   -   - 28.2 27.4
+#>                        A4   -   -  8.6  2.6
+#>   Patients treated     A1 3.7 4.3    -    -
+#>                        A2   - 4.9  5.8    -
+#>                        A3   -   -  6.3  3.4
+#>                        A4   -   -  2.5  1.3
+#>  Patients with DLT     A1 0.2 0.4    -    -
+#>                        A2   - 0.6  1.2    -
+#>                        A3   -   -  1.4  1.0
+#>                        A4   -   -  1.3  0.7
+#> 
+#> No MTD selected                      : 0%
+#> Average number of patients           : 32.2
+#> Average number of DLTs               : 6.8
+#> 
+#> True MTD (closest to the target)     : A3B4
+#>   Selected as the MTD                : 27.4%
+#>   Patients treated there             : 10.6%
+#> 
+#> Combinations above a true DLT rate of 0.3: 2 of 8
+#>   Patients treated there             : 11.8%
+#>   Trials treating any patient there  : 45.6%
+#>   Trials treating over 60% there     : 0%
+#>   Trials treating over 80% there     : 0%
+#>   Trials selecting an MTD there      : 11.2%
+```
+
+The MTD of the set is A3B4, which 27.4% of the trials select. When
+`p_true` holds the DLT rate of a combination outside the set and that
+one is the closest to the target, `true_mtd` gives it, as in the
+article, although no trial can select it.
+
+The BOIN-CE design of the same article changes the direction of a
+de-escalation, with `explore_deescalation = TRUE`: when one of the two
+candidates has treated patients and the other has not, the trial goes to
+the one that has not, which spreads the patients over more combinations.
+It applies to the full matrix as well. The third design of the article,
+BOIN-CB, chooses between candidates with a Bayesian logistic regression
+and is not provided.
+
+``` r
+
+ce <- sim_comb_boin(target = 0.30, p_true = p_cs, n_cohort = 15,
+                    cohort_size = 3, n_earlystop = 9,
+                    dose_set = !is.na(p_cs), explore_deescalation = TRUE,
+                    n_trials = 2000, seed = 123)
+round(ce$sel_percent, 1)
+#>     B1  B2   B3   B4
+#> A1 0.9 4.0  0.0  0.0
+#> A2 0.0 8.6 21.1  0.0
+#> A3 0.0 0.0 25.6 27.7
+#> A4 0.0 0.0  9.8  2.2
+```
+
+[`comb_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_next.md)
+takes the same two arguments to run the trial, and
+[`sim_comb_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin_multi.md)
+compares scenarios with the same set.
+
+`inst/reproduce/reproduce_Chen2026.R` compares the results with
+Supplementary Tables S1 and S2 of the article, for the selected set and
+for the full matrix in 14 scenarios. Of the 332 cells of BOIN-C (the
+design of Lin and Yin on the full matrix), BOIN-CS and BOIN-CE, 327 lie
+within simulation error. The other 5 come from a rule of the program of
+the authors, which escalates to an eliminated combination when it is the
+only candidate; the package never gives an eliminated combination, as
+the article describes. The simulated trials agree exactly with a
+separate implementation in Python, fed with the same random numbers.
+
 ## The waterfall design and the MTD contour
 
 A dose matrix often holds several combinations with a DLT rate close to
@@ -546,6 +662,10 @@ which runs BOIN-ET in subtrials of the dose matrix, described in
 [`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md).
 
 ## References
+
+Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for
+Dose Escalation With Selected Dose Combinations in Oncology Phase I
+Trials. arXiv:2605.04212.
 
 Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC: A
 Bayesian optimal interval design considering efficacy and toxicity to

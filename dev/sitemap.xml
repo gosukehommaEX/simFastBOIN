@@ -46,6 +46,8 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_select_mtd.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_simulate.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_boundary.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_simulate.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_select_mtd.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_simulate.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/index.html</loc></url>
@@ -53,6 +55,8 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_scenarios.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/pkboin12_select_obd.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/pkboin12_simulate.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin_decision_table.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.comb_boin_next.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.decision_table_3p3.html</loc></url>
@@ -91,6 +95,7 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.comb_boin_trials.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.decision_table_3p3.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.iboin_boundary.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.iboin_et_boundary.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.oc_3p3.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.oc_compare.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.oc_results.html</loc></url>
@@ -99,6 +104,9 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.tite_boin_oc.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.tite_boin_oc_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.tite_boin_trials.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.two_stage_bf_boin_et_oc.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.two_stage_bf_boin_et_oc_multi.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.two_stage_boundary.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.uboin_oc.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.uboin_oc_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.uboin_trials.html</loc></url>
@@ -131,7 +139,11 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_et_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_multi.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pkboin12.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pkboin12_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin12.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin12_multi.html</loc></url>
@@ -142,6 +154,10 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_comb_boin12_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_gboin_et.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_gboin_et_multi.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_pkboin12.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_pkboin12_multi.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_uboin.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_uboin_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_waterfall.html</loc></url>
@@ -152,6 +168,8 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_simulate.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_comb_boin12_simulate.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_gboin_et_simulate.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_pkboin12_simulate.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_select_obd.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_simulate.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_utility_table.html</loc></url>

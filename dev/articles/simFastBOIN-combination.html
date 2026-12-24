@@ -436,6 +436,112 @@ comparison over a wider grid.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">ours</span><span class="op">$</span><span class="va">n_pts_dose</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">reference</span><span class="op">$</span><span class="va">npatients</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="selected-combinations-boin-cs-and-boin-ce">Selected combinations: BOIN-CS and BOIN-CE<a class="anchor" aria-label="anchor" href="#selected-combinations-boin-cs-and-boin-ce"></a>
+</h2>
+<p>A protocol often allows only some of the combinations of the matrix,
+for instance because the highest doses of both drugs together are ruled
+out from the start, or because the drug supply limits the number of
+combinations. The BOIN-CS design of Chen, Zhou and colleagues (2026)
+runs the design of the previous sections on such a selected set.
+<code>dose_set</code> is a logical matrix with the shape of
+<code>p_true</code> that marks the combinations of the trial. A decision
+to escalate or to de-escalate considers only the candidates in the set.
+When only one of them is in the set the trial goes there, and when an
+escalation has none it stays. The MTD is selected as on the full matrix,
+among the combinations that treated patients. The set must hold the
+lowest combination, and every other combination of the set needs one of
+the set one level lower of drug A or of drug B, to which the trial can
+de-escalate.</p>
+<p>In Scenario 8 of the article, eight of the sixteen combinations of
+four levels of each drug belong to the trial, the target is 0.30, and a
+trial ends with 9 patients at a combination. The DLT rates of the
+combinations outside the set are given as <code>NA</code> here.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">p_cs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.10</span>,   <span class="cn">NA</span>,   <span class="cn">NA</span>,</span>
+<span>                   <span class="cn">NA</span>, <span class="fl">0.12</span>, <span class="fl">0.20</span>,   <span class="cn">NA</span>,</span>
+<span>                   <span class="cn">NA</span>,   <span class="cn">NA</span>, <span class="fl">0.22</span>, <span class="fl">0.30</span>,</span>
+<span>                   <span class="cn">NA</span>,   <span class="cn">NA</span>, <span class="fl">0.50</span>, <span class="fl">0.55</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">4</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">cs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_comb_boin.html">sim_comb_boin</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, p_true <span class="op">=</span> <span class="va">p_cs</span>, n_cohort <span class="op">=</span> <span class="fl">15</span>,</span>
+<span>                    cohort_size <span class="op">=</span> <span class="fl">3</span>, n_earlystop <span class="op">=</span> <span class="fl">9</span>,</span>
+<span>                    dose_set <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">p_cs</span><span class="op">)</span>, n_trials <span class="op">=</span> <span class="fl">2000</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
+<span><span class="va">cs</span></span>
+<span><span class="co">#&gt; BOIN-CS drug-combination operating characteristics</span></span>
+<span><span class="co">#&gt;   target DLT rate : 0.3</span></span>
+<span><span class="co">#&gt;   dose levels     : 4 of drug A, 4 of drug B</span></span>
+<span><span class="co">#&gt;   combinations    : 8 of 16 in the trial</span></span>
+<span><span class="co">#&gt;   trials          : 2000</span></span>
+<span><span class="co">#&gt;   cohorts         : 15 of size 3</span></span>
+<span><span class="co">#&gt;   max sample size : 45</span></span>
+<span><span class="co">#&gt;   lambda_e / _d   : 0.2365 / 0.3585</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;               Item Drug A  B1  B2   B3   B4</span></span>
+<span><span class="co">#&gt;  True DLT rate (%)     A1   5  10    -    -</span></span>
+<span><span class="co">#&gt;                        A2   -  12   20    -</span></span>
+<span><span class="co">#&gt;                        A3   -   -   22   30</span></span>
+<span><span class="co">#&gt;                        A4   -   -   50   55</span></span>
+<span><span class="co">#&gt;   MTD selected (%)     A1 0.8 3.9    -    -</span></span>
+<span><span class="co">#&gt;                        A2   - 8.6 20.0    -</span></span>
+<span><span class="co">#&gt;                        A3   -   - 28.2 27.4</span></span>
+<span><span class="co">#&gt;                        A4   -   -  8.6  2.6</span></span>
+<span><span class="co">#&gt;   Patients treated     A1 3.7 4.3    -    -</span></span>
+<span><span class="co">#&gt;                        A2   - 4.9  5.8    -</span></span>
+<span><span class="co">#&gt;                        A3   -   -  6.3  3.4</span></span>
+<span><span class="co">#&gt;                        A4   -   -  2.5  1.3</span></span>
+<span><span class="co">#&gt;  Patients with DLT     A1 0.2 0.4    -    -</span></span>
+<span><span class="co">#&gt;                        A2   - 0.6  1.2    -</span></span>
+<span><span class="co">#&gt;                        A3   -   -  1.4  1.0</span></span>
+<span><span class="co">#&gt;                        A4   -   -  1.3  0.7</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; No MTD selected                      : 0%</span></span>
+<span><span class="co">#&gt; Average number of patients           : 32.2</span></span>
+<span><span class="co">#&gt; Average number of DLTs               : 6.8</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; True MTD (closest to the target)     : A3B4</span></span>
+<span><span class="co">#&gt;   Selected as the MTD                : 27.4%</span></span>
+<span><span class="co">#&gt;   Patients treated there             : 10.6%</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Combinations above a true DLT rate of 0.3: 2 of 8</span></span>
+<span><span class="co">#&gt;   Patients treated there             : 11.8%</span></span>
+<span><span class="co">#&gt;   Trials treating any patient there  : 45.6%</span></span>
+<span><span class="co">#&gt;   Trials treating over 60% there     : 0%</span></span>
+<span><span class="co">#&gt;   Trials treating over 80% there     : 0%</span></span>
+<span><span class="co">#&gt;   Trials selecting an MTD there      : 11.2%</span></span></code></pre></div>
+<p>The MTD of the set is A3B4, which 27.4% of the trials select. When
+<code>p_true</code> holds the DLT rate of a combination outside the set
+and that one is the closest to the target, <code>true_mtd</code> gives
+it, as in the article, although no trial can select it.</p>
+<p>The BOIN-CE design of the same article changes the direction of a
+de-escalation, with <code>explore_deescalation = TRUE</code>: when one
+of the two candidates has treated patients and the other has not, the
+trial goes to the one that has not, which spreads the patients over more
+combinations. It applies to the full matrix as well. The third design of
+the article, BOIN-CB, chooses between candidates with a Bayesian
+logistic regression and is not provided.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ce</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_comb_boin.html">sim_comb_boin</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, p_true <span class="op">=</span> <span class="va">p_cs</span>, n_cohort <span class="op">=</span> <span class="fl">15</span>,</span>
+<span>                    cohort_size <span class="op">=</span> <span class="fl">3</span>, n_earlystop <span class="op">=</span> <span class="fl">9</span>,</span>
+<span>                    dose_set <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">p_cs</span><span class="op">)</span>, explore_deescalation <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                    n_trials <span class="op">=</span> <span class="fl">2000</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">ce</span><span class="op">$</span><span class="va">sel_percent</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt;     B1  B2   B3   B4</span></span>
+<span><span class="co">#&gt; A1 0.9 4.0  0.0  0.0</span></span>
+<span><span class="co">#&gt; A2 0.0 8.6 21.1  0.0</span></span>
+<span><span class="co">#&gt; A3 0.0 0.0 25.6 27.7</span></span>
+<span><span class="co">#&gt; A4 0.0 0.0  9.8  2.2</span></span></code></pre></div>
+<p><code><a href="../reference/comb_boin_next.html">comb_boin_next()</a></code> takes the same two arguments to run the
+trial, and <code><a href="../reference/sim_comb_boin_multi.html">sim_comb_boin_multi()</a></code> compares scenarios with
+the same set.</p>
+<p><code>inst/reproduce/reproduce_Chen2026.R</code> compares the results
+with Supplementary Tables S1 and S2 of the article, for the selected set
+and for the full matrix in 14 scenarios. Of the 332 cells of BOIN-C (the
+design of Lin and Yin on the full matrix), BOIN-CS and BOIN-CE, 327 lie
+within simulation error. The other 5 come from a rule of the program of
+the authors, which escalates to an eliminated combination when it is the
+only candidate; the package never gives an eliminated combination, as
+the article describes. The simulated trials agree exactly with a
+separate implementation in Python, fed with the same random numbers.</p>
+</div>
+<div class="section level2">
 <h2 id="the-waterfall-design-and-the-mtd-contour">The waterfall design and the MTD contour<a class="anchor" aria-label="anchor" href="#the-waterfall-design-and-the-mtd-contour"></a>
 </h2>
 <p>A dose matrix often holds several combinations with a DLT rate close
@@ -477,7 +583,7 @@ values are given. The package keeps the data and uses the values given;
 <code>boin_compatible = TRUE</code> drops the data.</p>
 <p>Scenario 9 of the article has three levels of drug A and five of drug
 B, and the cohorts are of three patients.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_true_wf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.04</span>, <span class="fl">0.11</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>,</span>
 <span>                      <span class="fl">0.03</span>, <span class="fl">0.05</span>, <span class="fl">0.13</span>, <span class="fl">0.30</span>, <span class="fl">0.50</span>,</span>
 <span>                      <span class="fl">0.07</span>, <span class="fl">0.10</span>, <span class="fl">0.30</span>, <span class="fl">0.48</span>, <span class="fl">0.54</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">3</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -523,7 +629,7 @@ MTD contour is A1B5, A2B4, A3B3, and 30.8% of the trials select exactly
 these combinations. With <code>boin_compatible = TRUE</code>, the seed 6
 of <code><a href="https://rdrr.io/pkg/BOIN/man/get.oc.comb.html" class="external-link">BOIN::get.oc.comb()</a></code> and 1,000 trials, the selection
 percentages are those of Table IV of the article:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">wf_article</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_waterfall.html">sim_waterfall</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, p_true <span class="op">=</span> <span class="va">p_true_wf</span>,</span>
 <span>                            cohort_size <span class="op">=</span> <span class="fl">3</span>, n_trials <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>                            boin_compatible <span class="op">=</span> <span class="cn">TRUE</span>, seed <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
@@ -564,6 +670,9 @@ in subtrials of the dose matrix, described in
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
+<p>Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for
+Dose Escalation With Selected Dose Combinations in Oncology Phase I
+Trials. arXiv:2605.04212.</p>
 <p>Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC:
 A Bayesian optimal interval design considering efficacy and toxicity to
 identify the optimal dose combinations. <em>Statistical Methods in

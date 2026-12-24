@@ -51,7 +51,8 @@ is also written in the cell, so the figure does not rely on color alone.
 The candidates of an escalation or a de-escalation also show the
 posterior probability that their DLT rate lies between `lambda_e` and
 `lambda_d`. The levels of drug A run up the vertical axis and those of
-drug B along the horizontal axis.
+drug B along the horizontal axis. Combinations outside the `dose_set` of
+the trial are left blank.
 
 Requires the ggplot2 package, which is only suggested by simFastBOIN
 rather than required.

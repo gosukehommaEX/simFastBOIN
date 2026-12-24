@@ -148,7 +148,7 @@
 
 
 <p></p><dl><dt><code><a href="sim_comb_boin.html">sim_comb_boin</a></code></dt>
-<dd><p>Operating characteristics of the BOIN drug-combination design of Lin and Yin (2017) for one matrix of DLT probabilities.</p></dd>
+<dd><p>Operating characteristics of the BOIN drug-combination design of Lin and Yin (2017) for one matrix of DLT probabilities, or for selected combinations of it (the BOIN-CS and BOIN-CE designs of Chen, Zhou, Nakajima and He, 2026).</p></dd>
 
     <dt><code><a href="sim_comb_boin_multi.html">sim_comb_boin_multi</a></code></dt>
 <dd><p>The same for several matrices.</p></dd>
@@ -213,6 +213,27 @@
     <dt><code><a href="sim_bf_boin_et_multi.html">sim_bf_boin_et_multi</a></code></dt>
 <dd><p>The same for several scenarios.</p></dd>
 
+    <dt><code><a href="iboin_et_boundary.html">iboin_et_boundary</a></code></dt>
+<dd><p>Boundaries of the iBOIN-ET design of Zhao, Liu and Takeda (2023), which brings prior information into BOIN-ET, with a print method.</p></dd>
+
+    <dt><code><a href="sim_iboin_et.html">sim_iboin_et</a></code></dt>
+<dd><p>Operating characteristics of iBOIN-ET for one scenario.</p></dd>
+
+    <dt><code><a href="sim_iboin_et_multi.html">sim_iboin_et_multi</a></code></dt>
+<dd><p>The same for several scenarios.</p></dd>
+
+    <dt><code><a href="iboin_et_simulate.html">iboin_et_simulate</a></code></dt>
+<dd><p>Raw trial data of iBOIN-ET.</p></dd>
+
+    <dt><code><a href="two_stage_boundary.html">two_stage_boundary</a></code></dt>
+<dd><p>Futility and efficacy boundaries of the second stage of the design of Takeda, Zhu, Yimer and Hirakawa (2026), with a print method.</p></dd>
+
+    <dt><code><a href="sim_two_stage_bf_boin_et.html">sim_two_stage_bf_boin_et</a></code></dt>
+<dd><p>Operating characteristics of that design, which compares two doses in a second stage after BF-BOIN-ET, for one scenario.</p></dd>
+
+    <dt><code><a href="sim_two_stage_bf_boin_et_multi.html">sim_two_stage_bf_boin_et_multi</a></code></dt>
+<dd><p>The same for several scenarios.</p></dd>
+
 
 </dl></div>
     <div class="section level2">
@@ -242,6 +263,33 @@
 
     <dt><code><a href="tite_boin12_simulate.html">tite_boin12_simulate</a></code></dt>
 <dd><p>Raw trial data from the TITE-BOIN12 engine.</p></dd>
+
+
+</dl></div>
+    <div class="section level2">
+    <h2 id="optimal-biological-dose-pkboin-and-tite-pkboin-">Optimal biological dose (PKBOIN-12 and TITE-PKBOIN-12)<a class="anchor" aria-label="anchor" href="#optimal-biological-dose-pkboin-and-tite-pkboin-"></a></h2>
+
+
+<p></p><dl><dt><code><a href="sim_pkboin12.html">sim_pkboin12</a></code></dt>
+<dd><p>Operating characteristics of the PKBOIN-12 design of Sun and Tu (2025), which adds pharmacokinetic outcomes to BOIN12, for one scenario.</p></dd>
+
+    <dt><code><a href="sim_pkboin12_multi.html">sim_pkboin12_multi</a></code></dt>
+<dd><p>The same for several scenarios.</p></dd>
+
+    <dt><code><a href="pkboin12_simulate.html">pkboin12_simulate</a></code></dt>
+<dd><p>Raw trial data from the PKBOIN-12 engine.</p></dd>
+
+    <dt><code><a href="sim_tite_pkboin12.html">sim_tite_pkboin12</a></code></dt>
+<dd><p>Operating characteristics of the time-to-event TITE-PKBOIN-12 design.</p></dd>
+
+    <dt><code><a href="sim_tite_pkboin12_multi.html">sim_tite_pkboin12_multi</a></code></dt>
+<dd><p>The same for several scenarios.</p></dd>
+
+    <dt><code><a href="tite_pkboin12_simulate.html">tite_pkboin12_simulate</a></code></dt>
+<dd><p>Raw trial data from the TITE-PKBOIN-12 engine.</p></dd>
+
+    <dt><code><a href="pkboin12_select_obd.html">pkboin12_select_obd</a></code></dt>
+<dd><p>OBD selection from completed trials.</p></dd>
 
 
 </dl></div>
@@ -330,6 +378,17 @@
   Bayesian optimal interval design using efficacy and toxicity outcomes for
   dose optimization. Pharmaceutical Statistics, 24, e2470.
   <a href="https://doi.org/10.1002/pst.2470" class="external-link">doi:10.1002/pst.2470</a></p>
+<p>Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for Dose
+  Escalation With Selected Dose Combinations in Oncology Phase I Trials.
+  arXiv. <a href="https://doi.org/10.48550/arXiv.2605.04212" class="external-link">doi:10.48550/arXiv.2605.04212</a></p>
+<p>Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical
+  information to improve dose optimization design with toxicity and
+  efficacy endpoints: iBOIN-ET. Pharmaceutical Statistics, 22(3), 440-460.
+  <a href="https://doi.org/10.1002/pst.2281" class="external-link">doi:10.1002/pst.2281</a></p>
+<p>Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
+  two-stage phase I/II trial design with backfill and joint monitoring for
+  dose optimization. Pharmaceutical Statistics, 25, e70092.
+  <a href="https://doi.org/10.1002/pst.70092" class="external-link">doi:10.1002/pst.70092</a></p>
 <p>Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12: Bayesian
   optimal interval phase I/II trial design for utility-based dose finding
   in immunotherapy and targeted therapies. JCO Precision Oncology, 4,
@@ -338,6 +397,10 @@
   (2022). TITE-BOIN12: A Bayesian phase I/II trial design to find the
   optimal biological dose with late-onset toxicity and efficacy. Statistics
   in Medicine, 41(11), 1918-1931. <a href="https://doi.org/10.1002/sim.9337" class="external-link">doi:10.1002/sim.9337</a></p>
+<p>Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
+  I/II design incorporating pharmacokinetics outcomes to find the optimal
+  biological dose. Pharmaceutical Statistics, 24(1), e2444.
+  <a href="https://doi.org/10.1002/pst.2444" class="external-link">doi:10.1002/pst.2444</a></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

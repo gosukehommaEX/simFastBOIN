@@ -78,6 +78,8 @@
 <span>  offset <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  titration <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  bound_mtd <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  dose_set <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  explore_deescalation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  overdose_cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  keep_trials <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -96,7 +98,8 @@
 <dt id="arg-p-true">p_true<a class="anchor" aria-label="anchor" href="#arg-p-true"></a></dt>
 <dd><p>Numeric matrix. True DLT probability of each dose combination, with one row
 per dose level of drug A and one column per dose level of drug B, both in
-increasing dose order.</p></dd>
+increasing dose order. Combinations outside <code>dose_set</code> may be
+<code>NA</code>.</p></dd>
 
 
 <dt id="arg-n-cohort">n_cohort<a class="anchor" aria-label="anchor" href="#arg-n-cohort"></a></dt>
@@ -161,6 +164,23 @@ Defaults to <code>FALSE</code>.</p></dd>
 to be below the de-escalation boundary. Defaults to <code>FALSE</code>.</p></dd>
 
 
+<dt id="arg-dose-set">dose_set<a class="anchor" aria-label="anchor" href="#arg-dose-set"></a></dt>
+<dd><p>Logical matrix or <code>NULL</code>. The combinations that belong to the trial,
+<code>TRUE</code> for those that can be given, with the shape of <code>p_true</code>.
+Defaults to <code>NULL</code>, the full matrix. A smaller set gives the BOIN-CS
+design of Chen, Zhou and colleagues (2026). The set must hold the lowest
+combination and the starting one, and every combination above the lowest
+must have one of the set one level lower of drug A or of drug B, to which
+the design can de-escalate.</p></dd>
+
+
+<dt id="arg-explore-deescalation">explore_deescalation<a class="anchor" aria-label="anchor" href="#arg-explore-deescalation"></a></dt>
+<dd><p>Logical scalar. When a de-escalation can go to a combination that has
+treated patients and to one that has not, go to the latter, as in the
+BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
+<code>FALSE</code>.</p></dd>
+
+
 <dt id="arg-overdose-cutoff">overdose_cutoff<a class="anchor" aria-label="anchor" href="#arg-overdose-cutoff"></a></dt>
 <dd><p>Numeric scalar or <code>NULL</code>. Combinations whose true DLT probability
 exceeds this value count as overdoses in the <code>overdose</code> component of
@@ -204,7 +224,10 @@ is restored on exit. Defaults to 123.</p></dd>
 <dd><p>Average total number of DLTs per trial.</p></dd>
 
   <dt>true_mtd</dt>
-<dd><p>Two-column matrix of the dose levels of drug A and drug B of the combinations whose true DLT probability is closest to <code>target</code>.</p></dd>
+<dd><p>Two-column matrix of the dose levels of drug A and drug B
+    of the combinations whose true DLT probability is closest to
+    <code>target</code>, among all combinations of <code>p_true</code> that are not
+    <code>NA</code>.</p></dd>
 
   <dt>pct_true_mtd_selected</dt>
 <dd><p>Percentage of trials selecting one of these combinations.</p></dd>
@@ -213,7 +236,10 @@ is restored on exit. Defaults to 123.</p></dd>
 <dd><p>Percentage of all patients treated at one of them.</p></dd>
 
   <dt>overdose</dt>
-<dd><p>List describing the exposure to combinations above <code>overdose_cutoff</code>, with the components of the same list returned by <code><a href="sim_boin.html">sim_boin</a></code>; <code>combinations</code> gives the dose levels of the combinations above the cutoff.</p></dd>
+<dd><p>List describing the exposure to combinations above
+    <code>overdose_cutoff</code>, with the components of the same list returned by
+    <code><a href="sim_boin.html">sim_boin</a></code>; <code>combinations</code> gives the dose levels of the
+    combinations of the trial above the cutoff.</p></dd>
 
   <dt>stop_reason_percent</dt>
 <dd><p>Percentage of trials by reason for stopping.</p></dd>
@@ -235,13 +261,24 @@ is restored on exit. Defaults to 123.</p></dd>
   percentage of the MTD and the percentage of patients treated at the MTD.</p>
 <p>Note that <code>n_earlystop</code> defaults to 18 here, whereas the reference
   implementation defaults to 100, which in practice switches the rule off.</p>
+<p><code>dose_set</code> restricts the trial to a selected set of combinations, the
+  BOIN-CS design of Chen, Zhou and colleagues (2026), and
+  <code>explore_deescalation</code> adds the de-escalation rule of their BOIN-CE
+  design; see <code><a href="comb_boin_simulate.html">comb_boin_simulate</a></code>. When <code>p_true</code> gives the
+  DLT probability of a combination outside the set and that one is closest
+  to the target, <code>true_mtd</code> holds it, and no trial can select it, as in
+  the article. Set the combinations outside the set to <code>NA</code> to measure
+  the trials against the best combination of the set instead.</p>
 <p>This design searches for a single MTD combination; the waterfall design of
   Zhang and Yuan (2016), which searches for the MTD contour, is provided by
   <code><a href="sim_waterfall.html">sim_waterfall</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
+    <p>Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for Dose
+  Escalation With Selected Dose Combinations in Oncology Phase I Trials.
+  arXiv. <a href="https://doi.org/10.48550/arXiv.2605.04212" class="external-link">doi:10.48550/arXiv.2605.04212</a></p>
+<p>Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
   Finding in Drug-Combination Trials. Statistical Methods in Medical
   Research, 26(5), 2155-2167.</p>
 <p>Yan, F., Zhang, L., Zhou, Y., Pan, H., Liu, S. and Yuan, Y. (2020). BOIN: An R
@@ -325,6 +362,64 @@ is restored on exit. Defaults to 123.</p></dd>
 <span class="r-in"><span><span class="va">oc_jss</span><span class="op">$</span><span class="va">pct_true_mtd_selected</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 59.4</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># The BOIN-CS design: eight of the sixteen combinations, Scenario 8 of Chen</span></span></span>
+<span class="r-in"><span><span class="co"># and colleagues (2026)</span></span></span>
+<span class="r-in"><span><span class="va">p_cs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.10</span>,   <span class="cn">NA</span>,   <span class="cn">NA</span>,</span></span>
+<span class="r-in"><span>                   <span class="cn">NA</span>, <span class="fl">0.12</span>, <span class="fl">0.20</span>,   <span class="cn">NA</span>,</span></span>
+<span class="r-in"><span>                   <span class="cn">NA</span>,   <span class="cn">NA</span>, <span class="fl">0.22</span>, <span class="fl">0.30</span>,</span></span>
+<span class="r-in"><span>                   <span class="cn">NA</span>,   <span class="cn">NA</span>, <span class="fl">0.50</span>, <span class="fl">0.55</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">4</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">sim_comb_boin</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  target <span class="op">=</span> <span class="fl">0.30</span>,</span></span>
+<span class="r-in"><span>  p_true <span class="op">=</span> <span class="va">p_cs</span>,</span></span>
+<span class="r-in"><span>  n_cohort <span class="op">=</span> <span class="fl">15</span>,</span></span>
+<span class="r-in"><span>  cohort_size <span class="op">=</span> <span class="fl">3</span>,</span></span>
+<span class="r-in"><span>  n_earlystop <span class="op">=</span> <span class="fl">9</span>,</span></span>
+<span class="r-in"><span>  dose_set <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">p_cs</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  n_trials <span class="op">=</span> <span class="fl">500</span>,</span></span>
+<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">123</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> BOIN-CS drug-combination operating characteristics</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   target DLT rate : 0.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   dose levels     : 4 of drug A, 4 of drug B</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   combinations    : 8 of 16 in the trial</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   trials          : 500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   cohorts         : 15 of size 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   max sample size : 45</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   lambda_e / _d   : 0.2365 / 0.3585</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               Item Drug A  B1  B2   B3   B4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  True DLT rate (%)     A1   5  10    -    -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A2   -  12   20    -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A3   -   -   22   30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A4   -   -   50   55</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   MTD selected (%)     A1 0.8 4.0    -    -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A2   - 7.6 18.8    -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A3   -   - 30.2 26.8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A4   -   -  9.0  2.8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Patients treated     A1 3.7 4.2    -    -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A2   - 4.9  5.8    -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A3   -   -  6.5  3.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A4   -   -  2.6  1.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Patients with DLT     A1 0.2 0.4    -    -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A2   - 0.6  1.1    -</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A3   -   -  1.4  1.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        A4   -   -  1.4  0.8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> No MTD selected                      : 0%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Average number of patients           : 32.7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Average number of DLTs               : 7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> True MTD (closest to the target)     : A3B4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Selected as the MTD                : 26.8%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Patients treated there             : 10.9%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Combinations above a true DLT rate of 0.3: 2 of 8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Patients treated there             : 12.2%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Trials treating any patient there  : 48%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Trials treating over 60% there     : 0%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Trials treating over 80% there     : 0%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Trials selecting an MTD there      : 11.8%</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

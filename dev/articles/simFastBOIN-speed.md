@@ -21,7 +21,9 @@ differ from those of the package in the two points described in the
 article “How the package is checked”. The 10 other designs are run by
 the package alone, with the settings of the example in their vignette
 and 10,000 trials. The settings are listed in the section “Settings”
-below.
+below. The designs added after version 2.3.0 (BOIN-CS, BOIN-CE,
+iBOIN-ET, PKBOIN-12, TITE-PKBOIN-12 and the two-stage design with
+backfill) are not timed yet.
 
 The time is the elapsed time of one call. A fast call is repeated until
 the repetitions take at least one second, and the time per call is kept.

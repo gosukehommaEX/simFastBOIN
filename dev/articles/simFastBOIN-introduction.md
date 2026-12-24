@@ -22,15 +22,18 @@ and so do the designs that backfill patients to lower doses while the
 escalation waits,
 [`vignette("simFastBOIN-backfill")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-backfill.md),
 and the designs for trials of two drugs given together, which look for
-one MTD combination or for the MTD contour,
+one MTD combination, also among selected combinations, or for the MTD
+contour,
 [`vignette("simFastBOIN-combination")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-combination.md).
 The designs that look for the optimal biological dose, which weighs the
 response against the toxicity, are described in
 [`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md)
 (BOIN-ET, its time-to-event and backfill versions, gBOIN-ET and
-TITE-gBOIN-ET for graded outcomes and BOIN-ETC for two drugs) and
+TITE-gBOIN-ET for graded outcomes, BOIN-ETC for two drugs, iBOIN-ET with
+prior information and a two-stage design that compares two doses) and
 [`vignette("simFastBOIN-boin12")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin12.md)
-(BOIN12, TITE-BOIN12, Comb-BOIN12, TITE-Comb-BOIN12 and U-BOIN). Two
+(BOIN12, TITE-BOIN12, Comb-BOIN12, TITE-Comb-BOIN12, PKBOIN-12 and
+TITE-PKBOIN-12 with pharmacokinetic outcomes, and U-BOIN). Two
 extensions of the design itself are described below: iBOIN, which brings
 prior information on the DLT rates into the boundaries, and gBOIN, which
 decides from toxicity grades. The functions of the section “Tables and

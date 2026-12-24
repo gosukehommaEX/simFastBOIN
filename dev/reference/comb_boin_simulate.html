@@ -74,6 +74,8 @@
 <span>  extrasafe <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  offset <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  titration <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  dose_set <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  explore_deescalation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">123</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -89,7 +91,8 @@
 <dt id="arg-p-true">p_true<a class="anchor" aria-label="anchor" href="#arg-p-true"></a></dt>
 <dd><p>Numeric matrix. True DLT probability of each dose combination, with one row
 per dose level of drug A and one column per dose level of drug B, both in
-increasing dose order.</p></dd>
+increasing dose order. Combinations outside <code>dose_set</code> may be
+<code>NA</code>.</p></dd>
 
 
 <dt id="arg-n-cohort">n_cohort<a class="anchor" aria-label="anchor" href="#arg-n-cohort"></a></dt>
@@ -150,6 +153,23 @@ either drug, until the first DLT, before switching to full cohorts. Ignored
 when the first cohort size is one. Defaults to <code>FALSE</code>.</p></dd>
 
 
+<dt id="arg-dose-set">dose_set<a class="anchor" aria-label="anchor" href="#arg-dose-set"></a></dt>
+<dd><p>Logical matrix or <code>NULL</code>. The combinations that belong to the trial,
+<code>TRUE</code> for those that can be given, with the shape of <code>p_true</code>.
+Defaults to <code>NULL</code>, the full matrix. A smaller set gives the BOIN-CS
+design of Chen, Zhou and colleagues (2026). The set must hold the lowest
+combination and the starting one, and every combination above the lowest
+must have one of the set one level lower of drug A or of drug B, to which
+the design can de-escalate.</p></dd>
+
+
+<dt id="arg-explore-deescalation">explore_deescalation<a class="anchor" aria-label="anchor" href="#arg-explore-deescalation"></a></dt>
+<dd><p>Logical scalar. When a de-escalation can go to a combination that has
+treated patients and to one that has not, go to the latter, as in the
+BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
+<code>FALSE</code>.</p></dd>
+
+
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
 <dd><p>Integer scalar or <code>NULL</code>. Random seed. When <code>NULL</code> the current
 state of the random number generator is used. The state of the calling
@@ -204,6 +224,21 @@ session is restored on exit. Defaults to 123.</p></dd>
   escalation or de-escalation that has a candidate, even when there is only
   one. With the same seed and matching arguments a run therefore reproduces
   the reference implementation trial by trial.</p>
+<p>With <code>dose_set</code>, the rules are applied within the set (BOIN-CS): a
+  combination outside it is never a candidate for an escalation or a
+  de-escalation, the dose stays when the rule calls for a move that the set
+  does not offer, and a combination from which every escalation leads out of
+  the set or to an eliminated combination counts as the highest one for
+  <code>n_earlystop</code>. With the full matrix the trials are those of the
+  design of Lin and Yin (2017), and with a set that forms a single path they
+  are those of a single-agent design along it. <code>explore_deescalation</code>
+  (BOIN-CE) changes only the choice between two combinations when the design
+  de-escalates. Chen, Zhou and colleagues (2026) also describe BOIN-CB, which
+  breaks ties with a Bayesian logistic regression model; it is not provided.</p>
+<p>The program published with the article, the 'BOIN.CX' package, can escalate
+  to an eliminated combination when that is the only one that the set or the
+  matrix offers. This function applies the elimination rule of the article,
+  under which an eliminated combination is not given again.</p>
 <p>During titration the patients treated before the first DLT are added to
   the planned cohorts, as in the reference implementation: the first full
   cohort only tops up the combination reached. A trial can therefore treat a
@@ -214,7 +249,10 @@ session is restored on exit. Defaults to 123.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
+    <p>Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for Dose
+  Escalation With Selected Dose Combinations in Oncology Phase I Trials.
+  arXiv. <a href="https://doi.org/10.48550/arXiv.2605.04212" class="external-link">doi:10.48550/arXiv.2605.04212</a></p>
+<p>Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
   Finding in Drug-Combination Trials. Statistical Methods in Medical
   Research, 26(5), 2155-2167.</p>
 <p>Yan, F., Zhang, L., Zhou, Y., Pan, H., Liu, S. and Yuan, Y. (2020). BOIN: An R
@@ -271,6 +309,43 @@ session is restored on exit. Defaults to 123.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A1  3  3 15  0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A2  0  0 12  9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A3  0  0  0  6</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Only seven of the twelve combinations belong to the trial (BOIN-CS)</span></span></span>
+<span class="r-in"><span><span class="va">dose_set</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">TRUE</span>,  <span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">FALSE</span>,</span></span>
+<span class="r-in"><span>                     <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>,  <span class="cn">FALSE</span>,</span></span>
+<span class="r-in"><span>                     <span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>,  <span class="cn">FALSE</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">3</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">comb_boin_simulate</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  target <span class="op">=</span> <span class="fl">0.25</span>,</span></span>
+<span class="r-in"><span>  p_true <span class="op">=</span> <span class="va">p_true</span>,</span></span>
+<span class="r-in"><span>  n_cohort <span class="op">=</span> <span class="fl">16</span>,</span></span>
+<span class="r-in"><span>  cohort_size <span class="op">=</span> <span class="fl">3</span>,</span></span>
+<span class="r-in"><span>  n_trials <span class="op">=</span> <span class="fl">200</span>,</span></span>
+<span class="r-in"><span>  dose_set <span class="op">=</span> <span class="va">dose_set</span>,</span></span>
+<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">123</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simulated BOIN drug-combination trials</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   trials          : 200</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   dose levels     : 3 of drug A, 4 of drug B</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   target DLT rate : 0.25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   cohorts         : 16 of size 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   max sample size : 48</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Average patients treated per trial:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      B1    B2   B3 B4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> A1 4.41  5.26 0.00  0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> A2 6.02 16.62 3.40  0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> A3 0.00  4.34 0.98  0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Average DLTs observed per trial:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      B1   B2   B3 B4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> A1 0.09 0.26 0.00  0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> A2 0.52 4.06 1.48  0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> A3 0.00 1.85 0.52  0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Stopping reason (%):</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> max_cohorts n_earlystop </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          30          70 </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

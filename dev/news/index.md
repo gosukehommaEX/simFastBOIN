@@ -2,6 +2,206 @@
 
 ## simFastBOIN (development version)
 
+This version adds four designs: BOIN-CS and BOIN-CE of Chen, Zhou et al.
+(2026), which run the drug-combination design on selected combinations;
+the iBOIN-ET design of Zhao, Liu and Takeda (2023), which brings prior
+information into BOIN-ET; PKBOIN-12 and TITE-PKBOIN-12 of Sun and Tu
+(2025), which add pharmacokinetic outcomes to BOIN12 and TITE-BOIN12;
+and the seamless two-stage design of Takeda, Zhu, Yimer and Hirakawa
+(2026), which compares two doses in a second stage after BF-BOIN-ET.
+Existing functions keep their results.
+
+### BOIN-CS and BOIN-CE
+
+- [`sim_comb_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md),
+  [`sim_comb_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin_multi.md),
+  [`comb_boin_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_simulate.md)
+  and
+  [`comb_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_next.md)
+  take the argument `dose_set`, a logical matrix that marks the
+  combinations of the trial (BOIN-CS). Escalation and de-escalation
+  consider only the candidates in the set, and the trial stays where the
+  rule calls for a move that the set does not offer. Every combination
+  of the set but the lowest needs one of the set one level lower of drug
+  A or of drug B. The DLT rates of the other combinations can be `NA` in
+  `p_true`. The tables of the results and
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) leave out the
+  combinations outside the set.
+
+- `explore_deescalation = TRUE` gives the BOIN-CE design: when one of
+  the two candidates of a de-escalation has patients and the other has
+  none, the trial goes to the one without. BOIN-CB of the same article,
+  which chooses between candidates with a Bayesian logistic regression,
+  is not provided.
+
+- With the defaults (`dose_set = NULL`, `explore_deescalation = FALSE`)
+  the trials are those of version 2.3.0 for the same seed.
+
+- The C++ core was compared trial by trial with an implementation of the
+  rules in Python on the same random numbers (40 settings of 400 trials,
+  no difference).
+
+- `inst/reproduce/reproduce_Chen2026.R` compares BOIN-CS, BOIN-CE and
+  the design on the full matrix with Supplementary Tables S1 and S2 of
+  the article (14 scenarios): 327 of the 332 cells lie within simulation
+  error. The other five come from a rule of the program of the authors,
+  which escalates to an eliminated combination when it is the only
+  candidate; they are registered in `inst/validation/explained.csv`. The
+  correct selections of Scenario 14, where every combination is overly
+  toxic, are not judged.
+
+### iBOIN-ET
+
+- [`iboin_et_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_boundary.md)
+  tabulates the boundaries of the iBOIN-ET design from skeletons of the
+  DLT and of the response probabilities and a prior effective sample
+  size. The boundaries depend on the dose and on the number of patients
+  treated there. `method = "joint"` (J-iBOIN-ET) minimizes the joint
+  probability of an incorrect decision, exactly, over the integer
+  boundaries, and `method = "marginal"` (M-iBOIN-ET) uses the closed
+  form of the article; where that puts the escalation boundary above the
+  de-escalation boundary, the integer boundaries with the smallest
+  probability of an incorrect decision are searched. `robust = TRUE`
+  gives the robust prior of the article. It has a
+  [`print()`](https://rdrr.io/r/base/print.html) method.
+
+- [`iboin_et_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_simulate.md)
+  runs BOIN-ET trials with these boundaries in the C++ core of
+  [`boin_et_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_simulate.md).
+  With a prior effective sample size of 0 the trials are, for the same
+  seed, those of
+  [`boin_et_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_simulate.md).
+
+- [`sim_iboin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et.md)
+  and
+  [`sim_iboin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et_multi.md)
+  give the operating characteristics in one and in several scenarios,
+  and their results enter
+  [`oc_results()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.md)
+  and
+  [`oc_compare()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md)
+  under the names J-iBOIN-ET and M-iBOIN-ET.
+
+- The trials were compared one by one with an implementation of the
+  article in Python on the same random numbers (40 settings of 300
+  trials, no difference).
+
+- `inst/reproduce/reproduce_Zhao2023.R` reproduces the 210 decisions of
+  Table 2 of the article. The simulations of Table 3 do not agree with
+  the exclusion rules of the article, which are the defaults: with these
+  rules many more trials end without a dose. The 550 cells are therefore
+  judged without exclusions: 528 lie within simulation error, and 16 are
+  explained by a rule that ends the trial only when the lowest dose is
+  too toxic (`inst/validation/explained.csv`). The other six, all in
+  Scenario 3, do not agree, and the article does not describe the rule;
+  they are left as they are. The EffTox design of Table 3 is not
+  compared.
+
+### PKBOIN-12 and TITE-PKBOIN-12
+
+- [`pkboin12_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pkboin12_simulate.md)
+  and
+  [`tite_pkboin12_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_pkboin12_simulate.md)
+  simulate the trials in C++ (`src/pkboin12_core.h`). Each patient has a
+  pharmacokinetic (PK) value, which varies around the mean of the dose
+  and changes the probabilities of the DLT and of the response of the
+  patient (`pk_cv`, `pk_effect`). The mean PK values observed at the
+  doses extend the comparison of the desirabilities to lower doses with
+  an adequate exposure, and exclude doses, or stop the trial at the
+  highest dose, when the exposure is too low.
+
+- [`pkboin12_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pkboin12_select_obd.md)
+  selects the OBD between the lowest dose given by the PK values and the
+  MTD. By default the lowest dose is the one with a mean PK value
+  closest to the target, as in the article;
+  `pk_min_rule = "closest_below"` takes the closest of the doses below
+  the target, as the program of the authors does, which produced the
+  results of the article.
+
+- [`sim_pkboin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pkboin12.md)
+  and
+  [`sim_tite_pkboin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_pkboin12.md)
+  give the operating characteristics in one scenario,
+  [`sim_pkboin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pkboin12_multi.md)
+  and
+  [`sim_tite_pkboin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_pkboin12_multi.md)
+  in several. Their results print like those of
+  [`sim_boin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin12.md),
+  with the mean PK values, and enter
+  [`oc_results()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.md)
+  and
+  [`oc_compare()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md).
+
+- The C++ core was compared trial by trial with an implementation of the
+  article in Python on the same random numbers (60 settings of 300
+  trials, half of them time-to-event, no difference).
+
+- `inst/reproduce/reproduce_Sun2025.R` compares BOIN12, PKBOIN-12,
+  TITE-BOIN12 and TITE-PKBOIN-12 with Tables 1, 3 and 4 of the article
+  under `pk_min_rule = "closest_below"`: 857 of the 881 cells agree, and
+  24 are explained and registered in `inst/validation/explained.csv`:
+  one misprint of Table 1 and 23 cells of Tables 3 and 4, most of them
+  in the two scenarios without an OBD, where the program of the authors
+  applies the exclusions in other ways than the article. The durations,
+  which the article does not define, are not judged.
+
+### Two-stage design with backfill
+
+- [`two_stage_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.md)
+  finds the futility and efficacy boundaries of the second stage, those
+  of the BOP2-FE design of Xu et al. (2025), for a null and an
+  alternative hypothesis on the joint outcome of a patient: the
+  parameters with the highest power under a limit on the type I error
+  rate, both computed exactly. It has a
+  [`print()`](https://rdrr.io/r/base/print.html) method, and boundaries
+  given as a data frame can be used instead.
+
+- [`sim_two_stage_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md)
+  and
+  [`sim_two_stage_bf_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et_multi.md)
+  simulate the design in C++ (`src/two_stage_core.h`): BF-BOIN-ET with
+  backfilling at the dose with the highest utility
+  (`backfill = "utility"`) or at the open doses with equal probability
+  (`"equal"`), then the randomization to the estimated MTD and to the
+  lower dose with the highest utility, with the looks for futility and
+  efficacy. The results have
+  [`print()`](https://rdrr.io/r/base/print.html) methods and enter
+  [`oc_results()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.md)
+  and
+  [`oc_compare()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md).
+
+- The article was written with `get.oc.backboinet_rp2()` of the
+  ‘bfboinet’ package on GitHub, which departs from the text of the
+  article in the rules listed in the help page. The defaults follow the
+  text; `bfboinet_compatible = TRUE` follows that function.
+
+- The C++ core was compared trial by trial with an implementation of the
+  text in Python (80 settings of 200 trials, no difference) and, with
+  `bfboinet_compatible = TRUE`, with the function of ‘bfboinet’ fed with
+  the same random numbers (140 settings of 40 trials, no difference once
+  the utilities are rounded, so that doses whose utilities are equal as
+  fractions tie). The trials are the same whether or not the compiler
+  fuses a multiplication and an addition into one operation.
+
+- `inst/reproduce/reproduce_Takeda2026.R` compares the boundaries of
+  Tables 1 and S4 of the article, of which 35 of 36 are equal, and the
+  simulated cells of Tables 2 and 3 and of Tables S2, S3 and S5 to S16
+  under `bfboinet_compatible = TRUE`: all 3,192 judged cells lie within
+  simulation error. One boundary of Table 1 differs by one DLT, because
+  the authors search the parameters by simulation.
+
+### Other changes
+
+- The vignettes describe the new designs: BOIN-CS and BOIN-CE in
+  [`vignette("simFastBOIN-combination")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-combination.md),
+  iBOIN-ET and the two-stage design in
+  [`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md)
+  and PKBOIN-12 in
+  [`vignette("simFastBOIN-boin12")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin12.md).
+  The article on how the package is checked covers them.
+
+- README and the pkgdown site show that this is the development version.
+
 ## simFastBOIN 2.3.0
 
 CRAN release: 2026-11-28

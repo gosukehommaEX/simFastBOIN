@@ -11,7 +11,7 @@ design of Takeda, Taguri and Morita (2018) decides the next dose from
 both the DLT rate and the response rate at the current dose, and selects
 the OBD at the end of the trial.
 
-The package provides six designs of this family:
+The package provides eight designs of this family:
 
 - **BOIN-ET** (Takeda et al., 2018), in which every cohort is assessed
   before the next one is dosed:
@@ -43,13 +43,25 @@ The package provides six designs of this family:
   time-to-event version:
   [`sim_tite_gboin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_gboin_et.md)
   and
-  [`sim_tite_gboin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_gboin_et_multi.md).
+  [`sim_tite_gboin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_gboin_et_multi.md);
+- **iBOIN-ET** (Zhao, Liu and Takeda, 2023), which brings prior
+  information on both probabilities into the boundaries:
+  [`sim_iboin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et.md)
+  and
+  [`sim_iboin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et_multi.md);
+- a **seamless two-stage design** (Takeda, Zhu, Yimer and Hirakawa,
+  2026), which starts as BF-BOIN-ET and compares two doses in a second
+  stage:
+  [`sim_two_stage_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md)
+  and
+  [`sim_two_stage_bf_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et_multi.md).
 
 The rules follow the R packages of the authors, ‘boinet’ (Yamaguchi,
 Takeda and Maruo, 2025) for BOIN-ET, TITE-BOIN-ET, gBOIN-ET and
 TITE-gBOIN-ET and ‘bfboinet’ for BF-BOIN-ET, with the changes described
-below, and the article for BOIN-ETC, with the rules of the code of the
-authors as options. The trials and the selection of the OBD run in C++.
+below, and the article for BOIN-ETC, iBOIN-ET and the two-stage design,
+with the rules of the code of the authors as options for the first and
+the last. The trials and the selection of the OBD run in C++.
 
 ## The boundaries and the decision table
 
@@ -794,6 +806,222 @@ highest mean efficacy score among the current dose and its neighbors, it
 can move to any lower dose at random, and it excludes doses with the
 effective numbers of patients.
 
+## iBOIN-ET
+
+Doses are often studied with some knowledge of their toxicity and
+activity, from an earlier trial of the drug or from a related
+population. The iBOIN-ET design of Zhao, Liu and Takeda (2023) brings it
+into BOIN-ET as iBOIN does for BOIN: a skeleton of prior DLT
+probabilities (`skeleton`), one of prior response probabilities
+(`skeleton_resp`) and a prior effective sample size (`prior_ess`), the
+number of patients that this information is worth at each dose. The
+boundaries then depend on the dose and on the number of patients treated
+there. There are two versions: the boundaries of J-iBOIN-ET
+(`method = "joint"`, the default) minimize the joint probability of an
+incorrect decision, and those of M-iBOIN-ET (`method = "marginal"`)
+minimize it for the toxicity and the efficacy separately. With
+`robust = TRUE` the doses above the prior OBD get no prior information
+when the prior OBD is in the upper half of the doses.
+
+[`iboin_et_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_boundary.md)
+tabulates the boundaries, here for Scenario 1 of the article with a
+prior worth 5 patients:
+
+``` r
+
+skeleton <- c(0.06, 0.18, 0.30, 0.47, 0.52)
+skeleton_resp <- c(0.22, 0.33, 0.50, 0.61, 0.72)
+bd_prior <- iboin_et_boundary(target = 0.30, target_resp = 0.50,
+                              skeleton = skeleton,
+                              skeleton_resp = skeleton_resp, prior_ess = 5,
+                              max_n = 30)
+print(bd_prior, cohort_size = 6)
+#> J-iBOIN-ET decision boundaries
+#>   target DLT rate      : 0.3
+#>   target response rate : 0.5
+#>   p_saf / p_tox        : 0.03 / 0.42
+#>   p_saf_resp           : 0.3
+#>   prior OBD            : DL3
+#>   robust prior         : no
+#> 
+#> Prior information:
+#>     Skeleton (DLT) Skeleton (response) Prior ESS Pr(p_saf) Pr(target) Pr(p_tox)
+#> DL1           0.06                0.22         5     0.620      0.243     0.137
+#> DL2           0.18                0.33         5     0.368      0.356     0.277
+#> DL3           0.30                0.50         5     0.202      0.401     0.398
+#> DL4           0.47                0.61         5     0.071      0.387     0.542
+#> DL5           0.52                0.72         5     0.049      0.372     0.579
+#>     Pr(target_resp)
+#> DL1           0.338
+#> DL2           0.437
+#> DL3           0.590
+#> DL4           0.683
+#> DL5           0.768
+#> 
+#> Number of patients treated at the current dose (columns):
+#>                                6 12 18 24 30
+#> DL1 escalate if # of DLT <=    1  2  3  4  5
+#> DL1 de-escalate if # of DLT >= 3  5  7  9 12
+#> DL1 stay if # of responses >   2  5  7 10 12
+#> DL2 escalate if # of DLT <=    0  1  2  3  4
+#> DL2 de-escalate if # of DLT >= 3  5  7  9 11
+#> DL2 stay if # of responses >   2  4  7  9 11
+#> DL3 escalate if # of DLT <=    0  1  2  3  4
+#> DL3 de-escalate if # of DLT >= 3  5  7  9 11
+#> DL3 stay if # of responses >   1  3  6  8 10
+#> DL4 escalate if # of DLT <=    0  1  2  3  3
+#> DL4 de-escalate if # of DLT >= 2  4  7  9 11
+#> DL4 stay if # of responses >   1  3  5  7 10
+#> DL5 escalate if # of DLT <=    0  0  1  2  3
+#> DL5 de-escalate if # of DLT >= 2  4  7  9 11
+#> DL5 stay if # of responses >   1  3  5  7  9
+```
+
+After six patients the design de-escalates from the lowest dose with 3
+DLTs and from the highest dose with 2. The trials run as BOIN-ET trials
+with these boundaries, and the OBD is selected in the same way:
+
+``` r
+
+oc_i <- sim_iboin_et(target = 0.30, target_resp = 0.50,
+                     p_true = c(0.05, 0.15, 0.30, 0.45, 0.55),
+                     p_resp = c(0.20, 0.35, 0.50, 0.60, 0.70),
+                     skeleton = skeleton, skeleton_resp = skeleton_resp,
+                     prior_ess = 5, n_cohort = 10, cohort_size = 3,
+                     cutoff_eli_resp = 0.99, n_trials = 1000, seed = 123)
+oc_i
+#> J-iBOIN-ET operating characteristics
+#>   target DLT rate      : 0.3
+#>   target response rate : 0.5
+#>   trials               : 1000
+#>   cohorts              : 10 of size 3
+#>   max sample size      : 30
+#>   boundaries           : by dose and number of patients
+#>   prior ESS            : 5, 5, 5, 5, 5
+#>   OBD selection        : max_resp with observed response rates
+#> 
+#>                         DL1  DL2  DL3  DL4 DL5 Total / No OBD
+#> True DLT rate (%)       5.0 15.0 30.0 45.0  55               
+#> True response rate (%) 20.0 35.0 50.0 60.0  70               
+#> OBD selected (%)        5.0 35.3 44.8  3.6   0           11.3
+#> Patients treated        4.4 11.9 11.9  1.0   0           29.2
+#> Patients with DLT       0.2  1.8  3.7  0.5   0            6.2
+#> Patients with response  0.9  4.2  6.0  0.6   0           11.7
+#> 
+#> Trials stopped early: 6%
+```
+
+The article excludes a dose when the posterior probability that its
+response probability exceeds the target is below 0.10, which are the
+defaults (`p_eli_resp = target_resp` and `cutoff_eli_resp = 0.90`). As
+the target response probability is the one the design aims at, not the
+lowest acceptable one, this rule excludes many low doses early in the
+trial. In the example the cutoff is 0.99 instead; `p_eli_resp` gives a
+lower probability to compare with.
+
+## A seamless two-stage design with backfill
+
+A dose-finding trial treats few patients at each dose, which is seldom
+enough to choose between two doses for the later development. The design
+of Takeda, Zhu, Yimer and Hirakawa (2026) goes on, in the same trial,
+with a second stage that treats more patients at two doses. Stage 1
+finds them with the dose escalation and the backfilling of BF-BOIN-ET:
+the estimated MTD, and the dose below it with the highest utility. In
+stage 2 new patients are randomized to the two doses, and both outcomes
+are monitored at a few looks. A dose stops for futility when it has too
+few responses or too many DLTs. The trial stops for efficacy when a dose
+has enough responses and few enough DLTs and the higher utility of the
+two. Otherwise the dose with the higher utility at the last look is the
+OBD.
+
+The boundaries of the looks are those of the BOP2-FE design (Xu,
+Hashimoto, Yimer and Takeda, 2025).
+[`two_stage_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.md)
+takes the probabilities of the four outcomes of a patient, (response and
+DLT, response only, DLT only, neither), under a null hypothesis `h0` of
+a dose not worth developing and under an alternative `h1`. It searches
+the parameters `lambda`, `gamma` and `eta` of the cutoffs of the
+posterior probabilities that give the highest power under a limit on the
+type I error rate. Both are computed exactly, not by simulation. The
+hypotheses of the article have response rates of 0.25 and 0.50 and DLT
+rates of 0.40 and 0.20:
+
+``` r
+
+limits <- two_stage_boundary(h0 = c(0.10, 0.15, 0.30, 0.45),
+                             h1 = c(0.05, 0.45, 0.15, 0.35),
+                             looks = c(24, 30, 36, 42, 48),
+                             type1_error = 0.10)
+limits
+#> Futility and efficacy boundaries of Stage 2
+#>   response / DLT rate, null        : 0.25 / 0.4
+#>   response / DLT rate, alternative : 0.5 / 0.2
+#>   lambda / gamma / eta             : 0.62 / 1 / 2.36
+#>   type I error rate / power        : 0.098 / 0.989
+#>   expected patients, null / alt.   : 29.6 / 26.5
+#> 
+#> Number of patients at the dose (columns):
+#>                               24 30 36 42 48
+#> futility if # of responses <=  5  6  8 10 13
+#>   or # of DLTs >=             11 13 15 17 19
+#> efficacy if # of responses >= 10 11 12 13 14
+#>   and # of DLTs <=             6  9 11 14 18
+```
+
+A look counts the patients of both stages at a dose. The trials are then
+simulated for Scenario 4 of the article, with a unit of time of one
+month:
+
+``` r
+
+two <- sim_two_stage_bf_boin_et(target = 0.30, target_resp = 0.25,
+                                p_true = c(0.03, 0.06, 0.10, 0.30, 0.45),
+                                p_resp = c(0.10, 0.20, 0.40, 0.45, 0.50),
+                                boundary = limits, window = 1,
+                                accrual_rate = 3, n_trials = 1000, seed = 123)
+two
+#> Two-stage BF-BOIN-ET operating characteristics
+#>   target DLT rate      : 0.3
+#>   target response rate : 0.25
+#>   trials               : 1000
+#>   Stage 1              : 36 patients in cohorts of 3, 12 per dose with backfill
+#>   backfill dose        : highest utility
+#>   Stage 2              : 2 doses, looks at 24/30/36/42/48 patients
+#>   lambda1 / lambda2    : 0.2365 / 0.3585
+#>   eta1                 : 0.1968
+#> 
+#>                                DL1  DL2  DL3  DL4  DL5 Total / No OBD
+#> True DLT rate (%)              3.0  6.0 10.0 30.0 45.0               
+#> True response rate (%)        10.0 20.0 40.0 45.0 50.0               
+#> OBD selected (%)               0.0  2.5 60.4 30.5  2.3            4.3
+#> OBD with efficacy claimed (%)  0.0  2.1 60.2 30.0  2.1               
+#> Patients treated               6.3 11.4 22.3 21.8  7.9           69.7
+#> Patients in Stage 1            4.9  6.7 10.3 10.1  4.9           37.0
+#> Patients backfilled            1.6  3.0  5.0  2.0  0.2           11.8
+#> Patients in Stage 2            1.4  4.6 12.0 11.7  3.0           32.7
+#> Patients with DLT              0.2  0.7  2.2  6.3  3.5           12.9
+#> Patients with response         0.7  2.3  9.0  9.7  3.9           25.6
+#> 
+#> Trials without Stage 2                : 0%
+#> Trials stopped for futility           : 4.3%
+#> Trials stopped for efficacy           : 91.7%
+#> Average duration (Stage 1 + Stage 2)  : 28 (16 + 12)
+```
+
+Dose 3 is the OBD in 60.4 percent of the trials, which treat 69.7
+patients on average, 32.7 of them in stage 2. `backfill = "utility"`,
+the default, treats a backfilled patient at the dose with the highest
+utility, the Proposed-U design of the article, and `backfill = "equal"`
+at one of the doses open for backfilling with equal probability, the
+Proposed-E design.
+
+The article was written with the function `get.oc.backboinet_rp2()` of
+the ‘bfboinet’ package, which departs from the text of the article in a
+few rules, listed in the help of
+[`sim_two_stage_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md).
+The function follows the text, and `bfboinet_compatible = TRUE` follows
+the package.
+
 ## How the implementation is checked
 
 The scripts in `inst/reproduce/` and `inst/validation/` compare the
@@ -900,13 +1128,33 @@ the rounding of the published value.
   [`boinet::tite.gboinet()`](https://rdrr.io/pkg/boinet/man/tite.gboinet.html)
   pass, in 6 and 6 scenarios of the two articles, under the four
   selection rules.
-- **Separate implementations.** The trials of the six engines agree
+- **Zhao, Liu and Takeda (2023).** The 210 decisions of Table 2 for
+  BOIN-ET, J-iBOIN-ET and M-iBOIN-ET with six patients are all
+  reproduced. The published simulations of Table 3 do not agree with the
+  exclusion rules of the article, under which about 30 to 75 percent of
+  the trials select no dose, against 0 to 3 percent in most of the
+  table, so the cells are judged without exclusions: 528 of the 550
+  cells pass. 16 others agree with a rule that ends the trial only when
+  the lowest dose is too toxic, and 6, all of Scenario 3, agree with
+  neither.
+- **Takeda et al. (2026).** 35 of the 36 boundaries of Tables 1 and S4
+  are found by the exact search. The other one differs by one DLT,
+  because the program of the authors searches by simulation. With
+  `bfboinet_compatible = TRUE` and the published boundaries, 3,192 of
+  the 3,192 simulated cells of Tables 2 and 3 and of Tables S2, S3 and
+  S5 to S16 pass. The trials with `bfboinet_compatible = TRUE` also
+  agree, trial by trial, with
+  [`bfboinet::get.oc.backboinet_rp2()`](https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet_rp2.html)
+  fed with the same random numbers.
+- **Separate implementations.** The trials of the eight engines agree
   exactly, trial by trial, with implementations written in Python, from
-  the R code of ‘boinet’ and ‘bfboinet’ and, for BOIN-ETC, gBOIN-ET and
-  TITE-gBOIN-ET, from the rules described above, and fed with the same
-  random numbers; so does the selection of BOIN-ETC. With two categories
-  scored 0 and 1, the trials of gBOIN-ET and TITE-gBOIN-ET are those of
-  BOIN-ET and TITE-BOIN-ET.
+  the R code of ‘boinet’ and ‘bfboinet’ and, for BOIN-ETC, gBOIN-ET,
+  TITE-gBOIN-ET, iBOIN-ET and the two-stage design, from the rules
+  described above, and fed with the same random numbers; so does the
+  selection of BOIN-ETC. With two categories scored 0 and 1, the trials
+  of gBOIN-ET and TITE-gBOIN-ET are those of BOIN-ET and TITE-BOIN-ET,
+  and without prior information the trials of iBOIN-ET are those of
+  BOIN-ET.
 
 ## References
 
@@ -932,6 +1180,19 @@ and toxicity outcomes. *Biometrical Journal*, 65(7), 2200265.
 Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A backfill
 Bayesian optimal interval design using efficacy and toxicity outcomes
 for dose optimization. *Pharmaceutical Statistics*, 24(2), e2470.
+
+Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
+two-stage phase I/II trial design with backfill and joint monitoring for
+dose optimization. *Pharmaceutical Statistics*, 25, e70092.
+
+Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2025). BOP2-FE:
+Bayesian optimal phase II design with futility and efficacy stopping
+boundaries. *Journal of Biopharmaceutical Statistics*.
+
+Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical
+information to improve dose optimization design with toxicity and
+efficacy endpoints: iBOIN-ET. *Pharmaceutical Statistics*, 22(3),
+440-460.
 
 Yamaguchi, Y., Takeda, K. and Maruo, K. (2025). boinet: An R package for
 Bayesian optimal interval design for dose finding based on both efficacy

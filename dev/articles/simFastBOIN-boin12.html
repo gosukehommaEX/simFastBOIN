@@ -94,7 +94,7 @@ desirability being the posterior probability that the utility of the
 dose exceeds a benchmark. At the end of the trial the OBD is the
 admissible dose, up to the estimated MTD, with the highest estimated
 utility.</p>
-<p>The package provides four designs of this family:</p>
+<p>The package provides six designs of this family:</p>
 <ul>
 <li>
 <strong>BOIN12</strong> (Lin et al., 2020):
@@ -111,7 +111,15 @@ together: <code><a href="../reference/sim_comb_boin12.html">sim_comb_boin12()</a
 <li>
 <strong>TITE-Comb-BOIN12</strong> (Lu et al., 2025), its
 time-to-event version: <code><a href="../reference/sim_tite_comb_boin12.html">sim_tite_comb_boin12()</a></code> and
-<code><a href="../reference/sim_tite_comb_boin12_multi.html">sim_tite_comb_boin12_multi()</a></code>.</li>
+<code><a href="../reference/sim_tite_comb_boin12_multi.html">sim_tite_comb_boin12_multi()</a></code>;</li>
+<li>
+<strong>PKBOIN-12</strong> (Sun and Tu, 2025), which also uses the
+pharmacokinetic (PK) outcomes of the patients:
+<code><a href="../reference/sim_pkboin12.html">sim_pkboin12()</a></code> and <code><a href="../reference/sim_pkboin12_multi.html">sim_pkboin12_multi()</a></code>;</li>
+<li>
+<strong>TITE-PKBOIN-12</strong> (Sun and Tu, 2025), its
+time-to-event version: <code><a href="../reference/sim_tite_pkboin12.html">sim_tite_pkboin12()</a></code> and
+<code><a href="../reference/sim_tite_pkboin12_multi.html">sim_tite_pkboin12_multi()</a></code>.</li>
 </ul>
 <p>The U-BOIN design of Zhou, Lee and Yuan (2019), which also scores the
 four outcomes of a patient by a utility but runs the BOIN design until a
@@ -419,6 +427,89 @@ events, as Section 2.2 of the article assumes:</p>
 <span><span class="co">#&gt; utility  2.8  3.0 16.2 27.2 37.2 12.8   26.0</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="pkboin-12-and-tite-pkboin-12">PKBOIN-12 and TITE-PKBOIN-12<a class="anchor" aria-label="anchor" href="#pkboin-12-and-tite-pkboin-12"></a>
+</h2>
+<p>The exposure to a drug, for example its area under the curve (AUC),
+is known for every patient within days, and a dose with too low an
+exposure is unlikely to be the best one. The PKBOIN-12 design of Sun and
+Tu (2025) adds a PK value of each patient to BOIN12.
+<code>pk_target</code> is the mean PK value that a dose should reach,
+and <code>pk_low</code> the highest one that is too low, by default 60
+percent of the target. The PK values enter in three places. When the
+mean observed at the current dose lies above the cutoff halfway between
+<code>pk_low</code> and <code>pk_target</code>, the doses compared for
+the next cohort go down to the lowest dose whose mean lies above it,
+rather than to the next lower dose only. When the mean of the current
+dose is too low with a high probability, a lower dose is excluded. And
+the OBD is selected between the dose with a mean closest to the target
+and the MTD.</p>
+<p>Scenario 5 of the article has six doses, a target PK value of 6000
+and the OBD at dose 4. It is run with BOIN12 and with PKBOIN-12:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pk_design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.35</span>, target_resp <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>                  p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.03</span>, <span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span><span class="op">)</span>,</span>
+<span>                  p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.55</span>, <span class="fl">0.55</span>, <span class="fl">0.55</span><span class="op">)</span>,</span>
+<span>                  n_cohort <span class="op">=</span> <span class="fl">15</span>, cohort_size <span class="op">=</span> <span class="fl">3</span>, n_trials <span class="op">=</span> <span class="fl">2000</span>,</span>
+<span>                  seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
+<span><span class="va">pk_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>pk_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1000</span>, <span class="fl">2000</span>, <span class="fl">4000</span>, <span class="fl">6000</span>, <span class="fl">7500</span>, <span class="fl">9000</span><span class="op">)</span>,</span>
+<span>                  pk_target <span class="op">=</span> <span class="fl">6000</span><span class="op">)</span></span>
+<span><span class="va">oc_b12</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_boin12</span>, <span class="va">pk_design</span><span class="op">)</span></span>
+<span><span class="va">oc_pk</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_pkboin12</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">pk_design</span>, <span class="va">pk_values</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">oc_pk</span></span>
+<span><span class="co">#&gt; PKBOIN-12 operating characteristics</span></span>
+<span><span class="co">#&gt;   DLT limit            : 0.35</span></span>
+<span><span class="co">#&gt;   response limit       : 0.25</span></span>
+<span><span class="co">#&gt;   trials               : 2000</span></span>
+<span><span class="co">#&gt;   cohorts              : 15 of size 3</span></span>
+<span><span class="co">#&gt;   max sample size      : 45</span></span>
+<span><span class="co">#&gt;   lambda_e / lambda_d  : 0.2763 / 0.4189</span></span>
+<span><span class="co">#&gt;   utility scores       : 100, 40, 60, 0; benchmark 70.5</span></span>
+<span><span class="co">#&gt;   PK target / cutoff   : 6000 / 4800</span></span>
+<span><span class="co">#&gt;   ties                 : higher</span></span>
+<span><span class="co">#&gt;   OBD selection        : utility by posterior_mean</span></span>
+<span><span class="co">#&gt;   lowest candidate     : mean PK value closest to the target</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;                           DL1    DL2    DL3    DL4    DL5    DL6 Total / No OBD</span></span>
+<span><span class="co">#&gt; True DLT rate (%)         3.0    5.0   10.0   20.0   30.0   45.0               </span></span>
+<span><span class="co">#&gt; True response rate (%)   10.0   30.0   45.0   55.0   55.0   55.0               </span></span>
+<span><span class="co">#&gt; True mean PK value     1000.0 2000.0 4000.0 6000.0 7500.0 9000.0               </span></span>
+<span><span class="co">#&gt; OBD selected (%)          0.0    0.2    6.2   67.2   22.6    3.8            0.1</span></span>
+<span><span class="co">#&gt; Patients treated          3.2    5.5   13.5   13.9    6.8    2.1           45.0</span></span>
+<span><span class="co">#&gt; Patients with DLT         0.1    0.3    1.3    2.7    2.0    1.0            7.4</span></span>
+<span><span class="co">#&gt; Patients with response    0.3    1.6    6.1    7.6    3.8    1.2           20.5</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Trials stopped early: 0%</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>BOIN12 <span class="op">=</span> <span class="va">oc_b12</span><span class="op">$</span><span class="va">sel_percent</span>, <span class="st">"PKBOIN-12"</span> <span class="op">=</span> <span class="va">oc_pk</span><span class="op">$</span><span class="va">sel_percent</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt;           DL1 DL2  DL3  DL4  DL5 DL6</span></span>
+<span><span class="co">#&gt; BOIN12    0.4 9.5 31.6 38.7 17.4 2.2</span></span>
+<span><span class="co">#&gt; PKBOIN-12 0.0 0.2  6.2 67.2 22.6 3.8</span></span></code></pre></div>
+<p>PKBOIN-12 selects dose 4 in 67.2 percent of the trials and BOIN12 in
+38.7 percent.</p>
+<p>In the simulated trials the PK value of a patient varies around the
+mean of the dose with the coefficient of variation <code>pk_cv</code>,
+and a patient with a higher value has a higher probability of a DLT and
+of a response, in proportion to <code>pk_effect</code>. The lowest dose
+of the selection is the one whose mean PK value is the closest to the
+target, as the article states. The program of the authors looks only
+among the doses with a mean below the target,
+<code>pk_min_rule = "closest_below"</code>, and the results of the
+article follow the program.</p>
+<p>TITE-PKBOIN-12 treats new patients while outcomes are pending, as
+TITE-BOIN12 does, with the PK values of all the patients. The times are
+in days here:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">oc_tpk</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_tite_pkboin12</span>,</span>
+<span>                  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">pk_design</span>, <span class="va">pk_values</span>,</span>
+<span>                    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>window <span class="op">=</span> <span class="fl">30</span>, resp_window <span class="op">=</span> <span class="fl">60</span>, accrual_rate <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="st">"PKBOIN-12"</span> <span class="op">=</span> <span class="va">oc_pk</span><span class="op">$</span><span class="va">sel_percent</span>,</span>
+<span>            <span class="st">"TITE-PKBOIN-12"</span> <span class="op">=</span> <span class="va">oc_tpk</span><span class="op">$</span><span class="va">sel_percent</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                DL1 DL2 DL3  DL4  DL5 DL6</span></span>
+<span><span class="co">#&gt; PKBOIN-12        0 0.2 6.2 67.2 22.6 3.8</span></span>
+<span><span class="co">#&gt; TITE-PKBOIN-12   0 0.3 7.3 67.8 21.2 3.2</span></span>
+<span><span class="va">oc_tpk</span><span class="op">$</span><span class="va">duration</span></span>
+<span><span class="co">#&gt; [1] 659.6157</span></span></code></pre></div>
+</div>
+<div class="section level2">
 <h2 id="u-boin">U-BOIN<a class="anchor" aria-label="anchor" href="#u-boin"></a>
 </h2>
 <p>U-BOIN (Zhou, Lee and Yuan, 2019) scores the four outcomes of a
@@ -447,7 +538,7 @@ posterior mean utility. <code>tox_upper</code> and
 the posterior mean utility and the admissibility of a dose for every
 outcome of its patients, the decision tables of the supporting
 information of the article.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ut</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uboin_utility_table.html">uboin_utility_table</a></span><span class="op">(</span><span class="fl">3</span>, tox_upper <span class="op">=</span> <span class="fl">0.30</span>, resp_lower <span class="op">=</span> <span class="fl">0.20</span><span class="op">)</span></span>
 <span><span class="va">ut</span></span>
 <span><span class="co">#&gt;    n_resp n_tox n_resp_no_tox utility toxic futile admissible</span></span>
@@ -478,7 +569,7 @@ its simulations. Its Tables S4 to S6 mark a dose without any response
 inadmissible, which <code>prior_resp = c(0.05, 0.05)</code> reproduces
 and the default does not; for three patients and the utilities of those
 tables, the two priors differ on these outcomes:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">s4</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uboin_utility_table.html">uboin_utility_table</a></span><span class="op">(</span><span class="fl">3</span>, tox_upper <span class="op">=</span> <span class="fl">0.30</span>, resp_lower <span class="op">=</span> <span class="fl">0.20</span>,</span>
 <span>                          utility <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">15</span>, <span class="fl">25</span>, <span class="fl">100</span><span class="op">)</span>,</span>
 <span>                          prior_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span></span>
@@ -493,7 +584,7 @@ tables, the two priors differ on these outcomes:</p>
 in cohorts of three, and the DLT and the response of a patient joined by
 the Gumbel model with the association parameter 0.2
 (<code>resp_assoc</code>).</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">oc_u</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_uboin.html">sim_uboin</a></span><span class="op">(</span>tox_upper <span class="op">=</span> <span class="fl">0.30</span>, resp_lower <span class="op">=</span> <span class="fl">0.20</span>,</span>
 <span>                  p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
 <span>                  p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.20</span>, <span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.65</span><span class="op">)</span>,</span>
@@ -548,7 +639,7 @@ and BOIN12, which select an OBD. BOIN-ET needs the response rate it aims
 at, set here to 0.40, and its default correlation of the DLT and the
 response, 0.2, is set to 0, the default of BOIN12, so that the designs
 are compared on the same outcomes.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Scenario 1"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.12</span>, <span class="fl">0.27</span>, <span class="fl">0.35</span>, <span class="fl">0.50</span><span class="op">)</span>,</span>
 <span>                      p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.20</span>, <span class="fl">0.35</span>, <span class="fl">0.36</span>, <span class="fl">0.37</span>, <span class="fl">0.38</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -612,7 +703,7 @@ the OBD in 46.6 percent of the trials and BOIN-ET in 45.4 percent. The
 figure shows the same table.
 <code><a href="../articles/simFastBOIN-comparison.html">vignette("simFastBOIN-comparison")</a></code> compares more designs in
 the same way, U-BOIN among them, and drug-combination designs.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">comparison</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-boin12_files/figure-html/compare-plot-1.png" class="r-plt" alt="" width="672"></p>
 </div>
@@ -685,7 +776,17 @@ judge the admissibility of 323 of their 323 outcomes as
 <code>prior_resp = c(0.05, 0.05)</code> does, and 12 of them differ
 under the default prior.</li>
 <li>
-<strong>Separate implementations.</strong> The trials of the five
+<strong>Sun and Tu (2025).</strong> With
+<code>pk_min_rule = "closest_below"</code>, 857 of the 881 values of
+Tables 1, 3 and 4 pass, for BOIN12, PKBOIN-12, TITE-BOIN12 and
+TITE-PKBOIN-12. The 24 others are a misprint of Table 1 and values with
+a known cause in the program of the authors, most of them in Scenarios
+13 and 14, where no dose is an OBD: after an exclusion the program can
+still give the excluded dose, or it applies the exclusion limits in
+another way to pending outcomes. The durations are listed for
+information, because the article does not define them.</li>
+<li>
+<strong>Separate implementations.</strong> The trials of the seven
 engines, U-BOIN included, agree exactly, trial by trial, with
 implementations written in Python and fed with the same random numbers,
 and so does the selection of Comb-BOIN12, whose logistic estimates agree
@@ -695,6 +796,10 @@ with long Markov chain Monte Carlo runs within 0.01.</li>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
+<p>Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval
+phase I/II design incorporating pharmacokinetics outcomes to find the
+optimal biological dose. <em>Pharmaceutical Statistics</em>, 24(1),
+e2444.</p>
 <p>Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12:
 Bayesian optimal interval phase I/II trial design for utility-based dose
 finding in immunotherapy and targeted therapies. <em>JCO Precision

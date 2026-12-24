@@ -72,6 +72,8 @@
 <span>  offset <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  titration <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  bound_mtd <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  dose_set <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  explore_deescalation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  overdose_cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  keep_trials <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -91,7 +93,8 @@
 <dd><p>A list of scenarios. Each element is a list with a <code>name</code> and a
 <code>p_true</code> matrix, or a plain matrix of true DLT probabilities in which
 case the list names are used as scenario names. Every matrix must have the
-same numbers of rows (levels of drug A) and columns (levels of drug B).</p></dd>
+same numbers of rows (levels of drug A) and columns (levels of drug B).
+Combinations outside <code>dose_set</code> may be <code>NA</code>.</p></dd>
 
 
 <dt id="arg-n-cohort">n_cohort<a class="anchor" aria-label="anchor" href="#arg-n-cohort"></a></dt>
@@ -148,6 +151,17 @@ safety stopping rule. Defaults to 0.05.</p></dd>
 <dt id="arg-bound-mtd">bound_mtd<a class="anchor" aria-label="anchor" href="#arg-bound-mtd"></a></dt>
 <dd><p>Logical scalar. Require the isotonic estimate at the selected combination
 to be below the de-escalation boundary.</p></dd>
+
+
+<dt id="arg-dose-set">dose_set<a class="anchor" aria-label="anchor" href="#arg-dose-set"></a></dt>
+<dd><p>Logical matrix or <code>NULL</code>. The combinations that belong to the trial
+in every scenario; see <code><a href="sim_comb_boin.html">sim_comb_boin</a></code>. Defaults to
+<code>NULL</code>, the full matrix.</p></dd>
+
+
+<dt id="arg-explore-deescalation">explore_deescalation<a class="anchor" aria-label="anchor" href="#arg-explore-deescalation"></a></dt>
+<dd><p>Logical scalar. Prefer an untried combination for a de-escalation; see
+<code><a href="sim_comb_boin.html">sim_comb_boin</a></code>. Defaults to <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg-overdose-cutoff">overdose_cutoff<a class="anchor" aria-label="anchor" href="#arg-overdose-cutoff"></a></dt>

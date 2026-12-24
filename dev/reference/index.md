@@ -126,6 +126,9 @@ the gBOIN design for toxicity categories that carry scores.
 
 ## Drug combinations
 
+The drug-combination design, on the full matrix or on selected
+combinations (BOIN-CS and BOIN-CE).
+
 - [`sim_comb_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md)
   : Operating Characteristics of the BOIN Drug-Combination Design
 - [`sim_comb_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin_multi.md)
@@ -213,6 +216,44 @@ and its time-to-event (TITE-BOIN-ET) and backfill (BF-BOIN-ET) versions.
 - [`print(`*`<bf_boin_et_oc_multi>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.bf_boin_et_oc_multi.md)
   : Print the Operating Characteristics of BF-BOIN-ET Across Scenarios
 
+## Prior information for the optimal biological dose (iBOIN-ET)
+
+Boundaries, simulated trials and operating characteristics of the
+iBOIN-ET design, which brings prior information on the DLT and the
+response into BOIN-ET.
+
+- [`iboin_et_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_boundary.md)
+  : Decision Boundaries of the iBOIN-ET Design
+- [`print(`*`<iboin_et_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.iboin_et_boundary.md)
+  : Print the Decision Boundaries of the iBOIN-ET Design
+- [`sim_iboin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et.md)
+  : Operating Characteristics of the iBOIN-ET Design
+- [`sim_iboin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_et_multi.md)
+  : Operating Characteristics of the iBOIN-ET Design in Several
+  Scenarios
+- [`iboin_et_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_et_simulate.md)
+  : Simulate iBOIN-ET Trials
+
+## Two-stage design with backfill
+
+Boundaries and operating characteristics of the seamless design that
+goes on after BF-BOIN-ET with a second stage of two doses.
+
+- [`two_stage_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.md)
+  : Stopping Boundaries of Stage 2 of the Two-Stage BF-BOIN-ET Design
+- [`print(`*`<two_stage_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.two_stage_boundary.md)
+  : Print the Stopping Boundaries of Stage 2
+- [`sim_two_stage_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md)
+  : Operating Characteristics of the Two-Stage BF-BOIN-ET Design
+- [`sim_two_stage_bf_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et_multi.md)
+  : Operating Characteristics of Two-Stage BF-BOIN-ET Across Scenarios
+- [`print(`*`<two_stage_bf_boin_et_oc>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.two_stage_bf_boin_et_oc.md)
+  : Print the Operating Characteristics of the Two-Stage BF-BOIN-ET
+  Design
+- [`print(`*`<two_stage_bf_boin_et_oc_multi>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.two_stage_bf_boin_et_oc_multi.md)
+  : Print Two-Stage BF-BOIN-ET Operating Characteristics Across
+  Scenarios
+
 ## Optimal biological dose from grades (gBOIN-ET and TITE-gBOIN-ET)
 
 Simulated trials, selection of the OBD and operating characteristics of
@@ -266,6 +307,27 @@ BOIN12 design and of its time-to-event version, TITE-BOIN12.
   : Operating Characteristics of the TITE-BOIN12 Design Across Scenarios
 - [`tite_boin12_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin12_simulate.md)
   : Simulate TITE-BOIN12 Trials
+
+## Optimal biological dose with pharmacokinetic outcomes (PKBOIN-12)
+
+Simulated trials, selection of the OBD and operating characteristics of
+the PKBOIN-12 design and of its time-to-event version, TITE-PKBOIN-12.
+
+- [`sim_pkboin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pkboin12.md)
+  : Operating Characteristics of the PKBOIN-12 Design
+- [`sim_pkboin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pkboin12_multi.md)
+  : Operating Characteristics of the PKBOIN-12 Design Across Scenarios
+- [`pkboin12_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pkboin12_simulate.md)
+  : Simulate PKBOIN-12 Trials
+- [`sim_tite_pkboin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_pkboin12.md)
+  : Operating Characteristics of the TITE-PKBOIN-12 Design
+- [`sim_tite_pkboin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_pkboin12_multi.md)
+  : Operating Characteristics of the TITE-PKBOIN-12 Design Across
+  Scenarios
+- [`tite_pkboin12_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_pkboin12_simulate.md)
+  : Simulate TITE-PKBOIN-12 Trials
+- [`pkboin12_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pkboin12_select_obd.md)
+  : Select the Optimal Biological Dose of PKBOIN-12 Trials
 
 ## Optimal biological dose (U-BOIN)
 

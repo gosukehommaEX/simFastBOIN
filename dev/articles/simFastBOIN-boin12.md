@@ -15,7 +15,7 @@ probability that the utility of the dose exceeds a benchmark. At the end
 of the trial the OBD is the admissible dose, up to the estimated MTD,
 with the highest estimated utility.
 
-The package provides four designs of this family:
+The package provides six designs of this family:
 
 - **BOIN12** (Lin et al., 2020):
   [`sim_boin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin12.md)
@@ -33,7 +33,16 @@ The package provides four designs of this family:
 - **TITE-Comb-BOIN12** (Lu et al., 2025), its time-to-event version:
   [`sim_tite_comb_boin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_comb_boin12.md)
   and
-  [`sim_tite_comb_boin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_comb_boin12_multi.md).
+  [`sim_tite_comb_boin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_comb_boin12_multi.md);
+- **PKBOIN-12** (Sun and Tu, 2025), which also uses the pharmacokinetic
+  (PK) outcomes of the patients:
+  [`sim_pkboin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pkboin12.md)
+  and
+  [`sim_pkboin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pkboin12_multi.md);
+- **TITE-PKBOIN-12** (Sun and Tu, 2025), its time-to-event version:
+  [`sim_tite_pkboin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_pkboin12.md)
+  and
+  [`sim_tite_pkboin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_pkboin12_multi.md).
 
 The U-BOIN design of Zhou, Lee and Yuan (2019), which also scores the
 four outcomes of a patient by a utility but runs the BOIN design until a
@@ -370,6 +379,96 @@ round(pending, 1)
 #> utility  2.8  3.0 16.2 27.2 37.2 12.8   26.0
 ```
 
+## PKBOIN-12 and TITE-PKBOIN-12
+
+The exposure to a drug, for example its area under the curve (AUC), is
+known for every patient within days, and a dose with too low an exposure
+is unlikely to be the best one. The PKBOIN-12 design of Sun and Tu
+(2025) adds a PK value of each patient to BOIN12. `pk_target` is the
+mean PK value that a dose should reach, and `pk_low` the highest one
+that is too low, by default 60 percent of the target. The PK values
+enter in three places. When the mean observed at the current dose lies
+above the cutoff halfway between `pk_low` and `pk_target`, the doses
+compared for the next cohort go down to the lowest dose whose mean lies
+above it, rather than to the next lower dose only. When the mean of the
+current dose is too low with a high probability, a lower dose is
+excluded. And the OBD is selected between the dose with a mean closest
+to the target and the MTD.
+
+Scenario 5 of the article has six doses, a target PK value of 6000 and
+the OBD at dose 4. It is run with BOIN12 and with PKBOIN-12:
+
+``` r
+
+pk_design <- list(target = 0.35, target_resp = 0.25,
+                  p_true = c(0.03, 0.05, 0.10, 0.20, 0.30, 0.45),
+                  p_resp = c(0.10, 0.30, 0.45, 0.55, 0.55, 0.55),
+                  n_cohort = 15, cohort_size = 3, n_trials = 2000,
+                  seed = 123)
+pk_values <- list(pk_true = c(1000, 2000, 4000, 6000, 7500, 9000),
+                  pk_target = 6000)
+oc_b12 <- do.call(sim_boin12, pk_design)
+oc_pk <- do.call(sim_pkboin12, c(pk_design, pk_values))
+oc_pk
+#> PKBOIN-12 operating characteristics
+#>   DLT limit            : 0.35
+#>   response limit       : 0.25
+#>   trials               : 2000
+#>   cohorts              : 15 of size 3
+#>   max sample size      : 45
+#>   lambda_e / lambda_d  : 0.2763 / 0.4189
+#>   utility scores       : 100, 40, 60, 0; benchmark 70.5
+#>   PK target / cutoff   : 6000 / 4800
+#>   ties                 : higher
+#>   OBD selection        : utility by posterior_mean
+#>   lowest candidate     : mean PK value closest to the target
+#> 
+#>                           DL1    DL2    DL3    DL4    DL5    DL6 Total / No OBD
+#> True DLT rate (%)         3.0    5.0   10.0   20.0   30.0   45.0               
+#> True response rate (%)   10.0   30.0   45.0   55.0   55.0   55.0               
+#> True mean PK value     1000.0 2000.0 4000.0 6000.0 7500.0 9000.0               
+#> OBD selected (%)          0.0    0.2    6.2   67.2   22.6    3.8            0.1
+#> Patients treated          3.2    5.5   13.5   13.9    6.8    2.1           45.0
+#> Patients with DLT         0.1    0.3    1.3    2.7    2.0    1.0            7.4
+#> Patients with response    0.3    1.6    6.1    7.6    3.8    1.2           20.5
+#> 
+#> Trials stopped early: 0%
+round(rbind(BOIN12 = oc_b12$sel_percent, "PKBOIN-12" = oc_pk$sel_percent), 1)
+#>           DL1 DL2  DL3  DL4  DL5 DL6
+#> BOIN12    0.4 9.5 31.6 38.7 17.4 2.2
+#> PKBOIN-12 0.0 0.2  6.2 67.2 22.6 3.8
+```
+
+PKBOIN-12 selects dose 4 in 67.2 percent of the trials and BOIN12 in
+38.7 percent.
+
+In the simulated trials the PK value of a patient varies around the mean
+of the dose with the coefficient of variation `pk_cv`, and a patient
+with a higher value has a higher probability of a DLT and of a response,
+in proportion to `pk_effect`. The lowest dose of the selection is the
+one whose mean PK value is the closest to the target, as the article
+states. The program of the authors looks only among the doses with a
+mean below the target, `pk_min_rule = "closest_below"`, and the results
+of the article follow the program.
+
+TITE-PKBOIN-12 treats new patients while outcomes are pending, as
+TITE-BOIN12 does, with the PK values of all the patients. The times are
+in days here:
+
+``` r
+
+oc_tpk <- do.call(sim_tite_pkboin12,
+                  c(pk_design, pk_values,
+                    list(window = 30, resp_window = 60, accrual_rate = 0.1)))
+round(rbind("PKBOIN-12" = oc_pk$sel_percent,
+            "TITE-PKBOIN-12" = oc_tpk$sel_percent), 1)
+#>                DL1 DL2 DL3  DL4  DL5 DL6
+#> PKBOIN-12        0 0.2 6.2 67.2 22.6 3.8
+#> TITE-PKBOIN-12   0 0.3 7.3 67.8 21.2 3.2
+oc_tpk$duration
+#> [1] 659.6157
+```
+
 ## U-BOIN
 
 U-BOIN (Zhou, Lee and Yuan, 2019) scores the four outcomes of a patient
@@ -650,13 +749,25 @@ for information are not judged.
   the admissibility of 323 of their 323 outcomes as
   `prior_resp = c(0.05, 0.05)` does, and 12 of them differ under the
   default prior.
-- **Separate implementations.** The trials of the five engines, U-BOIN
+- **Sun and Tu (2025).** With `pk_min_rule = "closest_below"`, 857 of
+  the 881 values of Tables 1, 3 and 4 pass, for BOIN12, PKBOIN-12,
+  TITE-BOIN12 and TITE-PKBOIN-12. The 24 others are a misprint of Table
+  1 and values with a known cause in the program of the authors, most of
+  them in Scenarios 13 and 14, where no dose is an OBD: after an
+  exclusion the program can still give the excluded dose, or it applies
+  the exclusion limits in another way to pending outcomes. The durations
+  are listed for information, because the article does not define them.
+- **Separate implementations.** The trials of the seven engines, U-BOIN
   included, agree exactly, trial by trial, with implementations written
   in Python and fed with the same random numbers, and so does the
   selection of Comb-BOIN12, whose logistic estimates agree with long
   Markov chain Monte Carlo runs within 0.01.
 
 ## References
+
+Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
+I/II design incorporating pharmacokinetics outcomes to find the optimal
+biological dose. *Pharmaceutical Statistics*, 24(1), e2444.
 
 Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12: Bayesian
 optimal interval phase I/II trial design for utility-based dose finding
