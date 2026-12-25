@@ -8,10 +8,11 @@ articles:
   simFastBOIN-combination: simFastBOIN-combination.html
   simFastBOIN-comparison: simFastBOIN-comparison.html
   simFastBOIN-introduction: simFastBOIN-introduction.html
+  simFastBOIN-next-dose: simFastBOIN-next-dose.html
   articles/simFastBOIN-speed: simFastBOIN-speed.html
   simFastBOIN-tite: simFastBOIN-tite.html
   articles/simFastBOIN-validation: simFastBOIN-validation.html
-last_built: 2026-12-25T05:41Z
+last_built: 2026-12-25T08:30Z
 urls:
   reference: https://gosukehommaex.github.io/simFastBOIN/reference
   article: https://gosukehommaex.github.io/simFastBOIN/articles

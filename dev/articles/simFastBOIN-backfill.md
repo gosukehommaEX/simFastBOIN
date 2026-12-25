@@ -178,6 +178,15 @@ do.call(sim_bf_boin_multi,
 #>              Trial duration (mean)                                    12.0
 ```
 
+In a running trial,
+[`bf_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_next.md)
+returns the dose of the next cohort, or the dose at which a patient who
+arrives in the meantime is backfilled, from the entry and event times of
+the patients, and
+[`be_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/be_boin_next.md)
+does the same for the BE-BOIN design below; see
+[`vignette("simFastBOIN-next-dose")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md).
+
 ## Points the articles leave open
 
 The articles do not settle every detail of a simulated trial. The

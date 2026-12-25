@@ -84,6 +84,7 @@ with other packages need these packages.
 | BOIN-ET, TITE-BOIN-ET | compare-with-boinet.R | ‘boinet’ | 508 | 0 | 0 | 0 |
 | BF-BOIN-ET | reproduce_Takeda2025.R | Takeda et al. (2025) | 336 | 0 | 0 | 0 |
 | BF-BOIN-ET | compare-with-bfboinet.R | ‘bfboinet’ | 85 | 0 | 0 | 0 |
+| MAB-BOIN | reproduce_Kojima2026.R | Kojima and Takeda (2026) | 648 | 0 | 0 | 792 |
 | BOIN-ETC | reproduce_Kakizume2024.R | Kakizume et al. (2024) | 1168 | 8 | 0 | 996 |
 | BOIN-ETC | compare-with-BOINETC.R | Code of Kakizume et al. (2024) | 1801 | 35 | 0 | 144 |
 | BOIN-MC | reproduce_TakedaKojima2026.R | Takeda and Kojima (2026) | 1077 | 11 | 0 | 96 |
@@ -100,8 +101,8 @@ with other packages need these packages.
 | PKBOIN-12, TITE-PKBOIN-12 | reproduce_Sun2025.R | Sun and Tu (2025) | 857 | 24 | 0 | 420 |
 | U-BOIN | reproduce_Zhou2019.R | Zhou, Lee and Yuan (2019) | 1340 | 36 | 0 | 0 |
 
-Of the 18,209 values judged by the 28 scripts, 17,639 pass, 465 are
-explained and 105 fail, and 6,034 more are listed for information. The
+Of the 18,857 values judged by the 29 scripts, 18,287 pass, 465 are
+explained and 105 fail, and 6,826 more are listed for information. The
 sections below describe what each script compares.
 
 ## Designs that select the MTD
@@ -338,6 +339,31 @@ within four standard errors.
 | Toxic                                        |   14 |         0 |    0 |    0 |
 | Futile high doses                            |   20 |         0 |    0 |    0 |
 | Plateau (uniform, exponential, suspend 0.33) |   17 |         0 |    0 |    0 |
+
+**MAB-BOIN.** `reproduce_Kojima2026.R` compares the epsilon-greedy, the
+upper confidence bound and the Thompson sampling algorithms with Tables
+S3 to S6 of the supporting information of Kojima and Takeda (2026),
+within four standard errors plus 0.05. The published values are those of
+the rules of ‘bfboinet’ for the backfill doses (`safe_range = "below"`,
+`require_response = TRUE`, `backfill_extension = 100`), which the judged
+rows use. The rule that the article and its worked example state for the
+safe doses, the default of the package, gives other numbers of patients
+and other durations, and its rows are INFO. So is the percentage of
+patients above the maximum tolerated dose, whose published values in
+Scenarios 3 and 4 do not agree with the true rates of the scenarios. The
+algorithm with a logistic model of the response rate is not part of the
+package, because the article does not give its prior distribution.
+
+| Part                          | PASS | EXPLAINED | FAIL | INFO |
+|:------------------------------|-----:|----------:|-----:|-----:|
+| Table S3, rules of ‘bfboinet’ |  162 |         0 |    0 |   18 |
+| Table S4, rules of ‘bfboinet’ |  162 |         0 |    0 |   18 |
+| Table S5, rules of ‘bfboinet’ |  162 |         0 |    0 |   18 |
+| Table S6, rules of ‘bfboinet’ |  162 |         0 |    0 |   18 |
+| Table S3, rules of the text   |    0 |         0 |    0 |  180 |
+| Table S4, rules of the text   |    0 |         0 |    0 |  180 |
+| Table S5, rules of the text   |    0 |         0 |    0 |  180 |
+| Table S6, rules of the text   |    0 |         0 |    0 |  180 |
 
 **BOIN-ETC.** `reproduce_Kakizume2024.R` compares the allocation of the
 three versions of BOIN-ETC with Table 3 and Tables S1 and S4 to S9 of
@@ -860,6 +886,10 @@ Research*, 33(4), 716-727.
 
 Kojima, M., Wende, W. and Zhao, H. (2024). Tips for Accelerating BOIN
 Design. *Therapeutic Innovation & Regulatory Science*, 58, 1129-1137.
+
+Kojima, M. and Takeda, K. (2026). Multi-Armed Bandits Backfill Bayesian
+Optimal Interval Design. *Journal of Biopharmaceutical Statistics*,
+36(6), 1699-1712.
 
 Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
 Finding in Drug-Combination Trials. *Statistical Methods in Medical

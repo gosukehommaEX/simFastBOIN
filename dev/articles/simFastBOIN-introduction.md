@@ -28,7 +28,8 @@ combination, also among selected combinations, or for the MTD contour,
 The designs that look for the optimal biological dose, which weighs the
 response against the toxicity, are described in
 [`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md)
-(BOIN-ET, its time-to-event and backfill versions, gBOIN-ET and
+(BOIN-ET, its time-to-event and backfill versions, among them MAB-BOIN,
+which backfills by multi-armed bandit algorithms, gBOIN-ET and
 TITE-gBOIN-ET for graded outcomes, BOIN-ETC for two drugs, BOIN-MC for a
 drug alone and then with a second one, iBOIN-ET with prior information
 and a two-stage design that compares two doses) and
@@ -39,7 +40,11 @@ extensions of the design itself are described below: iBOIN, which brings
 prior information on the DLT rates into the boundaries, and gBOIN, which
 decides from toxicity grades. The functions of the section “Tables and
 figures” below set the results of these designs side by side, all but
-the waterfall design, which selects several combinations in a trial.
+the waterfall design, which selects several combinations in a trial. For
+the conduct of a trial,
+[`vignette("simFastBOIN-next-dose")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md)
+lists the decision table of every design, or the function that returns
+the next dose from the data of the trial.
 
 ## Decision boundaries
 

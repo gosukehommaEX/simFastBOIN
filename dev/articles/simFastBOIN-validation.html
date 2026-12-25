@@ -45,6 +45,7 @@
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin-et.html">Optimal dose finding with the BOIN-ET family</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin12.html">Utility-based dose finding: BOIN12, its extensions and U-BOIN</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-comparison.html">Comparing designs and scenarios</a></li>
+    <li><a class="dropdown-item" href="../articles/simFastBOIN-next-dose.html">The next dose of a trial: decision tables and functions</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-validation.html">How the package is checked</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-speed.html">Computation time</a></li>
   </ul>
@@ -297,6 +298,15 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 </tr>
 <tr class="even">
+<td align="left">MAB-BOIN</td>
+<td align="left">reproduce_Kojima2026.R</td>
+<td align="left">Kojima and Takeda (2026)</td>
+<td align="right">648</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">792</td>
+</tr>
+<tr class="odd">
 <td align="left">BOIN-ETC</td>
 <td align="left">reproduce_Kakizume2024.R</td>
 <td align="left">Kakizume et al. (2024)</td>
@@ -305,7 +315,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">996</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">BOIN-ETC</td>
 <td align="left">compare-with-BOINETC.R</td>
 <td align="left">Code of Kakizume et al. (2024)</td>
@@ -314,7 +324,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">144</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BOIN-MC</td>
 <td align="left">reproduce_TakedaKojima2026.R</td>
 <td align="left">Takeda and Kojima (2026)</td>
@@ -323,7 +333,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">96</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">gBOIN-ET</td>
 <td align="left">reproduce_Takeda2022.R</td>
 <td align="left">Takeda et al. (2022)</td>
@@ -332,7 +342,7 @@ compare with other packages need these packages.</p>
 <td align="right">7</td>
 <td align="right">260</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">gBOIN-ET</td>
 <td align="left">compare-with-gboinet.R</td>
 <td align="left">‘boinet’</td>
@@ -341,7 +351,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">156</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">TITE-gBOIN-ET</td>
 <td align="left">reproduce_Takeda2023.R</td>
 <td align="left">Takeda et al. (2023)</td>
@@ -350,7 +360,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">190</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">TITE-gBOIN-ET</td>
 <td align="left">compare-with-tite-gboinet.R</td>
 <td align="left">‘boinet’</td>
@@ -359,7 +369,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">168</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">iBOIN-ET</td>
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="left">Zhao, Liu and Takeda (2023)</td>
@@ -368,7 +378,7 @@ compare with other packages need these packages.</p>
 <td align="right">6</td>
 <td align="right">550</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Two-stage BF-BOIN-ET</td>
 <td align="left">reproduce_Takeda2026.R</td>
 <td align="left">Takeda et al. (2026)</td>
@@ -377,7 +387,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">736</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">BOIN12</td>
 <td align="left">reproduce_Lin2020.R</td>
 <td align="left">Lin et al. (2020)</td>
@@ -386,7 +396,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">66</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BOIN12</td>
 <td align="left">compare-with-escalation.R</td>
 <td align="left">‘escalation’</td>
@@ -395,7 +405,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">TITE-BOIN12</td>
 <td align="left">reproduce_Zhou2022.R</td>
 <td align="left">Zhou et al. (2022)</td>
@@ -404,7 +414,7 @@ compare with other packages need these packages.</p>
 <td align="right">1</td>
 <td align="right">162</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Comb-BOIN12, TITE-Comb-BOIN12</td>
 <td align="left">reproduce_Lu2025.R</td>
 <td align="left">Lu et al. (2025)</td>
@@ -413,7 +423,7 @@ compare with other packages need these packages.</p>
 <td align="right">56</td>
 <td align="right">190</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">PKBOIN-12, TITE-PKBOIN-12</td>
 <td align="left">reproduce_Sun2025.R</td>
 <td align="left">Sun and Tu (2025)</td>
@@ -422,7 +432,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">420</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">U-BOIN</td>
 <td align="left">reproduce_Zhou2019.R</td>
 <td align="left">Zhou, Lee and Yuan (2019)</td>
@@ -433,8 +443,8 @@ compare with other packages need these packages.</p>
 </tr>
 </tbody>
 </table>
-<p>Of the 18,209 values judged by the 28 scripts, 17,639 pass, 465 are
-explained and 105 fail, and 6,034 more are listed for information. The
+<p>Of the 18,857 values judged by the 29 scripts, 18,287 pass, 465 are
+explained and 105 fail, and 6,826 more are listed for information. The
 sections below describe what each script compares.</p>
 </div>
 <div class="section level2">
@@ -1245,6 +1255,88 @@ errors.</p>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MAB-BOIN.</strong> <code>reproduce_Kojima2026.R</code>
+compares the epsilon-greedy, the upper confidence bound and the Thompson
+sampling algorithms with Tables S3 to S6 of the supporting information
+of Kojima and Takeda (2026), within four standard errors plus 0.05. The
+published values are those of the rules of ‘bfboinet’ for the backfill
+doses (<code>safe_range = "below"</code>,
+<code>require_response = TRUE</code>,
+<code>backfill_extension = 100</code>), which the judged rows use. The
+rule that the article and its worked example state for the safe doses,
+the default of the package, gives other numbers of patients and other
+durations, and its rows are INFO. So is the percentage of patients above
+the maximum tolerated dose, whose published values in Scenarios 3 and 4
+do not agree with the true rates of the scenarios. The algorithm with a
+logistic model of the response rate is not part of the package, because
+the article does not give its prior distribution.</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Part</th>
+<th align="right">PASS</th>
+<th align="right">EXPLAINED</th>
+<th align="right">FAIL</th>
+<th align="right">INFO</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Table S3, rules of ‘bfboinet’</td>
+<td align="right">162</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">18</td>
+</tr>
+<tr class="even">
+<td align="left">Table S4, rules of ‘bfboinet’</td>
+<td align="right">162</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">18</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S5, rules of ‘bfboinet’</td>
+<td align="right">162</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">18</td>
+</tr>
+<tr class="even">
+<td align="left">Table S6, rules of ‘bfboinet’</td>
+<td align="right">162</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">18</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S3, rules of the text</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">180</td>
+</tr>
+<tr class="even">
+<td align="left">Table S4, rules of the text</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">180</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S5, rules of the text</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">180</td>
+</tr>
+<tr class="even">
+<td align="left">Table S6, rules of the text</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">180</td>
 </tr>
 </tbody>
 </table>
@@ -4107,6 +4199,9 @@ Medical Research</em>, 33(4), 716-727.</p>
 <p>Kojima, M., Wende, W. and Zhao, H. (2024). Tips for Accelerating BOIN
 Design. <em>Therapeutic Innovation &amp; Regulatory Science</em>, 58,
 1129-1137.</p>
+<p>Kojima, M. and Takeda, K. (2026). Multi-Armed Bandits Backfill
+Bayesian Optimal Interval Design. <em>Journal of Biopharmaceutical
+Statistics</em>, 36(6), 1699-1712.</p>
 <p>Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
 Finding in Drug-Combination Trials. <em>Statistical Methods in Medical
 Research</em>, 26(5), 2155-2167.</p>

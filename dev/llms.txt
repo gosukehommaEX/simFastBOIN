@@ -9,7 +9,7 @@
 > <https://gosukehommaex.github.io/simFastBOIN/dev/>.
 
 Simulation tools for Bayesian optimal interval (BOIN) designs in phase I
-dose-finding trials. The documentation, with the seven vignettes, is
+dose-finding trials. The documentation, with the eight vignettes, is
 also available at <https://gosukehommaex.github.io/simFastBOIN/>, with a
 [cheat
 sheet](https://gosukehommaex.github.io/simFastBOIN/cheatsheet/simFastBOIN_cheatsheet.html)
@@ -128,9 +128,9 @@ where one exists, with a reference implementation in another R package,
 and its engine agrees trial by trial with a separate implementation in
 Python; the sections below give the results.
 
-The development version adds six more. The BOIN-CS design of Chen, Zhou
-et al. (2026) runs the drug-combination design on selected combinations
-of the dose matrix, given by `dose_set` in
+The development version adds seven more. The BOIN-CS design of Chen,
+Zhou et al. (2026) runs the drug-combination design on selected
+combinations of the dose matrix, given by `dose_set` in
 [`sim_comb_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md),
 and BOIN-CE, from the same article, changes the direction of a
 de-escalation (`explore_deescalation`). The iBOIN-ET design of Zhao, Liu
@@ -154,14 +154,23 @@ BARD (Zhao, Liu, Lin and Yuan, 2025) goes on after BF-BOIN with a second
 stage that balances the prognostic factors between the MTD and the dose
 below it
 ([`sim_bard()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md)).
-They are checked in the same way. The development version also draws the
-decision rules of the designs, for a protocol or a presentation:
+MAB-BOIN (Kojima and Takeda, 2026) backfills patients to the dose that a
+multi-armed bandit algorithm chooses from the responses so far
+([`sim_mab_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_mab_boin.md)).
+They are checked in the same way.
+
+The development version also serves the conduct of a trial with every
+design. Where the decisions fit in a table, there is a function for it,
+with a figure for a protocol or a presentation:
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) takes the
 decision tables and boundaries of iBOIN, gBOIN, BOIN-ET, iBOIN-ET,
-BOIN12, U-BOIN and the two-stage design, as it does those of BOIN and
-TITE-BOIN, and
-[`gboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md)
-tabulates the boundaries of gBOIN.
+gBOIN-ET, TITE-BOIN-ET, TITE-gBOIN-ET, BOIN12, U-BOIN and the two-stage
+design, as it does those of BOIN and TITE-BOIN. For the other designs, a
+function such as
+[`bf_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_next.md)
+takes the data of the trial and returns the next dose with the reason;
+[`vignette("simFastBOIN-next-dose")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md)
+lists them.
 
 For every design but the waterfall design,
 [`oc_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_scenarios.md),
@@ -407,9 +416,17 @@ sim_comb_boin(
 | [`boin_et_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_select_obd.md) | OBD selection from completed trials |
 | [`sim_tite_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin_et.md) | Operating characteristics of the time-to-event TITE-BOIN-ET design |
 | [`sim_tite_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin_et_multi.md) | The same across scenarios |
+| [`tite_boin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_decision_table.md) | Decision table of TITE-BOIN-ET by the effective number of patients, and of TITE-gBOIN-ET with the scores of the categories, with [`print()`](https://rdrr.io/r/base/print.html) and [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods |
 | [`tite_boin_et_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_simulate.md) | Raw trial data from the TITE-BOIN-ET engine |
 | [`sim_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et.md) | Operating characteristics of the backfill BF-BOIN-ET design |
 | [`sim_bf_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et_multi.md) | The same across scenarios |
+
+**Backfilling by multi-armed bandits (MAB-BOIN)**
+
+| Function | Purpose |
+|----|----|
+| [`sim_mab_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_mab_boin.md) | Operating characteristics with the epsilon-greedy, upper confidence bound or Thompson sampling algorithm |
+| [`sim_mab_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_mab_boin_multi.md) | The same across scenarios |
 
 **Prior information for the optimal biological dose (iBOIN-ET)**
 
@@ -432,6 +449,7 @@ sim_comb_boin(
 
 | Function | Purpose |
 |----|----|
+| [`gboin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_decision_table.md) | Limits of the total toxicity and efficacy scores by the number of patients at a dose, with [`print()`](https://rdrr.io/r/base/print.html) and [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods |
 | [`sim_gboin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_et.md) | Operating characteristics for one scenario of probabilities of toxicity and efficacy categories |
 | [`sim_gboin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_et_multi.md) | The same across scenarios |
 | [`gboin_et_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_simulate.md) | Raw trial data from the gBOIN-ET engine, with the patients of each category |
@@ -506,6 +524,26 @@ TITE-Comb-BOIN12)**
 | [`sim_boin_mc_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc_multi.md) | The same across scenarios |
 | [`boin_mc_next_subtrial()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_next_subtrial.md) | Combinations of the next subtrial of a trial in progress, with [`print()`](https://rdrr.io/r/base/print.html) and [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods |
 | [`boin_mc_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_select_obd.md) | OBD selection from completed trials |
+
+**The next dose of a trial**
+
+| Function | Design |
+|----|----|
+| [`bf_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_next.md) | BF-BOIN, and the first stage of BARD |
+| [`be_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/be_boin_next.md) | BE-BOIN |
+| [`gboin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_next.md) | gBOIN-ET |
+| [`tite_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_next.md) | TITE-BOIN-ET |
+| [`tite_gboin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_gboin_et_next.md) | TITE-gBOIN-ET |
+| [`bf_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_et_next.md) | BF-BOIN-ET, and a subtrial of BOIN-MC |
+| [`mab_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/mab_boin_next.md) | MAB-BOIN |
+| [`two_stage_bf_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_bf_boin_et_next.md) | First stage of the two-stage design, and the doses of its second stage |
+| [`tite_boin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin12_next.md) | TITE-BOIN12 |
+| [`pkboin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pkboin12_next.md) | PKBOIN-12 |
+| [`tite_pkboin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_pkboin12_next.md) | TITE-PKBOIN-12 |
+| [`comb_boin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin12_next.md) | Comb-BOIN12 |
+| [`tite_comb_boin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_comb_boin12_next.md) | TITE-Comb-BOIN12 |
+| [`boin_etc_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_etc_next.md) | BOIN-ETC |
+| [`waterfall_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/waterfall_next.md) | Waterfall |
 
 **3+3 design**
 
@@ -1035,6 +1073,48 @@ See
 for the decision rules, the selection of the OBD, the dose moves that
 differ from ‘boinet’, BOIN-ETC and the results of these checks.
 
+## Backfilling by multi-armed bandits: the MAB-BOIN design
+
+The MAB-BOIN design of Kojima and Takeda (2026) treats the choice of the
+backfill dose as a multi-armed bandit problem: the patients who arrive
+while a cohort is assessed go to the safe dose with the highest
+posterior mean of the response rate (`"epsilon_greedy"`), the highest
+upper confidence bound (`"ucb"`) or the highest draw from the posterior
+distribution (`"thompson"`). The dose escalation is that of BOIN.
+
+``` r
+
+oc <- sim_mab_boin(
+  target = 0.30, target_resp = 0.25,
+  p_true = c(0.05, 0.10, 0.15, 0.20, 0.25, 0.30),
+  p_resp = c(0.05, 0.25, 0.50, 0.45, 0.40, 0.35),
+  n_cohort = 12, cohort_size = 3, window = 30, resp_window = 45,  # days
+  accrual_rate = 1 / 10, algorithm = "ucb", n_trials = 10000
+)
+oc
+```
+
+The safe doses follow the DLT rate at the current dose when the patient
+arrives, the rule of the article and of its worked example. The tables
+of the article follow other rules, those of the ‘bfboinet’ package,
+which the arguments `safe_range`, `require_response` and
+`backfill_extension` give. The fourth algorithm of the article, with a
+logistic model of the response rate, is not provided, because the
+article does not give the prior distribution.
+
+How the implementation is checked:
+
+- `inst/reproduce/reproduce_Kojima2026.R` compares the three algorithms
+  with Tables S3 to S6 of the supporting information, under the rules of
+  ‘bfboinet’: all 648 judged cells lie within simulation error.
+- The simulated trials agree exactly with a separate implementation
+  written in Python, fed with the same random numbers.
+- The tests repeat the worked example of the supporting information with
+  [`mab_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/mab_boin_next.md).
+
+See
+[`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md).
+
 ## Prior information for the optimal biological dose: the iBOIN-ET design
 
 The iBOIN-ET design of Zhao, Liu and Takeda (2023) is to BOIN-ET what
@@ -1417,6 +1497,34 @@ How the implementation is checked:
 See
 [`vignette("simFastBOIN-boin12")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin12.md).
 
+## The next dose of a trial
+
+For designs whose decisions do not fit in a table, a function takes the
+data of the trial and returns the next dose with the reason. In the
+designs with backfilling it also gives the dose of a patient who arrives
+while the last cohort is assessed.
+
+``` r
+
+patients <- data.frame(
+  dose      = c(1, 1, 1, 1, 2, 2, 2),
+  cohort    = c(1, 1, 1, NA, 2, 2, 2),       # NA: backfilled
+  enter     = c(0, 10, 20, 41, 51, 61, 72),  # days
+  tox_time  = c(NA, NA, NA, NA, NA, 75, NA),
+  resp_time = c(NA, 30, NA, 60, NA, 80, NA)
+)
+nxt <- bf_boin_et_next(target = 0.30, target_resp = 0.25, patients = patients,
+                       time = 90, n_doses = 5, window = 30)
+nxt
+plot(nxt)
+```
+
+The functions run the C++ code of the simulations, and their answers
+were compared with every decision and every backfilled patient of
+simulated trials in several settings per design, without a difference.
+See
+[`vignette("simFastBOIN-next-dose")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md).
+
 ## Why the trials stop
 
 [`boin_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_simulate.md)
@@ -1556,6 +1664,10 @@ Randomization. *Clinical Trials*. <doi:10.1177/17407745251350596>.
 Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
 Finding in Drug-Combination Trials. *Statistical Methods in Medical
 Research*, 26(5), 2155-2167.
+
+Kojima, M. and Takeda, K. (2026). Multi-Armed Bandits Backfill Bayesian
+Optimal Interval Design. *Journal of Biopharmaceutical Statistics*,
+36(6), 1699-1712.
 
 Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for
 Dose Escalation With Selected Dose Combinations in Oncology Phase I
@@ -1892,6 +2004,14 @@ and its time-to-event (TITE-BOIN-ET) and backfill (BF-BOIN-ET) versions.
   Scenarios
 - [`tite_boin_et_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_simulate.md)
   : Simulate TITE-BOIN-ET Trials
+- [`tite_boin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_decision_table.md)
+  : Decision Table of the TITE-BOIN-ET and TITE-gBOIN-ET Designs
+- [`print(`*`<tite_boin_et_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.tite_boin_et_decision_table.md)
+  : Print the Decision Table of the TITE-BOIN-ET and TITE-gBOIN-ET
+  Designs
+- [`plot(`*`<tite_boin_et_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.tite_boin_et_decision_table.md)
+  : Plot the Decision Table of the TITE-BOIN-ET and TITE-gBOIN-ET
+  Designs
 - [`sim_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et.md)
   : Operating Characteristics of the BF-BOIN-ET Design
 - [`sim_bf_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et_multi.md)
@@ -1900,6 +2020,20 @@ and its time-to-event (TITE-BOIN-ET) and backfill (BF-BOIN-ET) versions.
   : Print the Operating Characteristics of the BF-BOIN-ET Design
 - [`print(`*`<bf_boin_et_oc_multi>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.bf_boin_et_oc_multi.md)
   : Print the Operating Characteristics of BF-BOIN-ET Across Scenarios
+
+## Backfilling by multi-armed bandits (MAB-BOIN)
+
+Operating characteristics of the MAB-BOIN design, which chooses the
+backfill dose by a multi-armed bandit algorithm.
+
+- [`sim_mab_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_mab_boin.md)
+  : Operating Characteristics of the MAB-BOIN Design
+- [`sim_mab_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_mab_boin_multi.md)
+  : Operating Characteristics of the MAB-BOIN Design Across Scenarios
+- [`print(`*`<mab_boin_oc>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.mab_boin_oc.md)
+  : Print the Operating Characteristics of the MAB-BOIN Design
+- [`print(`*`<mab_boin_oc_multi>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.mab_boin_oc_multi.md)
+  : Print the Operating Characteristics of MAB-BOIN Across Scenarios
 
 ## Prior information for the optimal biological dose (iBOIN-ET)
 
@@ -1945,10 +2079,17 @@ goes on after BF-BOIN-ET with a second stage of two doses.
 
 ## Optimal biological dose from grades (gBOIN-ET and TITE-gBOIN-ET)
 
-Simulated trials, selection of the OBD and operating characteristics of
-the gBOIN-ET design for toxicity and efficacy categories that carry
-scores, and of its time-to-event version TITE-gBOIN-ET.
+Decision table, simulated trials, selection of the OBD and operating
+characteristics of the gBOIN-ET design for toxicity and efficacy
+categories that carry scores, and of its time-to-event version
+TITE-gBOIN-ET, whose decisions tite_boin_et_decision_table() tabulates.
 
+- [`gboin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_decision_table.md)
+  : Decision Table of the gBOIN-ET Design
+- [`print(`*`<gboin_et_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.gboin_et_decision_table.md)
+  : Print the Decision Table of the gBOIN-ET Design
+- [`plot(`*`<gboin_et_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.gboin_et_decision_table.md)
+  : Plot the Decision Table of the gBOIN-ET Design
 - [`sim_gboin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_et.md)
   : Operating Characteristics of the gBOIN-ET Design
 - [`sim_gboin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_et_multi.md)
@@ -2117,6 +2258,47 @@ running trial and the selection of the optimal biological dose.
   : Print the Operating Characteristics of the BOIN-MC Design Across
   Scenarios
 
+## The next dose of a trial
+
+Functions that return the next dose of a trial in progress, with the
+reason, for the designs whose decisions do not fit in a table; see also
+comb_boin_next() and boin_mc_next_subtrial().
+
+- [`bf_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_next.md)
+  : Next Dose in a BF-BOIN Trial
+- [`be_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/be_boin_next.md)
+  : Next Dose in a BE-BOIN Trial
+- [`gboin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_next.md)
+  : Next Dose in a gBOIN-ET Trial
+- [`tite_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_next.md)
+  : Next Dose in a TITE-BOIN-ET Trial
+- [`tite_gboin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_gboin_et_next.md)
+  : Next Dose in a TITE-gBOIN-ET Trial
+- [`bf_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_et_next.md)
+  : Next Dose in a BF-BOIN-ET Trial
+- [`mab_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/mab_boin_next.md)
+  : Next Dose in a MAB-BOIN Trial
+- [`two_stage_bf_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_bf_boin_et_next.md)
+  : Next Dose in a Trial of the Two-Stage Design with Backfill
+- [`tite_boin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin12_next.md)
+  : Next Dose in a TITE-BOIN12 Trial
+- [`pkboin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pkboin12_next.md)
+  : Next Dose in a PKBOIN-12 Trial
+- [`tite_pkboin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_pkboin12_next.md)
+  : Next Dose in a TITE-PKBOIN-12 Trial
+- [`comb_boin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin12_next.md)
+  : Next Dose Combination in a Comb-BOIN12 Trial
+- [`tite_comb_boin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_comb_boin12_next.md)
+  : Next Dose Combination in a TITE-Comb-BOIN12 Trial
+- [`boin_etc_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_etc_next.md)
+  : Next Dose Combination in a BOIN-ETC Trial
+- [`waterfall_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/waterfall_next.md)
+  : Next Dose Combination in a Waterfall Trial
+- [`print(`*`<dose_next>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.dose_next.md)
+  : Print the Dose for the Next Cohort of a Trial
+- [`plot(`*`<dose_next>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.dose_next.md)
+  : Plot the Dose for the Next Cohort of a Trial
+
 ## The 3+3 design
 
 - [`oc_3p3()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_3p3.md)
@@ -2174,6 +2356,8 @@ judged against the true doses.
   U-BOIN](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin12.md):
 - [Comparing designs and
   scenarios](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-comparison.md):
+- [The next dose of a trial: decision tables and
+  functions](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md):
 
 ### How the package is checked
 

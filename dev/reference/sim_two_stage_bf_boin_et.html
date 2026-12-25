@@ -37,6 +37,7 @@
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin-et.html">Optimal dose finding with the BOIN-ET family</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin12.html">Utility-based dose finding: BOIN12, its extensions and U-BOIN</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-comparison.html">Comparing designs and scenarios</a></li>
+    <li><a class="dropdown-item" href="../articles/simFastBOIN-next-dose.html">The next dose of a trial: decision tables and functions</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-validation.html">How the package is checked</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-speed.html">Computation time</a></li>
   </ul></li>
@@ -379,8 +380,9 @@ session is restored on exit. Defaults to 123.</p></dd>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><strong>Stage 1.</strong> A cohort is treated at the current dose. The next
-  cohort starts with the first patient who arrives once its DLT outcomes
-  are known. The patients who arrive in between are backfilled one by one,
+  cohort starts with the first patient who arrives once the DLT window of its
+  last patient has ended or all its patients have had a DLT. The patients who
+  arrive in between are backfilled one by one,
   when the current dose is not the lowest, to a backfill dose with fewer
   than <code>n_earlystop</code> patients. The rates count a patient still under
   assessment by the fraction of the window followed. The trial escalates
@@ -443,7 +445,8 @@ session is restored on exit. Defaults to 123.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="two_stage_boundary.html">two_stage_boundary</a></code>,
+    <div class="dont-index"><p><code><a href="two_stage_bf_boin_et_next.html">two_stage_bf_boin_et_next</a></code>,
+  <code><a href="two_stage_boundary.html">two_stage_boundary</a></code>,
   <code><a href="sim_two_stage_bf_boin_et_multi.html">sim_two_stage_bf_boin_et_multi</a></code>, <code><a href="sim_bf_boin_et.html">sim_bf_boin_et</a></code></p></div>
     </div>
 

@@ -25,6 +25,7 @@
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin-et.html">Optimal dose finding with the BOIN-ET family</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin12.html">Utility-based dose finding: BOIN12, its extensions and U-BOIN</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-comparison.html">Comparing designs and scenarios</a></li>
+    <li><a class="dropdown-item" href="../articles/simFastBOIN-next-dose.html">The next dose of a trial: decision tables and functions</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-validation.html">How the package is checked</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-speed.html">Computation time</a></li>
   </ul></li>
@@ -752,6 +753,27 @@
 
         <dt>
 
+          <code><a href="tite_boin_et_decision_table.html">tite_boin_et_decision_table()</a></code>
+
+        </dt>
+        <dd>Decision Table of the TITE-BOIN-ET and TITE-gBOIN-ET Designs</dd>
+
+        <dt>
+
+          <code><a href="print.tite_boin_et_decision_table.html">print(<i>&lt;tite_boin_et_decision_table&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print the Decision Table of the TITE-BOIN-ET and TITE-gBOIN-ET Designs</dd>
+
+        <dt>
+
+          <code><a href="plot.tite_boin_et_decision_table.html">plot(<i>&lt;tite_boin_et_decision_table&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot the Decision Table of the TITE-BOIN-ET and TITE-gBOIN-ET Designs</dd>
+
+        <dt>
+
           <code><a href="sim_bf_boin_et.html">sim_bf_boin_et()</a></code>
 
         </dt>
@@ -777,6 +799,43 @@
 
         </dt>
         <dd>Print the Operating Characteristics of BF-BOIN-ET Across Scenarios</dd>
+      </dl></div><div class="section level2">
+      <h2 id="backfilling-by-multi-armed-bandits-mab-boin-">Backfilling by multi-armed bandits (MAB-BOIN)<a class="anchor" aria-label="anchor" href="#backfilling-by-multi-armed-bandits-mab-boin-"></a></h2>
+
+      <div class="section-desc"><p>Operating characteristics of the MAB-BOIN design, which chooses the backfill dose by a multi-armed bandit algorithm.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="sim_mab_boin.html">sim_mab_boin()</a></code>
+
+        </dt>
+        <dd>Operating Characteristics of the MAB-BOIN Design</dd>
+
+        <dt>
+
+          <code><a href="sim_mab_boin_multi.html">sim_mab_boin_multi()</a></code>
+
+        </dt>
+        <dd>Operating Characteristics of the MAB-BOIN Design Across Scenarios</dd>
+
+        <dt>
+
+          <code><a href="print.mab_boin_oc.html">print(<i>&lt;mab_boin_oc&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print the Operating Characteristics of the MAB-BOIN Design</dd>
+
+        <dt>
+
+          <code><a href="print.mab_boin_oc_multi.html">print(<i>&lt;mab_boin_oc_multi&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print the Operating Characteristics of MAB-BOIN Across Scenarios</dd>
       </dl></div><div class="section level2">
       <h2 id="prior-information-for-the-optimal-biological-dose-iboin-et-">Prior information for the optimal biological dose (iBOIN-ET)<a class="anchor" aria-label="anchor" href="#prior-information-for-the-optimal-biological-dose-iboin-et-"></a></h2>
 
@@ -889,7 +948,7 @@
       </dl></div><div class="section level2">
       <h2 id="optimal-biological-dose-from-grades-gboin-et-and-tite-gboin-et-">Optimal biological dose from grades (gBOIN-ET and TITE-gBOIN-ET)<a class="anchor" aria-label="anchor" href="#optimal-biological-dose-from-grades-gboin-et-and-tite-gboin-et-"></a></h2>
 
-      <div class="section-desc"><p>Simulated trials, selection of the OBD and operating characteristics of the gBOIN-ET design for toxicity and efficacy categories that carry scores, and of its time-to-event version TITE-gBOIN-ET.</p></div>
+      <div class="section-desc"><p>Decision table, simulated trials, selection of the OBD and operating characteristics of the gBOIN-ET design for toxicity and efficacy categories that carry scores, and of its time-to-event version TITE-gBOIN-ET, whose decisions tite_boin_et_decision_table() tabulates.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -897,6 +956,27 @@
 
 
       <dl><dt>
+
+          <code><a href="gboin_et_decision_table.html">gboin_et_decision_table()</a></code>
+
+        </dt>
+        <dd>Decision Table of the gBOIN-ET Design</dd>
+
+        <dt>
+
+          <code><a href="print.gboin_et_decision_table.html">print(<i>&lt;gboin_et_decision_table&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print the Decision Table of the gBOIN-ET Design</dd>
+
+        <dt>
+
+          <code><a href="plot.gboin_et_decision_table.html">plot(<i>&lt;gboin_et_decision_table&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot the Decision Table of the gBOIN-ET Design</dd>
+
+        <dt>
 
           <code><a href="sim_gboin_et.html">sim_gboin_et()</a></code>
 
@@ -1376,6 +1456,134 @@
 
         </dt>
         <dd>Print the Operating Characteristics of the BOIN-MC Design Across Scenarios</dd>
+      </dl></div><div class="section level2">
+      <h2 id="the-next-dose-of-a-trial">The next dose of a trial<a class="anchor" aria-label="anchor" href="#the-next-dose-of-a-trial"></a></h2>
+
+      <div class="section-desc"><p>Functions that return the next dose of a trial in progress, with the reason, for the designs whose decisions do not fit in a table; see also comb_boin_next() and boin_mc_next_subtrial().</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="bf_boin_next.html">bf_boin_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a BF-BOIN Trial</dd>
+
+        <dt>
+
+          <code><a href="be_boin_next.html">be_boin_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a BE-BOIN Trial</dd>
+
+        <dt>
+
+          <code><a href="gboin_et_next.html">gboin_et_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a gBOIN-ET Trial</dd>
+
+        <dt>
+
+          <code><a href="tite_boin_et_next.html">tite_boin_et_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a TITE-BOIN-ET Trial</dd>
+
+        <dt>
+
+          <code><a href="tite_gboin_et_next.html">tite_gboin_et_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a TITE-gBOIN-ET Trial</dd>
+
+        <dt>
+
+          <code><a href="bf_boin_et_next.html">bf_boin_et_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a BF-BOIN-ET Trial</dd>
+
+        <dt>
+
+          <code><a href="mab_boin_next.html">mab_boin_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a MAB-BOIN Trial</dd>
+
+        <dt>
+
+          <code><a href="two_stage_bf_boin_et_next.html">two_stage_bf_boin_et_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a Trial of the Two-Stage Design with Backfill</dd>
+
+        <dt>
+
+          <code><a href="tite_boin12_next.html">tite_boin12_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a TITE-BOIN12 Trial</dd>
+
+        <dt>
+
+          <code><a href="pkboin12_next.html">pkboin12_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a PKBOIN-12 Trial</dd>
+
+        <dt>
+
+          <code><a href="tite_pkboin12_next.html">tite_pkboin12_next()</a></code>
+
+        </dt>
+        <dd>Next Dose in a TITE-PKBOIN-12 Trial</dd>
+
+        <dt>
+
+          <code><a href="comb_boin12_next.html">comb_boin12_next()</a></code>
+
+        </dt>
+        <dd>Next Dose Combination in a Comb-BOIN12 Trial</dd>
+
+        <dt>
+
+          <code><a href="tite_comb_boin12_next.html">tite_comb_boin12_next()</a></code>
+
+        </dt>
+        <dd>Next Dose Combination in a TITE-Comb-BOIN12 Trial</dd>
+
+        <dt>
+
+          <code><a href="boin_etc_next.html">boin_etc_next()</a></code>
+
+        </dt>
+        <dd>Next Dose Combination in a BOIN-ETC Trial</dd>
+
+        <dt>
+
+          <code><a href="waterfall_next.html">waterfall_next()</a></code>
+
+        </dt>
+        <dd>Next Dose Combination in a Waterfall Trial</dd>
+
+        <dt>
+
+          <code><a href="print.dose_next.html">print(<i>&lt;dose_next&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print the Dose for the Next Cohort of a Trial</dd>
+
+        <dt>
+
+          <code><a href="plot.dose_next.html">plot(<i>&lt;dose_next&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot the Dose for the Next Cohort of a Trial</dd>
       </dl></div><div class="section level2">
       <h2 id="the-design">The 3+3 design<a class="anchor" aria-label="anchor" href="#the-design"></a></h2>
 

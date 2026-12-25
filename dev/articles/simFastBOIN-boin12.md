@@ -269,6 +269,20 @@ round(c(TITE = tite$duration, wait = wait$duration) / 30, 1)
 The trials last 18.8 months on average with TITE-BOIN12 and 30.6 months
 when every decision waits.
 
+The desirability of a dose with pending patients depends on how long
+each of them has been followed, so that there is no table of the
+decisions. In a running trial
+[`tite_boin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin12_next.md)
+returns the next dose from the entry and event times of the patients;
+see
+[`vignette("simFastBOIN-next-dose")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md).
+The same holds for the designs of the next two sections, with
+[`comb_boin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin12_next.md),
+[`tite_comb_boin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_comb_boin12_next.md),
+[`pkboin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pkboin12_next.md)
+and
+[`tite_pkboin12_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_pkboin12_next.md).
+
 ## Comb-BOIN12 and TITE-Comb-BOIN12
 
 Comb-BOIN12 (Lu et al., 2025) applies the utility, the desirability and

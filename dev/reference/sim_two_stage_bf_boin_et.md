@@ -328,17 +328,18 @@ components
 ## Details
 
 **Stage 1.** A cohort is treated at the current dose. The next cohort
-starts with the first patient who arrives once its DLT outcomes are
-known. The patients who arrive in between are backfilled one by one,
-when the current dose is not the lowest, to a backfill dose with fewer
-than `n_earlystop` patients. The rates count a patient still under
-assessment by the fraction of the window followed. The trial escalates
-when the DLT rate at the current dose is at most `lambda1`, de-escalates
-when it is above `lambda2` (except after 1 DLT in 3 patients) and stays
-otherwise. The backfill doses are those from the lowest dose whose
-response rate is at least `eta1` up to the current dose (escalation),
-the dose below it (stay) or two doses below it (de-escalation). A dose
-with `n_elimination` patients is excluded for good, together with every
+starts with the first patient who arrives once the DLT window of its
+last patient has ended or all its patients have had a DLT. The patients
+who arrive in between are backfilled one by one, when the current dose
+is not the lowest, to a backfill dose with fewer than `n_earlystop`
+patients. The rates count a patient still under assessment by the
+fraction of the window followed. The trial escalates when the DLT rate
+at the current dose is at most `lambda1`, de-escalates when it is above
+`lambda2` (except after 1 DLT in 3 patients) and stays otherwise. The
+backfill doses are those from the lowest dose whose response rate is at
+least `eta1` up to the current dose (escalation), the dose below it
+(stay) or two doses below it (de-escalation). A dose with
+`n_elimination` patients is excluded for good, together with every
 higher dose, when the posterior probability of a DLT rate above `target`
 exceeds `cutoff_eli`.
 
@@ -406,6 +407,7 @@ dose optimization. Pharmaceutical Statistics, 25, e70092.
 
 ## See also
 
+[`two_stage_bf_boin_et_next`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_bf_boin_et_next.md),
 [`two_stage_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.md),
 [`sim_two_stage_bf_boin_et_multi`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et_multi.md),
 [`sim_bf_boin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et.md)

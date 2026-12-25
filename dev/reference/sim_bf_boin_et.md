@@ -295,13 +295,15 @@ An object of class `bf_boin_et_oc`, which is a list with components
 The rules are those of
 [`bfboinet::get.oc.backboinet()`](https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet.html)
 (version 1.1.0). A cohort is treated at the current dose. The next
-cohort starts with the first patient who arrives once the DLT outcomes
-of the cohort are known (or, with `suspend`, once enough of them are),
-and after the last cohort backfilling goes on for `backfill_extension`.
-The patients who arrive in between are backfilled one by one, when the
-current dose is not the lowest, to the backfill dose with the highest
-utility (ties to the higher dose), the DLT rates being made monotone by
-isotonic regression; doses with `n_earlystop` patients take no more.
+cohort starts with the first patient who arrives once the DLT window of
+the last patient of the cohort has ended or every patient of the cohort
+has had a DLT (or, with `suspend`, once enough of the DLT outcomes are
+known), and after the last cohort backfilling goes on for
+`backfill_extension`. The patients who arrive in between are backfilled
+one by one, when the current dose is not the lowest, to the backfill
+dose with the highest utility (ties to the higher dose), the DLT rates
+being made monotone by isotonic regression; doses with `n_earlystop`
+patients take no more.
 
 The decision uses the DLT rate at the current dose, which counts a
 patient still under assessment by the fraction of the window followed,

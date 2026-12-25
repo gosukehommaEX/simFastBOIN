@@ -28,6 +28,11 @@ The package provides nine designs of this family:
   [`sim_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et.md)
   and
   [`sim_bf_boin_et_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et_multi.md);
+- **MAB-BOIN** (Kojima and Takeda, 2026), which chooses the dose of
+  these patients with a multi-armed bandit algorithm:
+  [`sim_mab_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_mab_boin.md)
+  and
+  [`sim_mab_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_mab_boin_multi.md);
 - **BOIN-ETC** (Kakizume, Takeda, Taguri and Morita, 2024), for two
   drugs given together, which runs BOIN-ET in subtrials of the dose
   matrix:
@@ -65,9 +70,15 @@ The package provides nine designs of this family:
 The rules follow the R packages of the authors, ‘boinet’ (Yamaguchi,
 Takeda and Maruo, 2025) for BOIN-ET, TITE-BOIN-ET, gBOIN-ET and
 TITE-gBOIN-ET and ‘bfboinet’ for BF-BOIN-ET, with the changes described
-below, and the article for BOIN-ETC, BOIN-MC, iBOIN-ET and the two-stage
-design, with the rules of the code of the authors as options for all of
-them but iBOIN-ET. The trials and the selection of the OBD run in C++.
+below, and the article for MAB-BOIN, BOIN-ETC, BOIN-MC, iBOIN-ET and the
+two-stage design, with the rules of the code of the authors as options
+for the last ones but iBOIN-ET. The trials and the selection of the OBD
+run in C++.
+
+For a running trial, every design has a decision table or a function
+that returns the next dose;
+[`vignette("simFastBOIN-next-dose")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md)
+lists them.
 
 ## The boundaries and the decision table
 
@@ -431,22 +442,27 @@ patient when all cohorts are enrolled. The durations reported by Takeda
 et al. (2020) correspond to counting also the interval between arrivals
 before the first patient.
 
+[`tite_boin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_decision_table.md)
+tabulates the decisions by the effective number of patients, and
+[`tite_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_next.md)
+returns the next dose from the entry and event times of the patients.
+
 ## BF-BOIN-ET
 
 In BF-BOIN-ET a cohort is treated at the current dose, and the next
-cohort starts with the first patient who arrives once the DLT outcomes
-of the cohort are known. The patients who arrive in between are
-backfilled one by one, when the current dose is not the lowest, to the
-lower dose with the highest utility among those with a promising
-response rate. The utility is defined by the scores `psi00`,
-`psi_dlt_no_resp`, `psi_resp_no_dlt` and `psi11` of a patient without
-DLT or response, with a DLT only, with a response only and with both.
-The dose escalation uses the DLT rate at the current dose with the
-boundaries of BOIN, and stays after 1 DLT in 3 patients. A dose with
-`n_elimination` patients or more is excluded for good when its DLT or
-response data are poor, a dose excluded by its DLT data taking every
-higher dose with it. The OBD is the admissible dose up to the estimated
-MTD with the highest utility. The rules are those of
+cohort starts with the first patient who arrives once the DLT window of
+its last patient has ended or all its patients have had a DLT. The
+patients who arrive in between are backfilled one by one, when the
+current dose is not the lowest, to the lower dose with the highest
+utility among those with a promising response rate. The utility is
+defined by the scores `psi00`, `psi_dlt_no_resp`, `psi_resp_no_dlt` and
+`psi11` of a patient without DLT or response, with a DLT only, with a
+response only and with both. The dose escalation uses the DLT rate at
+the current dose with the boundaries of BOIN, and stays after 1 DLT in 3
+patients. A dose with `n_elimination` patients or more is excluded for
+good when its DLT or response data are poor, a dose excluded by its DLT
+data taking every higher dose with it. The OBD is the admissible dose up
+to the estimated MTD with the highest utility. The rules are those of
 [`bfboinet::get.oc.backboinet()`](https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet.html).
 
 The example of ‘bfboinet’ has five doses, ten cohorts of three, windows
@@ -506,6 +522,114 @@ round(rbind(
 
 The patients include the backfilled ones. The trials last 16.8 months on
 average under BF-BOIN-ET-C and 13.3 months under BF-BOIN-ET-A.
+
+In a running trial,
+[`bf_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_et_next.md)
+returns the next dose, or the dose at which a patient who arrives in the
+meantime is backfilled, from the times of the patients so far; see
+[`vignette("simFastBOIN-next-dose")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md).
+
+## MAB-BOIN
+
+MAB-BOIN (Kojima and Takeda, 2026) treats the choice of the backfill
+dose as a multi-armed bandit problem: every safe dose is an arm, and a
+response is the reward. The dose escalation is that of BOIN. A patient
+who arrives while a cohort is under assessment is backfilled at the safe
+dose with the highest value of an index, computed from the $`x_j`$
+responses among the $`n_j`$ patients at dose $`j`$, a pending patient
+counting by the fraction of the window followed:
+
+- `algorithm = "epsilon_greedy"` takes the posterior mean of the
+  response rate, $`(x_j + 1) / (n_j + 2)`$. The article gives this
+  algorithm no random exploration in spite of its name.
+- `algorithm = "ucb"` adds $`\sqrt{\log(N) / (2 n_j)}`$, with $`N`$ the
+  sum of the $`n_j`$, which favors doses with few patients.
+- `algorithm = "thompson"` draws from the posterior distribution
+  $`Beta(x_j + 1, n_j - x_j + 1)`$ of every safe dose.
+
+The highest safe dose depends on the DLT rate at the current dose when
+the patient arrives: the current dose itself if the rate calls for an
+escalation, the dose below it for a stay and the dose two levels below
+it for a de-escalation. Patients can therefore be backfilled at the
+current dose, also in the first cohort, which BF-BOIN-ET does not do.
+Scenario 2 of the article has six doses, windows of 30 and 45 days and
+one patient every ten days.
+
+``` r
+
+mab_design <- list(target = 0.30, target_resp = 0.25,
+                   p_true = c(0.05, 0.10, 0.15, 0.20, 0.25, 0.30),
+                   p_resp = c(0.05, 0.25, 0.50, 0.45, 0.40, 0.35),
+                   n_cohort = 12, cohort_size = 3, window = 30,
+                   resp_window = 45, accrual_rate = 1 / 10, n_trials = 1000,
+                   seed = 123)
+algorithms <- c("epsilon-greedy" = "epsilon_greedy", "UCB" = "ucb",
+                "Thompson" = "thompson")
+oc_mab <- lapply(algorithms, function(a) {
+  do.call(sim_mab_boin, c(mab_design, list(algorithm = a)))
+})
+oc_mab$UCB
+#> MAB-BOIN operating characteristics
+#>   target DLT rate      : 0.3
+#>   target response rate : 0.25
+#>   trials               : 1000
+#>   cohorts              : 12 of size 3
+#>   patients per dose    : 12 at most with backfill
+#>   lambda1 / lambda2    : 0.2365 / 0.3585
+#>   backfill dose        : upper confidence bound, safe doses from the interim DLT rate
+#> 
+#>                        DL1  DL2  DL3  DL4  DL5  DL6 Total / No OBD
+#> True DLT rate (%)      5.0 10.0 15.0 20.0 25.0 30.0               
+#> True response rate (%) 5.0 25.0 50.0 45.0 40.0 35.0               
+#> OBD selected (%)       1.4 12.6 59.7 19.4  5.4  0.7            0.8
+#> Patients treated       9.1 10.4 11.4  9.9  7.0  4.2           52.1
+#> Patients backfilled    5.4  5.8  5.7  3.6  1.7  0.6           22.7
+#> Patients with DLT      0.4  1.0  1.6  1.9  1.8  1.3            8.0
+#> Patients with response 0.4  2.6  5.7  4.4  2.7  1.4           17.2
+#> 
+#> Trials stopped early: 0.2%
+#> Average trial duration: 574.3
+```
+
+The next table compares the three algorithms with BF-BOIN-ET in the same
+setting. The columns `DL1` to `DL6` give the percentage of trials that
+select the dose.
+
+``` r
+
+oc_same <- c(oc_mab, list("BF-BOIN-ET" = do.call(sim_bf_boin_et, mab_design)))
+round(t(vapply(oc_same, function(oc) {
+  c(oc$sel_percent, patients = oc$total_n_pts, backfilled = oc$total_n_bf,
+    days = oc$duration)
+}, numeric(9))), 1)
+#>                DL1  DL2  DL3  DL4 DL5 DL6 patients backfilled  days
+#> epsilon-greedy 1.5 14.0 56.0 20.0 6.2 1.4     52.0       22.5 576.1
+#> UCB            1.4 12.6 59.7 19.4 5.4 0.7     52.1       22.7 574.3
+#> Thompson       1.2 13.6 58.4 18.9 6.2 1.0     52.5       22.5 585.2
+#> BF-BOIN-ET     2.0 10.8 57.1 22.9 6.0 0.8     45.0       14.9 588.5
+```
+
+The three algorithms select the doses about equally often, as in the
+article. MAB-BOIN backfills more patients than BF-BOIN-ET here, on
+average 23 with UCB against 15, because it also uses the lowest dose,
+the current dose and doses without a response so far.
+
+The published tables do not follow this rule for the safe doses,
+although the worked example of the supporting information does. They are
+reproduced when every dose below the current one is safe, when
+backfilling waits for a first response at one of them and when it goes
+on for 100 days after the last cohort, as in the ‘bfboinet’ package:
+`safe_range = "below"`, `require_response = TRUE` and
+`backfill_extension = 100`. The defaults follow the text of the article.
+The fourth algorithm of the article, Thompson sampling from a logistic
+model of the response rate, is not available, because neither the
+article nor its supporting information gives the prior distribution or
+the method of sampling.
+[`mab_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/mab_boin_next.md)
+returns the next dose and the backfill dose in a running trial, with the
+index of every dose;
+[`vignette("simFastBOIN-next-dose")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md)
+follows the worked example of the article with it.
 
 ## BOIN-ETC
 
@@ -646,6 +770,11 @@ round(t(sapply(etc_runs, function(o) {
 #> BOIN-ETC2                   73.4                42.1     22.3         2
 #> BOIN-ETC3                   73.4                42.1     22.3         2
 ```
+
+In a running trial,
+[`boin_etc_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_etc_next.md)
+returns the combination for the next cohort, within a subtrial or at the
+start of the next one.
 
 ## BOIN-MC
 
@@ -800,6 +929,11 @@ plot(next_subtrial)
 
 ![](simFastBOIN-boin-et_files/figure-html/mc-plot-1.png)
 
+Within a subtrial,
+[`bf_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_et_next.md)
+gives the next combination and that of a backfilled patient, with the
+combinations of the subtrial as the doses.
+
 The program of the authors departs from the text of the article in the
 rules listed in the help of
 [`sim_boin_mc()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc.md).
@@ -917,6 +1051,13 @@ those of
 [`sim_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_et.md)
 for the same seed.
 
+For the protocol,
+[`gboin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_decision_table.md)
+tabulates the limits of the total scores by the number of patients at
+the dose, and
+[`gboin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_next.md)
+returns the next dose from the total scores of every dose.
+
 ## TITE-gBOIN-ET
 
 TITE-gBOIN-ET (Takeda, Yamaguchi, Taguri and Morita, 2023) applies the
@@ -999,6 +1140,10 @@ information of the article differs from these rules in two points, which
 highest mean efficacy score among the current dose and its neighbors, it
 can move to any lower dose at random, and it excludes doses with the
 effective numbers of patients.
+[`tite_boin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_decision_table.md)
+with the scores of the categories and
+[`tite_gboin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_gboin_et_next.md)
+serve a running trial.
 
 ## iBOIN-ET
 
@@ -1234,6 +1379,10 @@ few rules, listed in the help of
 The function follows the text, and `bfboinet_compatible = TRUE` follows
 the package.
 
+[`two_stage_bf_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_bf_boin_et_next.md)
+returns the next dose and the backfill dose of a running trial in stage
+1 and, once the escalation has ended, the two doses of stage 2.
+
 ## How the implementation is checked
 
 The scripts in `inst/reproduce/` and `inst/validation/` compare the
@@ -1285,6 +1434,16 @@ the rounding of the published value.
   with
   [`bfboinet::get.oc.backboinet()`](https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet.html)
   pass.
+- **Kojima and Takeda (2026).** With the rules of ‘bfboinet’ for the
+  backfill doses, 648 of the 648 cells of Tables S3 to S6 for the three
+  algorithms pass: the selection, the numbers of patients, their share
+  at the OBD and the durations in six scenarios and four settings. With
+  the rule of the text of the article, the default, 122 of the 648 cells
+  differ by more than the tolerance. The share of the patients above the
+  maximum tolerated dose is listed for information, because the
+  published values of two scenarios do not agree with the true rates of
+  the scenarios. The worked example of the supporting information is
+  part of the tests.
 - **Kakizume et al. (2024).** With `etc1_start = "below"` and
   `rule4 = "authors_code"` for BOIN-ETC1, 1168 of the 1176 values of the
   allocation (the mean numbers of patients at every combination of
@@ -1364,15 +1523,15 @@ the rounding of the published value.
   combinations with equal isotonic estimates, which the program does not
   recognize as tied, and 5 by the seeds of the program, which end in a
   cycle, so that some published cells rest on few different trials.
-- **Separate implementations.** The trials of the nine engines agree
+- **Separate implementations.** The trials of the ten designs agree
   exactly, trial by trial, with implementations written in Python, from
-  the R code of ‘boinet’ and ‘bfboinet’ and, for BOIN-ETC, BOIN-MC,
-  gBOIN-ET, TITE-gBOIN-ET, iBOIN-ET and the two-stage design, from the
-  rules described above, and fed with the same random numbers; so do the
-  selections of BOIN-ETC and BOIN-MC. With two categories scored 0 and
-  1, the trials of gBOIN-ET and TITE-gBOIN-ET are those of BOIN-ET and
-  TITE-BOIN-ET, and without prior information the trials of iBOIN-ET are
-  those of BOIN-ET.
+  the R code of ‘boinet’ and ‘bfboinet’ and, for MAB-BOIN, BOIN-ETC,
+  BOIN-MC, gBOIN-ET, TITE-gBOIN-ET, iBOIN-ET and the two-stage design,
+  from the rules described above, and fed with the same random numbers;
+  so do the selections of BOIN-ETC and BOIN-MC. With two categories
+  scored 0 and 1, the trials of gBOIN-ET and TITE-gBOIN-ET are those of
+  BOIN-ET and TITE-BOIN-ET, and without prior information the trials of
+  iBOIN-ET are those of BOIN-ET.
 
 ## References
 
@@ -1398,6 +1557,10 @@ and toxicity outcomes. *Biometrical Journal*, 65(7), 2200265.
 Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A backfill
 Bayesian optimal interval design using efficacy and toxicity outcomes
 for dose optimization. *Pharmaceutical Statistics*, 24(2), e2470.
+
+Kojima, M. and Takeda, K. (2026). Multi-armed bandits backfill Bayesian
+optimal interval design. *Journal of Biopharmaceutical Statistics*,
+36(6), 1699-1712. <doi:10.1080/10543406.2025.2602463>.
 
 Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
 two-stage phase I/II trial design with backfill and joint monitoring for

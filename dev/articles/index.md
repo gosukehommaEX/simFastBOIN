@@ -16,6 +16,8 @@
   U-BOIN](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin12.md):
 - [Comparing designs and
   scenarios](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-comparison.md):
+- [The next dose of a trial: decision tables and
+  functions](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md):
 
 ### How the package is checked
 

@@ -45,6 +45,7 @@
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin-et.html">Optimal dose finding with the BOIN-ET family</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin12.html">Utility-based dose finding: BOIN12, its extensions and U-BOIN</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-comparison.html">Comparing designs and scenarios</a></li>
+    <li><a class="dropdown-item" href="../articles/simFastBOIN-next-dose.html">The next dose of a trial: decision tables and functions</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-validation.html">How the package is checked</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-speed.html">Computation time</a></li>
   </ul>
@@ -319,6 +320,14 @@ seed, and only the time differs.</p>
 <span><span class="co">#&gt; 18.8 30.6</span></span></code></pre></div>
 <p>The trials last 18.8 months on average with TITE-BOIN12 and 30.6
 months when every decision waits.</p>
+<p>The desirability of a dose with pending patients depends on how long
+each of them has been followed, so that there is no table of the
+decisions. In a running trial <code><a href="../reference/tite_boin12_next.html">tite_boin12_next()</a></code> returns
+the next dose from the entry and event times of the patients; see
+<code><a href="../articles/simFastBOIN-next-dose.html">vignette("simFastBOIN-next-dose")</a></code>. The same holds for the
+designs of the next two sections, with <code><a href="../reference/comb_boin12_next.html">comb_boin12_next()</a></code>,
+<code><a href="../reference/tite_comb_boin12_next.html">tite_comb_boin12_next()</a></code>, <code><a href="../reference/pkboin12_next.html">pkboin12_next()</a></code> and
+<code><a href="../reference/tite_pkboin12_next.html">tite_pkboin12_next()</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="comb-boin12-and-tite-comb-boin12">Comb-BOIN12 and TITE-Comb-BOIN12<a class="anchor" aria-label="anchor" href="#comb-boin12-and-tite-comb-boin12"></a>
