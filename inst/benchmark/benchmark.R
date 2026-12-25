@@ -565,6 +565,19 @@ benchmark_cases <- function(boinetc_prog = NULL, takeda2023_prog = NULL) {
                        window = 1, resp_window = 2, accrual_rate = 2,
                        n_trials = n, seed = 123)
          }, "sim_boin_mc()"),
+    case("MAB-BOIN",
+         paste("Scenario 2 of Kojima and Takeda (2026), windows of 30 and 45",
+               "days, one patient every ten days, upper confidence bound",
+               "(vignette)"),
+         n10k,
+         function(n) {
+           sim_mab_boin(target = 0.30, target_resp = 0.25,
+                        p_true = c(0.05, 0.10, 0.15, 0.20, 0.25, 0.30),
+                        p_resp = c(0.05, 0.25, 0.50, 0.45, 0.40, 0.35),
+                        n_cohort = 12, cohort_size = 3, window = 30,
+                        resp_window = 45, accrual_rate = 1 / 10,
+                        algorithm = "ucb", n_trials = n, seed = 123)
+         }, "sim_mab_boin()"),
     case("BARD",
          paste("Scenario 2 of Zhao et al. (2025), window of one month,",
                "three patients a month, three prognostic factors (vignette)"),

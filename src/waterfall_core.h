@@ -21,6 +21,7 @@
 #include <vector>
 #include <algorithm>
 #include <cmath>
+#include <numeric>
 
 namespace simfastboin {
 
@@ -59,6 +60,22 @@ struct WaterfallDesign {
   std::vector<int> b_deesc;
   std::vector<int> b_elim;
 };
+
+// Cells (column-major) of the first subtrial: the first column below the
+// last row, then the last row.
+inline std::vector<int> waterfall_first_path(int J, int K) {
+  std::vector<int> out;
+  for (int a = 0; a < J - 1; ++a) out.push_back(a);
+  for (int b = 0; b < K; ++b) out.push_back((J - 1) + J * b);
+  return out;
+}
+
+// Cells of a subtrial along a row: its columns 2 to K.
+inline std::vector<int> waterfall_row_path(int J, int K, int row) {
+  std::vector<int> out;
+  for (int b = 1; b < K; ++b) out.push_back(row + J * b);
+  return out;
+}
 
 // Position in a boundary vector for n patients.
 inline int waterfall_bound_index(const std::vector<int>& bound, int n) {
@@ -184,6 +201,40 @@ inline int waterfall_candidate(const WaterfallDesign& des,
   return sel;
 }
 
+// Decision after a cohort at position d of a subtrial with the patients n
+// and the DLTs y: update the elimination flags elm and move d to the dose of
+// the next cohort. Returns false when the lowest dose of the subtrial is
+// found too toxic, which ends the subtrial.
+//
+// The extra safety rule is nested in the elimination branch and uses the
+// Beta(y + 0.05, n - y + 0.1) distribution, as in the reference
+// implementation.
+inline bool waterfall_step(const WaterfallDesign& des,
+                           const std::vector<int>& n,
+                           const std::vector<int>& y, std::vector<char>& elm,
+                           int& d) {
+  const int n_dose = static_cast<int>(n.size());
+  const int ix = waterfall_bound_index(des.b_elim, n[d]);
+  if (des.b_elim[ix] > 0) {
+    if (y[d] >= des.b_elim[ix]) {
+      for (int i = d; i < n_dose; ++i) elm[i] = 1;
+      if (d == 0) return false;
+    }
+    if (des.extrasafe && d == 0 && n[0] >= 3) {
+      const double above =
+        1.0 - beta_cdf(des.target, y[0] + 0.05, (n[0] - y[0]) + 0.1);
+      if (above > des.cutoff_eli - des.offset) return false;
+    }
+  }
+
+  if (y[d] <= des.b_esc[ix] && d != n_dose - 1) {
+    if (elm[d + 1] == 0) d = d + 1;
+  } else if (y[d] >= des.b_deesc[ix] && d != 0) {
+    d = d - 1;
+  }
+  return true;
+}
+
 // Run one subtrial on the doses whose cells are listed in dose, in
 // increasing order, starting at position start, with at most n_coh cohorts.
 //
@@ -252,33 +303,9 @@ inline int waterfall_subtrial(const WaterfallDesign& des,
     n[d] += add;
     total += add;
 
-    // Elimination of the dose and the doses above, and the extra safety
-    // rule, which is nested in the elimination branch and uses the
-    // Beta(y + 0.05, n - y + 0.1) distribution, as in the reference
-    // implementation.
-    const int ix = waterfall_bound_index(des.b_elim, n[d]);
-    if (des.b_elim[ix] > 0) {
-      if (y[d] >= des.b_elim[ix]) {
-        for (int i = d; i < n_dose; ++i) elm[i] = 1;
-        if (d == 0) {
-          early_stop = true;
-          break;
-        }
-      }
-      if (des.extrasafe && d == 0 && n[0] >= 3) {
-        const double above =
-          1.0 - beta_cdf(des.target, y[0] + 0.05, (n[0] - y[0]) + 0.1);
-        if (above > des.cutoff_eli - des.offset) {
-          early_stop = true;
-          break;
-        }
-      }
-    }
-
-    if (y[d] <= des.b_esc[ix] && d != n_dose - 1) {
-      if (elm[d + 1] == 0) d = d + 1;
-    } else if (y[d] >= des.b_deesc[ix] && d != 0) {
-      d = d - 1;
+    if (!waterfall_step(des, n, y, elm, d)) {
+      early_stop = true;
+      break;
     }
 
     if (n[d] >= des.n_earlystop) break;
@@ -336,10 +363,7 @@ inline void waterfall_simulate_one(const WaterfallDesign& des,
 
   // The first subtrial: the first column below the last row, then the last
   // row.
-  std::vector<int> dose;
-  for (int a = 0; a < J - 1; ++a) dose.push_back(a);
-  for (int b = 0; b < K; ++b) dose.push_back((J - 1) + J * b);
-
+  std::vector<int> dose = waterfall_first_path(J, K);
   std::vector<int> n, y;
   std::vector<char> elm;
   int start = 0;
@@ -385,8 +409,7 @@ inline void waterfall_simulate_one(const WaterfallDesign& des,
       }
       if (is_escalation && sub + 1 < n_planned) {
         ++sub;
-        std::vector<int> dose_row;
-        for (int b = 1; b < K; ++b) dose_row.push_back(di + J * b);
+        const std::vector<int> dose_row = waterfall_row_path(J, K, di);
         bool row_escalation = false;
         const int sel_row = waterfall_subtrial(des, dose_row,
                                                des.n_cohort[sub], 0, false,
@@ -421,10 +444,136 @@ inline void waterfall_simulate_one(const WaterfallDesign& des,
 
     // The next subtrial: the row below, columns 2 to K, starting one column
     // to the right of the candidate, or at the last column.
-    dose.clear();
-    for (int b = 1; b < K; ++b) dose.push_back((di - 1) + J * b);
+    dose = waterfall_row_path(J, K, di - 1);
     start = (dj == K - 1) ? dj - 1 : dj;
   }
+}
+
+// What waterfall_next() found.
+struct WaterfallNext {
+  int stop_code;                 // WaterfallStop, or -1 when the trial goes on
+  int next;                      // cell of the next cohort, or -1
+  int candidate;                 // cell of the candidate MTD, or -1
+  bool subtrial_ended;
+  bool row_after_first;          // the next cohort starts the subtrial on the
+                                 // rest of the row of the first candidate
+  std::vector<char> eliminated;  // every cell
+};
+
+// Decision after a cohort at the cell cur in a trial with the patients n_pts
+// and the DLTs n_tox at every cell (column-major), by the rules of
+// waterfall_simulate_one() without its titration. The subtrial of a cell and
+// the doses eliminated in it follow from the data: the subtrials have no cell
+// in common and an eliminated dose is never treated again.
+inline void waterfall_next(const WaterfallDesign& des,
+                           const std::vector<int>& n_pts,
+                           const std::vector<int>& n_tox, int cur,
+                           WaterfallNext& out) {
+  const int J = des.n_rows;
+  const int K = des.n_cols;
+  const int n_planned = static_cast<int>(des.n_cohort.size());
+  const int row = cur % J;
+  const bool first = row == J - 1 || cur / J == 0;
+  out.stop_code = -1;
+  out.next = -1;
+  out.candidate = -1;
+  out.subtrial_ended = false;
+  out.row_after_first = false;
+  out.eliminated.assign(J * K, 0);
+
+  // Data and eliminated doses of a path; the position of cur in it.
+  std::vector<int> n, y;
+  std::vector<char> elm;
+  auto load = [&](const std::vector<int>& path) {
+    n.clear();
+    y.clear();
+    elm.assign(path.size(), 0);
+    int at = 0;
+    for (std::size_t i = 0; i < path.size(); ++i) {
+      n.push_back(n_pts[path[i]]);
+      y.push_back(n_tox[path[i]]);
+      if (path[i] == cur) at = static_cast<int>(i);
+      if (i > 0 && elm[i - 1]) elm[i] = 1;
+      if (n[i] == 0) continue;
+      const int b = des.b_elim[waterfall_bound_index(des.b_elim, n[i])];
+      if (b > 0 && y[i] >= b) elm[i] = 1;
+    }
+    return at;
+  };
+  auto mark = [&](const std::vector<int>& path) {
+    for (std::size_t i = 0; i < path.size(); ++i) {
+      if (elm[i]) out.eliminated[path[i]] = 1;
+    }
+  };
+
+  // The first subtrial and the number of the current one.
+  const std::vector<int> path_first = waterfall_first_path(J, K);
+  bool escalation = false;
+  int first_cell = -1;
+  int sub = 0;
+  if (!first) {
+    load(path_first);
+    mark(path_first);
+    const int sel = waterfall_candidate(des, n, y, escalation);
+    if (sel >= 0) first_cell = path_first[sel];
+    for (int a = 0; a < J - 1; ++a) {
+      const std::vector<int> path = waterfall_row_path(J, K, a);
+      load(path);
+      mark(path);
+      if (std::accumulate(n.begin(), n.end(), 0) > 0) ++sub;
+    }
+  }
+  const bool extra_row = !first && sub == 1 && first_cell == row;
+
+  const std::vector<int> path = first ? path_first :
+    waterfall_row_path(J, K, row);
+  int d = load(path);
+  const bool going = waterfall_step(des, n, y, elm, d);
+  mark(path);
+  if (!going) {
+    for (std::size_t i = 0; i < path.size(); ++i) out.eliminated[path[i]] = 1;
+  }
+  const int total = std::accumulate(n.begin(), n.end(), 0);
+  if (going && n[d] < des.n_earlystop &&
+      total < des.n_cohort[sub] * des.cohort_size) {
+    out.next = path[d];
+    return;
+  }
+
+  out.subtrial_ended = true;
+  escalation = false;
+  int sel = going ? waterfall_candidate(des, n, y, escalation) : -1;
+  if (sel >= 0) {
+    out.candidate = path[sel];
+  } else if (extra_row) {
+    out.candidate = first_cell;
+  } else {
+    out.stop_code = first ? WATERFALL_STOP_FIRST_SUBTRIAL :
+      WATERFALL_STOP_LATER_SUBTRIAL;
+    return;
+  }
+  const int di = out.candidate % J;
+  const int dj = out.candidate / J;
+  if (first && dj == 0 && di < J - 1 && escalation && sub + 1 < n_planned) {
+    out.next = di + J;
+    out.row_after_first = true;
+    return;
+  }
+  if (di == 0) {
+    out.stop_code = WATERFALL_STOP_COMPLETED;
+    return;
+  }
+  int max_total = 0;
+  for (int i = 0; i < n_planned; ++i) {
+    max_total += des.n_cohort[i] * des.cohort_size;
+  }
+  if (sub + 1 >= n_planned ||
+      std::accumulate(n_pts.begin(), n_pts.end(), 0) >= max_total) {
+    out.stop_code = WATERFALL_STOP_MAX_SAMPLE_SIZE;
+    return;
+  }
+  const int start = (dj == K - 1) ? dj - 1 : dj;
+  out.next = waterfall_row_path(J, K, di - 1)[start];
 }
 
 // Select the MTD of every row of a single trial.

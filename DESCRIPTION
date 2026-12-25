@@ -43,7 +43,9 @@ Description: Design and evaluate phase I dose-finding trials that use the
     of Takeda and colleagues (2018) <doi:10.1002/pst.1864>, with the estimators
     and selection rules of the 'boinet' package, its time-to-event version
     (Takeda and colleagues, 2020) <doi:10.1002/pst.1995>, its backfill
-    version (Takeda and colleagues, 2025) <doi:10.1002/pst.2470>, also followed
+    version (Takeda and colleagues, 2025) <doi:10.1002/pst.2470>, also with
+    the backfill dose chosen by multi-armed bandit algorithms, MAB-BOIN (Kojima
+    and Takeda, 2026) <doi:10.1080/10543406.2025.2602463>, or followed
     by a second stage that compares two doses (Takeda and colleagues, 2026)
     <doi:10.1002/pst.70092>, its version with prior information, iBOIN-ET
     (Zhao and colleagues, 2023) <doi:10.1002/pst.2281>, and its version for graded toxicity and efficacy, gBOIN-ET (Takeda and
@@ -66,7 +68,8 @@ Description: Design and evaluate phase I dose-finding trials that use the
     BOIN design can be limited to the lowest doses, as in the accelerated
     design of Kojima and colleagues (2024) <doi:10.1007/s43441-024-00692-9>. The operating
     characteristics of several designs can be tabulated and plotted side by
-    side.
+    side. For the conduct of a trial, every design has a decision table or a
+    function that returns the next dose.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 3.5.0)

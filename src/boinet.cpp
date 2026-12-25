@@ -17,6 +17,65 @@ struct RUnifEt {
   double operator()() { return unif_rand(); }
 };
 
+// Simulate the trials of BF-BOIN-ET or of MAB-BOIN and return them as matrices
+// with one row per trial.
+List run_bf_et(const simfastboin::BfEtDesign& des,
+               const simfastboin::EtTiming& tm, int n_trials) {
+  const int n_doses = static_cast<int>(des.p_true.size());
+  IntegerMatrix n_pts(n_trials, n_doses);
+  IntegerMatrix n_bf(n_trials, n_doses);
+  IntegerMatrix n_tox(n_trials, n_doses);
+  IntegerMatrix n_resp(n_trials, n_doses);
+  IntegerMatrix n_tox_bf(n_trials, n_doses);
+  IntegerMatrix n_resp_bf(n_trials, n_doses);
+  IntegerVector cohorts_used(n_trials);
+  IntegerVector stop_code(n_trials);
+  LogicalVector early_stop(n_trials);
+  IntegerVector obd(n_trials);
+  NumericVector duration(n_trials);
+
+  std::vector<int> nn(n_doses), nb(n_doses), yy(n_doses), xx(n_doses),
+    yb(n_doses), xb(n_doses);
+  RUnifEt rng;
+
+  for (int t = 0; t < n_trials; ++t) {
+    int used = 0;
+    int code = 0;
+    bool early = false;
+    int sel = 0;
+    double dur = 0.0;
+    simfastboin::simulate_bf_et_one(des, tm, rng, nn, nb, yy, xx, yb, xb, used,
+                                    code, early, sel, dur);
+    for (int j = 0; j < n_doses; ++j) {
+      n_pts(t, j) = nn[j];
+      n_bf(t, j) = nb[j];
+      n_tox(t, j) = yy[j];
+      n_resp(t, j) = xx[j];
+      n_tox_bf(t, j) = yb[j];
+      n_resp_bf(t, j) = xb[j];
+    }
+    cohorts_used[t] = used;
+    stop_code[t] = code;
+    early_stop[t] = early;
+    obd[t] = sel;
+    duration[t] = dur;
+  }
+
+  return List::create(
+    _["n_pts"] = n_pts,
+    _["n_bf"] = n_bf,
+    _["n_tox"] = n_tox,
+    _["n_resp"] = n_resp,
+    _["n_tox_bf"] = n_tox_bf,
+    _["n_resp_bf"] = n_resp_bf,
+    _["cohorts_used"] = cohorts_used,
+    _["stop_code"] = stop_code,
+    _["early_stop"] = early_stop,
+    _["obd"] = obd,
+    _["duration"] = duration
+  );
+}
+
 }  // namespace
 
 // [[Rcpp::export]]
@@ -315,57 +374,74 @@ List bf_boin_et_simulate_cpp(int n_trials,
     window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t,
     shape_e, scale_e, 0.0);
 
-  const int n_doses = p_true.size();
-  IntegerMatrix n_pts(n_trials, n_doses);
-  IntegerMatrix n_bf(n_trials, n_doses);
-  IntegerMatrix n_tox(n_trials, n_doses);
-  IntegerMatrix n_resp(n_trials, n_doses);
-  IntegerMatrix n_tox_bf(n_trials, n_doses);
-  IntegerMatrix n_resp_bf(n_trials, n_doses);
-  IntegerVector cohorts_used(n_trials);
-  IntegerVector stop_code(n_trials);
-  LogicalVector early_stop(n_trials);
-  IntegerVector obd(n_trials);
-  NumericVector duration(n_trials);
+  return run_bf_et(des, tm, n_trials);
+}
 
-  std::vector<int> nn(n_doses), nb(n_doses), yy(n_doses), xx(n_doses),
-    yb(n_doses), xb(n_doses);
-  RUnifEt rng;
+// Simulate MAB-BOIN trials: BF-BOIN-ET with the backfill dose chosen by a
+// multi-armed bandit algorithm (0 epsilon-greedy, 1 upper confidence bound,
+// 2 Thompson sampling), see mab_choose() in bf_boinet_core.h.
+// [[Rcpp::export]]
+List mab_boin_simulate_cpp(int n_trials,
+                           NumericVector p_true,
+                           NumericVector p_resp,
+                           double resp_cor,
+                           IntegerVector cohort_size,
+                           int start_dose,
+                           double lambda1,
+                           double lambda2,
+                           int algorithm,
+                           bool interim_range,
+                           bool require_response,
+                           int n_elimination,
+                           int n_earlystop,
+                           double extension,
+                           IntegerVector tox_ok,
+                           IntegerVector resp_ok,
+                           int max_n,
+                           double target,
+                           double psi00,
+                           double psi01,
+                           double psi10,
+                           double psi11,
+                           double window,
+                           double resp_window,
+                           double accrual_rate,
+                           int arrival,
+                           int event_time,
+                           NumericVector shape_t,
+                           NumericVector scale_t,
+                           NumericVector shape_e,
+                           NumericVector scale_e) {
 
-  for (int t = 0; t < n_trials; ++t) {
-    int used = 0;
-    int code = 0;
-    bool early = false;
-    int sel = 0;
-    double dur = 0.0;
-    simfastboin::simulate_bf_et_one(des, tm, rng, nn, nb, yy, xx, yb, xb, used,
-                                    code, early, sel, dur);
-    for (int j = 0; j < n_doses; ++j) {
-      n_pts(t, j) = nn[j];
-      n_bf(t, j) = nb[j];
-      n_tox(t, j) = yy[j];
-      n_resp(t, j) = xx[j];
-      n_tox_bf(t, j) = yb[j];
-      n_resp_bf(t, j) = xb[j];
-    }
-    cohorts_used[t] = used;
-    stop_code[t] = code;
-    early_stop[t] = early;
-    obd[t] = sel;
-    duration[t] = dur;
-  }
+  simfastboin::BfEtDesign des;
+  des.p_true.assign(p_true.begin(), p_true.end());
+  des.p_resp.assign(p_resp.begin(), p_resp.end());
+  des.resp_cor = resp_cor;
+  des.cohort_size.assign(cohort_size.begin(), cohort_size.end());
+  des.start_dose = start_dose;
+  des.lambda1 = lambda1;
+  des.lambda2 = lambda2;
+  des.eta1 = 0.0;                // no lower limit of the backfill doses
+  des.n_elim = n_elimination;
+  des.n_stop = n_earlystop;
+  des.suspend = 0.0;
+  des.extension = extension;
+  des.tox_ok.assign(tox_ok.begin(), tox_ok.end());
+  des.resp_ok.assign(resp_ok.begin(), resp_ok.end());
+  des.max_n = max_n;
+  des.target = target;
+  des.psi00 = psi00;
+  des.psi01 = psi01;
+  des.psi10 = psi10;
+  des.psi11 = psi11;
+  des.stay_one_in_three = false;
+  des.bandit = algorithm;
+  des.interim_range = interim_range;
+  des.require_response = require_response;
+  // The share of finished assessments is a rule of TITE-BOIN-ET only.
+  const simfastboin::EtTiming tm = make_timing(
+    window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t,
+    shape_e, scale_e, 0.0);
 
-  return List::create(
-    _["n_pts"] = n_pts,
-    _["n_bf"] = n_bf,
-    _["n_tox"] = n_tox,
-    _["n_resp"] = n_resp,
-    _["n_tox_bf"] = n_tox_bf,
-    _["n_resp_bf"] = n_resp_bf,
-    _["cohorts_used"] = cohorts_used,
-    _["stop_code"] = stop_code,
-    _["early_stop"] = early_stop,
-    _["obd"] = obd,
-    _["duration"] = duration
-  );
+  return run_bf_et(des, tm, n_trials);
 }

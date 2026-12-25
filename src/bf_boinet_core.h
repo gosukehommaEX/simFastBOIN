@@ -69,7 +69,17 @@ struct BfEtDesign {
                                  // number of patients of the highest tried
                                  // dose at the last decision (the code of
                                  // Takeda and Kojima, 2026)
-  BfEtDesign() : no_backfill(false), shared_resp_n(false) {}
+  // The switches below turn the design into MAB-BOIN (Kojima and Takeda,
+  // 2026); see mab_choose().
+  bool stay_one_in_three;        // stay after 1 DLT in 3 patients
+  int bandit;                    // MabAlgorithm, or -1 for the utility
+  bool interim_range;            // the backfill doses follow the DLT rate of
+                                 // the current dose at every arrival
+  bool require_response;         // backfilling waits for a response at one of
+                                 // the backfill doses
+  BfEtDesign() : no_backfill(false), shared_resp_n(false),
+                 stay_one_in_three(true), bandit(-1), interim_range(false),
+                 require_response(false) {}
 };
 
 // Utility of a dose with response rate pe and DLT rate pt, rounded to ten
@@ -144,6 +154,290 @@ inline int bf_obd_choose(const std::vector<double>& probt,
   return -1;
 }
 
+// Decision category of a DLT rate t at a dose with n patients and y DLTs.
+inline int bf_et_category(const BfEtDesign& des, double t, int n, int y) {
+  if (t <= des.lambda1) return CAT_ESCALATE;
+  if (t > des.lambda2 && !(des.stay_one_in_three && y == 1 && n == 3)) {
+    return CAT_DEESCALATE;
+  }
+  return CAT_STAY;
+}
+
+// The doses among bdose (0-based) that take a backfill patient: those with
+// patients, fewer than n_stop of them.
+inline std::vector<int> bf_et_open(const BfEtDesign& des,
+                                   const std::vector<int>& bdose,
+                                   const std::vector<int>& nn) {
+  std::vector<int> open;
+  for (std::size_t b = 0; b < bdose.size(); ++b) {
+    const int j = bdose[b];
+    if (nn[j] != 0 && nn[j] < des.n_stop) open.push_back(j);
+  }
+  return open;
+}
+
+// The open dose with the highest utility, the DLT rates being made monotone
+// first; ties go to the higher dose. util receives the utility of every open
+// dose.
+inline int bf_et_choose(const BfEtDesign& des, const std::vector<int>& open,
+                        const std::vector<double>& pt,
+                        const std::vector<double>& pe,
+                        std::vector<double>& util) {
+  std::vector<double> est(open.size());
+  for (std::size_t k = 0; k < open.size(); ++k) est[k] = pt[open[k]];
+  pava_equal(est);
+  util.resize(open.size());
+  double best = 0.0;
+  int s = -1;
+  for (std::size_t k = 0; k < open.size(); ++k) {
+    util[k] = bf_utility(pe[open[k]], est[k], des);
+    if (s < 0 || util[k] >= best) {
+      best = util[k];
+      s = open[k];
+    }
+  }
+  return s;
+}
+
+// Algorithms of MAB-BOIN that choose the backfill dose.
+enum MabAlgorithm {
+  MAB_GREEDY = 0,      // posterior mean of the response rate
+  MAB_UCB = 1,         // upper confidence bound
+  MAB_THOMPSON = 2     // one draw from the posterior of the response rate
+};
+
+// What mab_choose() found: the highest safe dose (1-based, 0 for none), the
+// candidate doses (0-based) with their responses x, effective numbers of
+// patients n and values of the algorithm.
+struct MabChoice {
+  int top;
+  bool waiting;                  // no response yet, with require_response
+  std::vector<int> cand;
+  std::vector<double> x;
+  std::vector<double> n;
+  std::vector<double> value;
+};
+
+// One draw from the Beta(a, b) distribution with a >= 1 and b >= 1, by
+// inversion when one of them is 1 and by algorithm BB of Cheng (1978)
+// otherwise. rng() must return one uniform variate on (0, 1) per call.
+template <class Rng>
+inline double beta_draw(double a, double b, Rng& rng) {
+  if (a <= 1.0) return 1.0 - std::pow(rng(), 1.0 / b);
+  if (b <= 1.0) return std::pow(rng(), 1.0 / a);
+  const double lo = std::min(a, b);
+  const double hi = std::max(a, b);
+  const double sum = lo + hi;
+  const double scale = std::sqrt((sum - 2.0) / (2.0 * lo * hi - sum));
+  const double shift = lo + 1.0 / scale;
+  double w = 0.0;
+  for (;;) {
+    const double u1 = rng();
+    const double u2 = rng();
+    const double v = scale * std::log(u1 / (1.0 - u1));
+    w = lo * std::exp(v);
+    const double z = u1 * u1 * u2;
+    const double r = shift * v - std::log(4.0);
+    const double s = lo + r - w;
+    if (s + 1.0 + std::log(5.0) >= 5.0 * z) break;
+    const double log_z = std::log(z);
+    if (s >= log_z) break;
+    if (r + sum * std::log(sum / (hi + w)) >= log_z) break;
+  }
+  return a == lo ? w / (hi + w) : hi / (hi + w);
+}
+
+// Backfill dose (0-based) of MAB-BOIN for a patient who arrives at time t
+// while the last cohort was treated at dose cur (1-based), or -1 when no
+// dose is open. nn, xx and pt are the patients, the responses observed and
+// the time-to-event DLT rates at time t, and adm marks the doses not
+// excluded.
+//
+// The safe doses go from the lowest dose to the dose below cur or, with
+// interim_range, to cur, to the dose below it or to two doses below it when
+// the DLT rate of cur calls for an escalation, a stay or a de-escalation.
+// The candidates are the safe doses with patients, fewer than n_stop of them,
+// that are not excluded. The dose with the highest value of the algorithm is
+// chosen, the values being rounded to ten decimals (et_round10()) and ties
+// going to the higher dose:
+//   MAB_GREEDY    (x + 1) / (n + 2)
+//   MAB_UCB       (x + 1) / (n + 2) + sqrt(log(N) / (2 n))
+//   MAB_THOMPSON  a draw from Beta(x + 1, n - x + 1)
+// with x the responses, n the effective number of patients for the response
+// and N its sum over the candidates (log(N) is taken as 0 for N < 1). A
+// single candidate is chosen without a draw.
+template <class Rng>
+inline int mab_choose(const BfEtDesign& des, const EtTiming& tm,
+                      const std::vector<EtPatient>& pts, double t, int cur,
+                      const std::vector<int>& nn, const std::vector<int>& xx,
+                      const std::vector<double>& pt,
+                      const std::vector<char>& adm, Rng& rng,
+                      MabChoice& out) {
+  out.top = cur - 1;
+  if (des.interim_range) {
+    const int category = bf_et_category(des, pt[cur - 1], nn[cur - 1], 0);
+    if (category == CAT_ESCALATE) out.top = cur;
+    if (category == CAT_DEESCALATE) out.top = std::max(cur - 2, 0);
+  }
+  out.waiting = false;
+  out.cand.clear();
+  out.x.clear();
+  out.n.clear();
+  out.value.clear();
+  if (des.require_response) {
+    out.waiting = true;
+    for (std::size_t i = 0; i < pts.size(); ++i) {
+      if (pts[i].dose < out.top && pts[i].resp && pts[i].end_resp <= t) {
+        out.waiting = false;
+        break;
+      }
+    }
+    if (out.waiting) return -1;
+  }
+  double total = 0.0;
+  for (int j = 0; j < out.top; ++j) {
+    if (nn[j] == 0 || nn[j] >= des.n_stop || !adm[j]) continue;
+    out.cand.push_back(j);
+    out.x.push_back(xx[j]);
+    out.n.push_back(bf_effective_resp_n(pts, j, t, tm));
+    total += out.n.back();
+  }
+  const double log_total = total > 1.0 ? std::log(total) : 0.0;
+  int s = -1;
+  double best = 0.0;
+  for (std::size_t k = 0; k < out.cand.size(); ++k) {
+    const double x = out.x[k];
+    const double n = out.n[k];
+    double value = (x + 1.0) / (n + 2.0);
+    if (des.bandit == MAB_UCB && log_total > 0.0) {
+      value += std::sqrt(log_total / (2.0 * n));
+    } else if (des.bandit == MAB_THOMPSON && out.cand.size() > 1) {
+      value = beta_draw(x + 1.0, n - x + 1.0, rng);
+    }
+    out.value.push_back(value);
+    if (std::isfinite(value)) value = et_round10(value);
+    if (s < 0 || value >= best) {
+      best = value;
+      s = out.cand[k];
+    }
+  }
+  return s;
+}
+
+// Decision after a cohort at dose cur (1-based), from the patients nn, the
+// DLTs yy and responses xx observed and the time-to-event rates pt and pe of
+// every dose. last tells whether every cohort has been enrolled. elim_tox and
+// elim_eff are the exclusions, which are kept for the rest of the trial; adm
+// receives the doses not excluded, bdose the backfill doses (0-based) and cur
+// the dose of the next cohort. Returns false, with stop_code set, when the
+// trial ends.
+inline bool bf_et_decide(const BfEtDesign& des, const std::vector<int>& nn,
+                         const std::vector<int>& yy,
+                         const std::vector<int>& xx,
+                         const std::vector<double>& pt,
+                         const std::vector<double>& pe, bool last,
+                         std::vector<char>& elim_tox,
+                         std::vector<char>& elim_eff, std::vector<char>& adm,
+                         std::vector<int>& bdose, int& cur, int& stop_code) {
+  const int n_doses = static_cast<int>(nn.size());
+  const int w = des.max_n + 1;
+  const int d = cur - 1;
+  const double t = pt[d];
+  const int category = bf_et_category(des, t, nn[d], yy[d]);
+  int nxt = cur;
+  int top = cur - 1;             // highest backfill dose, 1-based
+  if (category == CAT_ESCALATE) {
+    nxt = cur + 1;
+    top = cur;
+  } else if (category == CAT_DEESCALATE) {
+    nxt = cur - 1;
+    top = cur - 2;
+  }
+  int jmin = 0;
+  for (int j = 0; j < n_doses; ++j) {
+    if (pe[j] >= des.eta1) {
+      jmin = j + 1;
+      break;
+    }
+  }
+
+  // Exclusion, kept for the rest of the trial.
+  for (int j = 0; j < n_doses; ++j) {
+    if (nn[j] >= des.n_elim && des.tox_ok[nn[j] * w + yy[j]] != 1) {
+      for (int k = j; k < n_doses; ++k) elim_tox[k] = 1;
+      break;
+    }
+  }
+  for (int j = 0; j < n_doses; ++j) {
+    if (nn[j] >= des.n_elim && des.resp_ok[nn[j] * w + xx[j]] != 1) {
+      elim_eff[j] = 1;
+    }
+  }
+  bool any_adm = false;
+  for (int j = 0; j < n_doses; ++j) {
+    adm[j] = (elim_tox[j] == 0 && elim_eff[j] == 0) ? 1 : 0;
+    if (adm[j]) any_adm = true;
+  }
+
+  if (!any_adm) {
+    stop_code = BF_STOP_NO_ADMISSIBLE;
+    return false;
+  }
+  if (last) {
+    stop_code = BF_STOP_MAX_COHORTS;
+    return false;
+  }
+  if (nn[d] >= des.n_stop &&
+      ((t > des.lambda1 && t <= des.lambda2) ||
+       (cur == 1 && t >= des.lambda2) ||
+       ((cur == n_doses || !adm[cur]) && t <= des.lambda1))) {
+    stop_code = BF_STOP_N_EARLYSTOP;
+    return false;
+  }
+  if (nxt == 0) {
+    if (!adm[0]) {
+      stop_code = BF_STOP_LOWEST_EXCLUDED;
+      return false;
+    }
+    cur = 1;
+  } else if (nxt == n_doses + 1) {
+    if (!adm[n_doses - 1]) {
+      stop_code = BF_STOP_TOP_EXCLUDED;
+      return false;
+    }
+    cur = n_doses;
+  } else if (adm[nxt - 1]) {
+    cur = nxt;
+  } else if (cur < nxt) {
+    for (int j = nxt; j <= n_doses; ++j) {
+      if (adm[j - 1]) {
+        cur = j;
+        break;
+      }
+    }
+  } else {
+    int lower = 0;
+    for (int j = nxt; j >= 1; --j) {
+      if (adm[j - 1]) {
+        lower = j;
+        break;
+      }
+    }
+    if (lower == 0) {
+      stop_code = BF_STOP_NO_LOWER;
+      return false;
+    }
+    cur = lower;
+  }
+  bdose.clear();
+  if (jmin >= 1) {
+    for (int j = jmin; j <= top; ++j) {
+      if (adm[j - 1]) bdose.push_back(j - 1);
+    }
+  }
+  return true;
+}
+
 // Enroll and treat the patients of a single BF-BOIN-ET trial.
 //
 // nn, nb, yy and xx receive the patients, the backfilled patients, and the
@@ -165,7 +459,6 @@ inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
                         int& stop_code, bool& early_stop, double& duration) {
   const int n_doses = static_cast<int>(des.p_true.size());
   const int n_cohorts = static_cast<int>(des.cohort_size.size());
-  const int w = des.max_n + 1;
   std::fill(nn.begin(), nn.end(), 0);
   std::fill(nb.begin(), nb.end(), 0);
   std::fill(yy.begin(), yy.end(), 0);
@@ -173,8 +466,10 @@ inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
   std::fill(yb.begin(), yb.end(), 0);
   std::fill(xb.begin(), xb.end(), 0);
   std::vector<double> pt(n_doses, 0.0), pe(n_doses, 0.0);
-  std::vector<char> elim_tox(n_doses, 0), elim_eff(n_doses, 0), adm(n_doses);
+  std::vector<char> elim_tox(n_doses, 0), elim_eff(n_doses, 0), adm(n_doses, 1);
   std::vector<int> bdose;        // backfill doses (0-based), ascending
+  std::vector<double> util;
+  MabChoice mab;
   double resp_n = 1.0;           // used with shared_resp_n only
   pts.clear();
 
@@ -236,14 +531,24 @@ inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
     queue.pop_back();
 
     // Backfilling.
-    if (!des.no_backfill && cur != 1 && !bdose.empty()) {
+    if (des.bandit >= 0) {
       for (std::size_t qi = 0; qi < queue.size(); ++qi) {
         const double tq = queue[qi];
-        std::vector<int> eva;
-        for (std::size_t b = 0; b < bdose.size(); ++b) {
-          const int j = bdose[b];
-          if (nn[j] != 0 && nn[j] < des.n_stop) eva.push_back(j);
-        }
+        et_tite_rates(pts, tq, tm, nn, yy, xx, pt, pe);
+        const int s = mab_choose(des, tm, pts, tq, cur, nn, xx, pt, adm, rng,
+                                 mab);
+        if (s < 0) continue;
+        EtPatient p = et_new_patient(s, tq, des.p_true, des.p_resp,
+                                     des.resp_cor, tm, rng);
+        p.backfill = 1;
+        pts.push_back(p);
+        nn[s] += 1;
+        nb[s] += 1;
+      }
+    } else if (!des.no_backfill && cur != 1 && !bdose.empty()) {
+      for (std::size_t qi = 0; qi < queue.size(); ++qi) {
+        const double tq = queue[qi];
+        const std::vector<int> eva = bf_et_open(des, bdose, nn);
         if (eva.empty()) break;
         if (qi != 0) {
           et_tite_rates(pts, tq, tm, nn, yy, xx, pt, pe);
@@ -253,18 +558,7 @@ inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
             }
           }
         }
-        std::vector<double> est(eva.size());
-        for (std::size_t k = 0; k < eva.size(); ++k) est[k] = pt[eva[k]];
-        pava_equal(est);
-        double best = 0.0;
-        int s = -1;
-        for (std::size_t k = 0; k < eva.size(); ++k) {
-          const double u = bf_utility(pe[eva[k]], est[k], des);
-          if (s < 0 || u >= best) {
-            best = u;
-            s = eva[k];
-          }
-        }
+        const int s = bf_et_choose(des, eva, pt, pe, util);
         EtPatient p = et_new_patient(s, tq, des.p_true, des.p_resp,
                                      des.resp_cor, tm, rng);
         p.backfill = 1;
@@ -291,102 +585,10 @@ inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
       if (p.end_tox <= t_curr && p.dlt) yb[p.dose] += 1;
       if (p.end_resp <= t_curr && p.resp) xb[p.dose] += 1;
     }
-    const double t = pt[d];
-    int nxt = cur;
-    int top = cur - 1;           // highest backfill dose, 1-based
-    if (t <= des.lambda1) {
-      nxt = cur + 1;
-      top = cur;
-    } else if ((t > des.lambda1 && t <= des.lambda2) ||
-               (yy[d] == 1 && nn[d] == 3)) {
-      nxt = cur;
-      top = cur - 1;
-    } else if (t > des.lambda2) {
-      nxt = cur - 1;
-      top = cur - 2;
-    }
-    int jmin = 0;
-    for (int j = 0; j < n_doses; ++j) {
-      if (pe[j] >= des.eta1) {
-        jmin = j + 1;
-        break;
-      }
-    }
-
-    // Exclusion, kept for the rest of the trial.
-    for (int j = 0; j < n_doses; ++j) {
-      if (nn[j] >= des.n_elim && des.tox_ok[nn[j] * w + yy[j]] != 1) {
-        for (int k = j; k < n_doses; ++k) elim_tox[k] = 1;
-        break;
-      }
-    }
-    for (int j = 0; j < n_doses; ++j) {
-      if (nn[j] >= des.n_elim && des.resp_ok[nn[j] * w + xx[j]] != 1) {
-        elim_eff[j] = 1;
-      }
-    }
-    bool any_adm = false;
-    for (int j = 0; j < n_doses; ++j) {
-      adm[j] = (elim_tox[j] == 0 && elim_eff[j] == 0) ? 1 : 0;
-      if (adm[j]) any_adm = true;
-    }
-
-    if (!any_adm) {
-      early_stop = true;
-      stop_code = BF_STOP_NO_ADMISSIBLE;
+    if (!bf_et_decide(des, nn, yy, xx, pt, pe, n_esc == n_esc_max, elim_tox,
+                      elim_eff, adm, bdose, cur, stop_code)) {
+      early_stop = stop_code == BF_STOP_NO_ADMISSIBLE;
       break;
-    }
-    if (n_esc == n_esc_max) {
-      stop_code = BF_STOP_MAX_COHORTS;
-      break;
-    }
-    if (nn[d] >= des.n_stop &&
-        ((t > des.lambda1 && t <= des.lambda2) ||
-         (cur == 1 && t >= des.lambda2) ||
-         ((cur == n_doses || !adm[cur]) && t <= des.lambda1))) {
-      stop_code = BF_STOP_N_EARLYSTOP;
-      break;
-    }
-    if (nxt == 0) {
-      if (!adm[0]) {
-        stop_code = BF_STOP_LOWEST_EXCLUDED;
-        break;
-      }
-      cur = 1;
-    } else if (nxt == n_doses + 1) {
-      if (!adm[n_doses - 1]) {
-        stop_code = BF_STOP_TOP_EXCLUDED;
-        break;
-      }
-      cur = n_doses;
-    } else if (adm[nxt - 1]) {
-      cur = nxt;
-    } else if (cur < nxt) {
-      for (int j = nxt; j <= n_doses; ++j) {
-        if (adm[j - 1]) {
-          cur = j;
-          break;
-        }
-      }
-    } else {
-      int lower = 0;
-      for (int j = nxt; j >= 1; --j) {
-        if (adm[j - 1]) {
-          lower = j;
-          break;
-        }
-      }
-      if (lower == 0) {
-        stop_code = BF_STOP_NO_LOWER;
-        break;
-      }
-      cur = lower;
-    }
-    bdose.clear();
-    if (jmin >= 1) {
-      for (int j = jmin; j <= top; ++j) {
-        if (adm[j - 1]) bdose.push_back(j - 1);
-      }
     }
   }
 
@@ -394,6 +596,151 @@ inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
   for (std::size_t q = 0; q < pts.size(); ++q) {
     duration = std::max(duration, std::max(pts[q].end_tox, pts[q].end_resp));
   }
+}
+
+// What bf_et_next() found.
+struct BfEtNext {
+  bool waiting;                  // the last cohort is still assessed
+  bool window_open;              // it is not, but the window of its last
+                                 // patient has not ended
+  double window_end;             // end of that window
+  bool stop;
+  int stop_code;                 // BfEtStop, when the trial stops
+  int next;                      // 1-based, when a cohort can start
+  int backfill;                  // 0-based, or -1; while waiting or with an
+                                 // open window only
+  std::vector<int> n, y, x;      // patients, DLTs and responses observed
+  std::vector<double> pt, pe;    // time-to-event rates
+  std::vector<char> elim_tox, elim_eff, adm;
+  std::vector<int> open;         // doses open for backfilling (0-based)
+  std::vector<double> value;     // their utilities or values
+  MabChoice mab;
+};
+
+// Choice of the backfill dose for bf_et_next(), with the exclusions, the
+// backfill doses bdose and the rates of the last decision; first_arrival tells
+// that no patient has been backfilled since the last cohort.
+template <class Rng>
+inline void bf_et_next_backfill(const BfEtDesign& des, const EtTiming& tm,
+                                const std::vector<EtPatient>& now, double t,
+                                int cur, bool first_arrival,
+                                const std::vector<int>& bdose, Rng& rng,
+                                BfEtNext& out) {
+  std::vector<double> pt(out.pt), pe(out.pe);
+  if (des.bandit >= 0 || !first_arrival) {
+    et_tite_rates(now, t, tm, out.n, out.y, out.x, pt, pe);
+  }
+  if (des.bandit >= 0) {
+    out.backfill = mab_choose(des, tm, now, t, cur, out.n, out.x, pt, out.adm,
+                              rng, out.mab);
+    out.open = out.mab.cand;
+    out.value = out.mab.value;
+    return;
+  }
+  if (cur == 1) return;
+  out.open = bf_et_open(des, bdose, out.n);
+  if (!out.open.empty()) {
+    out.backfill = bf_et_choose(des, out.open, pt, pe, out.value);
+  }
+}
+
+// Decision at time t in a trial with the patients pts, in the order of their
+// arrival; cohort holds the cohort of each patient, 1, 2, ..., or 0 for a
+// backfilled patient. The earlier decisions, taken at the arrival of the
+// first patient of every cohort, are taken again, because the exclusions and
+// the backfill doses depend on them.
+//
+// The last cohort is assessed until none of its DLT assessments is pending or,
+// with suspend, until the number of DLT assessments completed at its dose
+// reaches the quantile of bf_et_treat(). Until then the choice of the
+// backfill dose for a patient arriving at time t is that of bf_et_treat(): in
+// BF-BOIN-ET the first patient after a cohort is assigned from the rates of
+// the last decision. When a DLT ends the last assessment early and not every
+// patient of the cohort had one, bf_et_treat() goes on backfilling until the
+// window of the last patient ends; window_open tells so, and both the decision
+// and the backfill dose are given.
+template <class Rng>
+inline void bf_et_next(const BfEtDesign& des, const EtTiming& tm,
+                       const std::vector<EtPatient>& pts,
+                       const std::vector<int>& cohort, double t, int n_doses,
+                       Rng& rng, BfEtNext& out) {
+  out.n.assign(n_doses, 0);
+  out.y.assign(n_doses, 0);
+  out.x.assign(n_doses, 0);
+  out.pt.assign(n_doses, 0.0);
+  out.pe.assign(n_doses, 0.0);
+  out.elim_tox.assign(n_doses, 0);
+  out.elim_eff.assign(n_doses, 0);
+  out.adm.assign(n_doses, 1);
+  out.open.clear();
+  out.value.clear();
+  out.stop = false;
+  out.stop_code = BF_STOP_MAX_COHORTS;
+  out.next = 0;
+  out.backfill = -1;
+
+  out.mab.top = 0;
+  out.mab.waiting = false;
+
+  std::vector<EtPatient> now;
+  std::vector<int> bdose;
+  int cur = 0;                   // dose of the last cohort, 1-based
+  int last = 0;                  // its number
+  bool first_arrival = true;     // no backfilled patient since that cohort
+  for (std::size_t k = 0; k < pts.size(); ++k) {
+    if (cohort[k] > last) {
+      if (last > 0) {
+        et_tite_rates(now, pts[k].enter, tm, out.n, out.y, out.x, out.pt,
+                      out.pe);
+        int nxt = cur;
+        if (!bf_et_decide(des, out.n, out.y, out.x, out.pt, out.pe, false,
+                          out.elim_tox, out.elim_eff, out.adm, bdose, nxt,
+                          out.stop_code)) {
+          bdose.clear();
+        }
+      }
+      last = cohort[k];
+    }
+    if (cohort[k] > 0) {
+      cur = pts[k].dose + 1;
+      first_arrival = true;
+    } else {
+      first_arrival = false;
+    }
+    now.push_back(pts[k]);
+    out.n[pts[k].dose] += 1;
+  }
+
+  const int d = cur - 1;
+  int done = 0;
+  bool all_dlt = true;
+  out.waiting = false;
+  out.window_end = -std::numeric_limits<double>::infinity();
+  for (std::size_t k = 0; k < now.size(); ++k) {
+    if (now[k].dose == d && now[k].end_tox <= t) ++done;
+    if (cohort[k] != last) continue;
+    if (now[k].end_tox > t) out.waiting = true;
+    if (!now[k].dlt) all_dlt = false;
+    out.window_end = std::max(out.window_end, now[k].enter + tm.window);
+  }
+  out.window_open = !out.waiting && !all_dlt && out.window_end > t;
+  if (des.suspend != 0.0) {
+    const double h = (out.n[d] - 1) * (1.0 - des.suspend);
+    if (done >= static_cast<int>(std::floor(h)) + 1) {
+      out.waiting = false;
+      out.window_open = false;
+    }
+  }
+
+  if (out.waiting || out.window_open) {
+    bf_et_next_backfill(des, tm, now, t, cur, first_arrival, bdose, rng, out);
+  }
+  et_tite_rates(now, t, tm, out.n, out.y, out.x, out.pt, out.pe);
+  if (out.waiting) return;
+  out.next = cur;
+  out.stop = !bf_et_decide(des, out.n, out.y, out.x, out.pt, out.pe, false,
+                           out.elim_tox, out.elim_eff, out.adm, bdose,
+                           out.next, out.stop_code);
 }
 
 // Simulate a single BF-BOIN-ET trial with bf_et_treat() and select its OBD

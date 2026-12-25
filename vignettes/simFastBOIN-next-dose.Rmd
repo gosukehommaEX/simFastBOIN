@@ -1,0 +1,234 @@
+---
+title: "The next dose of a trial: decision tables and functions"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{The next dose of a trial: decision tables and functions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(simFastBOIN)
+has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
+```
+
+The simulation functions of the package tell how a design performs. This
+vignette is about the trial itself: which dose the next cohort receives, given
+the patients so far. Every design has a table of its decisions, a function that
+takes the data of the trial and returns the next dose with the reason, or both.
+
+## A table or a function
+
+A decision table can be printed in a protocol. It exists where the decision
+depends on a few numbers at the current dose, such as the numbers of patients
+and of dose-limiting toxicities (DLTs). Some designs need more than that. A
+drug-combination design compares neighboring combinations, a design with
+backfilling needs to know when every patient entered, and BOIN12 with late
+outcomes weighs the follow-up of every pending patient. For them the package
+has functions whose names end in `_next()`.
+
+| Design | Table or boundaries | Function for the next dose |
+|---|---|---|
+| BOIN | `boin_decision_table()`, `boin_boundary()` | |
+| iBOIN | `iboin_boundary()` | |
+| gBOIN | `gboin_boundary()` | |
+| TITE-BOIN | `tite_boin_decision_table()` | |
+| BF-BOIN | | `bf_boin_next()` |
+| BE-BOIN | | `be_boin_next()` |
+| BARD | | `bf_boin_next()` in the first stage, `bard_randomize()` in the second |
+| BOIN drug combination, BOIN-CS, BOIN-CE | | `comb_boin_next()` |
+| Waterfall | | `waterfall_next()` |
+| BOIN-ET | `boin_et_decision_table()`, `boin_et_boundary()` | |
+| iBOIN-ET | `iboin_et_boundary()` | |
+| gBOIN-ET | `gboin_et_decision_table()` | `gboin_et_next()` |
+| TITE-BOIN-ET | `tite_boin_et_decision_table()` | `tite_boin_et_next()` |
+| TITE-gBOIN-ET | `tite_boin_et_decision_table()` with the scores | `tite_gboin_et_next()` |
+| BF-BOIN-ET | | `bf_boin_et_next()` |
+| MAB-BOIN | | `mab_boin_next()` |
+| Two-stage BF-BOIN-ET | `two_stage_boundary()` for the second stage | `two_stage_bf_boin_et_next()` in the first stage, also for the doses of the second |
+| BOIN12 | `boin12_decision_table()` | |
+| TITE-BOIN12 | | `tite_boin12_next()` |
+| PKBOIN-12 | | `pkboin12_next()` |
+| TITE-PKBOIN-12 | | `tite_pkboin12_next()` |
+| U-BOIN | `uboin_utility_table()` | |
+| Comb-BOIN12 | | `comb_boin12_next()` |
+| TITE-Comb-BOIN12 | | `tite_comb_boin12_next()` |
+| BOIN-ETC | | `boin_etc_next()` |
+| BOIN-MC | | `boin_mc_next_subtrial()` for the next subtrial, `bf_boin_et_next()` along the combinations of a subtrial |
+| 3+3 | `decision_table_3p3()` | |
+
+All of them can be printed, and all but `boin_boundary()` and
+`bard_randomize()` have a `plot()` method. The functions take the
+arguments of the simulation function of the design, apply the same rules and
+were compared with the simulated trials decision by decision (see the last
+section). None of them knows the planned number of cohorts, so the trial ends
+after the last one whatever the function returns; the selection of the dose is
+then left to the `*_select_*()` functions.
+
+## A table with total scores
+
+The gBOIN-ET design decides from the total toxicity and efficacy scores of the
+patients at the current dose. `gboin_et_decision_table()` gives the limits of
+the total scores for every number of patients.
+
+```{r}
+get_table <- gboin_et_decision_table(
+  target = 0.47 / 1.5, target_resp = 0.95 / 1.5,
+  score = c(0, 0.5, 1, 1.5), score_resp = c(0, 1, 1.5), max_n = 18
+)
+print(get_table, cohort_size = 3)
+```
+
+```{r get-table, fig.width = 8, fig.height = 4.5, eval = has_ggplot2}
+plot(get_table, cohort_size = 3)
+```
+
+## A table for pending patients
+
+In TITE-BOIN-ET the denominators of the DLT and response rates are effective
+numbers of patients: a patient still under assessment counts by the fraction
+of the window followed so far. The decision for a number of DLTs then changes
+at a certain effective sample size (ESS), which
+`tite_boin_et_decision_table()` tabulates.
+
+```{r}
+tet_table <- tite_boin_et_decision_table(target = 0.30, target_resp = 0.60,
+                                         max_n = 9)
+tet_table
+```
+
+```{r tet-table, fig.width = 8, fig.height = 4.5, eval = has_ggplot2}
+plot(tet_table)
+```
+
+The efficacy has a window of its own, so that the two effective sample sizes
+of a dose differ. With the scores of the categories in `score` and
+`score_resp` the table is that of TITE-gBOIN-ET.
+
+## Entry and event times
+
+The functions of the designs with time take a data frame with one row per
+patient: the dose, the number of the cohort (`NA` for a backfilled patient),
+the time of entry and the times of the DLT and of the response, `NA` when none
+has been observed. `tite_boin_et_next()` computes the effective sample sizes
+from it.
+
+```{r}
+patients <- data.frame(
+  dose      = c(1, 1, 1, 2, 2, 2),
+  cohort    = c(1, 1, 1, 2, 2, 2),
+  enter     = c(0, 10, 20, 70, 80, 90),
+  tox_time  = c(NA, NA, NA, NA, 85, NA),
+  resp_time = c(NA, 30, NA, 95, 100, NA)
+)
+tet <- tite_boin_et_next(target = 0.30, target_resp = 0.60,
+                         patients = patients, time = 105, n_doses = 5,
+                         window = 30, resp_window = 45)
+tet
+```
+
+On day 105 the last patient has been followed for 15 of 30 days, which gives
+`r tet$doses$ess_tox[2]` effective patients for the DLT and one DLT. The rate
+of `r format(round(tet$doses$tox_rate[2], 2), nsmall = 2)` is above the
+de-escalation boundary, as the row for one DLT of the table says.
+
+The result is a list. `next_dose` holds the dose, `decision` the kind of
+decision, `reason` the sentence that is printed and `doses` the data and the
+estimates of every dose.
+
+## Backfilling
+
+While the last cohort is under assessment, a design with backfilling waits
+with the escalation and treats the patients who arrive at lower doses. The
+functions then return the dose for a patient who arrives at `time`. The
+supporting information of Kojima and Takeda (2026) follows one trial of their
+MAB-BOIN design with six doses, windows of 30 and 45 days for the DLT and the
+response and one patient every ten days. These are its patients before day 251.
+
+```{r}
+trial <- data.frame(
+  dose   = c(1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 2, 2, 3, 3, 3),
+  cohort = c(1, 1, 1, NA, NA, 2, 2, 2, NA, NA, 3, 3, 3, NA, NA, 4, 4, 4),
+  enter  = c(1, 11, 31, 41, 51, 61, 81, 91, 101, 116, 131, 141, 151, 171,
+             176, 201, 221, 241)
+)
+dlt <- trial$enter == 151
+resp <- trial$enter %in% c(41, 81, 101, 131, 171, 201, 221)
+trial$tox_time <- ifelse(dlt, trial$enter, NA)
+trial$resp_time <- ifelse(resp, trial$enter, NA)
+
+mab <- mab_boin_next(target = 0.30, target_resp = 0.25, patients = trial,
+                     time = 251, n_doses = 6, window = 30, resp_window = 45,
+                     algorithm = "ucb")
+mab
+```
+
+The values of the three doses, `r paste(format(round(mab$backfill$values$value, 3), nsmall = 3), collapse = ", ")`,
+are those printed in the supporting information, where the patient is
+backfilled at dose `r mab$backfill$dose` as well.
+
+```{r mab-next, fig.width = 8, fig.height = 3.2, eval = has_ggplot2}
+plot(mab)
+```
+
+Once the last window has ended the same call gives the dose of the next
+cohort.
+
+```{r}
+later <- mab_boin_next(target = 0.30, target_resp = 0.25, patients = trial,
+                       time = 275, n_doses = 6, window = 30, resp_window = 45,
+                       algorithm = "ucb")
+later$next_dose
+later$reason
+```
+
+## Two drugs
+
+The designs for two drugs take matrices of counts, with the levels of drug A
+in the rows, and the combination of the last cohort. In the waterfall design
+the function also tells when a subtrial ends and where the next one starts.
+
+```{r}
+n_pts <- rbind(c(3, 0, 0, 0),
+               c(3, 0, 0, 0),
+               c(12, 6, 0, 0))
+n_tox <- rbind(c(0, 0, 0, 0),
+               c(0, 0, 0, 0),
+               c(3, 3, 0, 0))
+wf <- waterfall_next(target = 0.30, n_pts = n_pts, n_tox = n_tox,
+                     current = c(3, 2), cohort_size = 3)
+wf
+```
+
+```{r wf-next, fig.width = 7, fig.height = 5.2, eval = has_ggplot2}
+plot(wf)
+```
+
+`vignette("simFastBOIN-combination")` shows `comb_boin_next()`, and
+`vignette("simFastBOIN-boin-et")` the next subtrial of BOIN-MC.
+
+## Ties
+
+Some designs choose at random between doses that tie. The functions then
+return all of them in `next_dose`, with `tie = TRUE`, and leave the draw to the
+user. The Thompson sampling of `mab_boin_next()` is itself a random draw;
+`set.seed()` beforehand documents the assignment.
+
+## How the functions are checked
+
+The functions run the C++ code of the simulation engines. To check the way from
+the data of a trial to that code, a copy of the engines recorded the patients
+of simulated trials, and the functions were asked for every decision and for
+the dose of every backfilled patient of these trials, in several settings per
+design: no answer differed. With another target DLT rate the comparison found
+differences, so it does notice wrong decisions. The tests of the package repeat
+it for three trials of every design. `gboin_et_decision_table()` and
+`tite_boin_et_decision_table()` were compared with the functions in the same
+way, and the first with a separate calculation in Python.
+
+## Reference
+
+Kojima, M. and Takeda, K. (2026). Multi-armed bandits backfill Bayesian
+optimal interval design. *Journal of Biopharmaceutical Statistics*, 36(6),
+1699-1712. doi:10.1080/10543406.2025.2602463.

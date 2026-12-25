@@ -1,0 +1,34 @@
+#' Explain Why the Next Dose Is Not the One of the Rule
+#'
+#' @description
+#'   Internal helper of the functions that give the dose of the next cohort of
+#'   a trial of one drug.
+#'
+#' @param rule
+#'   Integer scalar. Dose that the decision rule calls for, from 0 (below the
+#'   lowest dose) to one more than the number of doses.
+#'
+#' @param next_dose
+#'   Integer scalar. Dose of the next cohort, \code{NA} when the trial stops.
+#'
+#' @param n_doses
+#'   Integer scalar. Number of doses.
+#'
+#' @return
+#'   A character scalar, \code{NA} when the dose is the one of the rule.
+#'
+#' @keywords internal
+#' @noRd
+dose_next_move_note <- function(rule, next_dose, n_doses) {
+  if (is.na(next_dose) || is.na(rule) || rule == next_dose) {
+    return(NA_character_)
+  }
+  if (rule < 1L) {
+    return("There is no lower dose, so the lowest dose is given again.")
+  }
+  if (rule > n_doses) {
+    return("There is no higher dose, so the highest dose is given again.")
+  }
+  paste0("Dose ", rule, " is excluded, so the next cohort is treated at dose ",
+         next_dose, ".")
+}

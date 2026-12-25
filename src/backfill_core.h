@@ -182,6 +182,61 @@ class BackfillTrial {
            double& duration, int& n_suspensions, double& time_suspended,
            int& n_turned_away);
 
+  // Decision at time t in a trial with given patients, in the order of their
+  // arrival; done is the end of the DLT assessment, resp the time of the
+  // response, infinite when none has been observed, and cohort the number of
+  // the dose escalation cohort, 1, 2, ..., or 0 for a backfilled patient. The
+  // rules are applied at every arrival, as in run(), because the eliminations
+  // are kept. decision, next and stop_code are those of decide(), which
+  // returns false when the trial stops; backfill is the backfill dose for a
+  // patient arriving at time t while the design waits, or -1.
+  bool next_dose(const std::vector<int>& dose, const std::vector<int>& cohort,
+                 const std::vector<double>& entry,
+                 const std::vector<double>& done,
+                 const std::vector<char>& dlt,
+                 const std::vector<double>& resp, double t,
+                 std::vector<char>& eliminated, int& decision, int& next,
+                 int& stop_code, int& backfill) {
+    clear_patients();
+    std::fill(eliminated.begin(), eliminated.end(), static_cast<char>(0));
+    int d = 0, last = 0;
+    for (std::size_t k = 0; k < dose.size(); ++k) {
+      if (last > 0 && (cohort[k] == 0 || cohort[k] > last)) {
+        collect(entry[k]);
+        decide(d, entry[k], staggered_wait(last, entry[k]), eliminated,
+               decision, next, stop_code);
+      }
+      if (cohort[k] > 0) {
+        d = dose[k];
+        last = cohort[k];
+      }
+      pt_dose_.push_back(dose[k]);
+      pt_entry_.push_back(entry[k]);
+      pt_done_.push_back(done[k]);
+      pt_dlt_.push_back(dlt[k]);
+      pt_resp_.push_back(resp[k]);
+      pt_bf_.push_back(cohort[k] == 0 ? 1 : 0);
+      pt_cohort_.push_back(cohort[k] == 0 ? -1 : cohort[k]);
+      if (cohort[k] == 0) ++bf_count_[dose[k]];
+    }
+    collect(t);
+    backfill = -1;
+    if (!decide(d, t, staggered_wait(last, t), eliminated, decision, next,
+                stop_code)) {
+      return false;
+    }
+    if (decision == TITE_SUSPEND) backfill = backfill_dose(d, t, eliminated);
+    return true;
+  }
+
+  // The data gathered by the last decision, and the estimated DLT rate of a
+  // dose with data behind the decisions of the design.
+  const DoseData& data() const { return data_; }
+  double estimate(int j) const {
+    if (imputation()) return imputed_dlts(j) / data_.n[j];
+    return static_cast<double>(data_.y[j]) / data_.n_done[j];
+  }
+
  private:
   const BackfillDesign& des_;
   const int n_doses_;
@@ -193,6 +248,22 @@ class BackfillTrial {
   std::vector<int> bf_count_;
 
   bool imputation() const { return des_.estimate == BACKFILL_IMPUTATION; }
+
+  void clear_patients() {
+    pt_dose_.clear(); pt_cohort_.clear(); pt_entry_.clear(); pt_done_.clear();
+    pt_resp_.clear(); pt_dlt_.clear(); pt_bf_.clear();
+    bf_count_.assign(n_doses_, 0);
+  }
+
+  // BF-BOIN waits for the whole of the last DE cohort before deciding
+  // anything, as the BOIN design does.
+  bool staggered_wait(int cohort, double t) const {
+    if (imputation()) return false;
+    for (std::size_t k = 0; k < pt_dose_.size(); ++k) {
+      if (pt_cohort_[k] == cohort && pt_done_[k] > t) return true;
+    }
+    return false;
+  }
 
   // Data at time t.
   void collect(double t) {
@@ -344,6 +415,124 @@ class BackfillTrial {
     return (b_star > 0) ? b_star - 1 : 0;
   }
 
+  // Decision at time t for the dose escalation cohort after one at dose d
+  // (0-based), from the data gathered by collect(t); waiting tells that the
+  // last cohort is still assessed under BF-BOIN. eliminated is updated.
+  // decision receives the decision, TITE_SUSPEND when it has to wait, and
+  // next the dose of the next cohort. Returns false, with stop_code set, when
+  // the trial stops.
+  bool decide(int d, double t, bool waiting, std::vector<char>& eliminated,
+              int& decision, int& next, int& stop_code) const {
+    decision = -1;
+    next = d;
+    if (waiting) {
+      decision = TITE_SUSPEND;
+      return true;
+    }
+    char* elim = &eliminated[0];
+    const int m = static_cast<int>(pt_dose_.size());
+    int target = -1;
+
+    // Elimination at the current dose and the extra safety rule, nested
+    // as in simulate_one().
+    int nd = n_for_elimination(d);
+    if (nd > 0) {
+      const int b_el = boundary_at(des_.b_elim, nd);
+      if (b_el > 0) {
+        if (data_.y[d] >= b_el) {
+          for (int j = d; j < n_doses_; ++j) elim[j] = 1;
+          if (d == 0) {
+            stop_code = STOP_LOWEST_ELIMINATED;
+            return false;
+          }
+        }
+        if (des_.extrasafe && d == 0 && nd >= 3) {
+          if (post_prob_above(des_.target, data_.y[0], nd) >
+              des_.cutoff_eli - des_.offset) {
+            stop_code = STOP_LOWEST_TOO_TOXIC;
+            return false;
+          }
+        }
+      }
+    }
+
+    // Elimination at any dose.
+    for (int j = 0; j < n_doses_; ++j) {
+      const int nj = n_for_elimination(j);
+      if (nj == 0) continue;
+      const int b_el = boundary_at(des_.b_elim, nj);
+      if (b_el > 0 && data_.y[j] >= b_el) {
+        for (int k = j; k < n_doses_; ++k) elim[k] = 1;
+        break;
+      }
+    }
+    if (elim[0] == 1) {
+      stop_code = STOP_LOWEST_ELIMINATED;
+      return false;
+    }
+
+    if (elim[d] == 0) {
+      if (imputation()) {
+        double t_follow_up = -std::numeric_limits<double>::infinity();
+        for (int k = 0; k < m; ++k) {
+          if (pt_dose_[k] == d && pt_done_[k] > t) {
+            const double t_k = pt_entry_[k] + des_.min_follow_up * des_.window;
+            if (t_k > t_follow_up) t_follow_up = t_k;
+          }
+        }
+        decision = tite_decide(data_.n[d], data_.y[d], data_.pending[d],
+                               data_.stft[d], TITE_IMPUTATION, des_.target,
+                               des_.lambda_e, des_.lambda_d,
+                               des_.max_pending_ratio, des_.min_completed,
+                               t >= t_follow_up,
+                               boundary_at(des_.b_esc, data_.n[d]),
+                               boundary_at(des_.b_deesc, data_.n[d]));
+      } else {
+        const int cat = category_counts(data_.y[d], data_.n_done[d]);
+        decision = (cat == CAT_ESCALATE) ? TITE_ESCALATE :
+          (cat == CAT_STAY) ? TITE_STAY : TITE_DEESCALATE;
+      }
+      if (decision != TITE_SUSPEND) target = reconcile(d, decision);
+    }
+
+    // Early stopping on the patients at the current dose, backfilled
+    // ones included.
+    bool stop_now = false;
+    if (data_.n[d] >= des_.n_earlystop) {
+      if (des_.early_stop_simple) {
+        stop_now = true;
+      } else {
+        const bool stay_here = (decision == TITE_STAY);
+        const bool at_lowest = (d == 0) && (decision == TITE_DEESCALATE);
+        const bool at_highest =
+          ((d == n_doses_ - 1) || (elim[d + 1] == 1)) &&
+          (decision == TITE_ESCALATE);
+        stop_now = stay_here || at_lowest || at_highest;
+      }
+    }
+    if (stop_now) {
+      stop_code = STOP_N_EARLYSTOP;
+      return false;
+    }
+    if (decision == TITE_SUSPEND) return true;
+
+    // Dose transition.
+    if (elim[d] == 1) {
+      int first = 0;
+      while (elim[first] == 0) ++first;
+      next = first - 1;
+    } else if (decision == TITE_ESCALATE) {
+      if (d != n_doses_ - 1 && elim[d + 1] == 0) next = d + 1;
+    } else if (decision == TITE_DEESCALATE) {
+      if (target >= 0) {
+        next = target;
+      } else if (d != 0) {
+        next = d - 1;
+      }
+    }
+    return true;
+  }
+
   template <class Rng3>
   void enroll(int dose, double t, double u, bool bf, int cohort, Rng3& rng3) {
     const double v = rng3();
@@ -374,11 +563,8 @@ void BackfillTrial::run(Rng& rng, Rng2& rng2, Rng3& rng3,
   const double inf = std::numeric_limits<double>::infinity();
   const int n_cohort = static_cast<int>(des_.cohort_size.size());
 
-  pt_dose_.clear(); pt_cohort_.clear(); pt_entry_.clear(); pt_done_.clear();
-  pt_resp_.clear(); pt_dlt_.clear(); pt_bf_.clear();
-  bf_count_.assign(n_doses_, 0);
+  clear_patients();
   std::fill(eliminated.begin(), eliminated.end(), static_cast<char>(0));
-  char* elim = &eliminated[0];
 
   int max_cs = 1;
   for (int i = 0; i < n_cohort; ++i) max_cs = std::max(max_cs, des_.cohort_size[i]);
@@ -404,96 +590,12 @@ void BackfillTrial::run(Rng& rng, Rng2& rng2, Rng3& rng3,
         collect(t);
         const int m = static_cast<int>(pt_dose_.size());
 
-        // BF-BOIN waits for the whole of the last DE cohort before deciding
-        // anything, as the BOIN design does.
-        bool staggered_wait = false;
-        if (!imputation()) {
-          for (int k = 0; k < m; ++k) {
-            if (pt_cohort_[k] == i - 1 && pt_done_[k] > t) {
-              staggered_wait = true;
-              break;
-            }
-          }
-        }
-
         int decision = -1;
-        int target = -1;
-        if (staggered_wait) {
-          decision = TITE_SUSPEND;
-        } else {
-          // Elimination at the current dose and the extra safety rule, nested
-          // as in simulate_one().
-          int nd = n_for_elimination(d);
-          if (nd > 0) {
-            const int b_el = boundary_at(des_.b_elim, nd);
-            if (b_el > 0) {
-              if (data_.y[d] >= b_el) {
-                for (int j = d; j < n_doses_; ++j) elim[j] = 1;
-                if (d == 0) { stop_code = STOP_LOWEST_ELIMINATED; stop = true; break; }
-              }
-              if (des_.extrasafe && d == 0 && nd >= 3) {
-                if (post_prob_above(des_.target, data_.y[0], nd) >
-                    des_.cutoff_eli - des_.offset) {
-                  stop_code = STOP_LOWEST_TOO_TOXIC;
-                  stop = true;
-                  break;
-                }
-              }
-            }
-          }
-
-          // Elimination at any dose.
-          for (int j = 0; j < n_doses_; ++j) {
-            const int nj = n_for_elimination(j);
-            if (nj == 0) continue;
-            const int b_el = boundary_at(des_.b_elim, nj);
-            if (b_el > 0 && data_.y[j] >= b_el) {
-              for (int k = j; k < n_doses_; ++k) elim[k] = 1;
-              break;
-            }
-          }
-          if (elim[0] == 1) { stop_code = STOP_LOWEST_ELIMINATED; stop = true; break; }
-
-          if (elim[d] == 0) {
-            if (imputation()) {
-              double t_follow_up = -inf;
-              for (int k = 0; k < m; ++k) {
-                if (pt_dose_[k] == d && pt_done_[k] > t) {
-                  const double t_k = pt_entry_[k] + des_.min_follow_up * des_.window;
-                  if (t_k > t_follow_up) t_follow_up = t_k;
-                }
-              }
-              decision = tite_decide(data_.n[d], data_.y[d], data_.pending[d],
-                                     data_.stft[d], TITE_IMPUTATION, des_.target,
-                                     des_.lambda_e, des_.lambda_d,
-                                     des_.max_pending_ratio, des_.min_completed,
-                                     t >= t_follow_up,
-                                     boundary_at(des_.b_esc, data_.n[d]),
-                                     boundary_at(des_.b_deesc, data_.n[d]));
-            } else {
-              const int cat = category_counts(data_.y[d], data_.n_done[d]);
-              decision = (cat == CAT_ESCALATE) ? TITE_ESCALATE :
-                (cat == CAT_STAY) ? TITE_STAY : TITE_DEESCALATE;
-            }
-            if (decision != TITE_SUSPEND) target = reconcile(d, decision);
-          }
-
-          // Early stopping on the patients at the current dose, backfilled
-          // ones included.
-          bool stop_now = false;
-          if (data_.n[d] >= des_.n_earlystop) {
-            if (des_.early_stop_simple) {
-              stop_now = true;
-            } else {
-              const bool stay_here = (decision == TITE_STAY);
-              const bool at_lowest = (d == 0) && (decision == TITE_DEESCALATE);
-              const bool at_highest =
-                ((d == n_doses_ - 1) || (elim[d + 1] == 1)) &&
-                (decision == TITE_ESCALATE);
-              stop_now = stay_here || at_lowest || at_highest;
-            }
-          }
-          if (stop_now) { stop_code = STOP_N_EARLYSTOP; stop = true; break; }
+        int next = d;
+        if (!decide(d, t, staggered_wait(i - 1, t), eliminated, decision,
+                    next, stop_code)) {
+          stop = true;
+          break;
         }
 
         if (decision == TITE_SUSPEND) {
@@ -544,20 +646,7 @@ void BackfillTrial::run(Rng& rng, Rng2& rng2, Rng3& rng3,
           continue;
         }
 
-        // Dose transition.
-        if (elim[d] == 1) {
-          int first = 0;
-          while (elim[first] == 0) ++first;
-          d = first - 1;
-        } else if (decision == TITE_ESCALATE) {
-          if (d != n_doses_ - 1 && elim[d + 1] == 0) d = d + 1;
-        } else if (decision == TITE_DEESCALATE) {
-          if (target >= 0) {
-            d = target;
-          } else if (d != 0) {
-            d = d - 1;
-          }
-        }
+        d = next;
         break;
       }
       if (stop) break;

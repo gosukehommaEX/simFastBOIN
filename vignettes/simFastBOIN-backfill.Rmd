@@ -123,6 +123,11 @@ do.call(sim_bf_boin_multi,
         c(zhao_multi, list(scenarios = scenarios, n_trials = 1000)))
 ```
 
+In a running trial, `bf_boin_next()` returns the dose of the next cohort, or
+the dose at which a patient who arrives in the meantime is backfilled, from
+the entry and event times of the patients, and `be_boin_next()` does the same
+for the BE-BOIN design below; see `vignette("simFastBOIN-next-dose")`.
+
 ## Points the articles leave open
 
 The articles do not settle every detail of a simulated trial. The package

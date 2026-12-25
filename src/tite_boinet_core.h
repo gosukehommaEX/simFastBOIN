@@ -121,7 +121,8 @@ inline EtPatient et_new_patient(int d, double t, const std::vector<double>& p_tr
 // Rates of every dose with patients at time t. A pending patient counts by the
 // fraction of the window followed so far. yy and xx receive the numbers of
 // DLTs and responses observed by time t, and pt and pe the rates; doses
-// without patients keep their values.
+// without patients keep their values, and patients who have just arrived give
+// rates of 0.
 inline void et_tite_rates(const std::vector<EtPatient>& pts, double t,
                           const EtTiming& tm, const std::vector<int>& nn,
                           std::vector<int>& yy, std::vector<int>& xx,
@@ -151,8 +152,8 @@ inline void et_tite_rates(const std::vector<EtPatient>& pts, double t,
       s_e / tm.resp_window;
     yy[j] = x_t;
     xx[j] = x_e;
-    pt[j] = static_cast<double>(x_t) / n_t;
-    pe[j] = static_cast<double>(x_e) / n_e;
+    pt[j] = n_t > 0.0 ? static_cast<double>(x_t) / n_t : 0.0;
+    pe[j] = n_e > 0.0 ? static_cast<double>(x_e) / n_e : 0.0;
   }
 }
 

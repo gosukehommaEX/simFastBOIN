@@ -111,8 +111,9 @@
 #'
 #' @details
 #'   \strong{Stage 1.} A cohort is treated at the current dose. The next
-#'   cohort starts with the first patient who arrives once its DLT outcomes
-#'   are known. The patients who arrive in between are backfilled one by one,
+#'   cohort starts with the first patient who arrives once the DLT window of its
+#'   last patient has ended or all its patients have had a DLT. The patients who
+#'   arrive in between are backfilled one by one,
 #'   when the current dose is not the lowest, to a backfill dose with fewer
 #'   than \code{n_earlystop} patients. The rates count a patient still under
 #'   assessment by the fraction of the window followed. The trial escalates
@@ -193,7 +194,8 @@
 #' )
 #' oc
 #'
-#' @seealso \code{\link{two_stage_boundary}},
+#' @seealso \code{\link{two_stage_bf_boin_et_next}},
+#'   \code{\link{two_stage_boundary}},
 #'   \code{\link{sim_two_stage_bf_boin_et_multi}}, \code{\link{sim_bf_boin_et}}
 #' @export
 sim_two_stage_bf_boin_et <- function(target, target_resp, p_true, p_resp,
@@ -311,8 +313,7 @@ sim_two_stage_bf_boin_et <- function(target, target_resp, p_true, p_resp,
                 "n_resp_stage1", "n_tox", "n_resp", "candidate",
                 "futility_look", "efficacy_look")
   for (nm in matrices) colnames(res[[nm]]) <- dose_names
-  reasons <- c("no_admissible_dose", "n_escalation", "n_earlystop",
-               "top_dose_excluded")
+  reasons <- two_stage_escalation_reasons()
   outcomes <- c("no_stage2", "futility", "efficacy", "completed")
   stop_reason <- reasons[res$esc_stop + 1L]
   outcome <- outcomes[res$outcome + 1L]

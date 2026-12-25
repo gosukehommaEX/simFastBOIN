@@ -111,8 +111,9 @@
 #' @details
 #'   The rules are those of \code{bfboinet::get.oc.backboinet()} (version
 #'   1.1.0). A cohort is treated at the current dose. The next cohort starts
-#'   with the first patient who arrives once the DLT outcomes of the cohort
-#'   are known (or, with \code{suspend}, once enough of them are), and after
+#'   with the first patient who arrives once the DLT window of the last patient
+#'   of the cohort has ended or every patient of the cohort has had a DLT (or,
+#'   with \code{suspend}, once enough of the DLT outcomes are known), and after
 #'   the last cohort backfilling goes on for \code{backfill_extension}. The
 #'   patients who arrive in between are backfilled one by one, when the
 #'   current dose is not the lowest, to the backfill dose with the highest
@@ -275,35 +276,9 @@ sim_bf_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
     scale_e = par_e$scale
   )
 
-  dose_names <- paste0("DL", seq_len(n_doses))
-  for (nm in c("n_pts", "n_bf", "n_tox", "n_resp", "n_tox_bf", "n_resp_bf")) {
-    colnames(res[[nm]]) <- dose_names
-  }
-  reasons <- c("no_admissible_dose", "lowest_dose_excluded",
-               "top_dose_excluded", "no_lower_admissible_dose",
-               "n_earlystop", "max_cohorts")
-  stop_reason <- reasons[res$stop_code + 1L]
-  obd <- res$obd
-  obd[obd == 0L] <- NA_integer_
+  found <- bf_boin_et_summarize(res)
 
-  means <- function(m) {
-    out <- colMeans(m)
-    names(out) <- dose_names
-    out
-  }
-  selected <- factor(obd, levels = seq_len(n_doses))
-  sel_percent <- as.numeric(table(selected)) / n_trials * 100
-  names(sel_percent) <- dose_names
-  stop_reasons <- as.numeric(table(factor(stop_reason, levels = reasons))) /
-    n_trials * 100
-  names(stop_reasons) <- reasons
-
-  n_pts_dose <- means(res$n_pts)
-  n_bf_dose <- means(res$n_bf)
-  n_tox_dose <- means(res$n_tox)
-  n_resp_dose <- means(res$n_resp)
-
-  out <- list(
+  out <- c(list(
     design = "BF-BOIN-ET",
     target = target,
     target_resp = target_resp,
@@ -313,22 +288,8 @@ sim_bf_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
     n_trials = n_trials,
     lambda1 = lambda1,
     lambda2 = lambda2,
-    eta1 = eta1,
-    sel_percent = sel_percent,
-    percent_no_obd = mean(is.na(obd)) * 100,
-    percent_early_stop = mean(res$early_stop) * 100,
-    n_pts_dose = n_pts_dose,
-    n_bf_dose = n_bf_dose,
-    n_tox_dose = n_tox_dose,
-    n_resp_dose = n_resp_dose,
-    n_tox_bf_dose = means(res$n_tox_bf),
-    n_resp_bf_dose = means(res$n_resp_bf),
-    total_n_pts = sum(n_pts_dose),
-    total_n_bf = sum(n_bf_dose),
-    total_n_tox = sum(n_tox_dose),
-    total_n_resp = sum(n_resp_dose),
-    duration = mean(res$duration),
-    stop_reason_percent = stop_reasons,
+    eta1 = eta1
+  ), found$summary, list(
     settings = list(
       target = target, target_resp = target_resp, p_true = p_true,
       p_resp = p_resp, n_cohort = n_cohort, cohort_size = cohort_size_vec,
@@ -346,16 +307,8 @@ sim_bf_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
       max_total_pts = max_total_pts, seed = seed
     ),
     call = call_expr
-  )
-  if (keep_trials) {
-    out$trials <- list(
-      n_pts = res$n_pts, n_bf = res$n_bf, n_tox = res$n_tox,
-      n_resp = res$n_resp, n_tox_bf = res$n_tox_bf,
-      n_resp_bf = res$n_resp_bf, cohorts_used = res$cohorts_used,
-      stop_reason = stop_reason, early_stop = as.logical(res$early_stop),
-      obd = obd, duration = res$duration
-    )
-  }
+  ))
+  if (keep_trials) out$trials <- found$trials
 
   structure(out, class = "bf_boin_et_oc")
 }

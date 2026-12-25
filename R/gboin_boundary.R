@@ -137,7 +137,7 @@ gboin_boundary <- function(target, score, max_n, p_saf = NULL, p_tox = NULL,
   totals <- 0
   for (k in n) {
     # Every total score that k patients can have.
-    totals <- sort(unique(round(as.vector(outer(totals, score, "+")), 10)))
+    totals <- score_totals(totals, score)
     x <- totals / largest
     gone <- if (elim_rule == "count") {
       !is.na(base$b_elim[k]) & x >= base$b_elim[k]

@@ -121,20 +121,26 @@ inline double ts_last_end(const std::vector<EtPatient>& pts) {
 }
 
 // Dose (0-based) for the patient to be backfilled, or -1 when there is none.
-// The rates pt and pe are those at the time of the choice.
+// The rates pt and pe are those at the time of the choice. When given,
+// open_doses receives the doses compared and value their utilities, or their
+// probabilities with equal_backfill.
 template <class Rng>
 inline int ts_backfill_dose(const TwoStageDesign& des,
                             const std::vector<int>& bdose,
                             const std::vector<int>& nn,
                             const std::vector<double>& pt,
-                            const std::vector<double>& pe, Rng& rng) {
+                            const std::vector<double>& pe, Rng& rng,
+                            std::vector<int>* open_doses = NULL,
+                            std::vector<double>* value = NULL) {
   std::vector<int> open;
   for (std::size_t b = 0; b < bdose.size(); ++b) {
     const int j = bdose[b];
     if (nn[j] != 0 && nn[j] < des.bf.n_stop) open.push_back(j);
   }
+  if (open_doses != NULL) *open_doses = open;
   if (open.empty()) return -1;
   const int k_open = static_cast<int>(open.size());
+  if (value != NULL) value->assign(k_open, 1.0 / k_open);
   if (des.equal_backfill) {
     if (des.compat && k_open == 1) {
       // sample(j, 1) of R draws from 1, ..., j
@@ -152,12 +158,130 @@ inline int ts_backfill_dose(const TwoStageDesign& des,
   double best = 0.0;
   for (int k = 0; k < k_open; ++k) {
     const double u = bf_utility(pe[open[k]], t[k], des.bf);
+    if (value != NULL) (*value)[k] = u;
     if (k == 0 || u > best) {
       best = u;
       s = open[k];
     }
   }
   return s;
+}
+
+// Exclude for good the lowest dose whose DLT data are poor, and every higher
+// dose.
+inline void ts_exclude(const BfEtDesign& bf, const std::vector<int>& nn,
+                       const std::vector<int>& yy, std::vector<char>& elim) {
+  const int n_doses = static_cast<int>(nn.size());
+  const int w = bf.max_n + 1;
+  for (int j = 0; j < n_doses; ++j) {
+    if (nn[j] >= bf.n_elim && bf.tox_ok[nn[j] * w + yy[j]] != 1) {
+      for (int k = j; k < n_doses; ++k) elim[k] = 1;
+      break;
+    }
+  }
+}
+
+// Decision after a cohort at dose cur (1-based), from the counts and the rates
+// at that time. n_esc is the number of patients in the escalation cohorts so
+// far. Updates the exclusions elim and the backfill doses bdose (0-based), and
+// sets cur to the next dose. Returns false when the escalation ends, with
+// the reason in esc_stop.
+inline bool ts_decide(const TwoStageDesign& des, const std::vector<int>& nn,
+                      const std::vector<int>& yy, const std::vector<double>& pt,
+                      const std::vector<double>& pe, int n_esc,
+                      std::vector<char>& elim, std::vector<int>& bdose,
+                      int& cur, int& esc_stop) {
+  const BfEtDesign& bf = des.bf;
+  const int n_doses = static_cast<int>(nn.size());
+  const int d = cur - 1;
+  const double t = pt[d];
+  int nxt = cur - 1;
+  int top = cur - 2;             // highest backfill dose, 1-based
+  if (t <= bf.lambda1) {
+    nxt = cur + 1;
+    top = cur;
+  } else if (t <= bf.lambda2 || (yy[d] == 1 && nn[d] == 3)) {
+    nxt = cur;
+    top = cur - 1;
+  }
+  ts_exclude(bf, nn, yy, elim);
+  bdose.clear();
+  int jmin = 0;
+  while (jmin < n_doses && pe[jmin] < bf.eta1) ++jmin;
+  for (int j = jmin; j < top; ++j) {
+    if (elim[j] == 0) bdose.push_back(j);
+  }
+
+  if (elim[0] == 1) {
+    esc_stop = TS_ESC_NO_ADMISSIBLE;
+    return false;
+  }
+  if (des.compat ? n_esc == des.n_esc : n_esc >= des.n_esc) {
+    esc_stop = TS_ESC_N_ESC;
+    return false;
+  }
+  // Next dose. An exclusion always extends to the higher doses.
+  if (des.compat && nxt > cur) {
+    if (cur == n_doses && elim[cur - 1] == 1) {
+      esc_stop = TS_ESC_TOP_EXCLUDED;
+      return false;
+    }
+    if (cur == n_doses || elim[nxt - 1] == 1) nxt = cur;
+  } else {
+    nxt = std::max(1, std::min(nxt, n_doses));
+    while (elim[nxt - 1] == 1) --nxt;
+  }
+  cur = nxt;
+  if (nn[cur - 1] >= bf.n_stop) {
+    esc_stop = TS_ESC_N_STOP;
+    return false;
+  }
+  return true;
+}
+
+// The doses of Stage 2 from the data of Stage 1: candidate is set to 1 for
+// the MTD, mtd1 (1-based), and for the lower doses with the highest utility.
+// Returns false when every dose is excluded.
+inline bool ts_candidates(const TwoStageDesign& des,
+                          const std::vector<int>& nn,
+                          const std::vector<int>& yy,
+                          const std::vector<int>& xx, std::vector<char>& elim,
+                          int& mtd1, std::vector<int>& candidate) {
+  const BfEtDesign& bf = des.bf;
+  const int n_doses = static_cast<int>(nn.size());
+  const int w = bf.max_n + 1;
+  std::fill(elim.begin(), elim.end(), 0);
+  ts_exclude(bf, nn, yy, elim);
+  if (elim[0] == 1) return false;
+  const std::vector<double> est_y(yy.begin(), yy.end());
+  const std::vector<double> est_n(nn.begin(), nn.end());
+  int reason = 0;
+  mtd1 = select_mtd_estimate(&elim[0], &nn[0], &est_y[0], &est_n[0], n_doses,
+                             bf.target, 1, reason);
+  std::vector<int> tried, lower;
+  for (int j = 0; j < n_doses; ++j) {
+    if (nn[j] == 0) continue;
+    if (j < mtd1 - 1) lower.push_back(j);
+    if (j < mtd1 - 1 || !des.compat) tried.push_back(j);
+  }
+  candidate[mtd1 - 1] = 1;
+  if (lower.empty()) return true;
+  const std::vector<double> u = ts_utilities(tried, nn, yy, xx, bf);
+  std::vector<char> taken(lower.size(), 0);
+  for (int c = 1; c < des.n_candidates; ++c) {
+    int s = -1;
+    for (std::size_t k = 0; k < lower.size(); ++k) {
+      const int j = lower[k];
+      if (taken[k] || (des.compat && bf.tox_ok[nn[j] * w + yy[j]] != 1)) {
+        continue;
+      }
+      if (s < 0 || u[k] >= u[s]) s = static_cast<int>(k);
+    }
+    if (s < 0) break;
+    taken[s] = 1;
+    candidate[lower[s]] = 1;
+  }
+  return true;
 }
 
 // Simulate a trial.
@@ -177,7 +301,6 @@ inline void simulate_two_stage_one(const TwoStageDesign& des,
                                    TwoStageTrial& out) {
   const BfEtDesign& bf = des.bf;
   const int n_doses = static_cast<int>(bf.p_true.size());
-  const int w = bf.max_n + 1;
   std::vector<int>* const counts[] = {&out.n1, &out.nb, &out.n2, &out.y1,
                                       &out.x1, &out.yy, &out.xx,
                                       &out.candidate, &out.fut, &out.eff};
@@ -239,51 +362,8 @@ inline void simulate_two_stage_one(const TwoStageDesign& des,
 
     // Decision.
     et_tite_rates(pts, t_curr, tm, nn, yy, xx, pt, pe);
-    const double t = pt[d];
-    int nxt = cur - 1;
-    int top = cur - 2;           // highest backfill dose, 1-based
-    if (t <= bf.lambda1) {
-      nxt = cur + 1;
-      top = cur;
-    } else if (t <= bf.lambda2 || (yy[d] == 1 && nn[d] == 3)) {
-      nxt = cur;
-      top = cur - 1;
-    }
-    for (int j = 0; j < n_doses; ++j) {
-      if (nn[j] >= bf.n_elim && bf.tox_ok[nn[j] * w + yy[j]] != 1) {
-        for (int k = j; k < n_doses; ++k) elim[k] = 1;
-        break;
-      }
-    }
-    bdose.clear();
-    int jmin = 0;
-    while (jmin < n_doses && pe[jmin] < bf.eta1) ++jmin;
-    for (int j = jmin; j < top; ++j) {
-      if (elim[j] == 0) bdose.push_back(j);
-    }
-
-    if (elim[0] == 1) {
-      out.esc_stop = TS_ESC_NO_ADMISSIBLE;
-      break;
-    }
-    if (des.compat ? n_esc == des.n_esc : n_esc >= des.n_esc) {
-      out.esc_stop = TS_ESC_N_ESC;
-      break;
-    }
-    // Next dose. An exclusion always extends to the higher doses.
-    if (des.compat && nxt > cur) {
-      if (cur == n_doses && elim[cur - 1] == 1) {
-        out.esc_stop = TS_ESC_TOP_EXCLUDED;
-        break;
-      }
-      if (cur == n_doses || elim[nxt - 1] == 1) nxt = cur;
-    } else {
-      nxt = std::max(1, std::min(nxt, n_doses));
-      while (elim[nxt - 1] == 1) --nxt;
-    }
-    cur = nxt;
-    if (nn[cur - 1] >= bf.n_stop) {
-      out.esc_stop = TS_ESC_N_STOP;
+    if (!ts_decide(des, nn, yy, pt, pe, n_esc, elim, bdose, cur,
+                   out.esc_stop)) {
       break;
     }
   }
@@ -319,45 +399,9 @@ inline void simulate_two_stage_one(const TwoStageDesign& des,
     yy = out.y1;
     xx = out.x1;
   }
-  std::fill(elim.begin(), elim.end(), 0);
-  for (int j = 0; j < n_doses; ++j) {
-    if (nn[j] >= bf.n_elim && bf.tox_ok[nn[j] * w + yy[j]] != 1) {
-      for (int k = j; k < n_doses; ++k) elim[k] = 1;
-      break;
-    }
-  }
-  if (elim[0] == 1) {
+  if (!ts_candidates(des, nn, yy, xx, elim, out.mtd1, out.candidate)) {
     out.esc_stop = TS_ESC_NO_ADMISSIBLE;
     return;
-  }
-  const std::vector<double> est_y(yy.begin(), yy.end());
-  const std::vector<double> est_n(nn.begin(), nn.end());
-  int reason = 0;
-  out.mtd1 = select_mtd_estimate(&elim[0], &nn[0], &est_y[0], &est_n[0],
-                                 n_doses, bf.target, 1, reason);
-  std::vector<int> tried, lower;
-  for (int j = 0; j < n_doses; ++j) {
-    if (nn[j] == 0) continue;
-    if (j < out.mtd1 - 1) lower.push_back(j);
-    if (j < out.mtd1 - 1 || !des.compat) tried.push_back(j);
-  }
-  out.candidate[out.mtd1 - 1] = 1;
-  if (!lower.empty()) {
-    const std::vector<double> u = ts_utilities(tried, nn, yy, xx, bf);
-    std::vector<char> taken(lower.size(), 0);
-    for (int c = 1; c < des.n_candidates; ++c) {
-      int s = -1;
-      for (std::size_t k = 0; k < lower.size(); ++k) {
-        const int j = lower[k];
-        if (taken[k] || (des.compat && bf.tox_ok[nn[j] * w + yy[j]] != 1)) {
-          continue;
-        }
-        if (s < 0 || u[k] >= u[s]) s = static_cast<int>(k);
-      }
-      if (s < 0) break;
-      taken[s] = 1;
-      out.candidate[lower[s]] = 1;
-    }
   }
 
   // Stage 2.
@@ -480,6 +524,111 @@ inline void simulate_two_stage_one(const TwoStageDesign& des,
     out.od = cand[s] + 1;
     out.claim = (out.eff[cand[s]] > 0) ? 1 : 0;
   }
+}
+
+// What ts_next() found.
+struct TsNext {
+  bool waiting;                  // the last cohort, or before Stage 2 any
+                                 // patient, is still assessed
+  bool window_open;              // it is not, but the window of its last
+                                 // patient has not ended
+  double window_end;             // end of that window
+  bool stop;
+  int esc_stop;                  // TsEscStop, when the escalation ends
+  int next;                      // 1-based, when a cohort can start
+  int n_esc;                     // patients in the escalation cohorts
+  int backfill;                  // 0-based, or -1
+  std::vector<int> n, y, x;      // patients, DLTs and responses observed
+  std::vector<double> pt, pe;    // time-to-event rates
+  std::vector<char> elim;
+  std::vector<int> open;         // doses open for backfilling (0-based)
+  std::vector<double> value;     // their utilities or probabilities
+  int mtd1;                      // MTD after Stage 1 (1-based), or 0
+  std::vector<int> candidate;    // 1 for the doses of Stage 2
+};
+
+// Decision at time t in Stage 1 of a trial with the patients pts, in the
+// order of their arrival, by the rules of the article (des.compat false);
+// cohort holds the cohort of each patient, or 0 for a backfilled patient. The
+// earlier decisions are taken again as in bf_et_next(). With stage1_ended the
+// escalation is over, and the doses of Stage 2 are chosen once every
+// assessment is completed.
+template <class Rng>
+inline void ts_next(const TwoStageDesign& des, const EtTiming& tm,
+                    const std::vector<EtPatient>& pts,
+                    const std::vector<int>& cohort, double t, int n_doses,
+                    bool stage1_ended, Rng& rng, TsNext& out) {
+  std::vector<int>* const counts[] = {&out.n, &out.y, &out.x, &out.candidate};
+  for (int k = 0; k < 4; ++k) counts[k]->assign(n_doses, 0);
+  out.pt.assign(n_doses, 0.0);
+  out.pe.assign(n_doses, 0.0);
+  out.elim.assign(n_doses, 0);
+  out.open.clear();
+  out.value.clear();
+  out.stop = false;
+  out.esc_stop = TS_ESC_N_ESC;
+  out.next = 0;
+  out.n_esc = 0;
+  out.backfill = -1;
+  out.mtd1 = 0;
+
+  std::vector<EtPatient> now;
+  std::vector<int> bdose;
+  int cur = 0;                   // dose of the last cohort, 1-based
+  int last = 0;                  // its number
+  for (std::size_t k = 0; k < pts.size(); ++k) {
+    if (cohort[k] > last) {
+      if (last > 0) {
+        et_tite_rates(now, pts[k].enter, tm, out.n, out.y, out.x, out.pt,
+                      out.pe);
+        int nxt = cur;
+        ts_decide(des, out.n, out.y, out.pt, out.pe, out.n_esc, out.elim,
+                  bdose, nxt, out.esc_stop);
+      }
+      last = cohort[k];
+    }
+    if (cohort[k] > 0) {
+      cur = pts[k].dose + 1;
+      ++out.n_esc;
+    }
+    now.push_back(pts[k]);
+    out.n[pts[k].dose] += 1;
+  }
+
+  out.waiting = false;
+  out.window_end = -std::numeric_limits<double>::infinity();
+  bool all_dlt = true;
+  for (std::size_t k = 0; k < now.size(); ++k) {
+    if (stage1_ended) {
+      if (now[k].end_tox > t || now[k].end_resp > t) out.waiting = true;
+      continue;
+    }
+    if (cohort[k] != last) continue;
+    if (now[k].end_tox > t) out.waiting = true;
+    if (!now[k].dlt) all_dlt = false;
+    out.window_end = std::max(out.window_end, now[k].enter + tm.window);
+  }
+  out.window_open = !stage1_ended && !out.waiting && !all_dlt &&
+    out.window_end > t;
+  et_tite_rates(now, t, tm, out.n, out.y, out.x, out.pt, out.pe);
+
+  if (stage1_ended) {
+    if (!out.waiting &&
+        !ts_candidates(des, out.n, out.y, out.x, out.elim, out.mtd1,
+                       out.candidate)) {
+      out.stop = true;
+      out.esc_stop = TS_ESC_NO_ADMISSIBLE;
+    }
+    return;
+  }
+  if ((out.waiting || out.window_open) && cur != 1) {
+    out.backfill = ts_backfill_dose(des, bdose, out.n, out.pt, out.pe, rng,
+                                    &out.open, &out.value);
+  }
+  if (out.waiting) return;
+  out.next = cur;
+  out.stop = !ts_decide(des, out.n, out.y, out.pt, out.pe, out.n_esc, out.elim,
+                        bdose, out.next, out.esc_stop);
 }
 
 }  // namespace simfastboin

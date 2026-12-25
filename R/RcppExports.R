@@ -73,6 +73,10 @@ bf_boin_et_simulate_cpp <- function(n_trials, p_true, p_resp, resp_cor, cohort_s
     .Call(`_simFastBOIN_bf_boin_et_simulate_cpp`, n_trials, p_true, p_resp, resp_cor, cohort_size, start_dose, lambda1, lambda2, eta1, n_elimination, n_earlystop, suspend, extension, tox_ok, resp_ok, max_n, target, psi00, psi01, psi10, psi11, window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t, shape_e, scale_e)
 }
 
+mab_boin_simulate_cpp <- function(n_trials, p_true, p_resp, resp_cor, cohort_size, start_dose, lambda1, lambda2, algorithm, interim_range, require_response, n_elimination, n_earlystop, extension, tox_ok, resp_ok, max_n, target, psi00, psi01, psi10, psi11, window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t, shape_e, scale_e) {
+    .Call(`_simFastBOIN_mab_boin_simulate_cpp`, n_trials, p_true, p_resp, resp_cor, cohort_size, start_dose, lambda1, lambda2, algorithm, interim_range, require_response, n_elimination, n_earlystop, extension, tox_ok, resp_ok, max_n, target, psi00, psi01, psi10, psi11, window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t, shape_e, scale_e)
+}
+
 comb_boin_simulate_cpp <- function(n_trials, p_true, n_rows, n_cols, cohort_size, start_row, start_col, n_earlystop, titration, extrasafe, target, cutoff_eli, offset, lambda_e, lambda_d, b_esc, b_deesc, b_elim, dose_set, explore_deesc) {
     .Call(`_simFastBOIN_comb_boin_simulate_cpp`, n_trials, p_true, n_rows, n_cols, cohort_size, start_row, start_col, n_earlystop, titration, extrasafe, target, cutoff_eli, offset, lambda_e, lambda_d, b_esc, b_deesc, b_elim, dose_set, explore_deesc)
 }
@@ -115,6 +119,38 @@ gboin_et_select_obd_cpp <- function(n_pts, tox_sum, resp_sum, probe, early_stop,
 
 iboin_simulate_cpp <- function(n_trials, p_true, cohort_size, start_dose, n_earlystop, early_stop_simple, extrasafe, target, cutoff_eli, offset, b_esc, b_deesc, b_elim, max_total_pts) {
     .Call(`_simFastBOIN_iboin_simulate_cpp`, n_trials, p_true, cohort_size, start_dose, n_earlystop, early_stop_simple, extrasafe, target, cutoff_eli, offset, b_esc, b_deesc, b_elim, max_total_pts)
+}
+
+bf_boin_et_next_cpp <- function(design, patients, time, n_doses) {
+    .Call(`_simFastBOIN_bf_boin_et_next_cpp`, design, patients, time, n_doses)
+}
+
+two_stage_next_cpp <- function(design, patients, time, n_doses, stage1_ended) {
+    .Call(`_simFastBOIN_two_stage_next_cpp`, design, patients, time, n_doses, stage1_ended)
+}
+
+backfill_next_cpp <- function(design, patients, time, n_doses) {
+    .Call(`_simFastBOIN_backfill_next_cpp`, design, patients, time, n_doses)
+}
+
+gboin_et_next_cpp <- function(design, patients, time, n_doses, current) {
+    .Call(`_simFastBOIN_gboin_et_next_cpp`, design, patients, time, n_doses, current)
+}
+
+tite_boin12_next_cpp <- function(design, patients, time, n_doses, pk_part) {
+    .Call(`_simFastBOIN_tite_boin12_next_cpp`, design, patients, time, n_doses, pk_part)
+}
+
+comb_boin12_next_cpp <- function(design, patients, time, n_rows, n_cols, current) {
+    .Call(`_simFastBOIN_comb_boin12_next_cpp`, design, patients, time, n_rows, n_cols, current)
+}
+
+waterfall_next_cpp <- function(design, n_pts, n_tox, n_rows, n_cols, current) {
+    .Call(`_simFastBOIN_waterfall_next_cpp`, design, n_pts, n_tox, n_rows, n_cols, current)
+}
+
+boin_etc_next_cpp <- function(design, n_pts, n_tox, n_resp, n_rows, n_cols, current) {
+    .Call(`_simFastBOIN_boin_etc_next_cpp`, design, n_pts, n_tox, n_resp, n_rows, n_cols, current)
 }
 
 pkboin12_simulate_cpp <- function(n_trials, design, pk_part, timing) {

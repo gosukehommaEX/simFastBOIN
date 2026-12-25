@@ -22,8 +22,8 @@ scripts <- data.frame(
   design = c("iBOIN", "gBOIN", "gBOIN", "Accelerated BOIN", "BARD",
              "BOIN-CS, BOIN-CE", "Waterfall", "Waterfall", "BOIN-ET",
              "TITE-BOIN-ET", "BOIN-ET, TITE-BOIN-ET", "BF-BOIN-ET",
-             "BF-BOIN-ET", "BOIN-ETC", "BOIN-ETC", "BOIN-MC", "gBOIN-ET",
-             "gBOIN-ET",
+             "BF-BOIN-ET", "MAB-BOIN", "BOIN-ETC", "BOIN-ETC", "BOIN-MC",
+             "gBOIN-ET", "gBOIN-ET",
              "TITE-gBOIN-ET", "TITE-gBOIN-ET", "iBOIN-ET",
              "Two-stage BF-BOIN-ET", "BOIN12", "BOIN12", "TITE-BOIN12",
              "Comb-BOIN12, TITE-Comb-BOIN12", "PKBOIN-12, TITE-PKBOIN-12",
@@ -35,7 +35,8 @@ scripts <- data.frame(
              "compare-waterfall-with-BOIN.R",
              "reproduce_Takeda2018.R", "reproduce_Takeda2020.R",
              "compare-with-boinet.R", "reproduce_Takeda2025.R",
-             "compare-with-bfboinet.R", "reproduce_Kakizume2024.R",
+             "compare-with-bfboinet.R", "reproduce_Kojima2026.R",
+             "reproduce_Kakizume2024.R",
              "compare-with-BOINETC.R", "reproduce_TakedaKojima2026.R",
              "reproduce_Takeda2022.R",
              "compare-with-gboinet.R", "reproduce_Takeda2023.R",
@@ -50,7 +51,8 @@ scripts <- data.frame(
               "Chen et al. (2026)", "Zhang and Yuan (2016)",
               "'BOIN'", "Takeda et al. (2018)",
               "Takeda et al. (2020)", "'boinet'", "Takeda et al. (2025)",
-              "'bfboinet'", "Kakizume et al. (2024)",
+              "'bfboinet'", "Kojima and Takeda (2026)",
+              "Kakizume et al. (2024)",
               "Code of Kakizume et al. (2024)", "Takeda and Kojima (2026)",
               "Takeda et al. (2022)",
               "'boinet'", "Takeda et al. (2023)", "'boinet'",
@@ -121,6 +123,11 @@ part <- list(
   "compare-with-boinet.R" = function(x) x$design,
   "reproduce_Takeda2025.R" = function(x) paste0(x$table, ", ", x$design),
   "compare-with-bfboinet.R" = function(x) x$scenario,
+  "reproduce_Kojima2026.R" = function(x) {
+    paste0(sub(",.*$", "", x$item), ", ",
+           ifelse(grepl("(text)", x$design, fixed = TRUE),
+                  "rules of the text", "rules of 'bfboinet'"))
+  },
   "reproduce_Kakizume2024.R" = function(x) x$source,
   "compare-with-BOINETC.R" = function(x) x$source,
   "reproduce_TakedaKojima2026.R" = function(x) {
@@ -428,6 +435,23 @@ by_part("reproduce_Takeda2025.R")
 by_part("compare-with-bfboinet.R")
 ```
 
+**MAB-BOIN.** `reproduce_Kojima2026.R` compares the epsilon-greedy, the upper
+confidence bound and the Thompson sampling algorithms with Tables S3 to S6 of
+the supporting information of Kojima and Takeda (2026), within four standard
+errors plus 0.05. The published values are those of the rules of 'bfboinet' for
+the backfill doses (`safe_range = "below"`, `require_response = TRUE`,
+`backfill_extension = 100`), which the judged rows use. The rule that the
+article and its worked example state for the safe doses, the default of the
+package, gives other numbers of patients and other durations, and its rows are
+INFO. So is the percentage of patients above the maximum tolerated dose, whose
+published values in Scenarios 3 and 4 do not agree with the true rates of the
+scenarios. The algorithm with a logistic model of the response rate is not
+part of the package, because the article does not give its prior distribution.
+
+```{r}
+by_part("reproduce_Kojima2026.R")
+```
+
 **BOIN-ETC.** `reproduce_Kakizume2024.R` compares the allocation of the
 three versions of BOIN-ETC with Table 3 and Tables S1 and S4 to S9 of
 Kakizume et al. (2024), within four standard errors plus the rounding, with
@@ -642,6 +666,10 @@ Research*, 33(4), 716-727.
 
 Kojima, M., Wende, W. and Zhao, H. (2024). Tips for Accelerating BOIN
 Design. *Therapeutic Innovation & Regulatory Science*, 58, 1129-1137.
+
+Kojima, M. and Takeda, K. (2026). Multi-Armed Bandits Backfill Bayesian
+Optimal Interval Design. *Journal of Biopharmaceutical Statistics*, 36(6),
+1699-1712.
 
 Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
 Finding in Drug-Combination Trials. *Statistical Methods in Medical

@@ -54,8 +54,9 @@ struct TgetPatient {
 
 // Mean normalized score from the total raw_total of the scores as given and
 // the effective number of patients n_eff: one division, by the largest
-// score times the effective number.
+// score times the effective number, or 0 when that number is 0.
 inline double tget_mean(double raw_total, double largest, double n_eff) {
+  if (n_eff <= 0.0) return 0.0;
   volatile double denom = largest * n_eff;
   return raw_total / denom;
 }

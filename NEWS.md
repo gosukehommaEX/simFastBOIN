@@ -1,6 +1,6 @@
 # simFastBOIN (development version)
 
-This version adds six designs: BOIN-CS and BOIN-CE of Chen, Zhou et al.
+This version adds seven designs: BOIN-CS and BOIN-CE of Chen, Zhou et al.
 (2026), which run the drug-combination design on selected combinations; the
 iBOIN-ET design of Zhao, Liu and Takeda (2023), which brings prior information
 into BOIN-ET; PKBOIN-12 and TITE-PKBOIN-12 of Sun and Tu (2025), which add
@@ -8,9 +8,37 @@ pharmacokinetic outcomes to BOIN12 and TITE-BOIN12; the seamless two-stage
 design of Takeda, Zhu, Yimer and Hirakawa (2026), which compares two doses in
 a second stage after BF-BOIN-ET; BOIN-MC of Takeda and Kojima (2026), which
 finds the optimal dose of a drug alone and then together with a second drug;
-and BARD of Zhao, Liu, Lin and Yuan (2025), which compares two doses in a
-second stage after BF-BOIN. It also adds figures of the decision rules of the
-designs. Existing functions keep their results.
+BARD of Zhao, Liu, Lin and Yuan (2025), which compares two doses in a
+second stage after BF-BOIN; and MAB-BOIN of Kojima and Takeda (2026), which
+chooses the backfill dose by a multi-armed bandit algorithm. Every design now
+has a decision table or a function that returns the next dose of a running
+trial, with a figure. Existing functions keep their results.
+
+## The next dose of a trial
+
+* New functions take the data of a trial in progress and return the next dose
+  with the reason, for the designs whose decisions do not fit in a table:
+  `bf_boin_next()` (also for the first stage of BARD), `be_boin_next()`,
+  `tite_boin_et_next()`, `gboin_et_next()`, `tite_gboin_et_next()`,
+  `bf_boin_et_next()`, `mab_boin_next()`, `two_stage_bf_boin_et_next()`,
+  `tite_boin12_next()`, `pkboin12_next()`, `tite_pkboin12_next()`,
+  `comb_boin12_next()`, `tite_comb_boin12_next()`, `boin_etc_next()` and
+  `waterfall_next()`. For the designs with backfilling they also give the dose
+  of a patient who arrives while the last cohort is assessed. The results have
+  `print()` and `plot()` methods, like those of `comb_boin_next()`.
+
+* The functions for designs with time take the entry and event times of the
+  patients and compute the follow-up of the pending ones.
+
+* `gboin_et_decision_table()` tabulates the limits of the total toxicity and
+  efficacy scores of gBOIN-ET, and `tite_boin_et_decision_table()` the
+  decisions of TITE-BOIN-ET by the effective number of patients, or those of
+  TITE-gBOIN-ET with the scores of the categories. Both have `print()` and
+  `plot()` methods.
+
+* The functions run the C++ code of the simulation engines. Their answers were
+  compared with every decision and every backfilled patient of simulated
+  trials in several settings per design, with no difference.
 
 ## Figures of the decision rules
 
@@ -238,11 +266,45 @@ designs. Existing functions keep their results.
   version with a Bayesian logistic regression model in the first stage is not
   provided.
 
+## MAB-BOIN
+
+* `sim_mab_boin()` and `sim_mab_boin_multi()` simulate the MAB-BOIN design in
+  the C++ engine of `sim_bf_boin_et()`: the dose escalation of BOIN, and the
+  backfill dose with the highest posterior mean of the response rate
+  (`algorithm = "epsilon_greedy"`), the highest upper confidence bound
+  (`"ucb"`) or the highest draw of Thompson sampling (`"thompson"`). The
+  results have `print()` methods and enter `oc_results()` and `oc_compare()`.
+
+* The defaults follow the text of the article and its worked example: the
+  highest safe dose depends on the DLT rate at the current dose when the
+  patient arrives, and no response is needed. The tables of the article follow
+  the rules of the 'bfboinet' package instead, which `safe_range = "below"`,
+  `require_response = TRUE` and `backfill_extension = 100` give. The fourth
+  algorithm of the article, Thompson sampling from a logistic model of the
+  response rate, is not provided, because neither the article nor its
+  supporting information gives the prior distribution or the method of
+  sampling.
+
+* The C++ core was compared trial by trial with an implementation in Python on
+  the same random numbers (60 settings of 100 trials, no difference).
+
+* `inst/reproduce/reproduce_Kojima2026.R` compares the three algorithms with
+  Tables S3 to S6 of the supporting information: all 648 judged cells lie
+  within simulation error.
+
 ## Other changes
 
+* The new vignette `vignette("simFastBOIN-next-dose")` lists the decision table
+  or the function for the next dose of every design and shows their use.
+
+* The help pages of `sim_bf_boin_et()` and `sim_two_stage_bf_boin_et()` now
+  state when the next cohort starts as the engine applies it: once the DLT
+  window of the last patient of the cohort has ended or all its patients have
+  had a DLT. The help page of the package lists the functions of all designs.
+
 * The vignettes describe the new designs: BOIN-CS and BOIN-CE in
-  `vignette("simFastBOIN-combination")`, iBOIN-ET, the two-stage design and
-  BOIN-MC in `vignette("simFastBOIN-boin-et")`, BARD in
+  `vignette("simFastBOIN-combination")`, iBOIN-ET, MAB-BOIN, the two-stage
+  design and BOIN-MC in `vignette("simFastBOIN-boin-et")`, BARD in
   `vignette("simFastBOIN-backfill")` and PKBOIN-12 in
   `vignette("simFastBOIN-boin12")`. The article on how the package is checked
   covers them.

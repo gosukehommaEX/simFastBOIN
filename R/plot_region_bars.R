@@ -2,8 +2,10 @@
 #'
 #' @description
 #'   Draw one bar per number of patients, split into the regions of the
-#'   decisions, for \code{\link{plot.two_stage_boundary}} and
-#'   \code{\link{plot.gboin_boundary}}.
+#'   decisions, for \code{\link{plot.two_stage_boundary}},
+#'   \code{\link{plot.gboin_boundary}},
+#'   \code{\link{plot.gboin_et_decision_table}} and
+#'   \code{\link{plot.tite_boin_et_decision_table}}.
 #'
 #' @param bars
 #'   Data frame with one row per region and the columns \code{n} (number of

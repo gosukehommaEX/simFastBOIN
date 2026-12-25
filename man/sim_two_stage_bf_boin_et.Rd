@@ -215,8 +215,9 @@ Simulate trials of the seamless two-stage phase I/II design with backfill
 }
 \details{
 \strong{Stage 1.} A cohort is treated at the current dose. The next
-  cohort starts with the first patient who arrives once its DLT outcomes
-  are known. The patients who arrive in between are backfilled one by one,
+  cohort starts with the first patient who arrives once the DLT window of its
+  last patient has ended or all its patients have had a DLT. The patients who
+  arrive in between are backfilled one by one,
   when the current dose is not the lowest, to a backfill dose with fewer
   than \code{n_earlystop} patients. The rates count a patient still under
   assessment by the fraction of the window followed. The trial escalates
@@ -299,6 +300,7 @@ Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
   \doi{10.1002/pst.70092}
 }
 \seealso{
-\code{\link{two_stage_boundary}},
+\code{\link{two_stage_bf_boin_et_next}},
+  \code{\link{two_stage_boundary}},
   \code{\link{sim_two_stage_bf_boin_et_multi}}, \code{\link{sim_bf_boin_et}}
 }

@@ -197,20 +197,7 @@ waterfall_simulate <- function(target, p_true, cohort_size, n_cohort = NULL,
             call. = FALSE)
   }
 
-  # One subtrial per level of drug A: the first holds the first column and
-  # the last row, the others the columns 2 to K of one row.
-  n_doses <- c(n_rows + n_cols - 1L, rep(n_cols - 1L, n_rows - 1L))
-  if (is.null(n_cohort)) {
-    n_cohort <- ceiling(round(4 / cohort_size, 2) * n_doses)
-  }
-  if (!is.numeric(n_cohort) || length(n_cohort) != n_rows ||
-      any(!is.finite(n_cohort)) || any(n_cohort != round(n_cohort)) ||
-      any(n_cohort < 1)) {
-    stop("'n_cohort' must hold one whole number of at least 1 per level of ",
-         "drug A, the maximum number of cohorts of each subtrial",
-         call. = FALSE)
-  }
-  n_cohort <- as.integer(n_cohort)
+  n_cohort <- waterfall_n_cohort(n_cohort, cohort_size, c(n_rows, n_cols))
 
   # Titration needs a cohort size above one, otherwise it is the design itself.
   if (titration && cohort_size == 1L) titration <- FALSE

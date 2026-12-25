@@ -222,6 +222,48 @@ inline int etc_rule4(int i, const std::vector<int>& dose,
   return ties[pick];
 }
 
+// Decision after a cohort at local dose i of a subtrial with the doses dose:
+// update the exclusions excl of the subtrial and move i to the dose of the
+// next cohort. Returns false when the lowest dose of the subtrial is
+// excluded, which ends the subtrial.
+template <class Rng>
+inline bool etc_step(const EtcDesign& des, const std::vector<int>& dose,
+                     const int* n, const int* y, const int* x,
+                     std::vector<char>& excl, int& i, Rng& rng) {
+  const int m = static_cast<int>(dose.size());
+  const int w = des.max_n + 1;
+  const int c = dose[i];
+  if (des.tox_ok[n[c] * w + y[c]] == 0) {
+    for (int k = i; k < m; ++k) excl[k] = 1;
+    if (i == 0) return false;
+  }
+  const int code = des.dec[(n[c] - 1) * w * w + y[c] * w + x[c]];
+  if (code == ET_ESCALATE) {
+    if (i + 1 < m && !excl[i + 1]) i = i + 1;
+  } else if (code == ET_DEESCALATE) {
+    if (i > 0) i = i - 1;
+  } else if (code == ET_ADMISSIBLE_SET) {
+    i = etc_rule4(i, dose, excl, n, x, des.rule4, rng);
+  }
+  return true;
+}
+
+// Row of the subtrial after S_L, from the candidate of S_L.
+inline int etc_second_row(int J, int cand) {
+  return cand / J == 0 ? std::max(cand % J - 1, 0) : J - 2;
+}
+
+// Local start dose of a row subtrial from the candidate prev of the subtrial
+// before it, or -1 when that had none.
+inline int etc_row_start(const EtcDesign& des, int prev) {
+  if (des.subtrials != ETC_ETC1 || prev < 0) return 0;
+  int col = prev / des.n_rows;
+  if (col == 0) return 0;
+  if (des.start_rule == ETC_START_DIAGONAL) col -= 1;
+  if (col < 1) col = 1;
+  return col - 1;
+}
+
 // Run one subtrial from local dose start. cohort is the index of the next
 // cohort and is advanced. Returns the candidate (column-major index), or -1
 // when the lowest dose of the subtrial was excluded; full is set when all
@@ -235,7 +277,6 @@ inline int etc_run_subtrial(const EtcDesign& des,
                             bool& full) {
   const int m = static_cast<int>(dose.size());
   const int n_cohorts = static_cast<int>(des.cohort_size.size());
-  const int w = des.max_n + 1;
   std::vector<char> excl(m, 0);
   int i = start;
   full = false;
@@ -250,26 +291,14 @@ inline int etc_run_subtrial(const EtcDesign& des,
       if (dlt && resp) z[c] += 1;
     }
     ++cohort;
-    if (des.tox_ok[n[c] * w + y[c]] == 0) {
-      for (int k = i; k < m; ++k) {
-        excl[k] = 1;
-        excluded[dose[k]] = 1;
-      }
-      if (i == 0) {
-        full = cohort >= n_cohorts;
-        return -1;
-      }
+    const bool going = etc_step(des, dose, &n[0], &y[0], &x[0], excl, i, rng);
+    for (int k = 0; k < m; ++k) {
+      if (excl[k]) excluded[dose[k]] = 1;
     }
-    const int code = des.dec[(n[c] - 1) * w * w + y[c] * w + x[c]];
-    int nxt = i;
-    if (code == ET_ESCALATE) {
-      if (i + 1 < m && !excl[i + 1]) nxt = i + 1;
-    } else if (code == ET_DEESCALATE) {
-      if (i > 0) nxt = i - 1;
-    } else if (code == ET_ADMISSIBLE_SET) {
-      nxt = etc_rule4(i, dose, excl, &n[0], &x[0], des.rule4, rng);
+    if (!going) {
+      full = cohort >= n_cohorts;
+      return -1;
     }
-    i = nxt;
     if (cohort >= n_cohorts) {
       full = true;
       return dose[i];
@@ -323,20 +352,11 @@ inline void etc_simulate_one(const EtcDesign& des, Rng& rng,
     return;
   }
 
-  const int a0 = cand % J;
-  const int b0 = cand / J;
-  int row = (b0 == 0) ? std::max(a0 - 1, 0) : J - 2;
   int prev = cand;
-  for (int r = row; r >= 0; --r) {
-    int start = 0;
-    if (des.subtrials == ETC_ETC1 && prev >= 0 && prev / J > 0) {
-      int col = prev / J;
-      if (des.start_rule == ETC_START_DIAGONAL) col -= 1;
-      if (col < 1) col = 1;
-      start = col - 1;
-    }
-    prev = etc_run_subtrial(des, etc_row_subtrial(J, K, r), start, rng, n, y,
-                            x, z, excluded, cohort, full);
+  for (int r = etc_second_row(J, cand); r >= 0; --r) {
+    prev = etc_run_subtrial(des, etc_row_subtrial(J, K, r),
+                            etc_row_start(des, prev), rng, n, y, x, z,
+                            excluded, cohort, full);
     ++n_subtrials;
     cohorts_used = cohort;
     if (full) {
@@ -345,6 +365,94 @@ inline void etc_simulate_one(const EtcDesign& des, Rng& rng,
     }
   }
   stop_code = ETC_STOP_COMPLETED;
+}
+
+// What etc_next() found.
+struct EtcNext {
+  int stop_code;                 // EtcStop, or -1 when the trial goes on
+  int next;                      // cell of the next cohort, or -1
+  int local;                     // the dose chosen within the subtrial
+  int candidate;                 // cell of the candidate of an ended subtrial,
+                                 // or -1
+  bool subtrial_ended;
+  int code;                      // EtDecision at the current cell
+  std::vector<char> excluded;    // every cell
+};
+
+// Decision after a cohort at the cell cur in a trial with the patients n, the
+// DLTs y and the responses x at every cell (column-major), by the rules of
+// etc_simulate_one(). The subtrial of a cell and the doses excluded in it
+// follow from the data: the subtrials have no cell in common and an excluded
+// dose is not treated again.
+template <class Rng>
+inline void etc_next(const EtcDesign& des, const std::vector<int>& n,
+                     const std::vector<int>& y, const std::vector<int>& x,
+                     int cur, Rng& rng, EtcNext& out) {
+  const int J = des.n_rows;
+  const int K = des.n_cols;
+  const int w = des.max_n + 1;
+  const int a = cur % J;
+  const int b = cur / J;
+  const bool first = a == J - 1 || b == 0;
+  const int shape = std::min(b, J - 1 - a);   // ETC_ETC3
+  out.stop_code = -1;
+  out.next = -1;
+  out.local = -1;
+  out.candidate = -1;
+  out.subtrial_ended = false;
+  out.code = des.dec[(n[cur] - 1) * w * w + y[cur] * w + x[cur]];
+  out.excluded.assign(J * K, 0);
+
+  std::vector<std::vector<int> > paths(1, etc_first_subtrial(J, K));
+  if (des.subtrials == ETC_ETC3) {
+    for (int j = 1; j < std::min(J, K); ++j) {
+      paths.push_back(etc_lshape_subtrial(J, K, j));
+    }
+  } else {
+    for (int r = J - 2; r >= 0; --r) paths.push_back(etc_row_subtrial(J, K, r));
+  }
+  std::vector<int> path;
+  std::vector<char> excl;
+  int i = 0;
+  for (std::size_t s = 0; s < paths.size(); ++s) {
+    const std::vector<int>& p = paths[s];
+    std::vector<char> e(p.size(), 0);
+    for (std::size_t k = 0; k < p.size(); ++k) {
+      if (k > 0 && e[k - 1]) e[k] = 1;
+      if (n[p[k]] > 0 && des.tox_ok[n[p[k]] * w + y[p[k]]] == 0) e[k] = 1;
+      if (e[k]) out.excluded[p[k]] = 1;
+      if (p[k] == cur) {
+        path = p;
+        i = static_cast<int>(k);
+      }
+    }
+    if (!path.empty() && excl.empty()) excl = e;
+  }
+
+  const bool going = etc_step(des, path, &n[0], &y[0], &x[0], excl, i, rng);
+  if (going) {
+    out.local = path[i];
+    if (n[path[i]] < des.n_stop) {
+      out.next = path[i];
+      return;
+    }
+    out.candidate = path[i];
+  }
+  out.subtrial_ended = true;
+  if (!going && first) {
+    out.stop_code = ETC_STOP_LOWEST_EXCLUDED;
+    return;
+  }
+  if (des.subtrials == ETC_ETC3) {
+    const int j = first ? 1 : shape + 1;
+    if (j < std::min(J, K)) out.next = J * j;
+  } else {
+    const int r = first ? etc_second_row(J, out.candidate) : a - 1;
+    if (r >= 0) {
+      out.next = etc_row_subtrial(J, K, r)[etc_row_start(des, out.candidate)];
+    }
+  }
+  if (out.next < 0) out.stop_code = ETC_STOP_COMPLETED;
 }
 
 // Unweighted bivariate isotonic regression of the values in iso, which are

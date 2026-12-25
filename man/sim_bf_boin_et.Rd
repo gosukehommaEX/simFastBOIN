@@ -192,8 +192,9 @@ Simulate trials of the backfill BOIN-ET (BF-BOIN-ET) design of Takeda,
 \details{
 The rules are those of \code{bfboinet::get.oc.backboinet()} (version
   1.1.0). A cohort is treated at the current dose. The next cohort starts
-  with the first patient who arrives once the DLT outcomes of the cohort
-  are known (or, with \code{suspend}, once enough of them are), and after
+  with the first patient who arrives once the DLT window of the last patient
+  of the cohort has ended or every patient of the cohort has had a DLT (or,
+  with \code{suspend}, once enough of the DLT outcomes are known), and after
   the last cohort backfilling goes on for \code{backfill_extension}. The
   patients who arrive in between are backfilled one by one, when the
   current dose is not the lowest, to the backfill dose with the highest

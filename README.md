@@ -20,7 +20,7 @@
 <!-- development notice: end -->
 
 Simulation tools for Bayesian optimal interval (BOIN) designs in phase I
-dose-finding trials. The documentation, with the seven vignettes, is also
+dose-finding trials. The documentation, with the eight vignettes, is also
 available at <https://gosukehommaex.github.io/simFastBOIN/>, with a
 [cheat sheet](https://gosukehommaex.github.io/simFastBOIN/cheatsheet/simFastBOIN_cheatsheet.html)
 of the functions and articles on
@@ -120,7 +120,7 @@ where one exists, with a reference implementation in another R package, and
 its engine agrees trial by trial with a separate implementation in Python;
 the sections below give the results.
 
-The development version adds six more. The BOIN-CS design of Chen, Zhou et
+The development version adds seven more. The BOIN-CS design of Chen, Zhou et
 al. (2026) runs the drug-combination design on selected combinations of the
 dose matrix, given by `dose_set` in `sim_comb_boin()`, and BOIN-CE, from the
 same article, changes the direction of a de-escalation
@@ -136,12 +136,19 @@ stage that compares two doses, with futility and efficacy stopping
 optimal dose of a drug alone and then, in the same trial, together with a
 second drug (`sim_boin_mc()`). BARD (Zhao, Liu, Lin and Yuan, 2025) goes on
 after BF-BOIN with a second stage that balances the prognostic factors between
-the MTD and the dose below it (`sim_bard()`). They are checked in the same
-way. The development version also draws the decision rules of the designs, for
-a protocol or a presentation: `plot()` takes the decision tables and
-boundaries of iBOIN, gBOIN, BOIN-ET, iBOIN-ET, BOIN12, U-BOIN and the
-two-stage design, as it does those of BOIN and TITE-BOIN, and
-`gboin_boundary()` tabulates the boundaries of gBOIN.
+the MTD and the dose below it (`sim_bard()`). MAB-BOIN (Kojima and Takeda,
+2026) backfills patients to the dose that a multi-armed bandit algorithm
+chooses from the responses so far (`sim_mab_boin()`). They are checked in the
+same way.
+
+The development version also serves the conduct of a trial with every design.
+Where the decisions fit in a table, there is a function for it, with a figure
+for a protocol or a presentation: `plot()` takes the decision tables and
+boundaries of iBOIN, gBOIN, BOIN-ET, iBOIN-ET, gBOIN-ET, TITE-BOIN-ET,
+TITE-gBOIN-ET, BOIN12, U-BOIN and the two-stage design, as it does those of
+BOIN and TITE-BOIN. For the other designs, a function such as
+`bf_boin_next()` takes the data of the trial and returns the next dose with the
+reason; `vignette("simFastBOIN-next-dose")` lists them.
 
 For every design but the waterfall design, `oc_scenarios()`, `oc_results()`
 and `oc_compare()` set the operating characteristics of several designs and
@@ -372,9 +379,17 @@ sim_comb_boin(
 | `boin_et_select_obd()` | OBD selection from completed trials |
 | `sim_tite_boin_et()` | Operating characteristics of the time-to-event TITE-BOIN-ET design |
 | `sim_tite_boin_et_multi()` | The same across scenarios |
+| `tite_boin_et_decision_table()` | Decision table of TITE-BOIN-ET by the effective number of patients, and of TITE-gBOIN-ET with the scores of the categories, with `print()` and `plot()` methods |
 | `tite_boin_et_simulate()` | Raw trial data from the TITE-BOIN-ET engine |
 | `sim_bf_boin_et()` | Operating characteristics of the backfill BF-BOIN-ET design |
 | `sim_bf_boin_et_multi()` | The same across scenarios |
+
+**Backfilling by multi-armed bandits (MAB-BOIN)**
+
+| Function | Purpose |
+|---|---|
+| `sim_mab_boin()` | Operating characteristics with the epsilon-greedy, upper confidence bound or Thompson sampling algorithm |
+| `sim_mab_boin_multi()` | The same across scenarios |
 
 **Prior information for the optimal biological dose (iBOIN-ET)**
 
@@ -397,6 +412,7 @@ sim_comb_boin(
 
 | Function | Purpose |
 |---|---|
+| `gboin_et_decision_table()` | Limits of the total toxicity and efficacy scores by the number of patients at a dose, with `print()` and `plot()` methods |
 | `sim_gboin_et()` | Operating characteristics for one scenario of probabilities of toxicity and efficacy categories |
 | `sim_gboin_et_multi()` | The same across scenarios |
 | `gboin_et_simulate()` | Raw trial data from the gBOIN-ET engine, with the patients of each category |
@@ -469,6 +485,26 @@ sim_comb_boin(
 | `sim_boin_mc_multi()` | The same across scenarios |
 | `boin_mc_next_subtrial()` | Combinations of the next subtrial of a trial in progress, with `print()` and `plot()` methods |
 | `boin_mc_select_obd()` | OBD selection from completed trials |
+
+**The next dose of a trial**
+
+| Function | Design |
+|---|---|
+| `bf_boin_next()` | BF-BOIN, and the first stage of BARD |
+| `be_boin_next()` | BE-BOIN |
+| `gboin_et_next()` | gBOIN-ET |
+| `tite_boin_et_next()` | TITE-BOIN-ET |
+| `tite_gboin_et_next()` | TITE-gBOIN-ET |
+| `bf_boin_et_next()` | BF-BOIN-ET, and a subtrial of BOIN-MC |
+| `mab_boin_next()` | MAB-BOIN |
+| `two_stage_bf_boin_et_next()` | First stage of the two-stage design, and the doses of its second stage |
+| `tite_boin12_next()` | TITE-BOIN12 |
+| `pkboin12_next()` | PKBOIN-12 |
+| `tite_pkboin12_next()` | TITE-PKBOIN-12 |
+| `comb_boin12_next()` | Comb-BOIN12 |
+| `tite_comb_boin12_next()` | TITE-Comb-BOIN12 |
+| `boin_etc_next()` | BOIN-ETC |
+| `waterfall_next()` | Waterfall |
 
 **3+3 design**
 
@@ -915,6 +951,45 @@ See `vignette("simFastBOIN-boin-et")` for the decision rules, the selection of
 the OBD, the dose moves that differ from 'boinet', BOIN-ETC and the results of
 these checks.
 
+## Backfilling by multi-armed bandits: the MAB-BOIN design
+
+The MAB-BOIN design of Kojima and Takeda (2026) treats the choice of the
+backfill dose as a multi-armed bandit problem: the patients who arrive while a
+cohort is assessed go to the safe dose with the highest posterior mean of the
+response rate (`"epsilon_greedy"`), the highest upper confidence bound
+(`"ucb"`) or the highest draw from the posterior distribution (`"thompson"`).
+The dose escalation is that of BOIN.
+
+```r
+oc <- sim_mab_boin(
+  target = 0.30, target_resp = 0.25,
+  p_true = c(0.05, 0.10, 0.15, 0.20, 0.25, 0.30),
+  p_resp = c(0.05, 0.25, 0.50, 0.45, 0.40, 0.35),
+  n_cohort = 12, cohort_size = 3, window = 30, resp_window = 45,  # days
+  accrual_rate = 1 / 10, algorithm = "ucb", n_trials = 10000
+)
+oc
+```
+
+The safe doses follow the DLT rate at the current dose when the patient
+arrives, the rule of the article and of its worked example. The tables of the
+article follow other rules, those of the 'bfboinet' package, which the
+arguments `safe_range`, `require_response` and `backfill_extension` give. The
+fourth algorithm of the article, with a logistic model of the response rate, is
+not provided, because the article does not give the prior distribution.
+
+How the implementation is checked:
+
+* `inst/reproduce/reproduce_Kojima2026.R` compares the three algorithms with
+  Tables S3 to S6 of the supporting information, under the rules of
+  'bfboinet': all 648 judged cells lie within simulation error.
+* The simulated trials agree exactly with a separate implementation written in
+  Python, fed with the same random numbers.
+* The tests repeat the worked example of the supporting information with
+  `mab_boin_next()`.
+
+See `vignette("simFastBOIN-boin-et")`.
+
 ## Prior information for the optimal biological dose: the iBOIN-ET design
 
 The iBOIN-ET design of Zhao, Liu and Takeda (2023) is to BOIN-ET what iBOIN
@@ -1267,6 +1342,32 @@ How the implementation is checked:
 
 See `vignette("simFastBOIN-boin12")`.
 
+## The next dose of a trial
+
+For designs whose decisions do not fit in a table, a function takes the data of
+the trial and returns the next dose with the reason. In the designs with
+backfilling it also gives the dose of a patient who arrives while the last
+cohort is assessed.
+
+```r
+patients <- data.frame(
+  dose      = c(1, 1, 1, 1, 2, 2, 2),
+  cohort    = c(1, 1, 1, NA, 2, 2, 2),       # NA: backfilled
+  enter     = c(0, 10, 20, 41, 51, 61, 72),  # days
+  tox_time  = c(NA, NA, NA, NA, NA, 75, NA),
+  resp_time = c(NA, 30, NA, 60, NA, 80, NA)
+)
+nxt <- bf_boin_et_next(target = 0.30, target_resp = 0.25, patients = patients,
+                       time = 90, n_doses = 5, window = 30)
+nxt
+plot(nxt)
+```
+
+The functions run the C++ code of the simulations, and their answers were
+compared with every decision and every backfilled patient of simulated trials
+in several settings per design, without a difference. See
+`vignette("simFastBOIN-next-dose")`.
+
 ## Why the trials stop
 
 `boin_simulate()` records a reason for every trial, and `sim_boin()` reports the
@@ -1385,6 +1486,10 @@ Dose Optimization Design Integrating Backfill and Adaptive Randomization.
 Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose Finding
 in Drug-Combination Trials. *Statistical Methods in Medical Research*, 26(5),
 2155-2167.
+
+Kojima, M. and Takeda, K. (2026). Multi-Armed Bandits Backfill Bayesian
+Optimal Interval Design. *Journal of Biopharmaceutical Statistics*, 36(6),
+1699-1712.
 
 Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for Dose
 Escalation With Selected Dose Combinations in Oncology Phase I Trials.

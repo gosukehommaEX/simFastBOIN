@@ -145,10 +145,22 @@ reference:
   - sim_tite_boin_et
   - sim_tite_boin_et_multi
   - tite_boin_et_simulate
+  - tite_boin_et_decision_table
+  - print.tite_boin_et_decision_table
+  - plot.tite_boin_et_decision_table
   - sim_bf_boin_et
   - sim_bf_boin_et_multi
   - print.bf_boin_et_oc
   - print.bf_boin_et_oc_multi
+- title: Backfilling by multi-armed bandits (MAB-BOIN)
+  desc: >
+    Operating characteristics of the MAB-BOIN design, which chooses the
+    backfill dose by a multi-armed bandit algorithm.
+  contents:
+  - sim_mab_boin
+  - sim_mab_boin_multi
+  - print.mab_boin_oc
+  - print.mab_boin_oc_multi
 - title: Prior information for the optimal biological dose (iBOIN-ET)
   desc: >
     Boundaries, simulated trials and operating characteristics of the
@@ -175,10 +187,14 @@ reference:
   - print.two_stage_bf_boin_et_oc_multi
 - title: Optimal biological dose from grades (gBOIN-ET and TITE-gBOIN-ET)
   desc: >
-    Simulated trials, selection of the OBD and operating characteristics of
-    the gBOIN-ET design for toxicity and efficacy categories that carry
-    scores, and of its time-to-event version TITE-gBOIN-ET.
+    Decision table, simulated trials, selection of the OBD and operating
+    characteristics of the gBOIN-ET design for toxicity and efficacy
+    categories that carry scores, and of its time-to-event version
+    TITE-gBOIN-ET, whose decisions tite_boin_et_decision_table() tabulates.
   contents:
+  - gboin_et_decision_table
+  - print.gboin_et_decision_table
+  - plot.gboin_et_decision_table
   - sim_gboin_et
   - sim_gboin_et_multi
   - gboin_et_simulate
@@ -271,6 +287,29 @@ reference:
   - boin_mc_select_obd
   - print.boin_mc_oc
   - print.boin_mc_oc_multi
+- title: The next dose of a trial
+  desc: >
+    Functions that return the next dose of a trial in progress, with the
+    reason, for the designs whose decisions do not fit in a table; see also
+    comb_boin_next() and boin_mc_next_subtrial().
+  contents:
+  - bf_boin_next
+  - be_boin_next
+  - gboin_et_next
+  - tite_boin_et_next
+  - tite_gboin_et_next
+  - bf_boin_et_next
+  - mab_boin_next
+  - two_stage_bf_boin_et_next
+  - tite_boin12_next
+  - pkboin12_next
+  - tite_pkboin12_next
+  - comb_boin12_next
+  - tite_comb_boin12_next
+  - boin_etc_next
+  - waterfall_next
+  - print.dose_next
+  - plot.dose_next
 - title: The 3+3 design
   contents:
   - oc_3p3
@@ -305,6 +344,7 @@ articles:
   - simFastBOIN-boin-et
   - simFastBOIN-boin12
   - simFastBOIN-comparison
+  - simFastBOIN-next-dose
 - title: How the package is checked
   navbar: ~
   contents:
