@@ -247,6 +247,10 @@ designs. Existing functions keep their results.
   `vignette("simFastBOIN-boin12")`. The article on how the package is checked
   covers them.
 
+* The article "Computation time" gives the times of the new designs.
+  `run_benchmark()` of `inst/benchmark/benchmark.R` takes the argument
+  `designs` to measure some designs only and keep the times of the others.
+
 * README and the pkgdown site show that this is the development version.
 
 # simFastBOIN 2.3.0

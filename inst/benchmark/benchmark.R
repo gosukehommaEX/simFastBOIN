@@ -25,6 +25,11 @@
 #   res <- run_benchmark(boinetc_zip = "path/to/BOINETC-main.zip",
 #                        takeda2023_zip = "path/to/Takeda_2023_SI.zip")
 #
+# To measure some designs only, name them: the rows of the other designs in
+# benchmark.csv are kept, with the date and the versions of their own run.
+#
+#   res <- run_benchmark(designs = c("BOIN-MC", "BARD"))
+#
 # The reference packages are 'BOIN', 'boinet', 'bfboinet',
 # 'UnifiedDoseFinding' and 'escalation'; a design whose package is not
 # installed is recorded with the status "not installed". The code of the
@@ -82,6 +87,24 @@ benchmark_cases <- function(boinetc_prog = NULL, takeda2023_prog = NULL) {
   tite_curve <- c(0.05, 0.15, 0.30, 0.45, 0.60)
   bf_curve <- c(0.04, 0.12, 0.25, 0.43, 0.63)
   bf_resp <- c(0.10, 0.20, 0.30, 0.45, 0.58)
+  cs_tox <- matrix(c(0.05, 0.10,   NA,   NA,
+                       NA, 0.12, 0.20,   NA,
+                       NA,   NA, 0.22, 0.30,
+                       NA,   NA, 0.50, 0.55), nrow = 4, byrow = TRUE)
+  pk_tox <- c(0.03, 0.05, 0.10, 0.20, 0.30, 0.45)
+  pk_eff <- c(0.10, 0.30, 0.45, 0.55, 0.55, 0.55)
+  pk_mean <- c(1000, 2000, 4000, 6000, 7500, 9000)
+  # The boundaries of the second stage are found once, outside the timed call.
+  stage2 <- two_stage_boundary(h0 = c(0.10, 0.15, 0.30, 0.45),
+                               h1 = c(0.05, 0.45, 0.15, 0.35),
+                               looks = c(24, 30, 36, 42, 48),
+                               type1_error = 0.10)
+  mc_tox <- cbind(B0 = c(0.01, 0.04, 0.11, 0.15, 0.30),
+                  B1 = c(0.05, 0.10, 0.15, 0.30, 0.45),
+                  B2 = c(0.07, 0.13, 0.30, 0.45, 0.55))
+  mc_eff <- cbind(B0 = c(0.10, 0.20, 0.30, 0.40, 0.60),
+                  B1 = c(0.20, 0.30, 0.40, 0.60, 0.65),
+                  B2 = c(0.30, 0.40, 0.60, 0.65, 0.70))
   n10k <- 10000
   etc_code <- benchmark_boinetc(boinetc_prog)
   si_run <- benchmark_takeda2023(takeda2023_prog, n_trials = 1000)
@@ -462,7 +485,100 @@ benchmark_cases <- function(boinetc_prog = NULL, takeda2023_prog = NULL) {
            )
          }, "code of Kakizume et al. (2024)",
          "get.oc.BOINETC() of Kakizume et al. (2024)",
-         available = !is.null(etc_code))
+         available = !is.null(etc_code)),
+    case("BOIN-CS",
+         paste("Scenario 8 of Chen, Zhou et al. (2026), eight combinations",
+               "of a 4 x 4 matrix, 15 cohorts of three, n_earlystop = 9",
+               "(vignette)"),
+         n10k,
+         function(n) {
+           sim_comb_boin(target = 0.30, p_true = cs_tox, n_cohort = 15,
+                         cohort_size = 3, n_earlystop = 9,
+                         dose_set = !is.na(cs_tox), n_trials = n, seed = 123)
+         }, "sim_comb_boin(dose_set)"),
+    case("BOIN-CE",
+         paste("Scenario 8 of Chen, Zhou et al. (2026), the combinations of",
+               "BOIN-CS, 15 cohorts of three, n_earlystop = 9 (vignette)"),
+         n10k,
+         function(n) {
+           sim_comb_boin(target = 0.30, p_true = cs_tox, n_cohort = 15,
+                         cohort_size = 3, n_earlystop = 9,
+                         dose_set = !is.na(cs_tox),
+                         explore_deescalation = TRUE, n_trials = n,
+                         seed = 123)
+         }, "sim_comb_boin(explore_deescalation = TRUE)"),
+    case("iBOIN-ET",
+         "Five doses, prior_ess = 5, 10 cohorts of three (vignette)",
+         n10k,
+         function(n) {
+           sim_iboin_et(target = 0.30, target_resp = 0.50,
+                        p_true = c(0.05, 0.15, 0.30, 0.45, 0.55),
+                        p_resp = c(0.20, 0.35, 0.50, 0.60, 0.70),
+                        skeleton = c(0.06, 0.18, 0.30, 0.47, 0.52),
+                        skeleton_resp = c(0.22, 0.33, 0.50, 0.61, 0.72),
+                        prior_ess = 5, n_cohort = 10, cohort_size = 3,
+                        cutoff_eli_resp = 0.99, n_trials = n, seed = 123)
+         }, "sim_iboin_et()"),
+    case("PKBOIN-12",
+         paste("Scenario 5 of Sun and Tu (2025), 15 cohorts of three",
+               "(vignette)"),
+         n10k,
+         function(n) {
+           sim_pkboin12(target = 0.35, target_resp = 0.25, p_true = pk_tox,
+                        p_resp = pk_eff, n_cohort = 15, cohort_size = 3,
+                        pk_true = pk_mean, pk_target = 6000, n_trials = n,
+                        seed = 123)
+         }, "sim_pkboin12()"),
+    case("TITE-PKBOIN-12",
+         paste("Scenario 5 of Sun and Tu (2025), windows of 30 and 60 days,",
+               "a patient every 10 days, 15 cohorts of three (vignette)"),
+         n10k,
+         function(n) {
+           sim_tite_pkboin12(target = 0.35, target_resp = 0.25,
+                             p_true = pk_tox, p_resp = pk_eff, n_cohort = 15,
+                             cohort_size = 3, pk_true = pk_mean,
+                             pk_target = 6000, window = 30, resp_window = 60,
+                             accrual_rate = 0.1, n_trials = n, seed = 123)
+         }, "sim_tite_pkboin12()"),
+    case("Two-stage design with backfill",
+         paste("Scenario 4 of Takeda et al. (2026), window of one month,",
+               "three patients a month, up to 48 patients at a dose, the",
+               "boundaries of the second stage found beforehand by",
+               "two_stage_boundary() (vignette)"),
+         n10k,
+         function(n) {
+           sim_two_stage_bf_boin_et(target = 0.30, target_resp = 0.25,
+                                    p_true = c(0.03, 0.06, 0.10, 0.30, 0.45),
+                                    p_resp = c(0.10, 0.20, 0.40, 0.45, 0.50),
+                                    boundary = stage2, window = 1,
+                                    accrual_rate = 3, n_trials = n,
+                                    seed = 123)
+         }, "sim_two_stage_bf_boin_et()"),
+    case("BOIN-MC",
+         paste("Scenario 1 of Takeda and Kojima (2026) (5 x 2 and drug A",
+               "alone), windows of one and two months, two patients a month,",
+               "10 cohorts of three in a subtrial (vignette)"),
+         n10k,
+         function(n) {
+           sim_boin_mc(target = 0.30, target_resp = 0.25, p_true = mc_tox,
+                       p_resp = mc_eff, n_cohort = 10, cohort_size = 3,
+                       window = 1, resp_window = 2, accrual_rate = 2,
+                       n_trials = n, seed = 123)
+         }, "sim_boin_mc()"),
+    case("BARD",
+         paste("Scenario 2 of Zhao et al. (2025), window of one month,",
+               "three patients a month, three prognostic factors (vignette)"),
+         n10k,
+         function(n) {
+           sim_bard(target = 0.25, p_true = bf_curve,
+                    p_resp = c(0.152, 0.181, 0.349, 0.439, 0.519),
+                    n_cohort = 10, cohort_size = 3, window = 1,
+                    accrual_rate = 3, n_earlystop = 9, stay_on_1_of_3 = TRUE,
+                    accrual = "uniform", no_slot = "leave",
+                    covariate_effects = c(1.7, -1.5, 0.4),
+                    covariate_balanced = c(TRUE, TRUE, FALSE), n_trials = n,
+                    seed = 123)
+         }, "sim_bard()")
   )
 }
 
@@ -586,7 +702,8 @@ benchmark_environment <- function() {
 run_benchmark <- function(reps = 3, min_time = 1,
                           out_file = file.path("inst", "benchmark", "results",
                                                "benchmark.csv"),
-                          boinetc_zip = NULL, takeda2023_zip = NULL) {
+                          boinetc_zip = NULL, takeda2023_zip = NULL,
+                          designs = NULL) {
   if (!requireNamespace("simFastBOIN", quietly = TRUE)) {
     stop("install the package first", call. = FALSE)
   }
@@ -606,6 +723,21 @@ run_benchmark <- function(reps = 3, min_time = 1,
     boinetc_prog = benchmark_unzip(boinetc_zip, "BOINETC-main/prog"),
     takeda2023_prog = benchmark_unzip(takeda2023_zip, "TITE-gBOIN-ET/prog")
   )
+  all_designs <- vapply(cases, function(cs) cs$design, character(1))
+  old <- NULL
+  if (!is.null(designs)) {
+    unknown <- setdiff(designs, all_designs)
+    if (length(unknown) > 0L) {
+      stop("not a design of the benchmark: ",
+           paste(dQuote(unknown, FALSE), collapse = ", "),
+           "; the designs are ",
+           paste(dQuote(all_designs, FALSE), collapse = ", "), call. = FALSE)
+    }
+    cases <- cases[all_designs %in% designs]
+    if (file.exists(out_file)) {
+      old <- utils::read.csv(out_file, stringsAsFactors = FALSE)
+    }
+  }
   rows <- list()
   for (k in seq_along(cases)) {
     cs <- cases[[k]]
@@ -647,7 +779,10 @@ run_benchmark <- function(reps = 3, min_time = 1,
         ), env)
       }
     }
-    res <- do.call(rbind, rows)
+    # The rows of the designs not measured in this run are kept.
+    old <- old[old$design != cs$design, ]
+    res <- rbind(old, do.call(rbind, rows))
+    res <- res[order(match(res$design, all_designs)), ]
     dir.create(dirname(out_file), recursive = TRUE, showWarnings = FALSE)
     utils::write.csv(res, out_file, row.names = FALSE)
   }
