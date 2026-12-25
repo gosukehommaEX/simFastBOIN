@@ -38,7 +38,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</a></li>
+<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-tite.html">Late-onset toxicity with the TITE-BOIN design</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-backfill.html">Backfilling with the BF-BOIN and BE-BOIN designs</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN and waterfall designs</a></li>
@@ -206,6 +206,24 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">130</td>
+</tr>
+<tr class="even">
+<td align="left">PoP</td>
+<td align="left">reproduce_Fu2025.R</td>
+<td align="left">Fu, Zhou and Lee (2025)</td>
+<td align="right">546</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">PoP</td>
+<td align="left">compare-with-PoPdesign.R</td>
+<td align="left">‘PoPdesign’</td>
+<td align="right">152</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">Accelerated BOIN</td>
@@ -441,10 +459,19 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
+<tr class="even">
+<td align="left">Paired simulation</td>
+<td align="left">reproduce_Sweeting2025.R</td>
+<td align="left">Sweeting et al. (2025)</td>
+<td align="right">20</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">45</td>
+</tr>
 </tbody>
 </table>
-<p>Of the 18,857 values judged by the 29 scripts, 18,287 pass, 465 are
-explained and 105 fail, and 6,826 more are listed for information. The
+<p>Of the 19,575 values judged by the 32 scripts, 19,005 pass, 465 are
+explained and 105 fail, and 6,871 more are listed for information. The
 sections below describe what each script compares.</p>
 </div>
 <div class="section level2">
@@ -581,6 +608,128 @@ rule.</p>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">130</td>
+</tr>
+</tbody>
+</table>
+<p><strong>PoP.</strong> <code>reproduce_Fu2025.R</code> compares the
+decision boundaries of Table 1 of Fu, Zhou and Lee (2025), exactly, and
+the simulations of PoP and BOIN with Tables 2, 3, A1 and A2, within four
+standard errors plus 0.05. Tables 2 and A2 are averages over random
+scenarios, and the standard error there comes from the differences
+between the scenarios. Two details of the published simulations are in
+the program of the authors only: the rule that eliminates doses from the
+selection of the MTD applies to any number of patients
+(<code>n_elimination = 1</code>), and every random scenario has a dose
+with a DLT rate within 0.05 of the target. Table A2 prints the loss 0.15
+of the text as 0.2. The Keyboard design and the CRM of the article are
+not in the package. <code>compare-with-PoPdesign.R</code> compares the
+package with ‘PoPdesign’: the boundaries for 12 targets and four pairs
+of cutoffs, where a row has the number of equal values, and the
+operating characteristics of the scenarios of Table 3 for cohorts of
+three patients.</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Part</th>
+<th align="right">PASS</th>
+<th align="right">EXPLAINED</th>
+<th align="right">FAIL</th>
+<th align="right">INFO</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Table 1, PoP</td>
+<td align="right">40</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table 3, PoP</td>
+<td align="right">56</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table 3, BOIN</td>
+<td align="right">56</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table A1, PoP</td>
+<td align="right">56</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table A1, BOIN</td>
+<td align="right">56</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table 2, PoP</td>
+<td align="right">60</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table 2, BOIN</td>
+<td align="right">60</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table A2, BOIN</td>
+<td align="right">18</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table A2, PoP</td>
+<td align="right">144</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Part</th>
+<th align="right">PASS</th>
+<th align="right">EXPLAINED</th>
+<th align="right">FAIL</th>
+<th align="right">INFO</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Boundaries</td>
+<td align="right">48</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Trials without titration</td>
+<td align="right">52</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Trials with titration</td>
+<td align="right">52</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
 </tr>
 </tbody>
 </table>
@@ -2461,6 +2610,56 @@ judged as well.</p>
 </table>
 </div>
 <div class="section level2">
+<h2 id="paired-simulation">Paired simulation<a class="anchor" aria-label="anchor" href="#paired-simulation"></a>
+</h2>
+<p>With <code>paired = TRUE</code> the designs treat the same simulated
+patients, the potential outcome simulation of Sweeting et al. (2025),
+and <code><a href="../reference/oc_difference.html">oc_difference()</a></code> estimates the difference between
+designs. <code>reproduce_Sweeting2025.R</code> compares the BOIN design
+with Table 2 of the article, whose values are exact and rounded to whole
+percentages. The other rows are the comparison of two variants of BOIN12
+in Section 4.4 and in Web Table A3. They are INFO, because the article
+uses the BOIN12 design of the ‘escalation’ package, which departs from
+Lin et al. (2020) in the rules listed at the top of the script.</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Part</th>
+<th align="right">PASS</th>
+<th align="right">EXPLAINED</th>
+<th align="right">FAIL</th>
+<th align="right">INFO</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Table 2</td>
+<td align="right">20</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Section 4.4</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">9</td>
+</tr>
+<tr class="odd">
+<td align="left">Web Table A3</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">36</td>
+</tr>
+</tbody>
+</table>
+<p>The trials of every design with paired patients were also compared
+with a separate generation of the latent variables in Python, count by
+count, and with trials without pairing in distribution, and the standard
+errors of <code><a href="../reference/oc_difference.html">oc_difference()</a></code> with the variation of the
+differences over repeated simulations.</p>
+</div>
+<div class="section level2">
 <h2 id="values-that-are-explained">Values that are explained<a class="anchor" aria-label="anchor" href="#values-that-are-explained"></a>
 </h2>
 <p>The rows of <code>inst/validation/explained.csv</code>, grouped by
@@ -4192,6 +4391,9 @@ TITE-Comb-BOIN12 (AT=2, AE=3)</td>
 <p>Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for
 Dose Escalation With Selected Dose Combinations in Oncology Phase I
 Trials. arXiv:2605.04212.</p>
+<p>Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design
+for phase I clinical trials. <em>Journal of the American Statistical
+Association</em>, 120(552), 2646-2657.</p>
 <p>Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC:
 A Bayesian optimal interval design considering efficacy and toxicity to
 identify the optimal dose combinations. <em>Statistical Methods in
@@ -4221,6 +4423,9 @@ Statistical Society: Series C</em>, 68, 289-308.</p>
 phase I/II design incorporating pharmacokinetics outcomes to find the
 optimal biological dose. <em>Pharmaceutical Statistics</em>, 24(1),
 e2444.</p>
+<p>Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
+outcome simulation for efficient head-to-head comparison of adaptive
+dose-finding designs. <em>Biometrics</em>, 81(1), ujaf012.</p>
 <p>Takeda, K., Taguri, M. and Morita, S. (2018). BOIN-ET: Bayesian
 optimal interval design for dose finding based on both efficacy and
 toxicity outcomes. <em>Pharmaceutical Statistics</em>, 17(4),

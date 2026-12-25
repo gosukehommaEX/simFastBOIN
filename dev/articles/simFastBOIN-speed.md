@@ -176,13 +176,13 @@ res <- run_benchmark(boinetc_zip = "path/to/BOINETC-main.zip",
 ```
 
 with the reference packages ‘BOIN’, ‘boinet’, ‘bfboinet’,
-‘UnifiedDoseFinding’ and ‘escalation’ installed and the zip files of the
-code of the authors of BOIN-ETC and of the supporting information of
-Takeda et al. (2023); a design whose reference is missing is recorded as
-such. The run writes `inst/benchmark/results/benchmark.csv`. Most of the
-time goes to the reference packages.
-`run_benchmark(designs = c("BOIN-MC", "BARD"))` measures the named
-designs only and keeps the rows of the others.
+‘UnifiedDoseFinding’, ‘PoPdesign’ and ‘escalation’ installed and the zip
+files of the code of the authors of BOIN-ETC and of the supporting
+information of Takeda et al. (2023); a design whose reference is missing
+is recorded as such. The run writes
+`inst/benchmark/results/benchmark.csv`. Most of the time goes to the
+reference packages. `run_benchmark(designs = c("BOIN-MC", "BARD"))`
+measures the named designs only and keeps the rows of the others.
 
 ## References
 

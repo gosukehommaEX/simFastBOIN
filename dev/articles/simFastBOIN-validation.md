@@ -74,6 +74,8 @@ with other packages need these packages.
 | iBOIN | reproduce_Zhou2021.R | Zhou et al. (2021) | 244 | 6 | 0 | 100 |
 | gBOIN | reproduce_Mu2019.R | Mu et al. (2019) | 115 | 3 | 16 | 120 |
 | gBOIN | compare-with-UnifiedDoseFinding.R | ‘UnifiedDoseFinding’ | 130 | 0 | 0 | 130 |
+| PoP | reproduce_Fu2025.R | Fu, Zhou and Lee (2025) | 546 | 0 | 0 | 0 |
+| PoP | compare-with-PoPdesign.R | ‘PoPdesign’ | 152 | 0 | 0 | 0 |
 | Accelerated BOIN | reproduce_Kojima2024.R | Kojima et al. (2024) | 165 | 0 | 3 | 168 |
 | BARD | reproduce_Zhao2025.R | Zhao et al. (2025) | 456 | 8 | 0 | 42 |
 | BOIN-CS, BOIN-CE | reproduce_Chen2026.R | Chen et al. (2026) | 327 | 5 | 0 | 4 |
@@ -100,9 +102,10 @@ with other packages need these packages.
 | Comb-BOIN12, TITE-Comb-BOIN12 | reproduce_Lu2025.R | Lu et al. (2025) | 1508 | 0 | 56 | 190 |
 | PKBOIN-12, TITE-PKBOIN-12 | reproduce_Sun2025.R | Sun and Tu (2025) | 857 | 24 | 0 | 420 |
 | U-BOIN | reproduce_Zhou2019.R | Zhou, Lee and Yuan (2019) | 1340 | 36 | 0 | 0 |
+| Paired simulation | reproduce_Sweeting2025.R | Sweeting et al. (2025) | 20 | 0 | 0 | 45 |
 
-Of the 18,857 values judged by the 29 scripts, 18,287 pass, 465 are
-explained and 105 fail, and 6,826 more are listed for information. The
+Of the 19,575 values judged by the 32 scripts, 19,005 pass, 465 are
+explained and 105 fail, and 6,871 more are listed for information. The
 sections below describe what each script compares.
 
 ## Designs that select the MTD
@@ -145,6 +148,40 @@ elimination rule.
 |:----------------------|-----:|----------:|-----:|-----:|
 | elim_rule = count     |  130 |         0 |    0 |    0 |
 | elim_rule = posterior |    0 |         0 |    0 |  130 |
+
+**PoP.** `reproduce_Fu2025.R` compares the decision boundaries of Table
+1 of Fu, Zhou and Lee (2025), exactly, and the simulations of PoP and
+BOIN with Tables 2, 3, A1 and A2, within four standard errors plus 0.05.
+Tables 2 and A2 are averages over random scenarios, and the standard
+error there comes from the differences between the scenarios. Two
+details of the published simulations are in the program of the authors
+only: the rule that eliminates doses from the selection of the MTD
+applies to any number of patients (`n_elimination = 1`), and every
+random scenario has a dose with a DLT rate within 0.05 of the target.
+Table A2 prints the loss 0.15 of the text as 0.2. The Keyboard design
+and the CRM of the article are not in the package.
+`compare-with-PoPdesign.R` compares the package with ‘PoPdesign’: the
+boundaries for 12 targets and four pairs of cutoffs, where a row has the
+number of equal values, and the operating characteristics of the
+scenarios of Table 3 for cohorts of three patients.
+
+| Part           | PASS | EXPLAINED | FAIL | INFO |
+|:---------------|-----:|----------:|-----:|-----:|
+| Table 1, PoP   |   40 |         0 |    0 |    0 |
+| Table 3, PoP   |   56 |         0 |    0 |    0 |
+| Table 3, BOIN  |   56 |         0 |    0 |    0 |
+| Table A1, PoP  |   56 |         0 |    0 |    0 |
+| Table A1, BOIN |   56 |         0 |    0 |    0 |
+| Table 2, PoP   |   60 |         0 |    0 |    0 |
+| Table 2, BOIN  |   60 |         0 |    0 |    0 |
+| Table A2, BOIN |   18 |         0 |    0 |    0 |
+| Table A2, PoP  |  144 |         0 |    0 |    0 |
+
+| Part                     | PASS | EXPLAINED | FAIL | INFO |
+|:-------------------------|-----:|----------:|-----:|-----:|
+| Boundaries               |   48 |         0 |    0 |    0 |
+| Trials without titration |   52 |         0 |    0 |    0 |
+| Trials with titration    |   52 |         0 |    0 |    0 |
 
 **Accelerated BOIN.** `reproduce_Kojima2024.R` compares the accelerated
 BOIN design (`ABOIN` in the table, `titration_doses = 2` and
@@ -655,6 +692,32 @@ the text are judged as well.
 | Table S8, U-BOIN                                  |  128 |         0 |    0 |    0 |
 | Table S8, U-BOIN, s1 = 9 as in the text           |   72 |        16 |    0 |    0 |
 
+## Paired simulation
+
+With `paired = TRUE` the designs treat the same simulated patients, the
+potential outcome simulation of Sweeting et al. (2025), and
+[`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
+estimates the difference between designs. `reproduce_Sweeting2025.R`
+compares the BOIN design with Table 2 of the article, whose values are
+exact and rounded to whole percentages. The other rows are the
+comparison of two variants of BOIN12 in Section 4.4 and in Web Table A3.
+They are INFO, because the article uses the BOIN12 design of the
+‘escalation’ package, which departs from Lin et al. (2020) in the rules
+listed at the top of the script.
+
+| Part         | PASS | EXPLAINED | FAIL | INFO |
+|:-------------|-----:|----------:|-----:|-----:|
+| Table 2      |   20 |         0 |    0 |    0 |
+| Section 4.4  |    0 |         0 |    0 |    9 |
+| Web Table A3 |    0 |         0 |    0 |   36 |
+
+The trials of every design with paired patients were also compared with
+a separate generation of the latent variables in Python, count by count,
+and with trials without pairing in distribution, and the standard errors
+of
+[`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
+with the variation of the differences over repeated simulations.
+
 ## Values that are explained
 
 The rows of `inst/validation/explained.csv`, grouped by script and
@@ -879,6 +942,10 @@ Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for
 Dose Escalation With Selected Dose Combinations in Oncology Phase I
 Trials. arXiv:2605.04212.
 
+Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for
+phase I clinical trials. *Journal of the American Statistical
+Association*, 120(552), 2646-2657.
+
 Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC: A
 Bayesian optimal interval design considering efficacy and toxicity to
 identify the optimal dose combinations. *Statistical Methods in Medical
@@ -913,6 +980,10 @@ Statistical Society: Series C*, 68, 289-308.
 Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
 I/II design incorporating pharmacokinetics outcomes to find the optimal
 biological dose. *Pharmaceutical Statistics*, 24(1), e2444.
+
+Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
+outcome simulation for efficient head-to-head comparison of adaptive
+dose-finding designs. *Biometrics*, 81(1), ujaf012.
 
 Takeda, K., Taguri, M. and Morita, S. (2018). BOIN-ET: Bayesian optimal
 interval design for dose finding based on both efficacy and toxicity

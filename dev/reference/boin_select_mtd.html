@@ -20,7 +20,7 @@
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-tite.html">Late-onset toxicity with the TITE-BOIN design</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-backfill.html">Backfilling with the BF-BOIN and BE-BOIN designs</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN and waterfall designs</a></li>
@@ -65,7 +65,8 @@
 <span>  bound_mtd <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  p_tox <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mtd_max_estimate <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  min_mtd_sample <span class="op">=</span> <span class="fl">1</span></span>
+<span>  min_mtd_sample <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  n_elimination <span class="op">=</span> <span class="fl">3</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -124,6 +125,11 @@ still be selected. Supplying it bounds the selection whatever
 <dt id="arg-min-mtd-sample">min_mtd_sample<a class="anchor" aria-label="anchor" href="#arg-min-mtd-sample"></a></dt>
 <dd><p>Integer scalar. Smallest number of patients a dose must have received to be
 eligible. Defaults to 1, which admits every dose that treated a patient.</p></dd>
+
+
+<dt id="arg-n-elimination">n_elimination<a class="anchor" aria-label="anchor" href="#arg-n-elimination"></a></dt>
+<dd><p>Integer scalar. Number of patients a dose needs before it can be
+eliminated. Defaults to 3, the value of the BOIN design.</p></dd>
 
 </dl></div>
     <div class="section level2">

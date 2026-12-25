@@ -2,20 +2,106 @@
 
 ## simFastBOIN (development version)
 
-This version adds seven designs: BOIN-CS and BOIN-CE of Chen, Zhou et
-al. (2026), which run the drug-combination design on selected
-combinations; the iBOIN-ET design of Zhao, Liu and Takeda (2023), which
-brings prior information into BOIN-ET; PKBOIN-12 and TITE-PKBOIN-12 of
-Sun and Tu (2025), which add pharmacokinetic outcomes to BOIN12 and
-TITE-BOIN12; the seamless two-stage design of Takeda, Zhu, Yimer and
-Hirakawa (2026), which compares two doses in a second stage after
-BF-BOIN-ET; BOIN-MC of Takeda and Kojima (2026), which finds the optimal
-dose of a drug alone and then together with a second drug; BARD of Zhao,
-Liu, Lin and Yuan (2025), which compares two doses in a second stage
-after BF-BOIN; and MAB-BOIN of Kojima and Takeda (2026), which chooses
-the backfill dose by a multi-armed bandit algorithm. Every design now
-has a decision table or a function that returns the next dose of a
-running trial, with a figure. Existing functions keep their results.
+This version adds eight designs: the PoP design of Fu, Zhou and Lee
+(2025), which decides from a predictive Bayes factor; BOIN-CS and
+BOIN-CE of Chen, Zhou et al. (2026), which run the drug-combination
+design on selected combinations; the iBOIN-ET design of Zhao, Liu and
+Takeda (2023), which brings prior information into BOIN-ET; PKBOIN-12
+and TITE-PKBOIN-12 of Sun and Tu (2025), which add pharmacokinetic
+outcomes to BOIN12 and TITE-BOIN12; the seamless two-stage design of
+Takeda, Zhu, Yimer and Hirakawa (2026), which compares two doses in a
+second stage after BF-BOIN-ET; BOIN-MC of Takeda and Kojima (2026),
+which finds the optimal dose of a drug alone and then together with a
+second drug; BARD of Zhao, Liu, Lin and Yuan (2025), which compares two
+doses in a second stage after BF-BOIN; and MAB-BOIN of Kojima and Takeda
+(2026), which chooses the backfill dose by a multi-armed bandit
+algorithm. Every design now has a decision table or a function that
+returns the next dose of a running trial, with a figure. Designs can be
+simulated on the same patients, the potential outcome simulation of
+Sweeting et al. (2025), and compared precisely with the new function
+[`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md).
+Existing functions keep their results.
+
+### PoP
+
+- [`pop_cutoff()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_cutoff.md),
+  [`pop_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_boundary.md)
+  and
+  [`pop_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_decision_table.md)
+  give the cutoffs, the boundaries and the decision table of the
+  posterior predictive (PoP) design. The boundaries and the table have
+  [`print()`](https://rdrr.io/r/base/print.html) methods and the table a
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method.
+
+- [`sim_pop()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop.md)
+  and
+  [`sim_pop_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop_multi.md)
+  give the operating characteristics, and
+  [`pop_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_simulate.md)
+  the trials of the C++ engine (`src/pop_core.h`). The design excludes
+  doses as too toxic, and lower doses as subtherapeutic. The results
+  print like those of
+  [`sim_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin.md)
+  and enter
+  [`oc_results()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.md)
+  and
+  [`oc_compare()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md).
+
+- The defaults follow the text of the article: the MTD is selected after
+  the elimination of doses with three patients or more. The simulations
+  of the article apply this rule to any number of patients, which
+  matters for cohorts of one or two; `n_elimination = 1` does the same.
+  [`boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_select_mtd.md)
+  has the new argument `n_elimination` as well, with the default 3 of
+  the BOIN design.
+
+- The C++ core was compared trial by trial with an implementation of the
+  article in Python on the same random numbers (150 settings of 100
+  trials, no difference).
+
+- `inst/reproduce/reproduce_Fu2025.R` compares the package with Tables
+  1, 2, 3, A1 and A2 of the article for PoP and BOIN: all 546 values are
+  equal or lie within simulation error.
+  `inst/validation/compare-with-PoPdesign.R` compares it with the
+  ‘PoPdesign’ package of the authors: all 14,400 boundary values are
+  equal, and all 104 simulated values agree within simulation error.
+
+### Simulation on the same patients
+
+- All simulation functions but
+  [`sim_3p3()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_3p3.md)
+  have the new last argument `paired`. With `paired = TRUE` every
+  patient has latent variables that fix the outcomes at all doses: the
+  DLT, the response, the grades, the pharmacokinetic outcome, the
+  prognostic factors and the times. The designs simulated with the same
+  seed then treat the same patients, trial by trial. Backfilled
+  patients, the second stage of a design and every subtrial of a
+  combination have latent variables of their own. With the default,
+  `paired = FALSE`, the trials are the same as before for the same seed.
+
+- [`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
+  estimates the differences between designs in the quantities of
+  [`oc_compare()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md),
+  with standard errors, confidence intervals, the correlation between
+  the designs and the efficiency relative to independent simulations. It
+  also takes independent results and the exact ones of
+  [`oc_3p3()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_3p3.md).
+  It has [`print()`](https://rdrr.io/r/base/print.html) and
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
+
+- The outcomes were compared, count by count, with the latent variables
+  of a separate program in Python for all designs, and the operating
+  characteristics of 30 designs with those without pairing, which they
+  match within simulation error. The values of
+  [`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
+  agree with a separate calculation, and its standard errors with the
+  variation over 1,000 repeated simulations.
+
+- `inst/reproduce/reproduce_Sweeting2025.R` reproduces the 20 exact
+  selection percentages of BOIN in Table 2 of the article. The
+  comparison of two variants of BOIN12 is listed for information,
+  because the article uses the ‘escalation’ package, whose BOIN12 design
+  has other rules.
 
 ### The next dose of a trial
 

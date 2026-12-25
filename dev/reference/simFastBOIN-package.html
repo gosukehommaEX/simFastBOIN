@@ -28,7 +28,7 @@
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-tite.html">Late-onset toxicity with the TITE-BOIN design</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-backfill.html">Backfilling with the BF-BOIN and BE-BOIN designs</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN and waterfall designs</a></li>
@@ -153,6 +153,30 @@
 
     <dt><code><a href="gboin_select_mtd.html">gboin_select_mtd</a></code></dt>
 <dd><p>MTD selection from the total toxicity scores.</p></dd>
+
+
+</dl></div>
+    <div class="section level2">
+    <h2 id="predictive-bayes-factor-pop-">Predictive Bayes factor (PoP)<a class="anchor" aria-label="anchor" href="#predictive-bayes-factor-pop-"></a></h2>
+
+
+<p></p><dl><dt><code><a href="pop_cutoff.html">pop_cutoff</a></code></dt>
+<dd><p>Cutoffs of the predictive Bayes factor from the losses of wrong decisions.</p></dd>
+
+    <dt><code><a href="pop_boundary.html">pop_boundary</a></code></dt>
+<dd><p>Decision boundaries of the PoP design of Fu, Zhou and Lee (2025) as a function of sample size.</p></dd>
+
+    <dt><code><a href="pop_decision_table.html">pop_decision_table</a></code></dt>
+<dd><p>Decision table indexed by DLTs and patients, with print and plot methods.</p></dd>
+
+    <dt><code><a href="sim_pop.html">sim_pop</a></code></dt>
+<dd><p>Operating characteristics of the PoP design for one scenario.</p></dd>
+
+    <dt><code><a href="sim_pop_multi.html">sim_pop_multi</a></code></dt>
+<dd><p>The same for several scenarios.</p></dd>
+
+    <dt><code><a href="pop_simulate.html">pop_simulate</a></code></dt>
+<dd><p>Raw trial data from the PoP engine.</p></dd>
 
 
 </dl></div>
@@ -532,6 +556,9 @@
     <dt><code><a href="oc_compare.html">oc_compare</a></code></dt>
 <dd><p>Several designs judged against the true doses, with print and plot methods.</p></dd>
 
+    <dt><code><a href="oc_difference.html">oc_difference</a></code></dt>
+<dd><p>Differences between designs with their Monte Carlo errors, for designs simulated on the same patients (<code>paired = TRUE</code>, Sweeting et al., 2025) or on independent ones, with print and plot methods.</p></dd>
+
 
 </dl></div>
     <div class="section level2">
@@ -553,6 +580,13 @@
   unified model-assisted phase I trial design accounting for toxicity
   grades, and binary or continuous end points. Journal of the Royal
   Statistical Society: Series C, 68, 289-308. <a href="https://doi.org/10.1111/rssc.12263" class="external-link">doi:10.1111/rssc.12263</a></p>
+<p>Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for
+  phase I clinical trials. Journal of the American Statistical Association,
+  120, 2646-2657. <a href="https://doi.org/10.1080/01621459.2025.2484044" class="external-link">doi:10.1080/01621459.2025.2484044</a></p>
+<p>Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
+  outcome simulation for efficient head-to-head comparison of adaptive
+  dose-finding designs. Biometrics, 81, ujaf012.
+  <a href="https://doi.org/10.1093/biomtc/ujaf012" class="external-link">doi:10.1093/biomtc/ujaf012</a></p>
 <p>Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
   Patients in Phase I Dose-Escalation Trials Using Bayesian Optimal Interval
   Design (BOIN). Clinical Cancer Research, 30(4), 673-679.</p>

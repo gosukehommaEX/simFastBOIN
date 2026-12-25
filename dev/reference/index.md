@@ -86,6 +86,33 @@ scores.
 - [`gboin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_select_mtd.md)
   : Select the MTD of a gBOIN Trial
 
+## Predictive Bayes factor (PoP)
+
+Cutoffs, boundaries, decision table, simulated trials and operating
+characteristics of the PoP design, which compares the current dose with
+the target by a predictive Bayes factor.
+
+- [`pop_cutoff()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_cutoff.md)
+  : Cutoffs of the PoP Design from a Loss Function
+- [`pop_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_boundary.md)
+  : Decision Boundaries of the PoP Design
+- [`print(`*`<pop_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.pop_boundary.md)
+  : Print PoP Decision Boundaries
+- [`as.data.frame(`*`<pop_boundary>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/as.data.frame.pop_boundary.md)
+  : Convert PoP Decision Boundaries to a Data Frame
+- [`pop_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_decision_table.md)
+  : Decision Table for the PoP Design
+- [`print(`*`<pop_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.pop_decision_table.md)
+  : Print a PoP Decision Table
+- [`plot(`*`<pop_decision_table>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.pop_decision_table.md)
+  : Plot a PoP Decision Table
+- [`sim_pop()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop.md)
+  : Operating Characteristics of the PoP Design
+- [`sim_pop_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop_multi.md)
+  : Operating Characteristics of the PoP Design in Several Scenarios
+- [`pop_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_simulate.md)
+  : Simulate PoP Trials
+
 ## Late-onset toxicity (TITE-BOIN)
 
 - [`tite_boin_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_decision_table.md)
@@ -551,8 +578,9 @@ comb_boin_next() and boin_mc_next_subtrial().
 
 ## Tables and figures
 
-True scenarios, and the results of several designs set side by side and
-judged against the true doses.
+True scenarios, the results of several designs set side by side and
+judged against the true doses, and the differences between designs with
+their Monte Carlo errors.
 
 - [`oc_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_scenarios.md)
   : True Dose-Toxicity and Dose-Response Scenarios
@@ -572,3 +600,9 @@ judged against the true doses.
   : Print a Comparison of Designs
 - [`plot(`*`<oc_compare>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.oc_compare.md)
   : Plot a Comparison of Designs
+- [`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
+  : Difference Between Designs with Its Monte Carlo Error
+- [`print(`*`<oc_difference>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.oc_difference.md)
+  : Print the Differences Between Designs
+- [`plot(`*`<oc_difference>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.oc_difference.md)
+  : Plot the Differences Between Designs

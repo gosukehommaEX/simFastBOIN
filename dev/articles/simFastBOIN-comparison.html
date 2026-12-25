@@ -38,7 +38,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</a></li>
+<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-tite.html">Late-onset toxicity with the TITE-BOIN design</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-backfill.html">Backfilling with the BF-BOIN and BE-BOIN designs</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN and waterfall designs</a></li>
@@ -85,7 +85,9 @@
 <p>A design is chosen by running the candidate designs under the same
 scenarios and setting their operating characteristics side by side.
 Three functions do this for every design of the package but the
-waterfall design.</p>
+waterfall design. A fourth one, <code><a href="../reference/oc_difference.html">oc_difference()</a></code>, tells how
+much two designs differ and how precise that estimate is; it has a
+section of its own below.</p>
 <ul>
 <li>
 <code><a href="../reference/oc_scenarios.html">oc_scenarios()</a></code> tabulates the scenarios with the true
@@ -319,6 +321,104 @@ BF-BOIN treats 38.6 patients on average, the backfilled ones included,
 against 29.6 for BOIN. The designs without time have no duration.</p>
 </div>
 <div class="section level2">
+<h2 id="how-much-do-two-designs-differ">How much do two designs differ?<a class="anchor" aria-label="anchor" href="#how-much-do-two-designs-differ"></a>
+</h2>
+<p>The percentages of two designs are estimates from simulated trials,
+and so is their difference. With 1,000 independent trials per design,
+the difference of two percentages near 60 has a standard error of about
+2.2 points, so that the designs have to differ by 4 points or more
+before the simulation shows it.</p>
+<p>Sweeting et al. (2025) reduce this error by treating the same
+simulated patients in all designs. Every patient has a tolerance, a
+number between 0 and 1 that is drawn before the trial, and has a DLT at
+every dose whose DLT rate is above it. The outcomes of the patient at
+all doses are thus fixed, and a design only decides which of them is
+observed. Two designs that make the same decisions then see the same
+outcomes, and the difference comes only from the trials in which they
+decide differently.</p>
+<p>With <code>paired = TRUE</code> the simulation functions of the
+package work in this way, for the DLT and also for the response, the
+grades, the exposure and the arrival times. Designs with the same seed
+are then paired trial by trial and patient by patient.
+<code>keep_trials = TRUE</code> keeps the trials, from which
+<code><a href="../reference/oc_difference.html">oc_difference()</a></code> computes the differences from a reference
+design, the first one by default. Here iBOIN, the PoP design of Fu, Zhou
+and Lee (2025) and BF-BOIN are compared with BOIN.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">paired_design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">design</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>paired <span class="op">=</span> <span class="cn">TRUE</span>, keep_trials <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">boin_p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_boin_multi</span>, <span class="va">paired_design</span><span class="op">)</span></span>
+<span><span class="va">iboin_p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_iboin_multi</span>,</span>
+<span>                   <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">paired_design</span>,</span>
+<span>                     <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>skeleton <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.04</span>, <span class="fl">0.10</span>, <span class="fl">0.19</span>, <span class="fl">0.30</span>, <span class="fl">0.42</span><span class="op">)</span>,</span>
+<span>                          prior_ess <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">pop_p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_pop_multi</span>, <span class="va">paired_design</span><span class="op">)</span></span>
+<span><span class="va">bf_p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_bf_boin_multi</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">paired_design</span>, <span class="va">timing</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">difference</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/oc_difference.html">oc_difference</a></span><span class="op">(</span>BOIN <span class="op">=</span> <span class="va">boin_p</span>, iBOIN <span class="op">=</span> <span class="va">iboin_p</span>, PoP <span class="op">=</span> <span class="va">pop_p</span>,</span>
+<span>                            <span class="st">"BF-BOIN"</span> <span class="op">=</span> <span class="va">bf_p</span>, truth <span class="op">=</span> <span class="va">truth</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">difference</span><span class="op">[</span><span class="va">difference</span><span class="op">$</span><span class="va">scenario</span> <span class="op">==</span> <span class="st">"Scenario 1"</span>, <span class="op">]</span>,</span>
+<span>      metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pct_correct"</span>, <span class="st">"pct_overdose_selected"</span>,</span>
+<span>                  <span class="st">"total_n_pts"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Difference from the reference design</span></span>
+<span><span class="co">#&gt; Overdose: true DLT probability above 0.3 </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Scenario 1: iBOIN - BOIN (paired trials)</span></span>
+<span><span class="co">#&gt;                       Design Reference Difference    SE         95% CI</span></span>
+<span><span class="co">#&gt; Correct selection (%)  56.10     49.20       6.90 1.259   [4.43, 9.37]</span></span>
+<span><span class="co">#&gt; Overdose selected (%)  14.10     17.80      -3.70 0.968 [-5.60, -1.80]</span></span>
+<span><span class="co">#&gt; Patients               29.69     29.61       0.08 0.034   [0.01, 0.15]</span></span>
+<span><span class="co">#&gt;                       Correlation Efficiency</span></span>
+<span><span class="co">#&gt; Correct selection (%)        0.68        3.1</span></span>
+<span><span class="co">#&gt; Overdose selected (%)        0.65        2.9</span></span>
+<span><span class="co">#&gt; Patients                     0.64        2.6</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Scenario 1: PoP - BOIN (paired trials)</span></span>
+<span><span class="co">#&gt;                       Design Reference Difference    SE        95% CI</span></span>
+<span><span class="co">#&gt; Correct selection (%)  49.80     49.20       0.60 1.020 [-1.40, 2.60]</span></span>
+<span><span class="co">#&gt; Overdose selected (%)  16.80     17.80      -1.00 0.599 [-2.17, 0.17]</span></span>
+<span><span class="co">#&gt; Patients               29.95     29.61       0.34 0.044  [0.25, 0.43]</span></span>
+<span><span class="co">#&gt;                       Correlation Efficiency</span></span>
+<span><span class="co">#&gt; Correct selection (%)        0.79        4.8</span></span>
+<span><span class="co">#&gt; Overdose selected (%)        0.87        8.0</span></span>
+<span><span class="co">#&gt; Patients                     0.24        1.2</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Scenario 1: BF-BOIN - BOIN (paired trials)</span></span>
+<span><span class="co">#&gt;                       Design Reference Difference    SE         95% CI</span></span>
+<span><span class="co">#&gt; Correct selection (%)  50.00     49.20       0.80 1.149  [-1.45, 3.05]</span></span>
+<span><span class="co">#&gt; Overdose selected (%)  13.50     17.80      -4.30 0.782 [-5.83, -2.77]</span></span>
+<span><span class="co">#&gt; Patients               38.12     29.61       8.51 0.168   [8.18, 8.84]</span></span>
+<span><span class="co">#&gt;                       Correlation Efficiency</span></span>
+<span><span class="co">#&gt; Correct selection (%)        0.74        3.8</span></span>
+<span><span class="co">#&gt; Overdose selected (%)        0.77        4.3</span></span>
+<span><span class="co">#&gt; Patients                     0.42        1.2</span></span></code></pre></div>
+<p>In Scenario 1, iBOIN selects the MTD more often than BOIN by 6.9
+points, with a standard error of 1.3 points instead of 2.2. The
+efficiency is the square of the ratio of the two: independent
+simulations would need 3.1 times as many trials for the same precision.
+For the correct selection it lies between 2 and 7.9 in the three
+scenarios. It is high for designs that seldom decide differently.
+Backfilled patients have tolerances of their own, so that those of the
+dose escalation remain the same in BOIN and BF-BOIN.</p>
+<p><code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> draws the differences with their confidence
+intervals. The pale lines are the intervals that independent simulations
+would have given.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">difference</span><span class="op">)</span></span></code></pre></div>
+<p><img src="simFastBOIN-comparison_files/figure-html/difference-plot-1.png" class="r-plt" alt="" width="672"></p>
+<p>Pairing concerns the comparison only. The operating characteristics
+of a single design have the same distribution with and without it,
+although the simulated trials for a given seed are other ones. The 3+3
+design needs no pairing, because the results of <code><a href="../reference/oc_3p3.html">oc_3p3()</a></code>
+are exact; they can be passed to <code><a href="../reference/oc_difference.html">oc_difference()</a></code> as they
+are.</p>
+<p><code>inst/reproduce/reproduce_Sweeting2025.R</code> repeats the
+simulations of the article with this package. The 20 exact selection
+percentages of BOIN in its Table 2 are reproduced (20 within simulation
+error). Its comparison of two variants of BOIN12 is shown beside the
+published one without a judgment, because the article uses the
+‘escalation’ package, whose BOIN12 design has other rules.</p>
+</div>
+<div class="section level2">
 <h2 id="scores-in-the-place-of-dlt-rates-gboin-and-gboin-et">Scores in the place of DLT rates: gBOIN and gBOIN-ET<a class="anchor" aria-label="anchor" href="#scores-in-the-place-of-dlt-rates-gboin-and-gboin-et"></a>
 </h2>
 <p>The results of gBOIN and gBOIN-ET hold the true mean normalized
@@ -329,7 +429,7 @@ and they are compared with designs on the same scores, for example the
 two elimination rules of gBOIN in Scenarios 1 and 7 of Mu et al. (2019),
 with the equivalent toxicity scores 0, 0.5, 1 and 1.5 and a target score
 of 0.47.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">grade_scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Scenario 1"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.83</span>, <span class="fl">0.75</span>, <span class="fl">0.62</span>, <span class="fl">0.51</span>, <span class="fl">0.34</span>, <span class="fl">0.19</span><span class="op">)</span>,</span>
 <span>                       <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.12</span>, <span class="fl">0.15</span>, <span class="fl">0.18</span>, <span class="fl">0.19</span>, <span class="fl">0.16</span>, <span class="fl">0.11</span><span class="op">)</span>,</span>
@@ -383,7 +483,7 @@ categories scored 0, 0.25, 1 and 3 with a target efficacy score of 1.75,
 and dose 4 as the optimal dose of the article. gBOIN-ET and
 TITE-gBOIN-ET, the latter with windows of 30 and 60 days and one patient
 every 10 days, are compared on the same scores:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">g_design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.47</span> <span class="op">/</span> <span class="fl">1.5</span>, target_resp <span class="op">=</span> <span class="fl">1.75</span> <span class="op">/</span> <span class="fl">3</span>,</span>
 <span>                 p_grade <span class="op">=</span> <span class="va">grade_scenarios</span><span class="op">[[</span><span class="st">"Scenario 1"</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>                 p_resp_grade <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.60</span>, <span class="fl">0.50</span>, <span class="fl">0.30</span>, <span class="fl">0.15</span>, <span class="fl">0.10</span>, <span class="fl">0.05</span><span class="op">)</span>,</span>
@@ -432,7 +532,7 @@ of U-BOIN, are those of <code>psi00 = 30</code> and
 that the true OBD is the same for every design; the DLT and the response
 of a patient are independent here. BOIN-ET needs the response rate that
 it aims at, set to 0.50.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">obd_scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Scenario 1"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
 <span>                      p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.20</span>, <span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.65</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -520,7 +620,7 @@ it aims at, set to 0.50.</p>
 <span><span class="co">#&gt; BOIN12 (OBD)               0.9     53.7</span></span>
 <span><span class="co">#&gt; U-BOIN (OBD)               1.7     53.5</span></span>
 <span><span class="co">#&gt; BOIN-ET (OBD)              1.2     53.7</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">comparison_obd</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-comparison_files/figure-html/compare-obd-plot-1.png" class="r-plt" alt="" width="672"></p>
 <p>In Scenario 3 the response rate peaks at dose 2, the true OBD, which
@@ -541,7 +641,7 @@ lowest acceptable response rate 0.20 and the trials have 24 patients in
 cohorts of three. The BOIN drug-combination design selects an MTD
 combination, and Comb-BOIN12 and BOIN-ETC an optimal dose combination;
 BOIN-ETC aims at a response rate of 0.60.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comb_scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Kakizume 1"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.10</span>, <span class="fl">0.30</span>, <span class="fl">0.30</span>, <span class="fl">0.50</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
@@ -622,7 +722,7 @@ BOIN-ETC aims at a response rate of 0.60.</p>
 <p>For a combination, the <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method of
 <code><a href="../reference/oc_results.html">oc_results()</a></code> draws one matrix of tiles for every design and
 scenario.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/oc_results.html">oc_results</a></span><span class="op">(</span><span class="st">"BOIN combination"</span> <span class="op">=</span> <span class="va">comb</span>, <span class="st">"Comb-BOIN12"</span> <span class="op">=</span> <span class="va">comb12</span>,</span>
 <span>                <span class="st">"BOIN-ETC"</span> <span class="op">=</span> <span class="va">etc</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-comparison_files/figure-html/comb-results-plot-1.png" class="r-plt" alt="" width="672"></p>
@@ -636,7 +736,7 @@ reshaped and written to a file like any other; their
 <code><a href="../reference/oc_results.html">oc_results()</a></code> takes the per-dose quantities to show, and the
 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods take the quantity or the columns to
 draw.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">results</span><span class="op">[</span><span class="va">results</span><span class="op">$</span><span class="va">scenario</span> <span class="op">==</span> <span class="st">"Scenario 2"</span>, <span class="op">]</span>,</span>
 <span>      metric <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sel_percent"</span>, <span class="st">"n_tox"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Operating characteristics of 5 design(s) in 1 scenario(s)</span></span>
@@ -663,7 +763,7 @@ draw.</p>
 <span><span class="co">#&gt; TITE-BOIN              0.1     28.5  7.7         -     15.3</span></span>
 <span><span class="co">#&gt; BF-BOIN                0.1     32.8  8.6      10.2     19.5</span></span>
 <span><span class="co">#&gt; 3+3                    9.4     10.0  2.7         -        -</span></span></code></pre></div>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">comparison</span>, metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pct_no_selection"</span>, <span class="st">"total_n_pts"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-comparison_files/figure-html/more-plot-1.png" class="r-plt" alt="" width="672"></p>
 <p>Three arguments change the definitions. <code>tox_limit</code> of
@@ -677,6 +777,9 @@ dose within 3 points of the highest utility as an OBD.</p>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
+<p>Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design
+for phase I clinical trials. <em>Journal of the American Statistical
+Association</em>, 120(552), 2646-2657.</p>
 <p>Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC:
 A Bayesian optimal interval design considering efficacy and toxicity to
 identify the optimal dose combinations. <em>Statistical Methods in
@@ -693,6 +796,9 @@ Research</em>, 17(2), 266-276.</p>
 a unified model-assisted phase I trial design accounting for toxicity
 grades, and binary or continuous end points. <em>Journal of the Royal
 Statistical Society: Series C</em>, 68, 289-308.</p>
+<p>Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
+outcome simulation for efficient head-to-head comparison of adaptive
+dose-finding designs. <em>Biometrics</em>, 81(1), ujaf012.</p>
 <p>Takeda, K., Yamaguchi, Y., Taguri, M. and Morita, S. (2023).
 TITE-gBOIN-ET: Time-to-event generalized Bayesian optimal interval
 design to accelerate dose-finding accounting for ordinal graded efficacy

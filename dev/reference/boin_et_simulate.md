@@ -30,7 +30,8 @@ boin_et_simulate(
   resp_cor_type = c("copula", "binary"),
   boinet_compatible = FALSE,
   prior = rep(1/6, 6),
-  seed = 123
+  seed = 123,
+  paired = FALSE
 )
 ```
 
@@ -150,6 +151,14 @@ boin_et_simulate(
   Integer scalar or `NULL`. Random seed. When `NULL` the current state
   of the random number generator is used. The state of the calling
   session is restored on exit. Defaults to 123.
+
+- paired:
+
+  Logical scalar. Give each simulated patient the same latent outcomes
+  whatever the design, so that designs simulated with the same `seed`
+  can be compared with few trials, see
+  [`oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md).
+  Defaults to `FALSE`.
 
 ## Value
 

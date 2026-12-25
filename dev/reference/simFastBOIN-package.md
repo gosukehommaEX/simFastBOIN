@@ -118,6 +118,35 @@ seed agree to the last trial.
 
   MTD selection from the total toxicity scores.
 
+## Predictive Bayes factor (PoP)
+
+- [`pop_cutoff`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_cutoff.md):
+
+  Cutoffs of the predictive Bayes factor from the losses of wrong
+  decisions.
+
+- [`pop_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_boundary.md):
+
+  Decision boundaries of the PoP design of Fu, Zhou and Lee (2025) as a
+  function of sample size.
+
+- [`pop_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_decision_table.md):
+
+  Decision table indexed by DLTs and patients, with print and plot
+  methods.
+
+- [`sim_pop`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop.md):
+
+  Operating characteristics of the PoP design for one scenario.
+
+- [`sim_pop_multi`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop_multi.md):
+
+  The same for several scenarios.
+
+- [`pop_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_simulate.md):
+
+  Raw trial data from the PoP engine.
+
 ## Backfilling
 
 - [`sim_bf_boin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin.md):
@@ -610,6 +639,12 @@ seed agree to the last trial.
   Several designs judged against the true doses, with print and plot
   methods.
 
+- [`oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md):
+
+  Differences between designs with their Monte Carlo errors, for designs
+  simulated on the same patients (`paired = TRUE`, Sweeting et
+  al., 2025) or on independent ones, with print and plot methods.
+
 ## References
 
 Liu S. and Yuan, Y. (2015). Bayesian Optimal Interval Designs for Phase
@@ -639,6 +674,16 @@ unified model-assisted phase I trial design accounting for toxicity
 grades, and binary or continuous end points. Journal of the Royal
 Statistical Society: Series C, 68, 289-308.
 [doi:10.1111/rssc.12263](https://doi.org/10.1111/rssc.12263)
+
+Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for
+phase I clinical trials. Journal of the American Statistical
+Association, 120, 2646-2657.
+[doi:10.1080/01621459.2025.2484044](https://doi.org/10.1080/01621459.2025.2484044)
+
+Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
+outcome simulation for efficient head-to-head comparison of adaptive
+dose-finding designs. Biometrics, 81, ujaf012.
+[doi:10.1093/biomtc/ujaf012](https://doi.org/10.1093/biomtc/ujaf012)
 
 Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 Patients in Phase I Dose-Escalation Trials Using Bayesian Optimal

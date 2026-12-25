@@ -31,7 +31,8 @@ sim_boin_multi(
   keep_trials = FALSE,
   verbose = FALSE,
   seed = 123,
-  titration_doses = NULL
+  titration_doses = NULL,
+  paired = FALSE
 )
 ```
 
@@ -151,6 +152,14 @@ sim_boin_multi(
   [`boin_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_simulate.md).
   Set it with `n_earlystop = 6` for the accelerated BOIN design of
   Kojima et al. (2024). Defaults to `NULL`, every dose.
+
+- paired:
+
+  Logical scalar. Give each simulated patient the same latent outcomes
+  whatever the design, so that designs simulated with the same `seed`
+  can be compared with few trials, see
+  [`oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md).
+  Defaults to `FALSE`.
 
 ## Value
 

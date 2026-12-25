@@ -5,7 +5,10 @@
 A design is chosen by running the candidate designs under the same
 scenarios and setting their operating characteristics side by side.
 Three functions do this for every design of the package but the
-waterfall design.
+waterfall design. A fourth one,
+[`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md),
+tells how much two designs differ and how precise that estimate is; it
+has a section of its own below.
 
 - [`oc_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_scenarios.md)
   tabulates the scenarios with the true doses: the true MTD, the dose
@@ -265,6 +268,118 @@ are 57.5 and 65.7 for iBOIN against 62.4 and 70.8 for BOIN. In Scenario
 1, TITE-BOIN lasts 16.3 months on average and BF-BOIN 21.9 months;
 BF-BOIN treats 38.6 patients on average, the backfilled ones included,
 against 29.6 for BOIN. The designs without time have no duration.
+
+## How much do two designs differ?
+
+The percentages of two designs are estimates from simulated trials, and
+so is their difference. With 1,000 independent trials per design, the
+difference of two percentages near 60 has a standard error of about 2.2
+points, so that the designs have to differ by 4 points or more before
+the simulation shows it.
+
+Sweeting et al. (2025) reduce this error by treating the same simulated
+patients in all designs. Every patient has a tolerance, a number between
+0 and 1 that is drawn before the trial, and has a DLT at every dose
+whose DLT rate is above it. The outcomes of the patient at all doses are
+thus fixed, and a design only decides which of them is observed. Two
+designs that make the same decisions then see the same outcomes, and the
+difference comes only from the trials in which they decide differently.
+
+With `paired = TRUE` the simulation functions of the package work in
+this way, for the DLT and also for the response, the grades, the
+exposure and the arrival times. Designs with the same seed are then
+paired trial by trial and patient by patient. `keep_trials = TRUE` keeps
+the trials, from which
+[`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
+computes the differences from a reference design, the first one by
+default. Here iBOIN, the PoP design of Fu, Zhou and Lee (2025) and
+BF-BOIN are compared with BOIN.
+
+``` r
+
+paired_design <- c(design, list(paired = TRUE, keep_trials = TRUE))
+boin_p <- do.call(sim_boin_multi, paired_design)
+iboin_p <- do.call(sim_iboin_multi,
+                   c(paired_design,
+                     list(skeleton = c(0.04, 0.10, 0.19, 0.30, 0.42),
+                          prior_ess = 3)))
+pop_p <- do.call(sim_pop_multi, paired_design)
+bf_p <- do.call(sim_bf_boin_multi, c(paired_design, timing))
+
+difference <- oc_difference(BOIN = boin_p, iBOIN = iboin_p, PoP = pop_p,
+                            "BF-BOIN" = bf_p, truth = truth)
+print(difference[difference$scenario == "Scenario 1", ],
+      metrics = c("pct_correct", "pct_overdose_selected",
+                  "total_n_pts"))
+#> Difference from the reference design
+#> Overdose: true DLT probability above 0.3 
+#> 
+#> Scenario 1: iBOIN - BOIN (paired trials)
+#>                       Design Reference Difference    SE         95% CI
+#> Correct selection (%)  56.10     49.20       6.90 1.259   [4.43, 9.37]
+#> Overdose selected (%)  14.10     17.80      -3.70 0.968 [-5.60, -1.80]
+#> Patients               29.69     29.61       0.08 0.034   [0.01, 0.15]
+#>                       Correlation Efficiency
+#> Correct selection (%)        0.68        3.1
+#> Overdose selected (%)        0.65        2.9
+#> Patients                     0.64        2.6
+#> 
+#> Scenario 1: PoP - BOIN (paired trials)
+#>                       Design Reference Difference    SE        95% CI
+#> Correct selection (%)  49.80     49.20       0.60 1.020 [-1.40, 2.60]
+#> Overdose selected (%)  16.80     17.80      -1.00 0.599 [-2.17, 0.17]
+#> Patients               29.95     29.61       0.34 0.044  [0.25, 0.43]
+#>                       Correlation Efficiency
+#> Correct selection (%)        0.79        4.8
+#> Overdose selected (%)        0.87        8.0
+#> Patients                     0.24        1.2
+#> 
+#> Scenario 1: BF-BOIN - BOIN (paired trials)
+#>                       Design Reference Difference    SE         95% CI
+#> Correct selection (%)  50.00     49.20       0.80 1.149  [-1.45, 3.05]
+#> Overdose selected (%)  13.50     17.80      -4.30 0.782 [-5.83, -2.77]
+#> Patients               38.12     29.61       8.51 0.168   [8.18, 8.84]
+#>                       Correlation Efficiency
+#> Correct selection (%)        0.74        3.8
+#> Overdose selected (%)        0.77        4.3
+#> Patients                     0.42        1.2
+```
+
+In Scenario 1, iBOIN selects the MTD more often than BOIN by 6.9 points,
+with a standard error of 1.3 points instead of 2.2. The efficiency is
+the square of the ratio of the two: independent simulations would need
+3.1 times as many trials for the same precision. For the correct
+selection it lies between 2 and 7.9 in the three scenarios. It is high
+for designs that seldom decide differently. Backfilled patients have
+tolerances of their own, so that those of the dose escalation remain the
+same in BOIN and BF-BOIN.
+
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws the
+differences with their confidence intervals. The pale lines are the
+intervals that independent simulations would have given.
+
+``` r
+
+plot(difference)
+```
+
+![](simFastBOIN-comparison_files/figure-html/difference-plot-1.png)
+
+Pairing concerns the comparison only. The operating characteristics of a
+single design have the same distribution with and without it, although
+the simulated trials for a given seed are other ones. The 3+3 design
+needs no pairing, because the results of
+[`oc_3p3()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_3p3.md)
+are exact; they can be passed to
+[`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
+as they are.
+
+`inst/reproduce/reproduce_Sweeting2025.R` repeats the simulations of the
+article with this package. The 20 exact selection percentages of BOIN in
+its Table 2 are reproduced (20 within simulation error). Its comparison
+of two variants of BOIN12 is shown beside the published one without a
+judgment, because the article uses the ‘escalation’ package, whose
+BOIN12 design has other rules.
 
 ## Scores in the place of DLT rates: gBOIN and gBOIN-ET
 
@@ -657,6 +772,10 @@ who count every dose within 3 points of the highest utility as an OBD.
 
 ## References
 
+Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for
+phase I clinical trials. *Journal of the American Statistical
+Association*, 120(552), 2646-2657.
+
 Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC: A
 Bayesian optimal interval design considering efficacy and toxicity to
 identify the optimal dose combinations. *Statistical Methods in Medical
@@ -676,6 +795,10 @@ Mu, R., Yuan, Y., Xu, J., Mandrekar, S. J. and Yin, J. (2019). gBOIN: a
 unified model-assisted phase I trial design accounting for toxicity
 grades, and binary or continuous end points. *Journal of the Royal
 Statistical Society: Series C*, 68, 289-308.
+
+Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
+outcome simulation for efficient head-to-head comparison of adaptive
+dose-finding designs. *Biometrics*, 81(1), ujaf012.
 
 Takeda, K., Yamaguchi, Y., Taguri, M. and Morita, S. (2023).
 TITE-gBOIN-ET: Time-to-event generalized Bayesian optimal interval

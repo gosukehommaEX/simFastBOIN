@@ -38,7 +38,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</a></li>
+<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-tite.html">Late-onset toxicity with the TITE-BOIN design</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-backfill.html">Backfilling with the BF-BOIN and BE-BOIN designs</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN and waterfall designs</a></li>
@@ -126,38 +126,45 @@ pending patient. For them the package has functions whose names end in
 <td></td>
 </tr>
 <tr class="even">
+<td>PoP</td>
+<td>
+<code><a href="../reference/pop_decision_table.html">pop_decision_table()</a></code>, <code><a href="../reference/pop_boundary.html">pop_boundary()</a></code>
+</td>
+<td></td>
+</tr>
+<tr class="odd">
 <td>TITE-BOIN</td>
 <td><code><a href="../reference/tite_boin_decision_table.html">tite_boin_decision_table()</a></code></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>BF-BOIN</td>
 <td></td>
 <td><code><a href="../reference/bf_boin_next.html">bf_boin_next()</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>BE-BOIN</td>
 <td></td>
 <td><code><a href="../reference/be_boin_next.html">be_boin_next()</a></code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>BARD</td>
 <td></td>
 <td>
 <code><a href="../reference/bf_boin_next.html">bf_boin_next()</a></code> in the first stage,
 <code><a href="../reference/bard_randomize.html">bard_randomize()</a></code> in the second</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>BOIN drug combination, BOIN-CS, BOIN-CE</td>
 <td></td>
 <td><code><a href="../reference/comb_boin_next.html">comb_boin_next()</a></code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Waterfall</td>
 <td></td>
 <td><code><a href="../reference/waterfall_next.html">waterfall_next()</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>BOIN-ET</td>
 <td>
 <code><a href="../reference/boin_et_decision_table.html">boin_et_decision_table()</a></code>,
@@ -165,38 +172,38 @@ pending patient. For them the package has functions whose names end in
 </td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>iBOIN-ET</td>
 <td><code><a href="../reference/iboin_et_boundary.html">iboin_et_boundary()</a></code></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>gBOIN-ET</td>
 <td><code><a href="../reference/gboin_et_decision_table.html">gboin_et_decision_table()</a></code></td>
 <td><code><a href="../reference/gboin_et_next.html">gboin_et_next()</a></code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TITE-BOIN-ET</td>
 <td><code><a href="../reference/tite_boin_et_decision_table.html">tite_boin_et_decision_table()</a></code></td>
 <td><code><a href="../reference/tite_boin_et_next.html">tite_boin_et_next()</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TITE-gBOIN-ET</td>
 <td>
 <code><a href="../reference/tite_boin_et_decision_table.html">tite_boin_et_decision_table()</a></code> with the scores</td>
 <td><code><a href="../reference/tite_gboin_et_next.html">tite_gboin_et_next()</a></code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>BF-BOIN-ET</td>
 <td></td>
 <td><code><a href="../reference/bf_boin_et_next.html">bf_boin_et_next()</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>MAB-BOIN</td>
 <td></td>
 <td><code><a href="../reference/mab_boin_next.html">mab_boin_next()</a></code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Two-stage BF-BOIN-ET</td>
 <td>
 <code><a href="../reference/two_stage_boundary.html">two_stage_boundary()</a></code> for the second stage</td>
@@ -204,68 +211,68 @@ pending patient. For them the package has functions whose names end in
 <code><a href="../reference/two_stage_bf_boin_et_next.html">two_stage_bf_boin_et_next()</a></code> in the first stage, also
 for the doses of the second</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>BOIN12</td>
 <td><code><a href="../reference/boin12_decision_table.html">boin12_decision_table()</a></code></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TITE-BOIN12</td>
 <td></td>
 <td><code><a href="../reference/tite_boin12_next.html">tite_boin12_next()</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>PKBOIN-12</td>
 <td></td>
 <td><code><a href="../reference/pkboin12_next.html">pkboin12_next()</a></code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TITE-PKBOIN-12</td>
 <td></td>
 <td><code><a href="../reference/tite_pkboin12_next.html">tite_pkboin12_next()</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>U-BOIN</td>
 <td><code><a href="../reference/uboin_utility_table.html">uboin_utility_table()</a></code></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Comb-BOIN12</td>
 <td></td>
 <td><code><a href="../reference/comb_boin12_next.html">comb_boin12_next()</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TITE-Comb-BOIN12</td>
 <td></td>
 <td><code><a href="../reference/tite_comb_boin12_next.html">tite_comb_boin12_next()</a></code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>BOIN-ETC</td>
 <td></td>
 <td><code><a href="../reference/boin_etc_next.html">boin_etc_next()</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>BOIN-MC</td>
 <td></td>
 <td>
 <code><a href="../reference/boin_mc_next_subtrial.html">boin_mc_next_subtrial()</a></code> for the next subtrial,
 <code><a href="../reference/bf_boin_et_next.html">bf_boin_et_next()</a></code> along the combinations of a subtrial</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>3+3</td>
 <td><code><a href="../reference/decision_table_3p3.html">decision_table_3p3()</a></code></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>All of them can be printed, and all but <code><a href="../reference/boin_boundary.html">boin_boundary()</a></code>
-and <code><a href="../reference/bard_randomize.html">bard_randomize()</a></code> have a <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method. The
-functions take the arguments of the simulation function of the design,
-apply the same rules and were compared with the simulated trials
-decision by decision (see the last section). None of them knows the
-planned number of cohorts, so the trial ends after the last one whatever
-the function returns; the selection of the dose is then left to the
-<code>*_select_*()</code> functions.</p>
+<p>All of them can be printed, and all but <code><a href="../reference/boin_boundary.html">boin_boundary()</a></code>,
+<code><a href="../reference/pop_boundary.html">pop_boundary()</a></code> and <code><a href="../reference/bard_randomize.html">bard_randomize()</a></code> have a
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method. The functions take the arguments of the
+simulation function of the design, apply the same rules and were
+compared with the simulated trials decision by decision (see the last
+section). None of them knows the planned number of cohorts, so the trial
+ends after the last one whatever the function returns; the selection of
+the dose is then left to the <code>*_select_*()</code> functions.</p>
 </div>
 <div class="section level2">
 <h2 id="a-table-with-total-scores">A table with total scores<a class="anchor" aria-label="anchor" href="#a-table-with-total-scores"></a>

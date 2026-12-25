@@ -2,8 +2,8 @@
 
 ### Articles
 
-- [Getting started with simFastBOIN: BOIN, iBOIN and
-  gBOIN](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-introduction.md):
+- [Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and
+  PoP](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-introduction.md):
 - [Late-onset toxicity with the TITE-BOIN
   design](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-tite.md):
 - [Backfilling with the BF-BOIN and BE-BOIN

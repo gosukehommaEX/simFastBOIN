@@ -26,7 +26,8 @@ boin_simulate(
   stay_on_1_of_3 = FALSE,
   n_earlystop_rule = c("with_stay", "simple"),
   seed = 123,
-  titration_doses = NULL
+  titration_doses = NULL,
+  paired = FALSE
 )
 ```
 
@@ -128,6 +129,14 @@ boin_simulate(
   `titration = TRUE`. Defaults to `NULL`, every dose, the titration of
   the BOIN package. When it is set, a value of `n_earlystop` of 6 or
   less, which the accelerated design uses, gives no warning.
+
+- paired:
+
+  Logical scalar. Give each simulated patient the same latent outcomes
+  whatever the design, so that designs simulated with the same `seed`
+  can be compared with few trials, see
+  [`oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md).
+  Defaults to `FALSE`.
 
 ## Value
 

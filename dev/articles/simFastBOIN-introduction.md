@@ -1,4 +1,4 @@
-# Getting started with simFastBOIN: BOIN, iBOIN and gBOIN
+# Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP
 
 ## What the package does
 
@@ -608,6 +608,124 @@ of `inst/validation/compare-with-UnifiedDoseFinding.R` agree with the
 exactly with an implementation written in Python and fed with the same
 random numbers.
 
+## The predictive Bayes factor: PoP
+
+The posterior predictive (PoP) design of Fu, Zhou and Lee (2025) is run
+like the BOIN design: the decision depends on the numbers of patients
+and of DLTs at the current dose and is read off a table. It has no fixed
+interval, however. A Bayes factor compares the hypothesis that the DLT
+rate of the dose is the target with the hypothesis that it is not, on
+the basis of the posterior predictive distribution. It is about $`e`$
+when the observed rate is close to the target and falls toward 0 as the
+two move apart. Below a first cutoff the dose changes. Below a second
+one the current dose is excluded as well, with all higher doses when it
+is too toxic, and with all lower doses when its rate is far below the
+target.
+
+[`pop_cutoff()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_cutoff.md)
+computes the two cutoffs from the losses of the wrong decisions. Its
+defaults are the losses of the article.
+
+``` r
+
+pop_cutoff()
+#> transition  exclusion 
+#>  2.5000000  0.2083333
+```
+
+[`pop_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_decision_table.md)
+gives the decisions, and
+[`pop_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_boundary.md)
+the numbers of DLTs behind them.
+
+``` r
+
+pop_table <- pop_decision_table(target = 0.30, max_n = 18)
+print(pop_table, cohort_size = 3)
+#>     Patients
+#> DLTs 3  6  9  12 15 18
+#>   0  E  E  E  EE EE EE
+#>   1  S  E  E  E  E  EE
+#>   2  D  S  S  E  E  E 
+#>   3  DE D  S  S  E  E 
+#>   4     D  D  S  S  E 
+#>   5     DE D  D  S  S 
+#>   6     DE D  D  D  S 
+#>   7        DE D  D  D 
+#>   8        DE DE D  D 
+#>   9        DE DE DE D 
+#>   10          DE DE D 
+#>   11          DE DE DE
+#>   12          DE DE DE
+#>   13             DE DE
+#>   14             DE DE
+#>   15             DE DE
+#>   16                DE
+#>   17                DE
+#>   18                DE
+#> 
+#> E = escalate, S = stay, D = de-escalate,
+#> EE = escalate and exclude this dose and below,
+#> DE = de-escalate and exclude this dose and above
+```
+
+``` r
+
+plot(pop_table)
+```
+
+![](simFastBOIN-introduction_files/figure-html/pop-plot-1.png)
+
+The interval in which the dose is repeated becomes narrower as patients
+are treated there. After 6 patients it lies between observed DLT rates
+of 17 and 50 percent, after 30 patients between 23 and 37 percent.
+
+[`sim_pop()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop.md)
+simulates the design. Its result has the same components as that of
+[`sim_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin.md),
+and the MTD is selected in the same way.
+
+``` r
+
+oc_pop <- sim_pop(target = 0.30, p_true = c(0.05, 0.15, 0.30, 0.45, 0.60),
+                  n_cohort = 10, cohort_size = 3, n_trials = 2000, seed = 123)
+oc_pop
+#> PoP operating characteristics
+#>   target DLT rate : 0.3
+#>   trials          : 2000
+#>   cohorts         : 10 of size 3
+#>   max sample size : 30
+#>   cutoffs         : 2.5 (transition), 0.2083 (exclusion)
+#> 
+#>                   DL1  DL2  DL3  DL4  DL5 Total / No MTD
+#> True DLT rate (%) 5.0 15.0 30.0 45.0 60.0               
+#> MTD selected (%)  0.8 21.2 58.2 18.5  1.2            0.0
+#> Patients treated  4.1  9.3 11.5  4.3  0.6           29.8
+#> Patients with DLT 0.2  1.4  3.5  2.0  0.4            7.5
+#> 
+#> Doses above a true DLT rate of 0.3: DL4, DL5
+#>   Patients treated there              : 16.5%
+#>   Trials treating any patient there   : 51.1%
+#>   Trials treating over 60% there      : 3.3%
+#>   Trials treating over 80% there      : 0%
+#>   Trials selecting an MTD there       : 19.7%
+```
+
+The article simulates cohorts of one patient after a titration
+(`cohort_size = 1`, `titration = TRUE`). The titration of the PoP design
+treats one patient per dose until the first DLT.
+[`vignette("simFastBOIN-comparison")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-comparison.md)
+compares PoP with BOIN on the same simulated patients.
+
+`inst/reproduce/reproduce_Fu2025.R` compares the boundaries of Table 1
+of the article and the simulations of its other tables, for PoP and
+BOIN, with the package: 546 of the 546 values are equal or lie within
+simulation error. `inst/validation/compare-with-PoPdesign.R` compares
+the package with ‘PoPdesign’, the package of the authors: 14,400 of
+14,400 boundary values are equal, and 104 of 104 simulated quantities
+lie within simulation error. The trials agree exactly with an
+implementation written in Python and fed with the same random numbers.
+
 ## Working with the trial data
 
 [`boin_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_simulate.md)
@@ -881,6 +999,10 @@ all.equal(unname(ours$n_pts_dose), reference$npatients)
 ```
 
 ## References
+
+Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for
+phase I clinical trials. *Journal of the American Statistical
+Association*, 120(552), 2646-2657.
 
 Kojima, M., Wende, W. and Zhao, H. (2024). Tips for Accelerating BOIN
 Design. *Therapeutic Innovation & Regulatory Science*, 58, 1129-1137.

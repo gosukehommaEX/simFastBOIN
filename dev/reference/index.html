@@ -18,7 +18,7 @@
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-tite.html">Late-onset toxicity with the TITE-BOIN design</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-backfill.html">Backfilling with the BF-BOIN and BE-BOIN designs</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN and waterfall designs</a></li>
@@ -297,6 +297,85 @@
 
         </dt>
         <dd>Select the MTD of a gBOIN Trial</dd>
+      </dl></div><div class="section level2">
+      <h2 id="predictive-bayes-factor-pop-">Predictive Bayes factor (PoP)<a class="anchor" aria-label="anchor" href="#predictive-bayes-factor-pop-"></a></h2>
+
+      <div class="section-desc"><p>Cutoffs, boundaries, decision table, simulated trials and operating characteristics of the PoP design, which compares the current dose with the target by a predictive Bayes factor.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="pop_cutoff.html">pop_cutoff()</a></code>
+
+        </dt>
+        <dd>Cutoffs of the PoP Design from a Loss Function</dd>
+
+        <dt>
+
+          <code><a href="pop_boundary.html">pop_boundary()</a></code>
+
+        </dt>
+        <dd>Decision Boundaries of the PoP Design</dd>
+
+        <dt>
+
+          <code><a href="print.pop_boundary.html">print(<i>&lt;pop_boundary&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print PoP Decision Boundaries</dd>
+
+        <dt>
+
+          <code><a href="as.data.frame.pop_boundary.html">as.data.frame(<i>&lt;pop_boundary&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Convert PoP Decision Boundaries to a Data Frame</dd>
+
+        <dt>
+
+          <code><a href="pop_decision_table.html">pop_decision_table()</a></code>
+
+        </dt>
+        <dd>Decision Table for the PoP Design</dd>
+
+        <dt>
+
+          <code><a href="print.pop_decision_table.html">print(<i>&lt;pop_decision_table&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print a PoP Decision Table</dd>
+
+        <dt>
+
+          <code><a href="plot.pop_decision_table.html">plot(<i>&lt;pop_decision_table&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot a PoP Decision Table</dd>
+
+        <dt>
+
+          <code><a href="sim_pop.html">sim_pop()</a></code>
+
+        </dt>
+        <dd>Operating Characteristics of the PoP Design</dd>
+
+        <dt>
+
+          <code><a href="sim_pop_multi.html">sim_pop_multi()</a></code>
+
+        </dt>
+        <dd>Operating Characteristics of the PoP Design in Several Scenarios</dd>
+
+        <dt>
+
+          <code><a href="pop_simulate.html">pop_simulate()</a></code>
+
+        </dt>
+        <dd>Simulate PoP Trials</dd>
       </dl></div><div class="section level2">
       <h2 id="late-onset-toxicity-tite-boin-">Late-onset toxicity (TITE-BOIN)<a class="anchor" aria-label="anchor" href="#late-onset-toxicity-tite-boin-"></a></h2>
 
@@ -1638,7 +1717,7 @@
       </dl></div><div class="section level2">
       <h2 id="tables-and-figures">Tables and figures<a class="anchor" aria-label="anchor" href="#tables-and-figures"></a></h2>
 
-      <div class="section-desc"><p>True scenarios, and the results of several designs set side by side and judged against the true doses.</p></div>
+      <div class="section-desc"><p>True scenarios, the results of several designs set side by side and judged against the true doses, and the differences between designs with their Monte Carlo errors.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -1707,6 +1786,27 @@
 
         </dt>
         <dd>Plot a Comparison of Designs</dd>
+
+        <dt>
+
+          <code><a href="oc_difference.html">oc_difference()</a></code>
+
+        </dt>
+        <dd>Difference Between Designs with Its Monte Carlo Error</dd>
+
+        <dt>
+
+          <code><a href="print.oc_difference.html">print(<i>&lt;oc_difference&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print the Differences Between Designs</dd>
+
+        <dt>
+
+          <code><a href="plot.oc_difference.html">plot(<i>&lt;oc_difference&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot the Differences Between Designs</dd>
       </dl></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

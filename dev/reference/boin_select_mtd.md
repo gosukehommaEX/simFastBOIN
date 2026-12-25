@@ -16,7 +16,8 @@ boin_select_mtd(
   bound_mtd = FALSE,
   p_tox = NULL,
   mtd_max_estimate = NULL,
-  min_mtd_sample = 1
+  min_mtd_sample = 1,
+  n_elimination = 3
 )
 ```
 
@@ -75,6 +76,11 @@ boin_select_mtd(
   Integer scalar. Smallest number of patients a dose must have received
   to be eligible. Defaults to 1, which admits every dose that treated a
   patient.
+
+- n_elimination:
+
+  Integer scalar. Number of patients a dose needs before it can be
+  eliminated. Defaults to 3, the value of the BOIN design.
 
 ## Value
 

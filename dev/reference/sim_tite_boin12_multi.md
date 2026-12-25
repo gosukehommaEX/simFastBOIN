@@ -45,7 +45,8 @@ sim_tite_boin12_multi(
   est_method = c("posterior_mean", "observed", "tail_probability"),
   keep_trials = FALSE,
   verbose = FALSE,
-  seed = 123
+  seed = 123,
+  paired = FALSE
 )
 ```
 
@@ -277,6 +278,14 @@ sim_tite_boin12_multi(
 
   Integer scalar or `NULL`. Random seed. The state of the calling
   session is restored on exit. Defaults to 123.
+
+- paired:
+
+  Logical scalar. Give each simulated patient the same latent outcomes
+  whatever the design, so that designs simulated with the same `seed`
+  can be compared with few trials, see
+  [`oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md).
+  Defaults to `FALSE`.
 
 ## Value
 

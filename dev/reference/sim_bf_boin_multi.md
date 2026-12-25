@@ -41,7 +41,8 @@ sim_bf_boin_multi(
   n_earlystop_rule = c("with_stay", "simple"),
   keep_trials = FALSE,
   verbose = FALSE,
-  seed = 123
+  seed = 123,
+  paired = FALSE
 )
 ```
 
@@ -239,6 +240,14 @@ sim_bf_boin_multi(
   its own with
   [`sim_bf_boin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin.md).
   Defaults to 123.
+
+- paired:
+
+  Logical scalar. Give each simulated patient the same latent outcomes
+  whatever the design, so that designs simulated with the same `seed`
+  can be compared with few trials, see
+  [`oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md).
+  Defaults to `FALSE`.
 
 ## Value
 

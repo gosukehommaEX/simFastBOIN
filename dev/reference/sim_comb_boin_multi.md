@@ -28,7 +28,8 @@ sim_comb_boin_multi(
   overdose_cutoff = NULL,
   keep_trials = FALSE,
   verbose = FALSE,
-  seed = 123
+  seed = 123,
+  paired = FALSE
 )
 ```
 
@@ -135,6 +136,14 @@ sim_comb_boin_multi(
   that a scenario simulated here matches the same scenario simulated on
   its own with
   [`sim_comb_boin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md).
+
+- paired:
+
+  Logical scalar. Give each simulated patient the same latent outcomes
+  whatever the design, so that designs simulated with the same `seed`
+  can be compared with few trials, see
+  [`oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md).
+  Defaults to `FALSE`.
 
 ## Value
 

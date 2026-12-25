@@ -38,7 +38,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</a></li>
+<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-tite.html">Late-onset toxicity with the TITE-BOIN design</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-backfill.html">Backfilling with the BF-BOIN and BE-BOIN designs</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN and waterfall designs</a></li>
@@ -675,11 +675,12 @@ and run</p>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">run_benchmark</span><span class="op">(</span>boinetc_zip <span class="op">=</span> <span class="st">"path/to/BOINETC-main.zip"</span>,</span>
 <span>                     takeda2023_zip <span class="op">=</span> <span class="st">"path/to/Takeda_2023_SI.zip"</span><span class="op">)</span></span></code></pre></div>
 <p>with the reference packages ‘BOIN’, ‘boinet’, ‘bfboinet’,
-‘UnifiedDoseFinding’ and ‘escalation’ installed and the zip files of the
-code of the authors of BOIN-ETC and of the supporting information of
-Takeda et al. (2023); a design whose reference is missing is recorded as
-such. The run writes <code>inst/benchmark/results/benchmark.csv</code>.
-Most of the time goes to the reference packages.
+‘UnifiedDoseFinding’, ‘PoPdesign’ and ‘escalation’ installed and the zip
+files of the code of the authors of BOIN-ETC and of the supporting
+information of Takeda et al. (2023); a design whose reference is missing
+is recorded as such. The run writes
+<code>inst/benchmark/results/benchmark.csv</code>. Most of the time goes
+to the reference packages.
 <code>run_benchmark(designs = c("BOIN-MC", "BARD"))</code> measures the
 named designs only and keeps the rows of the others.</p>
 </div>

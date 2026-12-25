@@ -6,6 +6,7 @@
 | Accelerated BOIN | MTD | `sim_boin(titration = TRUE, titration_doses = 2, n_earlystop = 6)` | [`sim_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_multi.md) | [`boin_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_decision_table.md) | [`boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_select_mtd.md) |
 | iBOIN | MTD, with prior information | [`sim_iboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin.md) | [`sim_iboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_iboin_multi.md) | [`iboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.md) | [`iboin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_select_mtd.md) |
 | gBOIN | MTD, from toxicity grades | [`sim_gboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin.md) | [`sim_gboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_multi.md) | [`gboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md) | [`gboin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_select_mtd.md) |
+| PoP | MTD, by a predictive Bayes factor | [`sim_pop()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop.md) | [`sim_pop_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop_multi.md) | [`pop_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_boundary.md), [`pop_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/pop_decision_table.md) | [`boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_select_mtd.md) |
 | TITE-BOIN | MTD, late-onset toxicity | [`sim_tite_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin.md) | [`sim_tite_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin_multi.md) | [`tite_boin_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_decision_table.md) | [`boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_select_mtd.md) |
 | BF-BOIN, BE-BOIN | MTD, with backfilling | [`sim_bf_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin.md), [`sim_be_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_be_boin.md) | [`sim_bf_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_multi.md), [`sim_be_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_be_boin_multi.md) | [`bf_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_next.md), [`be_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/be_boin_next.md) |  |
 | BARD | OBD of two doses compared after BF-BOIN | [`sim_bard()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md) | [`sim_bard_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard_multi.md) | [`bf_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_next.md), [`bard_randomize()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_randomize.md) | [`bard_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md) |
@@ -117,12 +118,13 @@ sim_boin_multi(
 | `titration` | One patient per dose until the first DLT; `titration_doses` ends it at a dose |
 | `window`, `accrual_rate` | Assessment window and patients per unit of time, for the designs with time |
 | `keep_trials` | Keep the simulated trials in the result |
+| `paired` | Treat the same simulated patients in all designs with the same seed, for `oc_difference()` |
 | `boin_compatible`, `boinet_compatible` | The rules of 'BOIN' (waterfall) and of 'boinet' (BOIN-ET, TITE-BOIN-ET, gBOIN-ET and TITE-gBOIN-ET) where they differ from those of the package |
 
 The arguments of a design are those of its help page; the `_multi()`
 versions take `scenarios` in place of the true rates.
 
-## Prior information and toxicity grades
+## Prior information, toxicity grades and PoP
 
 **iBOIN** moves the boundaries of every dose by a skeleton, a prior DLT
 rate for every dose, worth `prior_ess` patients.
@@ -164,6 +166,19 @@ sim_gboin(target = 0.47 / 1.5, p_grade = p_grade,
 The target is on the scale of the score divided by its maximum: a target
 of 0.47 for scores up to 1.5 is `0.47 / 1.5`. `elim_rule = "count"`
 eliminates doses with the rule of 'UnifiedDoseFinding'.
+
+**PoP** decides from a predictive Bayes factor, which also excludes
+doses far below the target. The interval in which a dose is repeated
+becomes narrower as patients are treated there.
+
+``` r
+pop <- pop_decision_table(target = 0.25, max_n = 12)
+print(pop, cohort_size = 3)
+plot(pop)
+
+sim_pop(target = 0.25, p_true = c(0.10, 0.25, 0.40, 0.60, 0.70, 0.80),
+        n_cohort = 12, cohort_size = 3, n_trials = 2000, seed = 123)
+```
 
 ## Late-onset toxicity and backfilling
 
@@ -330,6 +345,19 @@ and design.](figures/compare.png)
 `plot(comparison)`: correct selection, patients at the true MTD,
 overdose selection and patients at overdoses.
 
+`oc_difference()` gives the differences from the first design with their
+Monte Carlo errors. They are far more precise when the designs treat the
+same simulated patients, with `paired = TRUE`.
+
+``` r
+same <- c(design, list(paired = TRUE, keep_trials = TRUE))
+difference <- oc_difference(BOIN = do.call(sim_boin_multi, same),
+                            PoP = do.call(sim_pop_multi, same),
+                            truth = truth)
+difference
+plot(difference)
+```
+
 The designs must be all for one drug or all for two drugs, with the same
 doses. A design is given as the result of a `sim_*()` function, of its
 `_multi()` version, or as a list of results named by the scenarios. The
@@ -390,9 +418,9 @@ lists the table or the function of every design.
 - `inst/reproduce/`: scripts that reproduce the tables and figures of
   the articles of the designs.
 - `inst/validation/`: scripts that compare the package with 'BOIN',
-  'boinet', 'bfboinet', 'UnifiedDoseFinding', 'escalation' and the code
-  of the authors; where the rules and the random numbers are the same,
-  the results are equal.
+  'boinet', 'bfboinet', 'UnifiedDoseFinding', 'PoPdesign', 'escalation'
+  and the code of the authors; where the rules and the random numbers
+  are the same, the results are equal.
 - Every compared value is PASS, EXPLAINED (a reason was found, listed in
   `inst/validation/explained.csv`), FAIL or INFO: [How the package is
   checked](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-validation.md).
@@ -430,7 +458,8 @@ vignette("simFastBOIN-introduction", package = "simFastBOIN")
 - Source and issues:
   [github.com/gosukehommaEX/simFastBOIN](https://github.com/gosukehommaEX/simFastBOIN).
 
-This sheet describes the development version, 2.3.0.9000. BOIN-CS,
+This sheet describes the development version, 2.3.0.9000. PoP, BOIN-CS,
 BOIN-CE, iBOIN-ET, PKBOIN-12, TITE-PKBOIN-12, MAB-BOIN, BOIN-MC, BARD,
-the two-stage design after BF-BOIN-ET and the `*_next()` functions but
-`comb_boin_next()` are not in the released version, 2.3.0.
+the two-stage design after BF-BOIN-ET, the `*_next()` functions but
+`comb_boin_next()`, the argument `paired` and `oc_difference()` are not
+in the released version, 2.3.0.

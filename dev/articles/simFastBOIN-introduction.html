@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Getting started with simFastBOIN: BOIN, iBOIN and gBOIN • simFastBOIN</title>
+<title>Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP • simFastBOIN</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting started with simFastBOIN: BOIN, iBOIN and gBOIN">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP">
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -38,7 +38,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</a></li>
+<li><a class="dropdown-item" href="../articles/simFastBOIN-introduction.html">Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-tite.html">Late-onset toxicity with the TITE-BOIN design</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-backfill.html">Backfilling with the BF-BOIN and BE-BOIN designs</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-combination.html">Drug-combination trials with the BOIN and waterfall designs</a></li>
@@ -70,7 +70,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Getting started with simFastBOIN: BOIN, iBOIN and gBOIN</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/simFastBOIN/blob/main/vignettes/simFastBOIN-introduction.Rmd" class="external-link"><code>vignettes/simFastBOIN-introduction.Rmd</code></a></small>
@@ -598,11 +598,110 @@ trials agree exactly with an implementation written in Python and fed
 with the same random numbers.</p>
 </div>
 <div class="section level2">
+<h2 id="the-predictive-bayes-factor-pop">The predictive Bayes factor: PoP<a class="anchor" aria-label="anchor" href="#the-predictive-bayes-factor-pop"></a>
+</h2>
+<p>The posterior predictive (PoP) design of Fu, Zhou and Lee (2025) is
+run like the BOIN design: the decision depends on the numbers of
+patients and of DLTs at the current dose and is read off a table. It has
+no fixed interval, however. A Bayes factor compares the hypothesis that
+the DLT rate of the dose is the target with the hypothesis that it is
+not, on the basis of the posterior predictive distribution. It is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+when the observed rate is close to the target and falls toward 0 as the
+two move apart. Below a first cutoff the dose changes. Below a second
+one the current dose is excluded as well, with all higher doses when it
+is too toxic, and with all lower doses when its rate is far below the
+target.</p>
+<p><code><a href="../reference/pop_cutoff.html">pop_cutoff()</a></code> computes the two cutoffs from the losses of
+the wrong decisions. Its defaults are the losses of the article.</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/pop_cutoff.html">pop_cutoff</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; transition  exclusion </span></span>
+<span><span class="co">#&gt;  2.5000000  0.2083333</span></span></code></pre></div>
+<p><code><a href="../reference/pop_decision_table.html">pop_decision_table()</a></code> gives the decisions, and
+<code><a href="../reference/pop_boundary.html">pop_boundary()</a></code> the numbers of DLTs behind them.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pop_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pop_decision_table.html">pop_decision_table</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, max_n <span class="op">=</span> <span class="fl">18</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">pop_table</span>, cohort_size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt;     Patients</span></span>
+<span><span class="co">#&gt; DLTs 3  6  9  12 15 18</span></span>
+<span><span class="co">#&gt;   0  E  E  E  EE EE EE</span></span>
+<span><span class="co">#&gt;   1  S  E  E  E  E  EE</span></span>
+<span><span class="co">#&gt;   2  D  S  S  E  E  E </span></span>
+<span><span class="co">#&gt;   3  DE D  S  S  E  E </span></span>
+<span><span class="co">#&gt;   4     D  D  S  S  E </span></span>
+<span><span class="co">#&gt;   5     DE D  D  S  S </span></span>
+<span><span class="co">#&gt;   6     DE D  D  D  S </span></span>
+<span><span class="co">#&gt;   7        DE D  D  D </span></span>
+<span><span class="co">#&gt;   8        DE DE D  D </span></span>
+<span><span class="co">#&gt;   9        DE DE DE D </span></span>
+<span><span class="co">#&gt;   10          DE DE D </span></span>
+<span><span class="co">#&gt;   11          DE DE DE</span></span>
+<span><span class="co">#&gt;   12          DE DE DE</span></span>
+<span><span class="co">#&gt;   13             DE DE</span></span>
+<span><span class="co">#&gt;   14             DE DE</span></span>
+<span><span class="co">#&gt;   15             DE DE</span></span>
+<span><span class="co">#&gt;   16                DE</span></span>
+<span><span class="co">#&gt;   17                DE</span></span>
+<span><span class="co">#&gt;   18                DE</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; E = escalate, S = stay, D = de-escalate,</span></span>
+<span><span class="co">#&gt; EE = escalate and exclude this dose and below,</span></span>
+<span><span class="co">#&gt; DE = de-escalate and exclude this dose and above</span></span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">pop_table</span><span class="op">)</span></span></code></pre></div>
+<p><img src="simFastBOIN-introduction_files/figure-html/pop-plot-1.png" class="r-plt" alt="" width="672"></p>
+<p>The interval in which the dose is repeated becomes narrower as
+patients are treated there. After 6 patients it lies between observed
+DLT rates of 17 and 50 percent, after 30 patients between 23 and 37
+percent.</p>
+<p><code><a href="../reference/sim_pop.html">sim_pop()</a></code> simulates the design. Its result has the same
+components as that of <code><a href="../reference/sim_boin.html">sim_boin()</a></code>, and the MTD is selected
+in the same way.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">oc_pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_pop.html">sim_pop</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
+<span>                  n_cohort <span class="op">=</span> <span class="fl">10</span>, cohort_size <span class="op">=</span> <span class="fl">3</span>, n_trials <span class="op">=</span> <span class="fl">2000</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
+<span><span class="va">oc_pop</span></span>
+<span><span class="co">#&gt; PoP operating characteristics</span></span>
+<span><span class="co">#&gt;   target DLT rate : 0.3</span></span>
+<span><span class="co">#&gt;   trials          : 2000</span></span>
+<span><span class="co">#&gt;   cohorts         : 10 of size 3</span></span>
+<span><span class="co">#&gt;   max sample size : 30</span></span>
+<span><span class="co">#&gt;   cutoffs         : 2.5 (transition), 0.2083 (exclusion)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;                   DL1  DL2  DL3  DL4  DL5 Total / No MTD</span></span>
+<span><span class="co">#&gt; True DLT rate (%) 5.0 15.0 30.0 45.0 60.0               </span></span>
+<span><span class="co">#&gt; MTD selected (%)  0.8 21.2 58.2 18.5  1.2            0.0</span></span>
+<span><span class="co">#&gt; Patients treated  4.1  9.3 11.5  4.3  0.6           29.8</span></span>
+<span><span class="co">#&gt; Patients with DLT 0.2  1.4  3.5  2.0  0.4            7.5</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Doses above a true DLT rate of 0.3: DL4, DL5</span></span>
+<span><span class="co">#&gt;   Patients treated there              : 16.5%</span></span>
+<span><span class="co">#&gt;   Trials treating any patient there   : 51.1%</span></span>
+<span><span class="co">#&gt;   Trials treating over 60% there      : 3.3%</span></span>
+<span><span class="co">#&gt;   Trials treating over 80% there      : 0%</span></span>
+<span><span class="co">#&gt;   Trials selecting an MTD there       : 19.7%</span></span></code></pre></div>
+<p>The article simulates cohorts of one patient after a titration
+(<code>cohort_size = 1</code>, <code>titration = TRUE</code>). The
+titration of the PoP design treats one patient per dose until the first
+DLT. <code><a href="../articles/simFastBOIN-comparison.html">vignette("simFastBOIN-comparison")</a></code> compares PoP with
+BOIN on the same simulated patients.</p>
+<p><code>inst/reproduce/reproduce_Fu2025.R</code> compares the
+boundaries of Table 1 of the article and the simulations of its other
+tables, for PoP and BOIN, with the package: 546 of the 546 values are
+equal or lie within simulation error.
+<code>inst/validation/compare-with-PoPdesign.R</code> compares the
+package with ‘PoPdesign’, the package of the authors: 14,400 of 14,400
+boundary values are equal, and 104 of 104 simulated quantities lie
+within simulation error. The trials agree exactly with an implementation
+written in Python and fed with the same random numbers.</p>
+</div>
+<div class="section level2">
 <h2 id="working-with-the-trial-data">Working with the trial data<a class="anchor" aria-label="anchor" href="#working-with-the-trial-data"></a>
 </h2>
 <p><code><a href="../reference/boin_simulate.html">boin_simulate()</a></code> returns the raw counts, which is useful
 when a summary other than the built-in one is needed.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">trials</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/boin_simulate.html">boin_simulate</a></span><span class="op">(</span></span>
 <span>  target <span class="op">=</span> <span class="fl">0.30</span>,</span>
 <span>  p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
@@ -631,7 +730,7 @@ when a summary other than the built-in one is needed.</p>
 <span><span class="co">#&gt;                    0.1                   79.3                   20.6</span></span></code></pre></div>
 <p>The MTD selection rule can then be applied separately, which makes it
 possible to compare selection rules on one set of simulated trials.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">free</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/boin_select_mtd.html">boin_select_mtd</a></span><span class="op">(</span><span class="va">trials</span><span class="op">$</span><span class="va">n_pts</span>, <span class="va">trials</span><span class="op">$</span><span class="va">n_tox</span>, target <span class="op">=</span> <span class="fl">0.30</span><span class="op">)</span></span>
 <span><span class="va">bounded</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/boin_select_mtd.html">boin_select_mtd</a></span><span class="op">(</span><span class="va">trials</span><span class="op">$</span><span class="va">n_pts</span>, <span class="va">trials</span><span class="op">$</span><span class="va">n_tox</span>, target <span class="op">=</span> <span class="fl">0.30</span>,</span>
 <span>                           bound_mtd <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -647,7 +746,7 @@ possible to compare selection rules on one set of simulated trials.</p>
 <span><span class="co">#&gt;   &lt;NA&gt;   0   0   0   0   0    1</span></span></code></pre></div>
 <p>The estimated dose-toxicity curve behind those decisions is available
 on its own.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/boin_isotonic.html">boin_isotonic</a></span><span class="op">(</span><span class="va">trials</span><span class="op">$</span><span class="va">n_pts</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="op">]</span>, <span class="va">trials</span><span class="op">$</span><span class="va">n_tox</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="op">]</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        DL1   DL2   DL3   DL4   DL5</span></span>
 <span><span class="co">#&gt; [1,] 0.016 0.017 0.017 0.334    NA</span></span>
@@ -663,7 +762,7 @@ on its own.</p>
 traditional 3+3 design. The probability of every path the design can
 take is evaluated in closed form, so the result carries no Monte Carlo
 error and takes no seed.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/oc_3p3.html">oc_3p3</a></span><span class="op">(</span>p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.25</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 3+3 operating characteristics</span></span>
 <span><span class="co">#&gt;   MTD rule        : previous (dose below the toxic one)</span></span>
@@ -687,7 +786,7 @@ error and takes no seed.</p>
 toxic. The other takes the MTD to be the highest dose at which at most
 one of six patients had a DLT, expanding a dose that has only three
 patients before assessing it.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">expanded</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/oc_3p3.html">oc_3p3</a></span><span class="op">(</span>p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.25</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
 <span>                   mtd_rule <span class="op">=</span> <span class="st">"expand"</span><span class="op">)</span></span>
 <span></span>
@@ -702,7 +801,7 @@ the closed form rather than to obtain the numbers.</p>
 <p><code><a href="../reference/decision_table_3p3.html">decision_table_3p3()</a></code> shows the rule itself. With
 <code>mtd_rule = "expand"</code> it also lists the search for the MTD
 that follows escalation.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/decision_table_3p3.html">decision_table_3p3</a></span><span class="op">(</span>mtd_rule <span class="op">=</span> <span class="st">"expand"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 3+3 decision table, MTD rule: expand (the highest dose with at most 1 DLT in 6)</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -739,7 +838,7 @@ how often an overdose is selected and how many patients are treated at
 overdoses. All three have <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>
 methods. The 3+3 design is given as a list of <code><a href="../reference/oc_3p3.html">oc_3p3()</a></code>
 results named by the scenarios.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">scenarios_two</span> <span class="op">&lt;-</span> <span class="va">scenarios</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MTD at dose 2"</span>, <span class="st">"MTD at dose 4"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">truth</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/oc_scenarios.html">oc_scenarios</a></span><span class="op">(</span><span class="va">scenarios_two</span>, target <span class="op">=</span> <span class="fl">0.30</span><span class="op">)</span></span>
 <span><span class="va">truth</span></span>
@@ -789,10 +888,10 @@ by the <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="exter
 comparison by that of <code><a href="../reference/oc_compare.html">oc_compare()</a></code>.
 <code><a href="../articles/simFastBOIN-comparison.html">vignette("simFastBOIN-comparison")</a></code> applies the three
 functions to the other designs of the package.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-introduction_files/figure-html/results-plot-1.png" class="r-plt" alt="" width="672"></p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">comparison</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-introduction_files/figure-html/compare-plot-1.png" class="r-plt" alt="" width="672"></p>
 </div>
@@ -807,7 +906,7 @@ package’s test suite checks this directly whenever the BOIN package is
 installed, and <code>inst/validation/compare-with-BOIN.R</code> runs the
 same comparison over 200 configurations covering every combination of
 the options the two packages share.</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reference</span> <span class="op">&lt;-</span> <span class="fu">BOIN</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/BOIN/man/get.oc.html" class="external-link">get.oc</a></span><span class="op">(</span></span>
 <span>  target <span class="op">=</span> <span class="fl">0.30</span>, p.true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.25</span>, <span class="fl">0.45</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
 <span>  ncohort <span class="op">=</span> <span class="fl">20</span>, cohortsize <span class="op">=</span> <span class="fl">3</span>, n.earlystop <span class="op">=</span> <span class="fl">18</span>,</span>
@@ -826,6 +925,9 @@ the options the two packages share.</p>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
+<p>Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design
+for phase I clinical trials. <em>Journal of the American Statistical
+Association</em>, 120(552), 2646-2657.</p>
 <p>Kojima, M., Wende, W. and Zhao, H. (2024). Tips for Accelerating BOIN
 Design. <em>Therapeutic Innovation &amp; Regulatory Science</em>, 58,
 1129-1137.</p>
