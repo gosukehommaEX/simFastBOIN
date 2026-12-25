@@ -18,7 +18,7 @@ two references, ‘boinet’ and the R program of the supporting information
 of Takeda et al. (2023), a script that runs all the settings of the
 article and that is run here as published for one of them, with its own
 rules, which differ from those of the package in the two points
-described in the article “How the package is checked”. The 18 other
+described in the article “How the package is checked”. The 19 other
 designs are run by the package alone, with the settings of the example
 in their vignette and 10,000 trials. The settings are listed in the
 section “Settings” below. For the two-stage design with backfill,
@@ -43,7 +43,7 @@ these runs, each on a number of designs:
 | Date | System | Processor | Cores | R | simFastBOIN | Designs |
 |:---|:---|:---|---:|:---|:---|---:|
 | 2026-11-27 | Windows 11 x64 (build 26200) | Intel(R) Core(TM) Ultra 7 155H | 16 | 4.6.1 | 2.3.0 | 21 |
-| 2026-12-25 | Windows 11 x64 (build 26300) | Intel(R) Core(TM) Ultra 7 155H | 16 | 4.6.1 | 2.3.0.9000 | 8 |
+| 2026-12-25 | Windows 11 x64 (build 26300) | Intel(R) Core(TM) Ultra 7 155H | 16 | 4.6.1 | 2.3.0.9000 | 9 |
 
 “Cores” are the physical cores; the simulations of the package run on
 one of them. The code of the authors of BOIN-ETC (the GitHub repository
@@ -108,12 +108,13 @@ whose reference implementation takes 280 seconds for 1,000 trials.
 | TITE-PKBOIN-12 | 10,000 | sim_tite_pkboin12() | 1.1 |
 | Two-stage design with backfill | 10,000 | sim_two_stage_bf_boin_et() | 0.46 |
 | BOIN-MC | 10,000 | sim_boin_mc() | 0.77 |
+| MAB-BOIN | 10,000 | sim_mab_boin() | 0.66 |
 | BARD | 10,000 | sim_bard() | 0.22 |
 
 Other implementations exist for some of these designs, such as the
 ‘TITEgBOIN’ package for TITE-BOIN and the programs of the authors of
-BOIN-CS, PKBOIN-12 and BOIN-MC, but they are not timed here. 16 of the
-18 designs take at most about 1.1 seconds for 10,000 trials. The other
+BOIN-CS, PKBOIN-12 and BOIN-MC, but they are not timed here. 17 of the
+19 designs take at most about 1.1 seconds for 10,000 trials. The other
 two, Comb-BOIN12 and TITE-Comb-BOIN12, take about 78 and 77 seconds: by
 default (`est_method = "logistic"`) they estimate the response
 probabilities at the end of every trial by the posterior mean under the
@@ -154,6 +155,7 @@ observed response rates, the selection is much faster.
 | TITE-PKBOIN-12 | Scenario 5 of Sun and Tu (2025), windows of 30 and 60 days, a patient every 10 days, 15 cohorts of three (vignette) |
 | Two-stage design with backfill | Scenario 4 of Takeda et al. (2026), window of one month, three patients a month, up to 48 patients at a dose, the boundaries of the second stage found beforehand by two_stage_boundary() (vignette) |
 | BOIN-MC | Scenario 1 of Takeda and Kojima (2026) (5 x 2 and drug A alone), windows of one and two months, two patients a month, 10 cohorts of three in a subtrial (vignette) |
+| MAB-BOIN | Scenario 2 of Kojima and Takeda (2026), windows of 30 and 45 days, one patient every ten days, upper confidence bound (vignette) |
 | BARD | Scenario 2 of Zhao et al. (2025), window of one month, three patients a month, three prognostic factors (vignette) |
 
 The scripts named in the settings are in `inst/validation/` and
