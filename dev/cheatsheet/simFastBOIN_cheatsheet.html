@@ -172,6 +172,7 @@ window.MathJax = {
         <tr><td>gBOIN</td><td>MTD, from toxicity grades</td><td><a href="../reference/sim_gboin.html"><code>sim_gboin()</code></a></td><td><a href="../reference/sim_gboin_multi.html"><code>sim_gboin_multi()</code></a></td><td><a href="../reference/gboin_boundary.html"><code>gboin_boundary()</code></a></td><td><a href="../reference/gboin_select_mtd.html"><code>gboin_select_mtd()</code></a></td></tr>
         <tr><td>TITE-BOIN</td><td>MTD, late-onset toxicity</td><td><a href="../reference/sim_tite_boin.html"><code>sim_tite_boin()</code></a></td><td><a href="../reference/sim_tite_boin_multi.html"><code>sim_tite_boin_multi()</code></a></td><td><a href="../reference/tite_boin_decision_table.html"><code>tite_boin_decision_table()</code></a></td><td><a href="../reference/boin_select_mtd.html"><code>boin_select_mtd()</code></a></td></tr>
         <tr><td>BF-BOIN, BE-BOIN</td><td>MTD, with backfilling</td><td><a href="../reference/sim_bf_boin.html"><code>sim_bf_boin()</code></a>, <a href="../reference/sim_be_boin.html"><code>sim_be_boin()</code></a></td><td><a href="../reference/sim_bf_boin_multi.html"><code>sim_bf_boin_multi()</code></a>, <a href="../reference/sim_be_boin_multi.html"><code>sim_be_boin_multi()</code></a></td><td></td><td></td></tr>
+        <tr><td>BARD</td><td>OBD of two doses compared after BF-BOIN</td><td><a href="../reference/sim_bard.html"><code>sim_bard()</code></a></td><td><a href="../reference/sim_bard_multi.html"><code>sim_bard_multi()</code></a></td><td><a href="../reference/bard_randomize.html"><code>bard_randomize()</code></a></td><td><a href="../reference/bard_select_obd.html"><code>bard_select_obd()</code></a></td></tr>
         <tr><td>BOIN drug combination</td><td>MTD combination</td><td><a href="../reference/sim_comb_boin.html"><code>sim_comb_boin()</code></a></td><td><a href="../reference/sim_comb_boin_multi.html"><code>sim_comb_boin_multi()</code></a></td><td><a href="../reference/comb_boin_next.html"><code>comb_boin_next()</code></a></td><td><a href="../reference/comb_boin_select_mtd.html"><code>comb_boin_select_mtd()</code></a></td></tr>
         <tr><td>BOIN-CS, BOIN-CE</td><td>MTD among selected combinations</td><td><code>sim_comb_boin(dose_set = , explore_deescalation = )</code></td><td><a href="../reference/sim_comb_boin_multi.html"><code>sim_comb_boin_multi()</code></a></td><td><a href="../reference/comb_boin_next.html"><code>comb_boin_next()</code></a></td><td><a href="../reference/comb_boin_select_mtd.html"><code>comb_boin_select_mtd()</code></a></td></tr>
         <tr><td>Waterfall</td><td>MTD contour</td><td><a href="../reference/sim_waterfall.html"><code>sim_waterfall()</code></a></td><td><a href="../reference/sim_waterfall_multi.html"><code>sim_waterfall_multi()</code></a></td><td></td><td><a href="../reference/waterfall_select_mtd.html"><code>waterfall_select_mtd()</code></a></td></tr>
@@ -184,6 +185,7 @@ window.MathJax = {
         <tr><td>U-BOIN</td><td>OBD, by the utility of the joint outcome</td><td><a href="../reference/sim_uboin.html"><code>sim_uboin()</code></a></td><td><a href="../reference/sim_uboin_multi.html"><code>sim_uboin_multi()</code></a></td><td><a href="../reference/uboin_utility_table.html"><code>uboin_utility_table()</code></a></td><td><a href="../reference/uboin_select_obd.html"><code>uboin_select_obd()</code></a></td></tr>
         <tr><td>Comb-BOIN12, TITE-Comb-BOIN12</td><td>OBD combination</td><td><a href="../reference/sim_comb_boin12.html"><code>sim_comb_boin12()</code></a>, <a href="../reference/sim_tite_comb_boin12.html"><code>sim_tite_comb_boin12()</code></a></td><td><a href="../reference/sim_comb_boin12_multi.html"><code>sim_comb_boin12_multi()</code></a>, <a href="../reference/sim_tite_comb_boin12_multi.html"><code>sim_tite_comb_boin12_multi()</code></a></td><td></td><td><a href="../reference/comb_boin12_select_obd.html"><code>comb_boin12_select_obd()</code></a></td></tr>
         <tr><td>BOIN-ETC</td><td>Optimal dose combination</td><td><a href="../reference/sim_boin_etc.html"><code>sim_boin_etc()</code></a></td><td><a href="../reference/sim_boin_etc_multi.html"><code>sim_boin_etc_multi()</code></a></td><td></td><td><a href="../reference/boin_etc_select_obd.html"><code>boin_etc_select_obd()</code></a></td></tr>
+        <tr><td>BOIN-MC</td><td>OBD of a drug alone, then with a second drug</td><td><a href="../reference/sim_boin_mc.html"><code>sim_boin_mc()</code></a></td><td><a href="../reference/sim_boin_mc_multi.html"><code>sim_boin_mc_multi()</code></a></td><td><a href="../reference/boin_mc_next_subtrial.html"><code>boin_mc_next_subtrial()</code></a></td><td><a href="../reference/boin_mc_select_obd.html"><code>boin_mc_select_obd()</code></a></td></tr>
         <tr><td>3+3</td><td>MTD</td><td><a href="../reference/oc_3p3.html"><code>oc_3p3()</code></a> (closed form), <a href="../reference/sim_3p3.html"><code>sim_3p3()</code></a></td><td></td><td><a href="../reference/decision_table_3p3.html"><code>decision_table_3p3()</code></a></td><td></td></tr>
       </tbody>
     </table>
@@ -296,7 +298,7 @@ sim_tite_boin(target = 0.30, p_true = c(0.05, 0.15, 0.30, 0.45, 0.60),
               window = 3,          # a three month assessment window
               accrual_rate = 2,    # two patients a month
               n_trials = 10000, seed = 123)</code></pre>
-  <p><strong>BF-BOIN</strong> backfills the patients who arrive while the escalation waits to lower doses that are safe and have shown a response; <strong>BE-BOIN</strong> does so around the time-to-event design, with the same arguments in <code>sim_be_boin()</code>.</p>
+  <p><strong>BF-BOIN</strong> backfills the patients who arrive while the escalation waits to lower doses that are safe and have shown a response; <strong>BE-BOIN</strong> does so around the time-to-event design, with the same arguments in <code>sim_be_boin()</code>. <strong>BARD</strong> (<code>sim_bard()</code>) goes on after BF-BOIN with a second stage at the MTD and the dose below it, balanced by minimization.</p>
 <pre><code class="language-r">sim_bf_boin(target = 0.25, p_true = c(0.04, 0.12, 0.25, 0.43, 0.63),
             p_resp = c(0.10, 0.20, 0.30, 0.45, 0.58),
             n_cohort = 10, cohort_size = 3, window = 1,
@@ -335,7 +337,7 @@ plot(nxt)</code></pre>
                  0.07, 0.10, 0.30, 0.48, 0.54), nrow = 3, byrow = TRUE)
 sim_waterfall(target = 0.30, p_true = p_wf, cohort_size = 3,
               n_trials = 2000, seed = 123)</code></pre>
-  <p class="note"><code>boin_compatible = TRUE</code> follows <code>BOIN::get.oc.comb(mtd.contour = TRUE)</code> trial by trial. Comb-BOIN12 and BOIN-ETC look for the optimal dose combination with <code>p_resp</code> as a matrix.</p>
+  <p class="note"><code>boin_compatible = TRUE</code> follows <code>BOIN::get.oc.comb(mtd.contour = TRUE)</code> trial by trial. Comb-BOIN12 and BOIN-ETC look for the optimal dose combination with <code>p_resp</code> as a matrix, and BOIN-MC first for the optimal dose of drug A alone, the first column of the matrices.</p>
 </section>
 
 <section class="card">
@@ -419,7 +421,7 @@ decision_table_3p3()</code></pre>
 
 <section class="card decide">
   <h2>Conduct a trial</h2>
-  <p>The next dose is read off the decision table of the design (<code>boin_decision_table()</code>, <code>tite_boin_decision_table()</code>, <code>boin_et_decision_table()</code>, <code>boin12_decision_table()</code>, <code>uboin_utility_table()</code>), or given by <code>comb_boin_next()</code> for two drugs. At the end, the selection functions take the numbers of patients and DLTs of every dose, one row per trial.</p>
+  <p>The next dose is read off the decision table of the design (<code>boin_decision_table()</code>, <code>tite_boin_decision_table()</code>, <code>boin_et_decision_table()</code>, <code>boin12_decision_table()</code>, <code>uboin_utility_table()</code>), or given by <code>comb_boin_next()</code> for two drugs. <code>boin_mc_next_subtrial()</code> gives the next subtrial of BOIN-MC and <code>bard_randomize()</code> the assignment in the second stage of BARD. At the end, the selection functions take the numbers of patients and DLTs of every dose, one row per trial.</p>
 <pre><code class="language-r">n_pts &lt;- matrix(c(3, 6, 9, 3), nrow = 1)
 n_tox &lt;- matrix(c(0, 1, 3, 2), nrow = 1)
 boin_select_mtd(n_pts, n_tox, target = 0.30)

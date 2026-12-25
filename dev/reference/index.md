@@ -133,6 +133,25 @@ scores.
 - [`print(`*`<backfill_trials>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.backfill_trials.md)
   : Print Simulated Trials of a BOIN Design with Backfilling
 
+## Two doses in a second stage after BF-BOIN (BARD)
+
+Operating characteristics of the BARD design, the assignment of the next
+patient by minimization and the selection of the OBD.
+
+- [`sim_bard()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md)
+  : Operating Characteristics of the BARD Design
+- [`sim_bard_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard_multi.md)
+  : Operating Characteristics of the BARD Design Across Several
+  Scenarios
+- [`bard_randomize()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_randomize.md)
+  : Assign the Next Patient of the Second Stage of a BARD Trial
+- [`bard_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md)
+  : Select the Optimal Biological Dose at the End of a BARD Trial
+- [`print(`*`<bard_oc>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.bard_oc.md)
+  : Print the Operating Characteristics of BARD
+- [`print(`*`<bard_oc_multi>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.bard_oc_multi.md)
+  : Print the Operating Characteristics of BARD Across Scenarios
+
 ## Drug combinations
 
 The drug-combination design, on the full matrix or on selected
@@ -421,6 +440,29 @@ BOIN-ETC designs, which run BOIN-ET in subtrials of the dose matrix.
   Scenarios
 - [`print(`*`<boin_etc_trials>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_etc_trials.md)
   : Print Simulated BOIN-ETC Trials
+
+## Optimal dose of a drug alone and in a combination (BOIN-MC)
+
+Operating characteristics of the BOIN-MC design, the next subtrial of a
+running trial and the selection of the optimal biological dose.
+
+- [`sim_boin_mc()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc.md)
+  : Operating Characteristics of the BOIN-MC Design
+- [`sim_boin_mc_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc_multi.md)
+  : Operating Characteristics of the BOIN-MC Design Across Scenarios
+- [`boin_mc_next_subtrial()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_next_subtrial.md)
+  : Next Subtrial of a BOIN-MC Trial
+- [`print(`*`<boin_mc_next_subtrial>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_mc_next_subtrial.md)
+  : Print the Next Subtrial of a BOIN-MC Trial
+- [`plot(`*`<boin_mc_next_subtrial>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin_mc_next_subtrial.md)
+  : Plot the Next Subtrial of a BOIN-MC Trial
+- [`boin_mc_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_select_obd.md)
+  : Select the Optimal Dose Combination of BOIN-MC Trials
+- [`print(`*`<boin_mc_oc>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_mc_oc.md)
+  : Print the Operating Characteristics of the BOIN-MC Design
+- [`print(`*`<boin_mc_oc_multi>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_mc_oc_multi.md)
+  : Print the Operating Characteristics of the BOIN-MC Design Across
+  Scenarios
 
 ## The 3+3 design
 

@@ -111,6 +111,25 @@ seed agree to the last trial.
 
   Raw trial data from the BE-BOIN engine.
 
+- [`sim_bard`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md):
+
+  Operating characteristics of the BARD design of Zhao, Liu, Lin and
+  Yuan (2025), which compares two doses in a second stage after BF-BOIN,
+  for one scenario.
+
+- [`sim_bard_multi`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard_multi.md):
+
+  The same for several scenarios.
+
+- [`bard_randomize`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_randomize.md):
+
+  Assignment probabilities of the next patient of the second stage, by
+  minimization.
+
+- [`bard_select_obd`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md):
+
+  OBD selection from the two doses of the second stage.
+
 ## Drug combinations
 
 - [`sim_comb_boin`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md):
@@ -240,6 +259,25 @@ seed agree to the last trial.
 - [`sim_two_stage_bf_boin_et_multi`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et_multi.md):
 
   The same for several scenarios.
+
+- [`sim_boin_mc`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc.md):
+
+  Operating characteristics of the BOIN-MC design of Takeda and Kojima
+  (2026), which finds the OBD of a drug alone and then together with a
+  second drug, for one scenario.
+
+- [`sim_boin_mc_multi`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc_multi.md):
+
+  The same for several scenarios.
+
+- [`boin_mc_next_subtrial`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_next_subtrial.md):
+
+  The combinations of the next subtrial of a trial in progress, with
+  print and plot methods.
+
+- [`boin_mc_select_obd`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_select_obd.md):
+
+  OBD selection from completed trials.
 
 ## Optimal biological dose (BOIN12 and TITE-BOIN12)
 
@@ -429,6 +467,16 @@ Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
 two-stage phase I/II trial design with backfill and joint monitoring for
 dose optimization. Pharmaceutical Statistics, 25, e70092.
 [doi:10.1002/pst.70092](https://doi.org/10.1002/pst.70092)
+
+Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design
+for monotherapy and combination therapy. Statistical Methods in Medical
+Research.
+[doi:10.1177/09622802261488216](https://doi.org/10.1177/09622802261488216)
+
+Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A seamless
+two-stage dose optimization design integrating backfill and adaptive
+randomization. Clinical Trials.
+[doi:10.1177/17407745251350596](https://doi.org/10.1177/17407745251350596)
 
 Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12: Bayesian
 optimal interval phase I/II trial design for utility-based dose finding

@@ -128,7 +128,7 @@ where one exists, with a reference implementation in another R package,
 and its engine agrees trial by trial with a separate implementation in
 Python; the sections below give the results.
 
-The development version adds four more. The BOIN-CS design of Chen, Zhou
+The development version adds six more. The BOIN-CS design of Chen, Zhou
 et al. (2026) runs the drug-combination design on selected combinations
 of the dose matrix, given by `dose_set` in
 [`sim_comb_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md),
@@ -147,6 +147,13 @@ The seamless two-stage design of Takeda, Zhu, Yimer and Hirakawa (2026)
 goes on after BF-BOIN-ET with a second stage that compares two doses,
 with futility and efficacy stopping
 ([`sim_two_stage_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md)).
+BOIN-MC (Takeda and Kojima, 2026) finds the optimal dose of a drug alone
+and then, in the same trial, together with a second drug
+([`sim_boin_mc()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc.md)).
+BARD (Zhao, Liu, Lin and Yuan, 2025) goes on after BF-BOIN with a second
+stage that balances the prognostic factors between the MTD and the dose
+below it
+([`sim_bard()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md)).
 They are checked in the same way. The development version also draws the
 decision rules of the designs, for a protocol or a presentation:
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) takes the
@@ -360,6 +367,15 @@ sim_comb_boin(
 | [`sim_be_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_be_boin_multi.md) | The same across scenarios |
 | [`be_boin_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/be_boin_simulate.md) | Raw trial data from the BE-BOIN engine |
 
+**Two doses in a second stage after BF-BOIN (BARD)**
+
+| Function | Purpose |
+|----|----|
+| [`sim_bard()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md) | Operating characteristics of the two stages, with the selection of the OBD and the balance of the prognostic factors |
+| [`sim_bard_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard_multi.md) | The same across scenarios |
+| [`bard_randomize()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_randomize.md) | Assignment probabilities of the next patient of the second stage |
+| [`bard_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md) | OBD selection from the two doses of the second stage |
+
 **Drug combinations**
 
 | Function | Purpose |
@@ -481,6 +497,15 @@ TITE-Comb-BOIN12)**
 | [`sim_boin_etc_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_etc_multi.md) | The same across scenarios |
 | [`boin_etc_simulate()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_etc_simulate.md) | Raw trial data from the BOIN-ETC engine |
 | [`boin_etc_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_etc_select_obd.md) | Optimal dose combination selection from completed trials |
+
+**Optimal dose of a drug alone and in a combination (BOIN-MC)**
+
+| Function | Purpose |
+|----|----|
+| [`sim_boin_mc()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc.md) | Operating characteristics with the selection of the OBD, a dose of drug A alone or a combination |
+| [`sim_boin_mc_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc_multi.md) | The same across scenarios |
+| [`boin_mc_next_subtrial()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_next_subtrial.md) | Combinations of the next subtrial of a trial in progress, with [`print()`](https://rdrr.io/r/base/print.html) and [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods |
+| [`boin_mc_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_select_obd.md) | OBD selection from completed trials |
 
 **3+3 design**
 
@@ -705,6 +730,46 @@ See
 [`vignette("simFastBOIN-backfill")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-backfill.md)
 for the rules, the choices made where the articles are silent, and the
 comparison with Table 4.
+
+## Two doses after BF-BOIN: the BARD design
+
+The BARD design of Zhao, Liu, Lin and Yuan (2025) goes on after BF-BOIN,
+in the same trial, with a second stage at the MTD and the dose below it,
+until 40 patients have been treated at the two doses, those of the first
+stage included. New patients are assigned by minimization, which
+balances the known prognostic factors over the patients of both stages.
+The optimal biological dose (OBD) is the lower dose when its response
+rate is at most 5 points below that of the MTD, or the dose with the
+higher utility.
+
+``` r
+
+oc <- sim_bard(
+  target = 0.25,
+  p_true = c(0.04, 0.12, 0.25, 0.43, 0.63),
+  p_resp = c(0.152, 0.181, 0.349, 0.439, 0.519),
+  n_cohort = 10, cohort_size = 3, window = 1, accrual_rate = 3,  # months
+  n_earlystop = 9, stay_on_1_of_3 = TRUE, accrual = "uniform",
+  no_slot = "leave", n_trials = 10000
+)
+oc
+```
+
+How the implementation is checked:
+
+- `inst/reproduce/reproduce_Zhao2025.R` compares BARD, its comparator
+  BOIN-SR and a full Pocock-Simon randomization with the tables of the
+  article: 456 of the 464 values lie within simulation error, and the
+  other eight are explained, four by differences equal to the margin,
+  which the article compares in double precision, and four by misprints
+  in the supporting information.
+- The simulated trials agree exactly with a separate implementation
+  written in Python, fed with the same random numbers, and with the same
+  seed the first stage is the trial of
+  [`sim_bf_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin.md).
+
+See
+[`vignette("simFastBOIN-backfill")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-backfill.md).
 
 ## Drug combinations
 
@@ -1065,6 +1130,49 @@ How the implementation is checked:
 - The simulated trials agree exactly with a separate implementation
   written in Python and, with `bfboinet_compatible = TRUE`, with the
   function of ‘bfboinet’, fed with the same random numbers.
+
+See
+[`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md).
+
+## A drug alone and in a combination: the BOIN-MC design
+
+The BOIN-MC design of Takeda and Kojima (2026) finds the optimal dose of
+a drug A alone with BF-BOIN-ET, and then goes on in the same trial with
+the combination with a drug B, in subtrials of the dose matrix that
+start at that dose. At the end the OBD is a combination or a dose of
+drug A alone. The first column of the matrices is drug A alone.
+
+``` r
+
+p_true <- cbind(B0 = c(0.01, 0.04, 0.11, 0.15, 0.30),
+                B1 = c(0.05, 0.10, 0.15, 0.30, 0.45),
+                B2 = c(0.07, 0.13, 0.30, 0.45, 0.55))
+p_resp <- cbind(B0 = c(0.10, 0.20, 0.30, 0.40, 0.60),
+                B1 = c(0.20, 0.30, 0.40, 0.60, 0.65),
+                B2 = c(0.30, 0.40, 0.60, 0.65, 0.70))
+oc <- sim_boin_mc(
+  target = 0.30, target_resp = 0.25, p_true = p_true, p_resp = p_resp,
+  n_cohort = 10, cohort_size = 3,
+  window = 1, resp_window = 2, accrual_rate = 2,  # months
+  n_trials = 10000
+)
+oc
+```
+
+The program published by the authors departs from the text of the
+article in a few rules, listed in the help page. The defaults follow the
+text, and `boinmc_compatible = TRUE` follows the program.
+
+How the implementation is checked:
+
+- `inst/reproduce/reproduce_TakedaKojima2026.R` compares the simulations
+  with 38 supplementary tables of the article, with
+  `boinmc_compatible = TRUE` and the settings of the program: 1,077 of
+  the 1,088 cells lie within simulation error, and the other 11 are
+  explained by combinations with equal estimates, which the program does
+  not recognize as tied, and by its seeds, which end in a cycle.
+- The simulated trials and the selection agree exactly with a separate
+  implementation written in Python, fed with the same random numbers.
 
 See
 [`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md).
@@ -1442,6 +1550,10 @@ Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 Optimization Design Accommodating Backfill and Late-Onset Toxicity.
 *Therapeutic Innovation and Regulatory Science*.
 
+Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless
+Two-Stage Dose Optimization Design Integrating Backfill and Adaptive
+Randomization. *Clinical Trials*. <doi:10.1177/17407745251350596>.
+
 Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
 Finding in Drug-Combination Trials. *Statistical Methods in Medical
 Research*, 26(5), 2155-2167.
@@ -1489,6 +1601,10 @@ Dose Optimization. *Pharmaceutical Statistics*, 25, e70092.
 Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2025). BOP2-FE:
 Bayesian Optimal Phase II Design With Futility and Efficacy Stopping
 Boundaries. *Journal of Biopharmaceutical Statistics*.
+
+Takeda, K. and Kojima, M. (2026). A Seamless Dose-Optimization Design
+for Monotherapy and Combination Therapy. *Statistical Methods in Medical
+Research*. <doi:10.1177/09622802261488216>.
 
 Yamaguchi, Y., Takeda, K. and Maruo, K. (2025). boinet: An R Package for
 Bayesian Optimal Interval Design for Dose Finding Based on Both Efficacy
@@ -1670,6 +1786,25 @@ scores.
   Scenarios
 - [`print(`*`<backfill_trials>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.backfill_trials.md)
   : Print Simulated Trials of a BOIN Design with Backfilling
+
+## Two doses in a second stage after BF-BOIN (BARD)
+
+Operating characteristics of the BARD design, the assignment of the next
+patient by minimization and the selection of the OBD.
+
+- [`sim_bard()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md)
+  : Operating Characteristics of the BARD Design
+- [`sim_bard_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard_multi.md)
+  : Operating Characteristics of the BARD Design Across Several
+  Scenarios
+- [`bard_randomize()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_randomize.md)
+  : Assign the Next Patient of the Second Stage of a BARD Trial
+- [`bard_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md)
+  : Select the Optimal Biological Dose at the End of a BARD Trial
+- [`print(`*`<bard_oc>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.bard_oc.md)
+  : Print the Operating Characteristics of BARD
+- [`print(`*`<bard_oc_multi>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.bard_oc_multi.md)
+  : Print the Operating Characteristics of BARD Across Scenarios
 
 ## Drug combinations
 
@@ -1959,6 +2094,29 @@ BOIN-ETC designs, which run BOIN-ET in subtrials of the dose matrix.
   Scenarios
 - [`print(`*`<boin_etc_trials>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_etc_trials.md)
   : Print Simulated BOIN-ETC Trials
+
+## Optimal dose of a drug alone and in a combination (BOIN-MC)
+
+Operating characteristics of the BOIN-MC design, the next subtrial of a
+running trial and the selection of the optimal biological dose.
+
+- [`sim_boin_mc()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc.md)
+  : Operating Characteristics of the BOIN-MC Design
+- [`sim_boin_mc_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc_multi.md)
+  : Operating Characteristics of the BOIN-MC Design Across Scenarios
+- [`boin_mc_next_subtrial()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_next_subtrial.md)
+  : Next Subtrial of a BOIN-MC Trial
+- [`print(`*`<boin_mc_next_subtrial>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_mc_next_subtrial.md)
+  : Print the Next Subtrial of a BOIN-MC Trial
+- [`plot(`*`<boin_mc_next_subtrial>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.boin_mc_next_subtrial.md)
+  : Plot the Next Subtrial of a BOIN-MC Trial
+- [`boin_mc_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_select_obd.md)
+  : Select the Optimal Dose Combination of BOIN-MC Trials
+- [`print(`*`<boin_mc_oc>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_mc_oc.md)
+  : Print the Operating Characteristics of the BOIN-MC Design
+- [`print(`*`<boin_mc_oc_multi>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.boin_mc_oc_multi.md)
+  : Print the Operating Characteristics of the BOIN-MC Design Across
+  Scenarios
 
 ## The 3+3 design
 

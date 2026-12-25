@@ -89,7 +89,7 @@ dose (OBD), which weighs the response against the toxicity. The BOIN-ET
 design of Takeda, Taguri and Morita (2018) decides the next dose from
 both the DLT rate and the response rate at the current dose, and selects
 the OBD at the end of the trial.</p>
-<p>The package provides eight designs of this family:</p>
+<p>The package provides nine designs of this family:</p>
 <ul>
 <li>
 <strong>BOIN-ET</strong> (Takeda et al., 2018), in which every
@@ -111,6 +111,11 @@ assessed: <code><a href="../reference/sim_bf_boin_et.html">sim_bf_boin_et()</a><
 the dose matrix: <code><a href="../reference/sim_boin_etc.html">sim_boin_etc()</a></code> and
 <code><a href="../reference/sim_boin_etc_multi.html">sim_boin_etc_multi()</a></code>;</li>
 <li>
+<strong>BOIN-MC</strong> (Takeda and Kojima, 2026), which finds the
+optimal dose of a drug alone and then together with a second drug, by
+BF-BOIN-ET in subtrials of the dose matrix: <code><a href="../reference/sim_boin_mc.html">sim_boin_mc()</a></code>
+and <code><a href="../reference/sim_boin_mc_multi.html">sim_boin_mc_multi()</a></code>;</li>
+<li>
 <strong>gBOIN-ET</strong> (Takeda, Morita and Taguri, 2022), for
 toxicity and efficacy outcomes graded in categories that carry scores:
 <code><a href="../reference/sim_gboin_et.html">sim_gboin_et()</a></code> and <code><a href="../reference/sim_gboin_et_multi.html">sim_gboin_et_multi()</a></code>;</li>
@@ -131,9 +136,10 @@ second stage: <code><a href="../reference/sim_two_stage_bf_boin_et.html">sim_two
 <p>The rules follow the R packages of the authors, ‘boinet’ (Yamaguchi,
 Takeda and Maruo, 2025) for BOIN-ET, TITE-BOIN-ET, gBOIN-ET and
 TITE-gBOIN-ET and ‘bfboinet’ for BF-BOIN-ET, with the changes described
-below, and the article for BOIN-ETC, iBOIN-ET and the two-stage design,
-with the rules of the code of the authors as options for the first and
-the last. The trials and the selection of the OBD run in C++.</p>
+below, and the article for BOIN-ETC, BOIN-MC, iBOIN-ET and the two-stage
+design, with the rules of the code of the authors as options for all of
+them but iBOIN-ET. The trials and the selection of the OBD run in
+C++.</p>
 </div>
 <div class="section level2">
 <h2 id="the-boundaries-and-the-decision-table">The boundaries and the decision table<a class="anchor" aria-label="anchor" href="#the-boundaries-and-the-decision-table"></a>
@@ -675,6 +681,155 @@ with tied ODCs counted as in the article:</p>
 <span><span class="co">#&gt; BOIN-ETC3                   73.4                42.1     22.3         2</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="boin-mc">BOIN-MC<a class="anchor" aria-label="anchor" href="#boin-mc"></a>
+</h2>
+<p>BOIN-ETC starts with both drugs. When drug A is new, its optimal dose
+alone is of interest as well, and BOIN-MC (Takeda and Kojima, 2026)
+looks for both in one trial. The matrix has a column B0 for drug A
+alone, and BF-BOIN-ET runs along subtrials of it, each with its own
+cohorts and backfilling:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Drug A alone</strong>, from A1. The subtrial gives the MTD
+and the OBD of drug A alone.</li>
+<li>
+<strong>Both drugs</strong>, from the OBD of drug A alone, or from
+the level below it when the OBD is the MTD, up through the levels of
+drug B and then, at the highest level of drug B, through those of drug A
+up to the MTD of drug A alone.</li>
+<li>
+<strong>The rest of the matrix.</strong> When the DLT rate of the
+first combination is at most <code>lambda1</code>, the subtrials go on
+to higher levels of drug A at the lower levels of drug B. Otherwise they
+go on to lower levels of drug A.</li>
+</ol>
+<p>At the end the data of all subtrials give one matrix of isotonic DLT
+rates. The OBD is the combination, or the dose of drug A alone, with the
+highest utility up to the MTD combination of its level of drug B.</p>
+<p>In Scenario 1 of the article drug A has five levels and drug B two.
+The matrices of the true probabilities have B0 as their first
+column:</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">p_true_mc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>B0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.04</span>, <span class="fl">0.11</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span><span class="op">)</span>,</span>
+<span>                   B1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span><span class="op">)</span>,</span>
+<span>                   B2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.07</span>, <span class="fl">0.13</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.55</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">p_resp_mc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>B0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.30</span>, <span class="fl">0.40</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
+<span>                   B1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.20</span>, <span class="fl">0.30</span>, <span class="fl">0.40</span>, <span class="fl">0.60</span>, <span class="fl">0.65</span><span class="op">)</span>,</span>
+<span>                   B2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.30</span>, <span class="fl">0.40</span>, <span class="fl">0.60</span>, <span class="fl">0.65</span>, <span class="fl">0.70</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">mc_design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, target_resp <span class="op">=</span> <span class="fl">0.25</span>, p_true <span class="op">=</span> <span class="va">p_true_mc</span>,</span>
+<span>                  p_resp <span class="op">=</span> <span class="va">p_resp_mc</span>, n_cohort <span class="op">=</span> <span class="fl">10</span>, cohort_size <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>                  window <span class="op">=</span> <span class="fl">1</span>, resp_window <span class="op">=</span> <span class="fl">2</span>, accrual_rate <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>                  n_trials <span class="op">=</span> <span class="fl">1000</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span>
+<span><span class="va">oc_mc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_boin_mc</span>, <span class="va">mc_design</span><span class="op">)</span></span>
+<span><span class="va">oc_mc</span></span>
+<span><span class="co">#&gt; BOIN-MC operating characteristics</span></span>
+<span><span class="co">#&gt;   target DLT rate      : 0.3</span></span>
+<span><span class="co">#&gt;   target response rate : 0.25</span></span>
+<span><span class="co">#&gt;   dose levels          : 5 of drug A, 2 of drug B (B0 is drug A alone)</span></span>
+<span><span class="co">#&gt;   trials               : 1000</span></span>
+<span><span class="co">#&gt;   cohorts per subtrial : 10 of size 3</span></span>
+<span><span class="co">#&gt;   lambda1/lambda2      : 0.2365 / 0.3585</span></span>
+<span><span class="co">#&gt;   eta1                 : 0.1968</span></span>
+<span><span class="co">#&gt;   windows              : 1 (DLT), 2 (response); accrual 2 per unit of time</span></span>
+<span><span class="co">#&gt;   combination starts at: the OBD of drug A alone, or below it</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;                    Item Drug A   B0   B1   B2</span></span>
+<span><span class="co">#&gt;       True DLT rate (%)     A1  1.0  5.0  7.0</span></span>
+<span><span class="co">#&gt;                             A2  4.0 10.0 13.0</span></span>
+<span><span class="co">#&gt;                             A3 11.0 15.0 30.0</span></span>
+<span><span class="co">#&gt;                             A4 15.0 30.0 45.0</span></span>
+<span><span class="co">#&gt;                             A5 30.0 45.0 55.0</span></span>
+<span><span class="co">#&gt;  True response rate (%)     A1 10.0 20.0 30.0</span></span>
+<span><span class="co">#&gt;                             A2 20.0 30.0 40.0</span></span>
+<span><span class="co">#&gt;                             A3 30.0 40.0 60.0</span></span>
+<span><span class="co">#&gt;                             A4 40.0 60.0 65.0</span></span>
+<span><span class="co">#&gt;                             A5 60.0 65.0 70.0</span></span>
+<span><span class="co">#&gt;        OBD selected (%)     A1  0.0  0.2  0.9</span></span>
+<span><span class="co">#&gt;                             A2  2.8  1.2  2.5</span></span>
+<span><span class="co">#&gt;                             A3  8.5  4.2 12.2</span></span>
+<span><span class="co">#&gt;                             A4 18.5 15.3  3.8</span></span>
+<span><span class="co">#&gt;                             A5 27.5  2.3  0.1</span></span>
+<span><span class="co">#&gt;        Patients treated     A1  4.4  0.4  0.5</span></span>
+<span><span class="co">#&gt;                             A2  6.3  2.2  3.2</span></span>
+<span><span class="co">#&gt;                             A3  8.3  8.3  8.2</span></span>
+<span><span class="co">#&gt;                             A4  9.5 10.4  5.1</span></span>
+<span><span class="co">#&gt;                             A5  9.5  2.1  0.8</span></span>
+<span><span class="co">#&gt;       Patients with DLT     A1  0.0  0.0  0.0</span></span>
+<span><span class="co">#&gt;                             A2  0.3  0.2  0.4</span></span>
+<span><span class="co">#&gt;                             A3  0.9  1.3  2.5</span></span>
+<span><span class="co">#&gt;                             A4  1.4  3.1  2.2</span></span>
+<span><span class="co">#&gt;                             A5  2.8  0.9  0.5</span></span>
+<span><span class="co">#&gt;  Patients with response     A1  0.4  0.1  0.2</span></span>
+<span><span class="co">#&gt;                             A2  1.3  0.6  1.3</span></span>
+<span><span class="co">#&gt;                             A3  2.4  3.3  5.0</span></span>
+<span><span class="co">#&gt;                             A4  3.8  6.2  3.2</span></span>
+<span><span class="co">#&gt;                             A5  5.6  1.4  0.6</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; No OBD selected                      : 0%</span></span>
+<span><span class="co">#&gt; Trials with a combination            : 100%</span></span>
+<span><span class="co">#&gt; Average number of patients           : 79.1</span></span>
+<span><span class="co">#&gt;   of which backfilled                : 17.4</span></span>
+<span><span class="co">#&gt; Average number of subtrials          : 3.02</span></span>
+<span><span class="co">#&gt; Average duration                     : 50.9</span></span>
+<span><span class="co">#&gt;   with drug A alone                  : 22.9</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; True OBD (highest true utility)      : A5B0, A4B1, A3B2</span></span>
+<span><span class="co">#&gt;   Selected as the OBD                : 55%</span></span>
+<span><span class="co">#&gt;   Patients treated there             : 35.6%</span></span>
+<span><span class="co">#&gt; Combinations above the target DLT    : 3 of 15</span></span>
+<span><span class="co">#&gt;   Selected as the OBD                : 6.2%</span></span>
+<span><span class="co">#&gt;   Patients treated there             : 10.1%</span></span></code></pre></div>
+<p><code>backfill = FALSE</code> gives the version of the article
+without backfilling, BOIN-MC-2, which treats fewer patients:</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">oc_mc2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_boin_mc</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">mc_design</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>backfill <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"BOIN-MC-1"</span> <span class="op">=</span> <span class="va">oc_mc</span>, <span class="st">"BOIN-MC-2"</span> <span class="op">=</span> <span class="va">oc_mc2</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">o</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"OBD selected (%)"</span> <span class="op">=</span> <span class="va">o</span><span class="op">$</span><span class="va">pct_true_obd_selected</span>,</span>
+<span>    <span class="st">"Patients at OBD (%)"</span> <span class="op">=</span> <span class="va">o</span><span class="op">$</span><span class="va">pct_patients_true_obd</span>,</span>
+<span>    <span class="st">"Patients"</span> <span class="op">=</span> <span class="va">o</span><span class="op">$</span><span class="va">total_n_pts</span>, <span class="st">"Subtrials"</span> <span class="op">=</span> <span class="va">o</span><span class="op">$</span><span class="va">mean_subtrials</span>,</span>
+<span>    <span class="st">"Duration"</span> <span class="op">=</span> <span class="va">o</span><span class="op">$</span><span class="va">duration</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                     BOIN-MC-1 BOIN-MC-2</span></span>
+<span><span class="co">#&gt; OBD selected (%)         55.0      41.5</span></span>
+<span><span class="co">#&gt; Patients at OBD (%)      35.6      41.3</span></span>
+<span><span class="co">#&gt; Patients                 79.1      63.8</span></span>
+<span><span class="co">#&gt; Subtrials                 3.0       3.0</span></span>
+<span><span class="co">#&gt; Duration                 50.9      50.9</span></span></code></pre></div>
+<p>In a running trial, <code><a href="../reference/boin_mc_next_subtrial.html">boin_mc_next_subtrial()</a></code> gives the
+combinations of the next subtrial from the data so far. Here drug A
+alone has been studied at four levels. Its MTD is A4 and its OBD is A3,
+where the combination starts:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">n_pts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>B0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">6</span>, <span class="fl">12</span>, <span class="fl">9</span><span class="op">)</span>, B1 <span class="op">=</span> <span class="fl">0</span>, B2 <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">n_tox</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>B0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>, B1 <span class="op">=</span> <span class="fl">0</span>, B2 <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">n_resp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>B0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">6</span>, <span class="fl">4</span><span class="op">)</span>, B1 <span class="op">=</span> <span class="fl">0</span>, B2 <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">next_subtrial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/boin_mc_next_subtrial.html">boin_mc_next_subtrial</a></span><span class="op">(</span><span class="va">n_pts</span>, <span class="va">n_tox</span>, <span class="va">n_resp</span>, target <span class="op">=</span> <span class="fl">0.30</span>,</span>
+<span>                                       target_resp <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span></span>
+<span><span class="va">next_subtrial</span></span>
+<span><span class="co">#&gt; Next subtrial (step 2): from A3B1 to A4B2</span></span>
+<span><span class="co">#&gt;   combinations         : A3B1 -&gt; A3B2 -&gt; A4B2</span></span>
+<span><span class="co">#&gt;   drug A alone         : MTD A4, OBD A3</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; DLTs / responses / patients (B0 is drug A alone)</span></span>
+<span><span class="co">#&gt;        B0 B1 B2</span></span>
+<span><span class="co">#&gt; A1  0/0/3  -  -</span></span>
+<span><span class="co">#&gt; A2  0/1/6  -  -</span></span>
+<span><span class="co">#&gt; A3 1/6/12  -  -</span></span>
+<span><span class="co">#&gt; A4  3/4/9  -  -</span></span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">next_subtrial</span><span class="op">)</span></span></code></pre></div>
+<p><img src="simFastBOIN-boin-et_files/figure-html/mc-plot-1.png" class="r-plt" alt="" width="576"></p>
+<p>The program of the authors departs from the text of the article in
+the rules listed in the help of <code><a href="../reference/sim_boin_mc.html">sim_boin_mc()</a></code>. The function
+follows the text, and <code>boinmc_compatible = TRUE</code> follows the
+program. One of these rules concerns the selection at the end: before
+the isotonic regression, the program gives the untried combinations
+below the first one tried at a level of drug B the DLT rate of that one,
+where the text leaves them the rate of 0.5 of a combination without
+data.</p>
+</div>
+<div class="section level2">
 <h2 id="gboin-et">gBOIN-ET<a class="anchor" aria-label="anchor" href="#gboin-et"></a>
 </h2>
 <p>gBOIN-ET (Takeda, Morita and Taguri, 2022) is BOIN-ET for graded
@@ -695,7 +850,7 @@ equivalent toxicity score of 0.47 and an equivalent efficacy score of
 and one column per dose. Scenario 1 of the article has six doses and 30
 patients in cohorts of three; the efficacy is given by the probabilities
 of a complete and of a partial response.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_grade</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Grade 0-1"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.83</span>, <span class="fl">0.75</span>, <span class="fl">0.62</span>, <span class="fl">0.51</span>, <span class="fl">0.34</span>, <span class="fl">0.19</span><span class="op">)</span>,</span>
 <span>  <span class="st">"Grade 2"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.12</span>, <span class="fl">0.15</span>, <span class="fl">0.18</span>, <span class="fl">0.19</span>, <span class="fl">0.16</span>, <span class="fl">0.11</span><span class="op">)</span>,</span>
@@ -749,7 +904,7 @@ is below half the target exceeds 0.50, which is
 <code>cutoff_eli_resp = 0.50</code> (see
 <code><a href="../reference/gboin_et_simulate.html">?gboin_et_simulate</a></code>). With the selection of the article and
 the default exclusion, the same trials give</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">oc_g_article</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_gboin_et</span>,</span>
 <span>                        <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">g_design</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>est_method <span class="op">=</span> <span class="st">"fp_linear"</span>,</span>
 <span>                                         min_obd_sample <span class="op">=</span> <span class="fl">6</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -793,7 +948,7 @@ and complete response, scored 0, 0.25, 1 and 3, with a target efficacy
 score of 1.75. The trials have 36 patients in cohorts of three, a
 toxicity window of 30 days, an efficacy window of 60 days and one
 patient every 10 days on average; the unit of time is the day.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_resp_grade_4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
 <span>  PD <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.60</span>, <span class="fl">0.50</span>, <span class="fl">0.30</span>, <span class="fl">0.15</span>, <span class="fl">0.10</span>, <span class="fl">0.05</span><span class="op">)</span>,</span>
 <span>  SD <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.30</span>, <span class="fl">0.20</span>, <span class="fl">0.20</span>, <span class="fl">0.15</span>, <span class="fl">0.15</span>, <span class="fl">0.15</span><span class="op">)</span>,</span>
@@ -871,7 +1026,7 @@ for the toxicity and the efficacy separately. With
 information when the prior OBD is in the upper half of the doses.</p>
 <p><code><a href="../reference/iboin_et_boundary.html">iboin_et_boundary()</a></code> tabulates the boundaries, here for
 Scenario 1 of the article with a prior worth 5 patients:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">skeleton</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.06</span>, <span class="fl">0.18</span>, <span class="fl">0.30</span>, <span class="fl">0.47</span>, <span class="fl">0.52</span><span class="op">)</span></span>
 <span><span class="va">skeleton_resp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.22</span>, <span class="fl">0.33</span>, <span class="fl">0.50</span>, <span class="fl">0.61</span>, <span class="fl">0.72</span><span class="op">)</span></span>
 <span><span class="va">bd_prior</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/iboin_et_boundary.html">iboin_et_boundary</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, target_resp <span class="op">=</span> <span class="fl">0.50</span>,</span>
@@ -921,12 +1076,12 @@ Scenario 1 of the article with a prior worth 5 patients:</p>
 <p>After six patients the design de-escalates from the lowest dose with
 3 DLTs and from the highest dose with 2. <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> draws the
 decisions at every dose, here for six patients:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">bd_prior</span>, n <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-boin-et_files/figure-html/prior-plot-1.png" class="r-plt" alt="" width="768"></p>
 <p>The trials run as BOIN-ET trials with these boundaries, and the OBD
 is selected in the same way:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">oc_i</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_iboin_et.html">sim_iboin_et</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, target_resp <span class="op">=</span> <span class="fl">0.50</span>,</span>
 <span>                     p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span>, <span class="fl">0.55</span><span class="op">)</span>,</span>
 <span>                     p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.20</span>, <span class="fl">0.35</span>, <span class="fl">0.50</span>, <span class="fl">0.60</span>, <span class="fl">0.70</span><span class="op">)</span>,</span>
@@ -988,7 +1143,7 @@ probabilities that give the highest power under a limit on the type I
 error rate. Both are computed exactly, not by simulation. The hypotheses
 of the article have response rates of 0.25 and 0.50 and DLT rates of
 0.40 and 0.20:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">limits</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/two_stage_boundary.html">two_stage_boundary</a></span><span class="op">(</span>h0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span><span class="op">)</span>,</span>
 <span>                             h1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.45</span>, <span class="fl">0.15</span>, <span class="fl">0.35</span><span class="op">)</span>,</span>
 <span>                             looks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">24</span>, <span class="fl">30</span>, <span class="fl">36</span>, <span class="fl">42</span>, <span class="fl">48</span><span class="op">)</span>,</span>
@@ -1007,13 +1162,13 @@ of the article have response rates of 0.25 and 0.50 and DLT rates of
 <span><span class="co">#&gt;   or # of DLTs &gt;=             11 13 15 17 19</span></span>
 <span><span class="co">#&gt; efficacy if # of responses &gt;= 10 11 12 13 14</span></span>
 <span><span class="co">#&gt;   and # of DLTs &lt;=             6  9 11 14 18</span></span></code></pre></div>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">limits</span><span class="op">)</span></span></code></pre></div>
 <p><img src="simFastBOIN-boin-et_files/figure-html/stage2-plot-1.png" class="r-plt" alt="" width="768"></p>
 <p>A look counts the patients of both stages at a dose. The trials are
 then simulated for Scenario 4 of the article, with a unit of time of one
 month:</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">two</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_two_stage_bf_boin_et.html">sim_two_stage_bf_boin_et</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.30</span>, target_resp <span class="op">=</span> <span class="fl">0.25</span>,</span>
 <span>                                p_true <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.03</span>, <span class="fl">0.06</span>, <span class="fl">0.10</span>, <span class="fl">0.30</span>, <span class="fl">0.45</span><span class="op">)</span>,</span>
 <span>                                p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.40</span>, <span class="fl">0.45</span>, <span class="fl">0.50</span><span class="op">)</span>,</span>
@@ -1186,15 +1341,23 @@ S3 and S5 to S16 pass. The trials with
 <code><a href="https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet_rp2.html" class="external-link">bfboinet::get.oc.backboinet_rp2()</a></code> fed with the same random
 numbers.</li>
 <li>
-<strong>Separate implementations.</strong> The trials of the eight
+<strong>Takeda and Kojima (2026).</strong> With
+<code>boinmc_compatible = TRUE</code> and the settings of the program of
+the authors, 1,077 of the 1,088 cells of 38 supplementary tables pass.
+The 11 others are explained: 6 by combinations with equal isotonic
+estimates, which the program does not recognize as tied, and 5 by the
+seeds of the program, which end in a cycle, so that some published cells
+rest on few different trials.</li>
+<li>
+<strong>Separate implementations.</strong> The trials of the nine
 engines agree exactly, trial by trial, with implementations written in
 Python, from the R code of ‘boinet’ and ‘bfboinet’ and, for BOIN-ETC,
-gBOIN-ET, TITE-gBOIN-ET, iBOIN-ET and the two-stage design, from the
-rules described above, and fed with the same random numbers; so does the
-selection of BOIN-ETC. With two categories scored 0 and 1, the trials of
-gBOIN-ET and TITE-gBOIN-ET are those of BOIN-ET and TITE-BOIN-ET, and
-without prior information the trials of iBOIN-ET are those of
-BOIN-ET.</li>
+BOIN-MC, gBOIN-ET, TITE-gBOIN-ET, iBOIN-ET and the two-stage design,
+from the rules described above, and fed with the same random numbers; so
+do the selections of BOIN-ETC and BOIN-MC. With two categories scored 0
+and 1, the trials of gBOIN-ET and TITE-gBOIN-ET are those of BOIN-ET and
+TITE-BOIN-ET, and without prior information the trials of iBOIN-ET are
+those of BOIN-ET.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -1242,6 +1405,9 @@ of Biopharmaceutical Statistics</em>, 34(3), 379-393.</p>
 A Bayesian optimal interval design considering efficacy and toxicity to
 identify the optimal dose combinations. <em>Statistical Methods in
 Medical Research</em>, 33(4), 716-727.</p>
+<p>Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design
+for monotherapy and combination therapy. <em>Statistical Methods in
+Medical Research</em>. <a href="doi:10.1177/09622802261488216" class="uri">doi:10.1177/09622802261488216</a>.</p>
 <p>Lin, R. and Yin, G. (2017). STEIN: A simple toxicity and efficacy
 interval design for seamless phase I/II clinical trials. <em>Statistics
 in Medicine</em>, 36(26), 4106-4120.</p>

@@ -2,14 +2,17 @@
 
 ## simFastBOIN (development version)
 
-This version adds four designs: BOIN-CS and BOIN-CE of Chen, Zhou et al.
+This version adds six designs: BOIN-CS and BOIN-CE of Chen, Zhou et al.
 (2026), which run the drug-combination design on selected combinations;
 the iBOIN-ET design of Zhao, Liu and Takeda (2023), which brings prior
 information into BOIN-ET; PKBOIN-12 and TITE-PKBOIN-12 of Sun and Tu
 (2025), which add pharmacokinetic outcomes to BOIN12 and TITE-BOIN12;
-and the seamless two-stage design of Takeda, Zhu, Yimer and Hirakawa
-(2026), which compares two doses in a second stage after BF-BOIN-ET. It
-also adds figures of the decision rules of the designs. Existing
+the seamless two-stage design of Takeda, Zhu, Yimer and Hirakawa (2026),
+which compares two doses in a second stage after BF-BOIN-ET; BOIN-MC of
+Takeda and Kojima (2026), which finds the optimal dose of a drug alone
+and then together with a second drug; and BARD of Zhao, Liu, Lin and
+Yuan (2025), which compares two doses in a second stage after BF-BOIN.
+It also adds figures of the decision rules of the designs. Existing
 functions keep their results.
 
 ### Figures of the decision rules
@@ -26,7 +29,7 @@ functions keep their results.
   [`uboin_utility_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_utility_table.md)
   and
   [`two_stage_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_boundary.md).
-  They return a ‘ggplot2’ object. Every cell or bar carries its decision
+  They return a `ggplot2` object. Every cell or bar carries its decision
   or its value, so that the figures do not rely on color alone.
 
 - [`gboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md)
@@ -224,12 +227,102 @@ functions keep their results.
   simulation error. One boundary of Table 1 differs by one DLT, because
   the authors search the parameters by simulation.
 
+### BOIN-MC
+
+- [`sim_boin_mc()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc.md)
+  and
+  [`sim_boin_mc_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc_multi.md)
+  simulate the BOIN-MC design in C++ (`src/boin_mc_core.h`): BF-BOIN-ET
+  for drug A alone, then for combinations with drug B from the optimal
+  biological dose (OBD) of drug A on, in a sequence of subtrials of the
+  dose matrix, with (`backfill = TRUE`, BOIN-MC-1) or without
+  backfilling (BOIN-MC-2). The first column of the matrices of true
+  probabilities is drug A alone. The results have
+  [`print()`](https://rdrr.io/r/base/print.html) methods and enter
+  [`oc_results()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.md)
+  and
+  [`oc_compare()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md).
+
+- [`boin_mc_next_subtrial()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_next_subtrial.md)
+  gives the combinations of the next subtrial of a running trial, with
+  [`print()`](https://rdrr.io/r/base/print.html) and
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods, and
+  [`boin_mc_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_select_obd.md)
+  selects the OBD at the end.
+
+- The program published by the authors departs from the text of the
+  article in the rules listed in the help page. The defaults follow the
+  text; `boinmc_compatible = TRUE` follows the program.
+
+- The C++ core and the selection were compared trial by trial with an
+  implementation of the rules in Python on the same random numbers
+  (16,000 trials, half of them with `boinmc_compatible = TRUE`, no
+  difference).
+
+- `inst/reproduce/reproduce_TakedaKojima2026.R` compares the simulations
+  with 38 supplementary tables of the article under
+  `boinmc_compatible = TRUE` and the settings of the program of the
+  authors, which was run for this comparison: 1,077 of the 1,088 cells
+  lie within simulation error. The other 11 are registered in
+  `inst/validation/explained.csv`: six come from combinations with equal
+  isotonic estimates, which the program does not recognize as tied, and
+  five from its seeds, which end in a cycle, so that some published
+  cells rest on few different trials.
+
+### BARD
+
+- [`sim_bard()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md)
+  and
+  [`sim_bard_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard_multi.md)
+  simulate the BARD design with the BOIN design in the first stage:
+  BF-BOIN, then a second stage that treats new patients at the estimated
+  MTD and at the dose below it until 40 patients have been treated at
+  the two doses, those of the first stage included. The patients are
+  assigned by the minimization of Pocock and Simon given the prognostic
+  factors of all patients. The OBD is selected by the difference between
+  the response rates or by a utility (`obd_rule`). The components can be
+  switched off one by one (`backfill`, `combine_stages`,
+  `randomization`), which gives BOIN-SR, the comparator of the article.
+  The results have [`print()`](https://rdrr.io/r/base/print.html)
+  methods and enter
+  [`oc_results()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.md)
+  and
+  [`oc_compare()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md).
+
+- [`bard_randomize()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_randomize.md)
+  gives the probabilities of the assignment of the next patient of a
+  running trial, and
+  [`bard_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md)
+  the OBD at the end by both rules.
+
+- The formula of the first selection rule in the article has the
+  difference between the response rates the other way round than the
+  text next to it. The package follows the text, with which the
+  published results agree.
+
+- With the same seed the first stage is the trial of
+  [`sim_bf_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin.md).
+  The C++ core of both stages was compared trial by trial with an
+  implementation in Python on the same random numbers (120 settings of
+  100 trials, no difference).
+
+- `inst/reproduce/reproduce_Zhao2025.R` compares BARD, BOIN-SR and the
+  full Pocock-Simon randomization with Tables 3, 4, S1 to S3 and S6 to
+  S8 of the article: 456 of the 464 values lie within simulation error,
+  and the other eight are registered in `inst/validation/explained.csv`.
+  Four of them come from differences equal to the margin of 0.05, which
+  the article compares in double precision, and four from misprints in
+  the supporting information. The version with a Bayesian logistic
+  regression model in the first stage is not provided.
+
 ### Other changes
 
 - The vignettes describe the new designs: BOIN-CS and BOIN-CE in
   [`vignette("simFastBOIN-combination")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-combination.md),
-  iBOIN-ET and the two-stage design in
-  [`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md)
+  iBOIN-ET, the two-stage design and BOIN-MC in
+  [`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md),
+  BARD in
+  [`vignette("simFastBOIN-backfill")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-backfill.md)
   and PKBOIN-12 in
   [`vignette("simFastBOIN-boin12")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin12.md).
   The article on how the package is checked covers them.

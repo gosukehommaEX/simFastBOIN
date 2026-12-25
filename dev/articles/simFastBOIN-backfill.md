@@ -9,14 +9,18 @@ dose that has already been cleared, so that more patients contribute
 data on safety and activity at doses that may later be carried forward,
 while the dose escalation goes on as before.
 
-Two designs are provided. BF-BOIN (Zhao et al., 2024) keeps the BOIN
+Three designs are provided. BF-BOIN (Zhao et al., 2024) keeps the BOIN
 decision table and fully staggered cohorts. BE-BOIN (Chen et al., 2026)
 combines backfilling with the time-to-event BOIN design, so that the
 escalation itself decides while some patients are still pending. In
 both, the package selects the MTD from the data of all patients,
-backfilled ones included. The second stage of Chen et al. (2026), which
-randomizes patients between doses to choose the optimal biological dose,
-is not part of the package.
+backfilled ones included. BARD (Zhao, Liu, Lin and Yuan, 2025) adds a
+second stage to BF-BOIN that compares the MTD with the dose below it, to
+choose the optimal biological dose (OBD). The second stage of Chen et
+al. (2026), which also randomizes patients between doses, is not part of
+the package. A two-stage design that starts from BF-BOIN-ET is described
+in
+[`vignette("simFastBOIN-boin-et")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin-et.md).
 
 ## The rules of BF-BOIN
 
@@ -326,6 +330,146 @@ round(rbind(
 #> BE-BOIN 54.1     29.8        6.1   22.3
 ```
 
+## BARD: two doses in a second stage
+
+The MTD is often not the dose to develop further, and a dose escalation
+treats too few patients at each dose to tell whether a lower dose is as
+active. The BARD design (Zhao, Liu, Lin and Yuan, 2025) goes on after
+BF-BOIN, in the same trial:
+
+- **Stage 1** is a BF-BOIN trial, which gives the MTD.
+- **Stage 2** treats new patients at the MTD and at the dose below it
+  until `n2` patients, 40 by default, have been treated at the two
+  doses. The patients of stage 1 count, the backfilled ones included, so
+  that a larger stage 1 leaves a smaller stage 2.
+- **Randomization.** The patients of stage 1 were not randomized, and
+  the two doses may have received different kinds of patients. Stage 2
+  therefore assigns the patients by the minimization of Pocock and Simon
+  (1975), which counts the known prognostic factors of all patients,
+  those of stage 1 included: with the probability `prob_min = 0.95` a
+  new patient receives the dose that leaves the smaller imbalance.
+- **Selection.** A dose must be acceptable in both outcomes: it is
+  excluded when its DLT rate is likely above `tox_upper` or its response
+  rate likely below `resp_lower`. Of two acceptable doses, the first
+  rule of the article selects the lower one when its response rate is at
+  most `margin = 0.05` below that of the MTD, and the second rule the
+  dose with the higher utility of the joint outcome. `obd_rule` chooses
+  the rule that `sel_percent` reports, and the results hold both.
+
+Scenario 2 of the article has the DLT rates used above and response
+rates that rise with the dose. The factors enter as `covariate_effects`,
+their log odds ratios for the response, and `covariate_balanced` marks
+those that the minimization uses. The third factor of the article is
+unknown to it.
+
+``` r
+
+bard_design <- c(zhao_design[names(zhao_design) != "n_trials"],
+                 list(p_true = p_true,
+                      p_resp = c(0.152, 0.181, 0.349, 0.439, 0.519),
+                      covariate_effects = c(1.7, -1.5, 0.4),
+                      covariate_balanced = c(TRUE, TRUE, FALSE),
+                      n_trials = 2000))
+oc_bard <- do.call(sim_bard, bard_design)
+oc_bard
+#> BARD operating characteristics
+#>   target DLT rate      : 0.25
+#>   trials               : 2000
+#>   lambda_e / lambda_d  : 0.1968 / 0.2984
+#>   Stage 1              : up to 30 patients, backfill up to 12 per dose
+#>   Stage 2              : 40 patients with those of Stage 1
+#>   randomization        : minimization with probability 0.95
+#> 
+#>                           DL1  DL2  DL3  DL4  DL5 Total / None
+#> True DLT rate (%)         4.0 12.0 25.0 43.0 63.0             
+#> True response rate (%)   15.2 18.1 34.9 43.9 51.9             
+#> MTD selected (%)          2.7 30.6 58.2  8.3  0.1          0.0
+#> OBD by response rate (%) 22.1 23.2 50.6  3.9  0.0          0.1
+#> OBD by utility (%)       21.6 25.8 48.9  3.5  0.0          0.1
+#> Patients treated         10.4 18.6 14.8  4.4  0.4         48.6
+#> Patients in Stage 1       6.8 11.1  9.9  3.6  0.4         31.8
+#> Patients backfilled       2.5  3.6  1.9  0.2  0.0          8.3
+#> Patients in Stage 2       3.6  7.5  4.9  0.8  0.0         16.8
+#> Patients with DLT         0.4  2.3  3.7  1.9  0.3          8.6
+#> Patients with response    1.6  3.3  5.2  1.9  0.2         12.2
+#> 
+#> Trials that compare two doses         : 97.3%
+#> Average duration (Stage 1 + Stage 2)  : 20.9 (14.3 + 6.6)
+#> Imbalance of the factors (% points)   : X1* 4.3, X2* 4.1, X3 12.4
+#> Difference in the numbers of patients : 0.9
+```
+
+The known factors, with an asterisk, are balanced better than the
+unknown one. The comparator of the article, BOIN-SR, is a BOIN trial
+without backfilling followed by a separate randomized comparison of two
+times 20 patients. It is the same function with the three components
+switched off:
+
+``` r
+
+oc_sr <- do.call(sim_bard,
+                 c(bard_design, list(backfill = FALSE, combine_stages = FALSE,
+                                     randomization = "simple")))
+
+bard_metrics <- function(oc) {
+  c("Patients" = oc$total_n_pts, "Months" = oc$duration,
+    "OBD by response, DL3 (%)" = oc$sel_percent_margin[[3]],
+    "OBD by utility, DL3 (%)" = oc$sel_percent_utility[[3]],
+    "Imbalance X1" = oc$imbalance[[1]], "Imbalance X3" = oc$imbalance[[3]])
+}
+round(rbind("BARD" = bard_metrics(oc_bard), "BOIN-SR" = bard_metrics(oc_sr)), 1)
+#>         Patients Months OBD by response, DL3 (%) OBD by utility, DL3 (%)
+#> BARD        48.6   20.9                     50.6                    48.9
+#> BOIN-SR     63.7   28.7                     50.2                    50.1
+#>         Imbalance X1 Imbalance X3
+#> BARD             4.3         12.4
+#> BOIN-SR         12.3         12.4
+```
+
+The third dose is the OBD of this scenario under both rules. BARD
+selects it about as often as BOIN-SR with fewer patients and in a
+shorter time.
+
+The rules can be applied to a running trial.
+[`bard_randomize()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_randomize.md)
+gives the probabilities of the assignment of the next patient, from the
+numbers of patients with each level of the factors at the two doses, and
+[`bard_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md)
+the OBD at the end:
+
+``` r
+
+counts <- list(
+  ecog = matrix(c(4, 8, 6, 4), nrow = 2,
+                dimnames = list(c("DL2", "DL3"), c("0", "1"))),
+  liver = matrix(c(7, 6, 3, 6), nrow = 2,
+                 dimnames = list(c("DL2", "DL3"), c("no", "yes")))
+)
+bard_randomize(counts, patient = c("0", "yes"))
+#>   dose  n imbalance probability
+#> 1  DL2 10         5        0.95
+#> 2  DL3 12         9        0.05
+
+outcomes <- rbind(DL2 = c(1, 13, 1, 5), DL3 = c(3, 9, 2, 6))
+colnames(outcomes) <- c("DLT only", "neither", "both", "response only")
+bard_select_obd(outcomes)
+#>   trial obd_margin obd_utility admissible_1 admissible_2 prob_toxic_1
+#> 1     1          2           2         TRUE         TRUE   0.02712937
+#>   prob_toxic_2 prob_futile_1 prob_futile_2 utility_1 utility_2
+#> 1    0.3627119     0.1085125    0.01441396  46.90476  48.33333
+```
+
+The article leaves a few points open. The help of
+[`sim_bard()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md)
+and of
+[`bard_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md)
+lists them with the choices made here. For example, when the MTD is the
+lowest dose, stage 2 treats it alone, up to `n2 / 2` patients, which
+agrees with the published numbers of patients. The formula of the first
+selection rule has the difference between the response rates the other
+way round, which contradicts the text next to it and the published
+results.
+
 ## Agreement with the BOIN and TITE-BOIN designs
 
 The DLT variates of the escalation are drawn from R’s stream exactly as
@@ -370,6 +514,18 @@ all.equal(no_backfill$n_pts_dose, plain_boin$n_pts_dose)
   number stream, over 2,700 trials of both designs and several settings.
 - Without backfilling the trials are identical to those of the BOIN and
   TITE-BOIN engines, as shown above.
+- `inst/reproduce/reproduce_Zhao2025.R` sets BARD, BOIN-SR and the full
+  Pocock-Simon randomization beside Tables 3, 4, S1 to S3 and S6 to S8
+  of Zhao, Liu, Lin and Yuan (2025): 456 of the 464 values lie within
+  simulation error and the 8 others are explained, by differences equal
+  to the margin of 0.05, which the article compares in double precision,
+  and by misprints in the supporting information. The version of BARD
+  with a Bayesian logistic regression model in stage 1 is not part of
+  the package.
+- The trials of BARD, both stages, agree exactly, trial by trial, with a
+  separate implementation written in Python and fed with the same random
+  numbers. With the same seed its first stage is the trial of
+  [`sim_bf_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin.md).
 
 Chen et al. (2026) give their scenarios only as figures, so their
 operating characteristics cannot be reproduced number for number.
@@ -383,6 +539,14 @@ Interval Design (BOIN). *Clinical Cancer Research*, 30(4), 673-679.
 Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 Optimization Design Accommodating Backfill and Late-Onset Toxicity.
 *Therapeutic Innovation and Regulatory Science*.
+
+Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless
+Two-Stage Dose Optimization Design Integrating Backfill and Adaptive
+Randomization. *Clinical Trials*. <doi:10.1177/17407745251350596>.
+
+Pocock, S. J. and Simon, R. (1975). Sequential Treatment Assignment with
+Balancing for Prognostic Factors in the Controlled Clinical Trial.
+*Biometrics*, 31(1), 103-115.
 
 Chen, K., Chen, T.-Y., Zhang, Y., Lin, R. and Yuan, Y. (2025). Practical
 Considerations for Using the TITE-BOIN Design to Handle Late-Onset

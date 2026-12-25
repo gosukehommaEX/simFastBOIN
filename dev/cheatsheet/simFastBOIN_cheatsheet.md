@@ -8,6 +8,7 @@
 | gBOIN | MTD, from toxicity grades | [`sim_gboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin.md) | [`sim_gboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_gboin_multi.md) | [`gboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_boundary.md) | [`gboin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_select_mtd.md) |
 | TITE-BOIN | MTD, late-onset toxicity | [`sim_tite_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin.md) | [`sim_tite_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin_multi.md) | [`tite_boin_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_decision_table.md) | [`boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_select_mtd.md) |
 | BF-BOIN, BE-BOIN | MTD, with backfilling | [`sim_bf_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin.md), [`sim_be_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_be_boin.md) | [`sim_bf_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_multi.md), [`sim_be_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_be_boin_multi.md) |  |  |
+| BARD | OBD of two doses compared after BF-BOIN | [`sim_bard()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard.md) | [`sim_bard_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bard_multi.md) | [`bard_randomize()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_randomize.md) | [`bard_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md) |
 | BOIN drug combination | MTD combination | [`sim_comb_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin.md) | [`sim_comb_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin_multi.md) | [`comb_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_next.md) | [`comb_boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_select_mtd.md) |
 | BOIN-CS, BOIN-CE | MTD among selected combinations | `sim_comb_boin(dose_set = , explore_deescalation = )` | [`sim_comb_boin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin_multi.md) | [`comb_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_next.md) | [`comb_boin_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_select_mtd.md) |
 | Waterfall | MTD contour | [`sim_waterfall()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_waterfall.md) | [`sim_waterfall_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_waterfall_multi.md) |  | [`waterfall_select_mtd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/waterfall_select_mtd.md) |
@@ -20,6 +21,7 @@
 | U-BOIN | OBD, by the utility of the joint outcome | [`sim_uboin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_uboin.md) | [`sim_uboin_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_uboin_multi.md) | [`uboin_utility_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_utility_table.md) | [`uboin_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/uboin_select_obd.md) |
 | Comb-BOIN12, TITE-Comb-BOIN12 | OBD combination | [`sim_comb_boin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin12.md), [`sim_tite_comb_boin12()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_comb_boin12.md) | [`sim_comb_boin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_comb_boin12_multi.md), [`sim_tite_comb_boin12_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_comb_boin12_multi.md) |  | [`comb_boin12_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin12_select_obd.md) |
 | BOIN-ETC | Optimal dose combination | [`sim_boin_etc()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_etc.md) | [`sim_boin_etc_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_etc_multi.md) |  | [`boin_etc_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_etc_select_obd.md) |
+| BOIN-MC | OBD of a drug alone, then with a second drug | [`sim_boin_mc()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc.md) | [`sim_boin_mc_multi()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_mc_multi.md) | [`boin_mc_next_subtrial()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_next_subtrial.md) | [`boin_mc_select_obd()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_select_obd.md) |
 | 3+3 | MTD | [`oc_3p3()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_3p3.md) (closed form), [`sim_3p3()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_3p3.md) |  | [`decision_table_3p3()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/decision_table_3p3.md) |  |
 
 Every simulation function has an engine that returns the trials
@@ -183,7 +185,8 @@ sim_tite_boin(target = 0.30, p_true = c(0.05, 0.15, 0.30, 0.45, 0.60),
 **BF-BOIN** backfills the patients who arrive while the escalation waits
 to lower doses that are safe and have shown a response; **BE-BOIN** does
 so around the time-to-event design, with the same arguments in
-`sim_be_boin()`.
+`sim_be_boin()`. **BARD** (`sim_bard()`) goes on after BF-BOIN with a
+second stage at the MTD and the dose below it, balanced by minimization.
 
 ``` r
 sim_bf_boin(target = 0.25, p_true = c(0.04, 0.12, 0.25, 0.43, 0.63),
@@ -241,7 +244,8 @@ sim_waterfall(target = 0.30, p_true = p_wf, cohort_size = 3,
 
 `boin_compatible = TRUE` follows `BOIN::get.oc.comb(mtd.contour = TRUE)`
 trial by trial. Comb-BOIN12 and BOIN-ETC look for the optimal dose
-combination with `p_resp` as a matrix.
+combination with `p_resp` as a matrix, and BOIN-MC first for the optimal
+dose of drug A alone, the first column of the matrices.
 
 ## Optimal biological dose
 
@@ -350,8 +354,10 @@ The next dose is read off the decision table of the design
 (`boin_decision_table()`, `tite_boin_decision_table()`,
 `boin_et_decision_table()`, `boin12_decision_table()`,
 `uboin_utility_table()`), or given by `comb_boin_next()` for two drugs.
-At the end, the selection functions take the numbers of patients and
-DLTs of every dose, one row per trial.
+`boin_mc_next_subtrial()` gives the next subtrial of BOIN-MC and
+`bard_randomize()` the assignment in the second stage of BARD. At the
+end, the selection functions take the numbers of patients and DLTs of
+every dose, one row per trial.
 
 ``` r
 n_pts <- matrix(c(3, 6, 9, 3), nrow = 1)

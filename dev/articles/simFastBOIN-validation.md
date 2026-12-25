@@ -40,7 +40,7 @@ Every compared value receives one of four judgments.
 - **EXPLAINED.** The value lies outside the tolerance for a reason that
   was found, such as a misprint in the article, or a rule of the program
   of the authors that the article does not describe. The reason is
-  registered in `inst/validation/explained.csv`, which has 446 rows.
+  registered in `inst/validation/explained.csv`, which has 465 rows.
   Some reasons rest on transcriptions of the programs of the authors
   into Python or C++, which, like the separate implementations, are
   development files and are not part of the package.
@@ -75,6 +75,7 @@ with other packages need these packages.
 | gBOIN | reproduce_Mu2019.R | Mu et al. (2019) | 115 | 3 | 16 | 120 |
 | gBOIN | compare-with-UnifiedDoseFinding.R | ‘UnifiedDoseFinding’ | 130 | 0 | 0 | 130 |
 | Accelerated BOIN | reproduce_Kojima2024.R | Kojima et al. (2024) | 165 | 0 | 3 | 168 |
+| BARD | reproduce_Zhao2025.R | Zhao et al. (2025) | 456 | 8 | 0 | 42 |
 | BOIN-CS, BOIN-CE | reproduce_Chen2026.R | Chen et al. (2026) | 327 | 5 | 0 | 4 |
 | Waterfall | reproduce_Zhang2016.R | Zhang and Yuan (2016) | 398 | 0 | 0 | 426 |
 | Waterfall | compare-waterfall-with-BOIN.R | ‘BOIN’ | 870 | 0 | 0 | 870 |
@@ -85,6 +86,7 @@ with other packages need these packages.
 | BF-BOIN-ET | compare-with-bfboinet.R | ‘bfboinet’ | 85 | 0 | 0 | 0 |
 | BOIN-ETC | reproduce_Kakizume2024.R | Kakizume et al. (2024) | 1168 | 8 | 0 | 996 |
 | BOIN-ETC | compare-with-BOINETC.R | Code of Kakizume et al. (2024) | 1801 | 35 | 0 | 144 |
+| BOIN-MC | reproduce_TakedaKojima2026.R | Takeda and Kojima (2026) | 1077 | 11 | 0 | 96 |
 | gBOIN-ET | reproduce_Takeda2022.R | Takeda et al. (2022) | 131 | 4 | 7 | 260 |
 | gBOIN-ET | compare-with-gboinet.R | ‘boinet’ | 156 | 0 | 0 | 156 |
 | TITE-gBOIN-ET | reproduce_Takeda2023.R | Takeda et al. (2023) | 846 | 297 | 0 | 190 |
@@ -98,8 +100,8 @@ with other packages need these packages.
 | PKBOIN-12, TITE-PKBOIN-12 | reproduce_Sun2025.R | Sun and Tu (2025) | 857 | 24 | 0 | 420 |
 | U-BOIN | reproduce_Zhou2019.R | Zhou, Lee and Yuan (2019) | 1340 | 36 | 0 | 0 |
 
-Of the 16,657 values judged by the 26 scripts, 16,106 pass, 446 are
-explained and 105 fail, and 5,896 more are listed for information. The
+Of the 18,209 values judged by the 28 scripts, 17,639 pass, 465 are
+explained and 105 fail, and 6,034 more are listed for information. The
 sections below describe what each script compares.
 
 ## Designs that select the MTD
@@ -173,6 +175,44 @@ Table 4 of Zhao et al. (2024). These scripts print their results and do
 not keep a results file in the package; the tests check the agreement
 with the ‘BOIN’ package on smaller settings. The decision tables of
 TITE-BOIN are reproduced by the tests entry by entry.
+
+**BARD.** `reproduce_Zhao2025.R` compares the true utilities and the
+intercepts of the logistic model of Tables 3, S1, S6 and S7 of Zhao,
+Liu, Lin and Yuan (2025), within their rounding, and the simulations of
+Tables 4, S2, S3 and S8 for BARD with BF-BOIN in the first stage, for
+BOIN-SR and for the full Pocock-Simon randomization, within four
+standard errors plus half a unit of the printed digit. The article
+compares the difference between the response rates with the margin of
+0.05 in double precision, where the package uses a tolerance; the INFO
+rows repeat this selection without the tolerance, and one scenario of
+Table S8 with the response rate that its values belong to. The versions
+of the article with a Bayesian logistic regression model are not part of
+the package.
+
+| Part | PASS | EXPLAINED | FAIL | INFO |
+|:---|---:|---:|---:|---:|
+| Table 3 | 40 | 0 | 0 | 0 |
+| Table S1 | 40 | 0 | 0 | 0 |
+| Table 4, BARD-BOIN | 63 | 1 | 0 | 0 |
+| Table 4, BARD-BOIN (margin without tolerance) | 0 | 0 | 0 | 8 |
+| Table 4, BOIN-SR | 63 | 1 | 0 | 0 |
+| Table 4, BOIN-SR (margin without tolerance) | 0 | 0 | 0 | 8 |
+| Table 4, Pocock-Simon | 32 | 0 | 0 | 0 |
+| Table S2, BARD-BOIN | 32 | 0 | 0 | 0 |
+| Table S2, BOIN-SR | 32 | 0 | 0 | 0 |
+| Table S3, BARD-BOIN | 40 | 0 | 0 | 0 |
+| Table S3, BOIN-SR | 16 | 0 | 0 | 0 |
+| Table S6 | 11 | 1 | 0 | 0 |
+| Table S7 | 12 | 0 | 0 | 0 |
+| Table S8, BARD-BOIN | 29 | 3 | 0 | 0 |
+| Table S8, BARD-BOIN (margin without tolerance) | 0 | 0 | 0 | 4 |
+| Table S8, BOIN-SR | 30 | 2 | 0 | 0 |
+| Table S8, BOIN-SR (margin without tolerance) | 0 | 0 | 0 | 4 |
+| Table S8, Pocock-Simon | 16 | 0 | 0 | 0 |
+| Table S8, BARD-BOIN, response rate 0.152 at DL1 | 0 | 0 | 0 | 8 |
+| Table S8, BARD-BOIN, response rate 0.152 at DL1 (margin without tolerance) | 0 | 0 | 0 | 1 |
+| Table S8, BOIN-SR, response rate 0.152 at DL1 | 0 | 0 | 0 | 8 |
+| Table S8, BOIN-SR, response rate 0.152 at DL1 (margin without tolerance) | 0 | 0 | 0 | 1 |
 
 ## Drug combinations
 
@@ -426,6 +466,33 @@ compared.
 | Table 3, J-iBOIN-ETR (exclusion rule of the article) | 0 | 0 | 0 | 110 |
 | Table 3, M-iBOIN-ETR (exclusion rule of the article) | 0 | 0 | 0 | 110 |
 
+**BOIN-MC.** `reproduce_TakedaKojima2026.R` compares BOIN-MC-1, with
+backfilling, and BOIN-MC-2, without, with the supplementary tables of
+Takeda and Kojima (2026), within four standard errors plus the rounding.
+The judged rows use `boinmc_compatible = TRUE` and the settings of the
+program of the authors, which differ from those stated in the article,
+and the rows with the rules of the article, the default of the package,
+are INFO. That program was run for this comparison, and it reproduces
+its published tables. The values that are explained come from
+combinations with equal isotonic estimates, which the program does not
+recognize as tied, and from its seeds, which end in a cycle, so that
+some cells rest on few different trials.
+
+| Part | PASS | EXPLAINED | FAIL | INFO |
+|:---|---:|---:|---:|---:|
+| BOIN-MC-1, correct selection | 109 | 3 | 0 | 0 |
+| BOIN-MC-1, averages of the trials | 72 | 0 | 0 | 0 |
+| BOIN-MC-1 (rules of the article), correct selection | 0 | 0 | 0 | 12 |
+| BOIN-MC-1 (rules of the article), averages of the trials | 0 | 0 | 0 | 36 |
+| BOIN-MC-1, selection by dose | 178 | 2 | 0 | 0 |
+| BOIN-MC-1, patients by dose | 180 | 0 | 0 | 0 |
+| BOIN-MC-2, correct selection | 108 | 4 | 0 | 0 |
+| BOIN-MC-2, averages of the trials | 71 | 1 | 0 | 0 |
+| BOIN-MC-2 (rules of the article), correct selection | 0 | 0 | 0 | 12 |
+| BOIN-MC-2 (rules of the article), averages of the trials | 0 | 0 | 0 | 36 |
+| BOIN-MC-2, selection by dose | 179 | 1 | 0 | 0 |
+| BOIN-MC-2, patients by dose | 180 | 0 | 0 | 0 |
+
 **Two-stage design with backfill.** `reproduce_Takeda2026.R` compares
 the futility and efficacy boundaries of Tables 1 and S4 of Takeda et
 al. (2026), exactly, and the simulations of Tables 2 and 3 and of Tables
@@ -573,6 +640,14 @@ reason.
 | reproduce_Mu2019.R | 1 | The published 8.5 patients at dose 4 appear to be a misprint of 7.5 (reproduced: about 7.47; ‘UnifiedDoseFinding’: about 7.49), the counterpart of the misprint of 2.7 at dose 1: the published row sums to 30.0, and 3.7 at dose 1 and 7.5 at dose 4 keep that sum and lie within the allowance |
 | reproduce_Mu2019.R | 1 | The published average of 2.7 patients at dose 1 is impossible: every trial starts at dose 1 with a cohort of three, so that the average is at least 3 (reproduced: about 3.65). The published row sums to 30.0, so that another cell of the row must be off as well: dose 4, printed as 8.5 (reproduced: about 7.47), appears to be a misprint of 7.5, and 3.7 and 7.5 keep the sum of 30.0 and lie within the allowance |
 | reproduce_Mu2019.R | 1 | The published row of selection proportions sums to 0.91 (0.91 at dose 2 and 0.00 elsewhere) although 4.1 patients are treated at dose 3 on average and no trial is reported as stopped early; the reproduced value is about 9.9, which completes the row to 100. The printed 0.00 appears to be a misprint of 0.09 |
+| reproduce_Zhao2025.R | 1 | The article compares the difference between the response rates with the margin of 0.05 in double precision, in which some differences equal to 0.05, such as 8/20 - 7/20, count as larger and select the higher dose. simFastBOIN compares with a small tolerance, so that a difference equal to the margin selects the lower dose. Without the tolerance the same trials give 65.3, within the tolerance of the published value |
+| reproduce_Zhao2025.R | 1 | The article compares the difference between the response rates with the margin of 0.05 in double precision, in which some differences equal to 0.05, such as 8/20 - 7/20, count as larger and select the higher dose. simFastBOIN compares with a small tolerance, so that a difference equal to the margin selects the lower dose. Without the tolerance the same trials give 66.8, within the tolerance of the published value |
+| reproduce_Zhao2025.R | 1 | The article compares the difference between the response rates with the margin of 0.05 in double precision, in which some differences equal to 0.05, such as 8/20 - 7/20, count as larger and select the higher dose. simFastBOIN compares with a small tolerance, so that a difference equal to the margin selects the lower dose. Without the tolerance the same trials give 68.2, within the tolerance of the published value |
+| reproduce_Zhao2025.R | 1 | The article compares the difference between the response rates with the margin of 0.05 in double precision, in which some differences equal to 0.05, such as 8/20 - 7/20, count as larger and select the higher dose. simFastBOIN compares with a small tolerance, so that a difference equal to the margin selects the lower dose. Without the tolerance the same trials give 69.6, within the tolerance of the published value |
+| reproduce_Zhao2025.R | 1 | The published utility is that of a DLT rate of 0.42, the third dose of Scenario 1 of Table 3. With the 0.40 of Table S6 the utility is 45.2, and the simulated values of Table S8 agree better with 0.40 |
+| reproduce_Zhao2025.R | 1 | The published values of this scenario belong to a response rate of 0.152 at the lowest dose, that of Scenario 2, and not to the 0.181 of Tables S6 and S7. With 0.152 simFastBOIN gives 44.0 patients and a duration of 18.4 months |
+| reproduce_Zhao2025.R | 1 | The published values of this scenario belong to a response rate of 0.152 at the lowest dose, that of Scenario 2, and not to the 0.181 of Tables S6 and S7. With 0.152 simFastBOIN gives 71.5 |
+| reproduce_Zhao2025.R | 1 | The published values of this scenario belong to a response rate of 0.152 at the lowest dose, that of Scenario 2, and not to the 0.181 of Tables S6 and S7. With 0.152 simFastBOIN gives 72.0 |
 | reproduce_Chen2026.R | 1 | The authors’ program escalates to an eliminated combination when the set or the edge of the matrix offers no other, so more patients are treated at overly toxic combinations than under the rule of the article. With that rule, written again in Python (10000 trials), the value is 10.4, against 9.6 with the rule of the article |
 | reproduce_Chen2026.R | 1 | The authors’ program escalates to an eliminated combination when the set or the edge of the matrix offers no other, so more patients are treated at overly toxic combinations than under the rule of the article. With that rule, written again in Python (10000 trials), the value is 11.0, against 10.0 with the rule of the article |
 | reproduce_Chen2026.R | 1 | The authors’ program escalates to an eliminated combination when the set or the edge of the matrix offers no other, so more patients are treated at overly toxic combinations than under the rule of the article. With that rule, written again in Python (10000 trials), the value is 7.7, against 7.4 with the rule of the article |
@@ -601,6 +676,15 @@ reason.
 | compare-with-BOINETC.R | 1 | The row of Table S6 (17.8 / 58.3 / 18.0) appears shifted: 17.8 is the \#N of the same scenario with BOIN-ETC2 and n_stop = 6 (Table 3), whereas the code of the authors gives a %ODC of 81.4 for these trials and this utility, and its %ODC for the other two utilities agrees with Tables 3 and S7 (81.4 and 90.8). |
 | compare-with-BOINETC.R | 1 | The row of Table S6 (80.3 / 59.6 / 26.1) takes 80.3 and 26.1 from Table S1 (n_stop = 9, utility 100-40-60-0) for the same scenario and design. The code of the authors gives a %ODC of 78.7 for these trials and this utility, and its %ODC for the other two utilities agrees with Tables 3 and S7. |
 | compare-with-BOINETC.R | 1 | The row of Table S8 (60.3 / 58.3 / 26.4) appears shifted: 60.3 is the %nODC of these trials (Tables S1 and S9), whereas the code of the authors gives a %ODC of 79.3 for these trials and this utility, and its %ODC for the other two utilities agrees with Tables S1 and S9. |
+| reproduce_TakedaKojima2026.R | 2 | The published program draws the seed of a subtrial from the random numbers left by the previous subtrial and restarts the generator with it, so that the seeds end in a cycle: 3000 trials of its combination part in this scenario, started at A1, used 268 different seeds, the last 1000 only 29. The published cells rest on few different trials with drug B, so that their error is larger than that of 10000 independent trials. With a seed of its own for every trial of this part, the program and simFastBOIN agree: a response rate above 0.7 at (A1, B1), after which this combination tends to be selected, in 4.6% of the trials of both, but in 12% (8000 trials) with the chained seeds |
+| reproduce_TakedaKojima2026.R | 2 | The published program draws the seed of a subtrial from the random numbers left by the previous subtrial and restarts the generator with it, so that the seeds end in a cycle: 3000 trials of its combination part in this scenario, started at A1, used 499 different seeds, the last 1000 only 378. The published cells rest on few different trials with drug B, so that their error is larger than that of 10000 independent trials. With a seed of its own for every trial of this part, the program and simFastBOIN agree |
+| reproduce_TakedaKojima2026.R | 1 | The difference comes from the simulation error on both sides. 200000 trials of simFastBOIN give 38.1. The seeds of the subtrials of the published program are chained and end in a cycle (300 trials of its combination part in this scenario, started at A4, used 60 different seeds for 575 subtrials), so that its error is larger than that of 10000 independent trials, and four runs of 250 trials of the program gave 34.8 to 40.4, 37.5 on average |
+| reproduce_TakedaKojima2026.R | 1 | The published program takes the MTD of a level of drug B as the last combination whose distance to 0.30 equals the smallest one exactly. The estimates come from an iterative fit, Iso::biviso(), with errors of about 1e-8, so that pooled combinations, which have the same estimate, are not recognized as tied and a lower one is taken. simFastBOIN takes the highest of the combinations within 1e-8. Applying the steps of the program to the 10000 simulated trials gives 84.8 instead of 88.0 (published 85.0) |
+| reproduce_TakedaKojima2026.R | 1 | The published program takes the MTD of a level of drug B as the last combination whose distance to 0.30 equals the smallest one exactly. The estimates come from an iterative fit, Iso::biviso(), with errors of about 1e-8, so that pooled combinations, which have the same estimate, are not recognized as tied and a lower one is taken. simFastBOIN takes the highest of the combinations within 1e-8. Applying the steps of the program to the 10000 simulated trials gives 86.6 instead of 89.4 (published 86.2) |
+| reproduce_TakedaKojima2026.R | 1 | The published program takes the MTD of a level of drug B as the last combination whose distance to 0.30 equals the smallest one exactly. The estimates come from an iterative fit, Iso::biviso(), with errors of about 1e-8, so that pooled combinations, which have the same estimate, are not recognized as tied and a lower one is taken. simFastBOIN takes the highest of the combinations within 1e-8. Applying the steps of the program to the 10000 simulated trials gives 91.5 instead of 93.9 (published 91.4) |
+| reproduce_TakedaKojima2026.R | 1 | The published program takes the MTD of a level of drug B as the last combination whose distance to 0.30 equals the smallest one exactly. The estimates come from an iterative fit, Iso::biviso(), with errors of about 1e-8, so that pooled combinations, which have the same estimate, are not recognized as tied and a lower one is taken. simFastBOIN takes the highest of the combinations within 1e-8. Applying the steps of the program to the 10000 simulated trials gives 91.5 instead of 94.2 (published 91.0) |
+| reproduce_TakedaKojima2026.R | 1 | The published program takes the MTD of a level of drug B as the last combination whose distance to 0.30 equals the smallest one exactly. The estimates come from an iterative fit, Iso::biviso(), with errors of about 1e-8, so that pooled combinations, which have the same estimate, are not recognized as tied and a lower one is taken. simFastBOIN takes the highest of the combinations within 1e-8. Applying the steps of the program to the 10000 simulated trials gives 92.4 instead of 97.1 (published 91.8) |
+| reproduce_TakedaKojima2026.R | 1 | The published program takes the MTD of a level of drug B as the last combination whose distance to 0.30 equals the smallest one exactly. The estimates come from an iterative fit, Iso::biviso(), with errors of about 1e-8, so that pooled combinations, which have the same estimate, are not recognized as tied and a lower one is taken. simFastBOIN takes the highest of the combinations within 1e-8. Applying the steps of the program to the 10000 simulated trials gives 92.5 instead of 96.9 (published 92.9) |
 | reproduce_Takeda2022.R | 2 | The SAS program of the authors sorts the 36 fractional polynomials by the first value of the fit table of PROC GENMOD, the deviance, in descending order and takes the first, the model with the largest deviance; the article and the package take the best-fitting model. A transcription of the program in Python gives about 5.6 for dose 2 and 13.2 for dose 6 with the largest deviance, within the allowance (published 4 and 14), and about 6.2 and 10.7 with the smallest, as the package (about 6.5 and 10.3) |
 | reproduce_Takeda2022.R | 1 | The difference is at the edge of the allowance (about 2.5 against a published 1, allowance about 1.5). A transcription of the SAS program of the authors in Python gives about 1.9 (10,000 trials), within the allowance. The program differs from the package in the points listed in inst/reproduce/reproduce_Takeda2022.R (no posterior probability rules during the trial or at the selection, the fractional polynomial with the largest deviance); which of them accounts for this cell was not isolated |
 | reproduce_Takeda2022.R | 1 | The SAS program of the authors has no posterior probability rules. It ends a trial at the lowest dose when the design would stay or de-escalate there and the mean efficacy score is at most half the target or the toxicity score reaches a count boundary, and it recommends no dose when no dose up to the MTD has six patients; the package ends a trial when its posterior probability rules, those of ‘boinet’ (Pr(mean toxicity score \> target) \> 0.95 or Pr(mean efficacy score \> 0.6 target_resp) \< 0.01), exclude every dose, which happens less often here (about 0.6 against a published 2). A transcription of the program in Python gives about 1.7 (10,000 trials), within the allowance |
@@ -827,6 +911,10 @@ Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
 two-stage phase I/II trial design with backfill and joint monitoring for
 dose optimization. *Pharmaceutical Statistics*, 25, e70092.
 
+Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design
+for monotherapy and combination therapy. *Statistical Methods in Medical
+Research*. <doi:10.1177/09622802261488216>.
+
 Zhang, L. and Yuan, Y. (2016). A Practical Bayesian Design to Identify
 the Maximum Tolerated Dose Contour for Drug Combination Trials.
 *Statistics in Medicine*, 35(27), 4924-4936.
@@ -835,6 +923,10 @@ Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical
 information to improve dose optimization design with toxicity and
 efficacy endpoints: iBOIN-ET. *Pharmaceutical Statistics*, 22(3),
 440-460.
+
+Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A seamless
+two-stage dose optimization design integrating backfill and adaptive
+randomization. *Clinical Trials*. <doi:10.1177/17407745251350596>.
 
 Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 patients in phase I dose-escalation trials using Bayesian optimal

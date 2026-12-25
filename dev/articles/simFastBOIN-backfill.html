@@ -87,14 +87,17 @@ the meantime are usually turned away. Backfilling treats them at a lower
 dose that has already been cleared, so that more patients contribute
 data on safety and activity at doses that may later be carried forward,
 while the dose escalation goes on as before.</p>
-<p>Two designs are provided. BF-BOIN (Zhao et al., 2024) keeps the BOIN
-decision table and fully staggered cohorts. BE-BOIN (Chen et al., 2026)
-combines backfilling with the time-to-event BOIN design, so that the
-escalation itself decides while some patients are still pending. In
+<p>Three designs are provided. BF-BOIN (Zhao et al., 2024) keeps the
+BOIN decision table and fully staggered cohorts. BE-BOIN (Chen et al.,
+2026) combines backfilling with the time-to-event BOIN design, so that
+the escalation itself decides while some patients are still pending. In
 both, the package selects the MTD from the data of all patients,
-backfilled ones included. The second stage of Chen et al. (2026), which
-randomizes patients between doses to choose the optimal biological dose,
-is not part of the package.</p>
+backfilled ones included. BARD (Zhao, Liu, Lin and Yuan, 2025) adds a
+second stage to BF-BOIN that compares the MTD with the dose below it, to
+choose the optimal biological dose (OBD). The second stage of Chen et
+al. (2026), which also randomizes patients between doses, is not part of
+the package. A two-stage design that starts from BF-BOIN-ET is described
+in <code><a href="../articles/simFastBOIN-boin-et.html">vignette("simFastBOIN-boin-et")</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="the-rules-of-bf-boin">The rules of BF-BOIN<a class="anchor" aria-label="anchor" href="#the-rules-of-bf-boin"></a>
@@ -402,6 +405,139 @@ trials for BE-BOIN.</p>
 <span><span class="co">#&gt; BE-BOIN 54.1     29.8        6.1   22.3</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="bard-two-doses-in-a-second-stage">BARD: two doses in a second stage<a class="anchor" aria-label="anchor" href="#bard-two-doses-in-a-second-stage"></a>
+</h2>
+<p>The MTD is often not the dose to develop further, and a dose
+escalation treats too few patients at each dose to tell whether a lower
+dose is as active. The BARD design (Zhao, Liu, Lin and Yuan, 2025) goes
+on after BF-BOIN, in the same trial:</p>
+<ul>
+<li>
+<strong>Stage 1</strong> is a BF-BOIN trial, which gives the
+MTD.</li>
+<li>
+<strong>Stage 2</strong> treats new patients at the MTD and at the
+dose below it until <code>n2</code> patients, 40 by default, have been
+treated at the two doses. The patients of stage 1 count, the backfilled
+ones included, so that a larger stage 1 leaves a smaller stage 2.</li>
+<li>
+<strong>Randomization.</strong> The patients of stage 1 were not
+randomized, and the two doses may have received different kinds of
+patients. Stage 2 therefore assigns the patients by the minimization of
+Pocock and Simon (1975), which counts the known prognostic factors of
+all patients, those of stage 1 included: with the probability
+<code>prob_min = 0.95</code> a new patient receives the dose that leaves
+the smaller imbalance.</li>
+<li>
+<strong>Selection.</strong> A dose must be acceptable in both
+outcomes: it is excluded when its DLT rate is likely above
+<code>tox_upper</code> or its response rate likely below
+<code>resp_lower</code>. Of two acceptable doses, the first rule of the
+article selects the lower one when its response rate is at most
+<code>margin = 0.05</code> below that of the MTD, and the second rule
+the dose with the higher utility of the joint outcome.
+<code>obd_rule</code> chooses the rule that <code>sel_percent</code>
+reports, and the results hold both.</li>
+</ul>
+<p>Scenario 2 of the article has the DLT rates used above and response
+rates that rise with the dose. The factors enter as
+<code>covariate_effects</code>, their log odds ratios for the response,
+and <code>covariate_balanced</code> marks those that the minimization
+uses. The third factor of the article is unknown to it.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">bard_design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">zhao_design</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">zhao_design</span><span class="op">)</span> <span class="op">!=</span> <span class="st">"n_trials"</span><span class="op">]</span>,</span>
+<span>                 <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>p_true <span class="op">=</span> <span class="va">p_true</span>,</span>
+<span>                      p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.152</span>, <span class="fl">0.181</span>, <span class="fl">0.349</span>, <span class="fl">0.439</span>, <span class="fl">0.519</span><span class="op">)</span>,</span>
+<span>                      covariate_effects <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.7</span>, <span class="op">-</span><span class="fl">1.5</span>, <span class="fl">0.4</span><span class="op">)</span>,</span>
+<span>                      covariate_balanced <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>                      n_trials <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">oc_bard</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_bard</span>, <span class="va">bard_design</span><span class="op">)</span></span>
+<span><span class="va">oc_bard</span></span>
+<span><span class="co">#&gt; BARD operating characteristics</span></span>
+<span><span class="co">#&gt;   target DLT rate      : 0.25</span></span>
+<span><span class="co">#&gt;   trials               : 2000</span></span>
+<span><span class="co">#&gt;   lambda_e / lambda_d  : 0.1968 / 0.2984</span></span>
+<span><span class="co">#&gt;   Stage 1              : up to 30 patients, backfill up to 12 per dose</span></span>
+<span><span class="co">#&gt;   Stage 2              : 40 patients with those of Stage 1</span></span>
+<span><span class="co">#&gt;   randomization        : minimization with probability 0.95</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;                           DL1  DL2  DL3  DL4  DL5 Total / None</span></span>
+<span><span class="co">#&gt; True DLT rate (%)         4.0 12.0 25.0 43.0 63.0             </span></span>
+<span><span class="co">#&gt; True response rate (%)   15.2 18.1 34.9 43.9 51.9             </span></span>
+<span><span class="co">#&gt; MTD selected (%)          2.7 30.6 58.2  8.3  0.1          0.0</span></span>
+<span><span class="co">#&gt; OBD by response rate (%) 22.1 23.2 50.6  3.9  0.0          0.1</span></span>
+<span><span class="co">#&gt; OBD by utility (%)       21.6 25.8 48.9  3.5  0.0          0.1</span></span>
+<span><span class="co">#&gt; Patients treated         10.4 18.6 14.8  4.4  0.4         48.6</span></span>
+<span><span class="co">#&gt; Patients in Stage 1       6.8 11.1  9.9  3.6  0.4         31.8</span></span>
+<span><span class="co">#&gt; Patients backfilled       2.5  3.6  1.9  0.2  0.0          8.3</span></span>
+<span><span class="co">#&gt; Patients in Stage 2       3.6  7.5  4.9  0.8  0.0         16.8</span></span>
+<span><span class="co">#&gt; Patients with DLT         0.4  2.3  3.7  1.9  0.3          8.6</span></span>
+<span><span class="co">#&gt; Patients with response    1.6  3.3  5.2  1.9  0.2         12.2</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Trials that compare two doses         : 97.3%</span></span>
+<span><span class="co">#&gt; Average duration (Stage 1 + Stage 2)  : 20.9 (14.3 + 6.6)</span></span>
+<span><span class="co">#&gt; Imbalance of the factors (% points)   : X1* 4.3, X2* 4.1, X3 12.4</span></span>
+<span><span class="co">#&gt; Difference in the numbers of patients : 0.9</span></span></code></pre></div>
+<p>The known factors, with an asterisk, are balanced better than the
+unknown one. The comparator of the article, BOIN-SR, is a BOIN trial
+without backfilling followed by a separate randomized comparison of two
+times 20 patients. It is the same function with the three components
+switched off:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">oc_sr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">sim_bard</span>,</span>
+<span>                 <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">bard_design</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>backfill <span class="op">=</span> <span class="cn">FALSE</span>, combine_stages <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>                                     randomization <span class="op">=</span> <span class="st">"simple"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">bard_metrics</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">oc</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Patients"</span> <span class="op">=</span> <span class="va">oc</span><span class="op">$</span><span class="va">total_n_pts</span>, <span class="st">"Months"</span> <span class="op">=</span> <span class="va">oc</span><span class="op">$</span><span class="va">duration</span>,</span>
+<span>    <span class="st">"OBD by response, DL3 (%)"</span> <span class="op">=</span> <span class="va">oc</span><span class="op">$</span><span class="va">sel_percent_margin</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>    <span class="st">"OBD by utility, DL3 (%)"</span> <span class="op">=</span> <span class="va">oc</span><span class="op">$</span><span class="va">sel_percent_utility</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>    <span class="st">"Imbalance X1"</span> <span class="op">=</span> <span class="va">oc</span><span class="op">$</span><span class="va">imbalance</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>, <span class="st">"Imbalance X3"</span> <span class="op">=</span> <span class="va">oc</span><span class="op">$</span><span class="va">imbalance</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="st">"BARD"</span> <span class="op">=</span> <span class="fu">bard_metrics</span><span class="op">(</span><span class="va">oc_bard</span><span class="op">)</span>, <span class="st">"BOIN-SR"</span> <span class="op">=</span> <span class="fu">bard_metrics</span><span class="op">(</span><span class="va">oc_sr</span><span class="op">)</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt;         Patients Months OBD by response, DL3 (%) OBD by utility, DL3 (%)</span></span>
+<span><span class="co">#&gt; BARD        48.6   20.9                     50.6                    48.9</span></span>
+<span><span class="co">#&gt; BOIN-SR     63.7   28.7                     50.2                    50.1</span></span>
+<span><span class="co">#&gt;         Imbalance X1 Imbalance X3</span></span>
+<span><span class="co">#&gt; BARD             4.3         12.4</span></span>
+<span><span class="co">#&gt; BOIN-SR         12.3         12.4</span></span></code></pre></div>
+<p>The third dose is the OBD of this scenario under both rules. BARD
+selects it about as often as BOIN-SR with fewer patients and in a
+shorter time.</p>
+<p>The rules can be applied to a running trial.
+<code><a href="../reference/bard_randomize.html">bard_randomize()</a></code> gives the probabilities of the assignment
+of the next patient, from the numbers of patients with each level of the
+factors at the two doses, and <code><a href="../reference/bard_select_obd.html">bard_select_obd()</a></code> the OBD at
+the end:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  ecog <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">8</span>, <span class="fl">6</span>, <span class="fl">4</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>                dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DL2"</span>, <span class="st">"DL3"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0"</span>, <span class="st">"1"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  liver <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">6</span>, <span class="fl">3</span>, <span class="fl">6</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>                 dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DL2"</span>, <span class="st">"DL3"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"no"</span>, <span class="st">"yes"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/bard_randomize.html">bard_randomize</a></span><span class="op">(</span><span class="va">counts</span>, patient <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0"</span>, <span class="st">"yes"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   dose  n imbalance probability</span></span>
+<span><span class="co">#&gt; 1  DL2 10         5        0.95</span></span>
+<span><span class="co">#&gt; 2  DL3 12         9        0.05</span></span>
+<span></span>
+<span><span class="va">outcomes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>DL2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">13</span>, <span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>, DL3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">9</span>, <span class="fl">2</span>, <span class="fl">6</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">outcomes</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DLT only"</span>, <span class="st">"neither"</span>, <span class="st">"both"</span>, <span class="st">"response only"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/bard_select_obd.html">bard_select_obd</a></span><span class="op">(</span><span class="va">outcomes</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   trial obd_margin obd_utility admissible_1 admissible_2 prob_toxic_1</span></span>
+<span><span class="co">#&gt; 1     1          2           2         TRUE         TRUE   0.02712937</span></span>
+<span><span class="co">#&gt;   prob_toxic_2 prob_futile_1 prob_futile_2 utility_1 utility_2</span></span>
+<span><span class="co">#&gt; 1    0.3627119     0.1085125    0.01441396  46.90476  48.33333</span></span></code></pre></div>
+<p>The article leaves a few points open. The help of
+<code><a href="../reference/sim_bard.html">sim_bard()</a></code> and of <code><a href="../reference/bard_select_obd.html">bard_select_obd()</a></code> lists them
+with the choices made here. For example, when the MTD is the lowest
+dose, stage 2 treats it alone, up to <code>n2 / 2</code> patients, which
+agrees with the published numbers of patients. The formula of the first
+selection rule has the difference between the response rates the other
+way round, which contradicts the text next to it and the published
+results.</p>
+</div>
+<div class="section level2">
 <h2 id="agreement-with-the-boin-and-tite-boin-designs">Agreement with the BOIN and TITE-BOIN designs<a class="anchor" aria-label="anchor" href="#agreement-with-the-boin-and-tite-boin-designs"></a>
 </h2>
 <p>The DLT variates of the escalation are drawn from R’s stream exactly
@@ -410,7 +546,7 @@ responses have generators of their own. When no dose is ever opened for
 backfilling, the trials are therefore those of <code><a href="../reference/sim_boin.html">sim_boin()</a></code>
 with the same seed, and those of <code><a href="../reference/sim_tite_boin.html">sim_tite_boin()</a></code> for
 BE-BOIN with <code>no_slot = "wait"</code>.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">no_backfill</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_bf_boin.html">sim_bf_boin</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fl">0.25</span>, p_true <span class="op">=</span> <span class="va">p_true</span>,</span>
 <span>                           p_resp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span><span class="op">)</span>, n_cohort <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>                           cohort_size <span class="op">=</span> <span class="fl">3</span>, window <span class="op">=</span> <span class="fl">1</span>, accrual_rate <span class="op">=</span> <span class="fl">3</span>,</span>
@@ -442,6 +578,19 @@ number stream, over 2,700 trials of both designs and several
 settings.</li>
 <li>Without backfilling the trials are identical to those of the BOIN
 and TITE-BOIN engines, as shown above.</li>
+<li>
+<code>inst/reproduce/reproduce_Zhao2025.R</code> sets BARD, BOIN-SR
+and the full Pocock-Simon randomization beside Tables 3, 4, S1 to S3 and
+S6 to S8 of Zhao, Liu, Lin and Yuan (2025): 456 of the 464 values lie
+within simulation error and the 8 others are explained, by differences
+equal to the margin of 0.05, which the article compares in double
+precision, and by misprints in the supporting information. The version
+of BARD with a Bayesian logistic regression model in stage 1 is not part
+of the package.</li>
+<li>The trials of BARD, both stages, agree exactly, trial by trial, with
+a separate implementation written in Python and fed with the same random
+numbers. With the same seed its first stage is the trial of
+<code><a href="../reference/sim_bf_boin.html">sim_bf_boin()</a></code>.</li>
 </ul>
 <p>Chen et al. (2026) give their scenarios only as figures, so their
 operating characteristics cannot be reproduced number for number.</p>
@@ -456,6 +605,12 @@ Interval Design (BOIN). <em>Clinical Cancer Research</em>, 30(4),
 <p>Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 Optimization Design Accommodating Backfill and Late-Onset Toxicity.
 <em>Therapeutic Innovation and Regulatory Science</em>.</p>
+<p>Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless
+Two-Stage Dose Optimization Design Integrating Backfill and Adaptive
+Randomization. <em>Clinical Trials</em>. <a href="doi:10.1177/17407745251350596" class="uri">doi:10.1177/17407745251350596</a>.</p>
+<p>Pocock, S. J. and Simon, R. (1975). Sequential Treatment Assignment
+with Balancing for Prognostic Factors in the Controlled Clinical Trial.
+<em>Biometrics</em>, 31(1), 103-115.</p>
 <p>Chen, K., Chen, T.-Y., Zhang, Y., Lin, R. and Yuan, Y. (2025).
 Practical Considerations for Using the TITE-BOIN Design to Handle
 Late-Onset Toxicity or Fast Accrual in Phase I Trials. <em>Clinical

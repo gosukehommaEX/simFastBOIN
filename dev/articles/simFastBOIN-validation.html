@@ -131,7 +131,7 @@ plus the rounding of the printed value.</li>
 a reason that was found, such as a misprint in the article, or a rule of
 the program of the authors that the article does not describe. The
 reason is registered in <code>inst/validation/explained.csv</code>,
-which has 446 rows. Some reasons rest on transcriptions of the programs
+which has 465 rows. Some reasons rest on transcriptions of the programs
 of the authors into Python or C++, which, like the separate
 implementations, are development files and are not part of the
 package.</li>
@@ -216,6 +216,15 @@ compare with other packages need these packages.</p>
 <td align="right">168</td>
 </tr>
 <tr class="odd">
+<td align="left">BARD</td>
+<td align="left">reproduce_Zhao2025.R</td>
+<td align="left">Zhao et al. (2025)</td>
+<td align="right">456</td>
+<td align="right">8</td>
+<td align="right">0</td>
+<td align="right">42</td>
+</tr>
+<tr class="even">
 <td align="left">BOIN-CS, BOIN-CE</td>
 <td align="left">reproduce_Chen2026.R</td>
 <td align="left">Chen et al. (2026)</td>
@@ -224,7 +233,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Waterfall</td>
 <td align="left">reproduce_Zhang2016.R</td>
 <td align="left">Zhang and Yuan (2016)</td>
@@ -233,7 +242,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">426</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Waterfall</td>
 <td align="left">compare-waterfall-with-BOIN.R</td>
 <td align="left">‘BOIN’</td>
@@ -242,7 +251,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">870</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BOIN-ET</td>
 <td align="left">reproduce_Takeda2018.R</td>
 <td align="left">Takeda et al. (2018)</td>
@@ -251,7 +260,7 @@ compare with other packages need these packages.</p>
 <td align="right">4</td>
 <td align="right">13</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">TITE-BOIN-ET</td>
 <td align="left">reproduce_Takeda2020.R</td>
 <td align="left">Takeda et al. (2020)</td>
@@ -260,7 +269,7 @@ compare with other packages need these packages.</p>
 <td align="right">12</td>
 <td align="right">27</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BOIN-ET, TITE-BOIN-ET</td>
 <td align="left">compare-with-boinet.R</td>
 <td align="left">‘boinet’</td>
@@ -269,7 +278,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">BF-BOIN-ET</td>
 <td align="left">reproduce_Takeda2025.R</td>
 <td align="left">Takeda et al. (2025)</td>
@@ -278,7 +287,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BF-BOIN-ET</td>
 <td align="left">compare-with-bfboinet.R</td>
 <td align="left">‘bfboinet’</td>
@@ -287,7 +296,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">BOIN-ETC</td>
 <td align="left">reproduce_Kakizume2024.R</td>
 <td align="left">Kakizume et al. (2024)</td>
@@ -296,7 +305,7 @@ compare with other packages need these packages.</p>
 <td align="right">0</td>
 <td align="right">996</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BOIN-ETC</td>
 <td align="left">compare-with-BOINETC.R</td>
 <td align="left">Code of Kakizume et al. (2024)</td>
@@ -304,6 +313,15 @@ compare with other packages need these packages.</p>
 <td align="right">35</td>
 <td align="right">0</td>
 <td align="right">144</td>
+</tr>
+<tr class="even">
+<td align="left">BOIN-MC</td>
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="left">Takeda and Kojima (2026)</td>
+<td align="right">1077</td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td align="right">96</td>
 </tr>
 <tr class="odd">
 <td align="left">gBOIN-ET</td>
@@ -415,8 +433,8 @@ compare with other packages need these packages.</p>
 </tr>
 </tbody>
 </table>
-<p>Of the 16,657 values judged by the 26 scripts, 16,106 pass, 446 are
-explained and 105 fail, and 5,896 more are listed for information. The
+<p>Of the 18,209 values judged by the 28 scripts, 17,639 pass, 465 are
+explained and 105 fail, and 6,034 more are listed for information. The
 sections below describe what each script compares.</p>
 </div>
 <div class="section level2">
@@ -641,6 +659,192 @@ Zhao et al. (2024). These scripts print their results and do not keep a
 results file in the package; the tests check the agreement with the
 ‘BOIN’ package on smaller settings. The decision tables of TITE-BOIN are
 reproduced by the tests entry by entry.</p>
+<p><strong>BARD.</strong> <code>reproduce_Zhao2025.R</code> compares the
+true utilities and the intercepts of the logistic model of Tables 3, S1,
+S6 and S7 of Zhao, Liu, Lin and Yuan (2025), within their rounding, and
+the simulations of Tables 4, S2, S3 and S8 for BARD with BF-BOIN in the
+first stage, for BOIN-SR and for the full Pocock-Simon randomization,
+within four standard errors plus half a unit of the printed digit. The
+article compares the difference between the response rates with the
+margin of 0.05 in double precision, where the package uses a tolerance;
+the INFO rows repeat this selection without the tolerance, and one
+scenario of Table S8 with the response rate that its values belong to.
+The versions of the article with a Bayesian logistic regression model
+are not part of the package.</p>
+<table class="table">
+<colgroup>
+<col width="75%">
+<col width="5%">
+<col width="10%">
+<col width="5%">
+<col width="5%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Part</th>
+<th align="right">PASS</th>
+<th align="right">EXPLAINED</th>
+<th align="right">FAIL</th>
+<th align="right">INFO</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Table 3</td>
+<td align="right">40</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table S1</td>
+<td align="right">40</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table 4, BARD-BOIN</td>
+<td align="right">63</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table 4, BARD-BOIN (margin without tolerance)</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">8</td>
+</tr>
+<tr class="odd">
+<td align="left">Table 4, BOIN-SR</td>
+<td align="right">63</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table 4, BOIN-SR (margin without tolerance)</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">8</td>
+</tr>
+<tr class="odd">
+<td align="left">Table 4, Pocock-Simon</td>
+<td align="right">32</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table S2, BARD-BOIN</td>
+<td align="right">32</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S2, BOIN-SR</td>
+<td align="right">32</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table S3, BARD-BOIN</td>
+<td align="right">40</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S3, BOIN-SR</td>
+<td align="right">16</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table S6</td>
+<td align="right">11</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S7</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Table S8, BARD-BOIN</td>
+<td align="right">29</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S8, BARD-BOIN (margin without tolerance)</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">Table S8, BOIN-SR</td>
+<td align="right">30</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S8, BOIN-SR (margin without tolerance)</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">Table S8, Pocock-Simon</td>
+<td align="right">16</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S8, BARD-BOIN, response rate 0.152 at DL1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">8</td>
+</tr>
+<tr class="even">
+<td align="left">Table S8, BARD-BOIN, response rate 0.152 at DL1 (margin
+without tolerance)</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">Table S8, BOIN-SR, response rate 0.152 at DL1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">8</td>
+</tr>
+<tr class="even">
+<td align="left">Table S8, BOIN-SR, response rate 0.152 at DL1 (margin
+without tolerance)</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="drug-combinations">Drug combinations<a class="anchor" aria-label="anchor" href="#drug-combinations"></a>
@@ -1551,6 +1755,124 @@ article)</td>
 </tr>
 </tbody>
 </table>
+<p><strong>BOIN-MC.</strong> <code>reproduce_TakedaKojima2026.R</code>
+compares BOIN-MC-1, with backfilling, and BOIN-MC-2, without, with the
+supplementary tables of Takeda and Kojima (2026), within four standard
+errors plus the rounding. The judged rows use
+<code>boinmc_compatible = TRUE</code> and the settings of the program of
+the authors, which differ from those stated in the article, and the rows
+with the rules of the article, the default of the package, are INFO.
+That program was run for this comparison, and it reproduces its
+published tables. The values that are explained come from combinations
+with equal isotonic estimates, which the program does not recognize as
+tied, and from its seeds, which end in a cycle, so that some cells rest
+on few different trials.</p>
+<table class="table">
+<colgroup>
+<col width="69%">
+<col width="6%">
+<col width="12%">
+<col width="6%">
+<col width="6%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Part</th>
+<th align="right">PASS</th>
+<th align="right">EXPLAINED</th>
+<th align="right">FAIL</th>
+<th align="right">INFO</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">BOIN-MC-1, correct selection</td>
+<td align="right">109</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">BOIN-MC-1, averages of the trials</td>
+<td align="right">72</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">BOIN-MC-1 (rules of the article), correct
+selection</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">12</td>
+</tr>
+<tr class="even">
+<td align="left">BOIN-MC-1 (rules of the article), averages of the
+trials</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">36</td>
+</tr>
+<tr class="odd">
+<td align="left">BOIN-MC-1, selection by dose</td>
+<td align="right">178</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">BOIN-MC-1, patients by dose</td>
+<td align="right">180</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">BOIN-MC-2, correct selection</td>
+<td align="right">108</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">BOIN-MC-2, averages of the trials</td>
+<td align="right">71</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">BOIN-MC-2 (rules of the article), correct
+selection</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">12</td>
+</tr>
+<tr class="even">
+<td align="left">BOIN-MC-2 (rules of the article), averages of the
+trials</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">36</td>
+</tr>
+<tr class="odd">
+<td align="left">BOIN-MC-2, selection by dose</td>
+<td align="right">179</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">BOIN-MC-2, patients by dose</td>
+<td align="right">180</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Two-stage design with backfill.</strong>
 <code>reproduce_Takeda2026.R</code> compares the futility and efficacy
 boundaries of Tables 1 and S4 of Takeda et al. (2026), exactly, and the
@@ -2053,9 +2375,9 @@ judged as well.</p>
 script and reason.</p>
 <table class="table">
 <colgroup>
-<col width="3%">
+<col width="4%">
 <col width="0%">
-<col width="95%">
+<col width="94%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Script</th>
@@ -2103,6 +2425,80 @@ allowance</td>
 dose 3 on average and no trial is reported as stopped early; the
 reproduced value is about 9.9, which completes the row to 100. The
 printed 0.00 appears to be a misprint of 0.09</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_Zhao2025.R</td>
+<td align="right">1</td>
+<td align="left">The article compares the difference between the
+response rates with the margin of 0.05 in double precision, in which
+some differences equal to 0.05, such as 8/20 - 7/20, count as larger and
+select the higher dose. simFastBOIN compares with a small tolerance, so
+that a difference equal to the margin selects the lower dose. Without
+the tolerance the same trials give 65.3, within the tolerance of the
+published value</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Zhao2025.R</td>
+<td align="right">1</td>
+<td align="left">The article compares the difference between the
+response rates with the margin of 0.05 in double precision, in which
+some differences equal to 0.05, such as 8/20 - 7/20, count as larger and
+select the higher dose. simFastBOIN compares with a small tolerance, so
+that a difference equal to the margin selects the lower dose. Without
+the tolerance the same trials give 66.8, within the tolerance of the
+published value</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_Zhao2025.R</td>
+<td align="right">1</td>
+<td align="left">The article compares the difference between the
+response rates with the margin of 0.05 in double precision, in which
+some differences equal to 0.05, such as 8/20 - 7/20, count as larger and
+select the higher dose. simFastBOIN compares with a small tolerance, so
+that a difference equal to the margin selects the lower dose. Without
+the tolerance the same trials give 68.2, within the tolerance of the
+published value</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Zhao2025.R</td>
+<td align="right">1</td>
+<td align="left">The article compares the difference between the
+response rates with the margin of 0.05 in double precision, in which
+some differences equal to 0.05, such as 8/20 - 7/20, count as larger and
+select the higher dose. simFastBOIN compares with a small tolerance, so
+that a difference equal to the margin selects the lower dose. Without
+the tolerance the same trials give 69.6, within the tolerance of the
+published value</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_Zhao2025.R</td>
+<td align="right">1</td>
+<td align="left">The published utility is that of a DLT rate of 0.42,
+the third dose of Scenario 1 of Table 3. With the 0.40 of Table S6 the
+utility is 45.2, and the simulated values of Table S8 agree better with
+0.40</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Zhao2025.R</td>
+<td align="right">1</td>
+<td align="left">The published values of this scenario belong to a
+response rate of 0.152 at the lowest dose, that of Scenario 2, and not
+to the 0.181 of Tables S6 and S7. With 0.152 simFastBOIN gives 44.0
+patients and a duration of 18.4 months</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_Zhao2025.R</td>
+<td align="right">1</td>
+<td align="left">The published values of this scenario belong to a
+response rate of 0.152 at the lowest dose, that of Scenario 2, and not
+to the 0.181 of Tables S6 and S7. With 0.152 simFastBOIN gives 71.5</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Zhao2025.R</td>
+<td align="right">1</td>
+<td align="left">The published values of this scenario belong to a
+response rate of 0.152 at the lowest dose, that of Scenario 2, and not
+to the 0.181 of Tables S6 and S7. With 0.152 simFastBOIN gives 72.0</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Chen2026.R</td>
@@ -2352,6 +2748,115 @@ utility, and its %ODC for the other two utilities agrees with Tables S1
 and S9.</td>
 </tr>
 <tr class="odd">
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="right">2</td>
+<td align="left">The published program draws the seed of a subtrial from
+the random numbers left by the previous subtrial and restarts the
+generator with it, so that the seeds end in a cycle: 3000 trials of its
+combination part in this scenario, started at A1, used 268 different
+seeds, the last 1000 only 29. The published cells rest on few different
+trials with drug B, so that their error is larger than that of 10000
+independent trials. With a seed of its own for every trial of this part,
+the program and simFastBOIN agree: a response rate above 0.7 at (A1,
+B1), after which this combination tends to be selected, in 4.6% of the
+trials of both, but in 12% (8000 trials) with the chained seeds</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="right">2</td>
+<td align="left">The published program draws the seed of a subtrial from
+the random numbers left by the previous subtrial and restarts the
+generator with it, so that the seeds end in a cycle: 3000 trials of its
+combination part in this scenario, started at A1, used 499 different
+seeds, the last 1000 only 378. The published cells rest on few different
+trials with drug B, so that their error is larger than that of 10000
+independent trials. With a seed of its own for every trial of this part,
+the program and simFastBOIN agree</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="right">1</td>
+<td align="left">The difference comes from the simulation error on both
+sides. 200000 trials of simFastBOIN give 38.1. The seeds of the
+subtrials of the published program are chained and end in a cycle (300
+trials of its combination part in this scenario, started at A4, used 60
+different seeds for 575 subtrials), so that its error is larger than
+that of 10000 independent trials, and four runs of 250 trials of the
+program gave 34.8 to 40.4, 37.5 on average</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="right">1</td>
+<td align="left">The published program takes the MTD of a level of drug
+B as the last combination whose distance to 0.30 equals the smallest one
+exactly. The estimates come from an iterative fit, Iso::biviso(), with
+errors of about 1e-8, so that pooled combinations, which have the same
+estimate, are not recognized as tied and a lower one is taken.
+simFastBOIN takes the highest of the combinations within 1e-8. Applying
+the steps of the program to the 10000 simulated trials gives 84.8
+instead of 88.0 (published 85.0)</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="right">1</td>
+<td align="left">The published program takes the MTD of a level of drug
+B as the last combination whose distance to 0.30 equals the smallest one
+exactly. The estimates come from an iterative fit, Iso::biviso(), with
+errors of about 1e-8, so that pooled combinations, which have the same
+estimate, are not recognized as tied and a lower one is taken.
+simFastBOIN takes the highest of the combinations within 1e-8. Applying
+the steps of the program to the 10000 simulated trials gives 86.6
+instead of 89.4 (published 86.2)</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="right">1</td>
+<td align="left">The published program takes the MTD of a level of drug
+B as the last combination whose distance to 0.30 equals the smallest one
+exactly. The estimates come from an iterative fit, Iso::biviso(), with
+errors of about 1e-8, so that pooled combinations, which have the same
+estimate, are not recognized as tied and a lower one is taken.
+simFastBOIN takes the highest of the combinations within 1e-8. Applying
+the steps of the program to the 10000 simulated trials gives 91.5
+instead of 93.9 (published 91.4)</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="right">1</td>
+<td align="left">The published program takes the MTD of a level of drug
+B as the last combination whose distance to 0.30 equals the smallest one
+exactly. The estimates come from an iterative fit, Iso::biviso(), with
+errors of about 1e-8, so that pooled combinations, which have the same
+estimate, are not recognized as tied and a lower one is taken.
+simFastBOIN takes the highest of the combinations within 1e-8. Applying
+the steps of the program to the 10000 simulated trials gives 91.5
+instead of 94.2 (published 91.0)</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="right">1</td>
+<td align="left">The published program takes the MTD of a level of drug
+B as the last combination whose distance to 0.30 equals the smallest one
+exactly. The estimates come from an iterative fit, Iso::biviso(), with
+errors of about 1e-8, so that pooled combinations, which have the same
+estimate, are not recognized as tied and a lower one is taken.
+simFastBOIN takes the highest of the combinations within 1e-8. Applying
+the steps of the program to the 10000 simulated trials gives 92.4
+instead of 97.1 (published 91.8)</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_TakedaKojima2026.R</td>
+<td align="right">1</td>
+<td align="left">The published program takes the MTD of a level of drug
+B as the last combination whose distance to 0.30 equals the smallest one
+exactly. The estimates come from an iterative fit, Iso::biviso(), with
+errors of about 1e-8, so that pooled combinations, which have the same
+estimate, are not recognized as tied and a lower one is taken.
+simFastBOIN takes the highest of the combinations within 1e-8. Applying
+the steps of the program to the 10000 simulated trials gives 92.5
+instead of 96.9 (published 92.9)</td>
+</tr>
+<tr class="even">
 <td align="left">reproduce_Takeda2022.R</td>
 <td align="right">2</td>
 <td align="left">The SAS program of the authors sorts the 36 fractional
@@ -2363,7 +2868,7 @@ model. A transcription of the program in Python gives about 5.6 for dose
 (published 4 and 14), and about 6.2 and 10.7 with the smallest, as the
 package (about 6.5 and 10.3)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Takeda2022.R</td>
 <td align="right">1</td>
 <td align="left">The difference is at the edge of the allowance (about
@@ -2375,7 +2880,7 @@ probability rules during the trial or at the selection, the fractional
 polynomial with the largest deviance); which of them accounts for this
 cell was not isolated</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Takeda2022.R</td>
 <td align="right">1</td>
 <td align="left">The SAS program of the authors has no posterior
@@ -2390,7 +2895,7 @@ which happens less often here (about 0.6 against a published 2). A
 transcription of the program in Python gives about 1.7 (10,000 trials),
 within the allowance</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Takeda2023.R</td>
 <td align="right">297</td>
 <td align="left">The program of the supporting information of the
@@ -2402,7 +2907,7 @@ reproduces all its published summaries exactly, and with these two
 points removed it gives the value of the package within simulation error
 (row ‘TITE-gBOIN-ET against the corrected program’)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
 <td align="left">The published numbers follow another rule than the one
@@ -2412,7 +2917,7 @@ is applied, and the optimal dose is still selected. With that rule,
 written again in Python (20000 trials), the value is 19.3, against 0.1
 without any exclusion</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
 <td align="left">The published numbers follow another rule than the one
@@ -2422,7 +2927,7 @@ is applied, and the optimal dose is still selected. With that rule,
 written again in Python (20000 trials), the value is 19.4, against 0.1
 without any exclusion</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
 <td align="left">The published numbers follow another rule than the one
@@ -2432,7 +2937,7 @@ is applied, and the optimal dose is still selected. With that rule,
 written again in Python (20000 trials), the value is 2.8, against 0.3
 without any exclusion</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
 <td align="left">The published numbers follow another rule than the one
@@ -2442,7 +2947,7 @@ is applied, and the optimal dose is still selected. With that rule,
 written again in Python (20000 trials), the value is 6.5, against 0.2
 without any exclusion</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
 <td align="left">The published numbers follow another rule than the one
@@ -2452,7 +2957,7 @@ is applied, and the optimal dose is still selected. With that rule,
 written again in Python (20000 trials), the value is 6.5, against 0.4
 without any exclusion</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
 <td align="left">The published numbers follow another rule than the one
@@ -2462,7 +2967,7 @@ is applied, and the optimal dose is still selected. With that rule,
 written again in Python (20000 trials), the value is 75.1, against 94.7
 without any exclusion</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
 <td align="left">The published numbers follow another rule than the one
@@ -2472,7 +2977,7 @@ is applied, and the optimal dose is still selected. With that rule,
 written again in Python (20000 trials), the value is 76.0, against 94.4
 without any exclusion</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">1</td>
 <td align="left">The published numbers follow another rule than the one
@@ -2482,7 +2987,7 @@ is applied, and the optimal dose is still selected. With that rule,
 written again in Python (20000 trials), the value is 15.3, against 22.8
 without any exclusion</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">1</td>
 <td align="left">The published numbers follow another rule than the one
@@ -2492,7 +2997,7 @@ is applied, and the optimal dose is still selected. With that rule,
 written again in Python (20000 trials), the value is 7.1, against 0.9
 without any exclusion</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Takeda2026.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors searches the parameters of
@@ -2501,7 +3006,7 @@ rate and the power exactly. The published boundaries have an exact type
 I error rate of 0.0965 and those of the package of 0.0978, both below
 0.10, with the same power of 0.9893 to four decimals</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Lin2020.R</td>
 <td align="right">1</td>
 <td align="left">Six patients with two DLTs and three responses give
@@ -2509,7 +3014,7 @@ I error rate of 0.0965 and those of the package of 0.0978, both below
 dose 4, whose three patients had no response, so the row appears to hold
 a misprint</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">compare-with-escalation.R</td>
 <td align="right">6</td>
 <td align="left">Doses 1 and 2 have low response rates and become
@@ -2522,7 +3027,7 @@ rules of simFastBOIN written in Python give those of sim_boin12() (8000
 trials each; Scenario 2: DL1 20.8 and 14.8, DL3 19.1 and 27.3, no OBD
 13.0 and 4.7; Scenario 4: no OBD 1.3 and 0.4)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhou2022.R</td>
 <td align="right">3</td>
 <td align="left">Table 2 gives 0.118 when a pending outcome is replaced
@@ -2532,14 +3037,14 @@ observed and two patients have completed the response window without
 response at dose 3, so that pi_E is at most 0.50 whatever the
 convention; the row was computed from data other than Table 2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Zhou2022.R</td>
 <td align="right">1</td>
 <td align="left">The three patients at dose 4 had no response, so pi_E
 is 0. The value 0.56 repeats that of dose 3, as in the BOIN12 row of the
 same analysis, and appears to be a misprint</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">2</td>
 <td align="left">The program of the authors differs from the package:
@@ -2548,20 +3053,20 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 85.4, against 88.9 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">2</td>
 <td align="left">The program of the authors, run with its own seeds 1 to
 2000, gives 14.8 for PKBOIN-12 with the probabilities of Table 2, so
 that the published value does not follow from them</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">Misprint: 4 (1 / 0.4189 - 1) = 5.55, the value printed
 for 4 DLTs with 12 and with 15 patients</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2569,7 +3074,7 @@ after an exclusion it takes the nearest remaining doses as candidates
 for the next cohort. With its rules, written again in Python (20000
 trials), the value is 4.7, against 4.6 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2577,7 +3082,7 @@ after an exclusion it takes the nearest remaining doses as candidates
 for the next cohort. With its rules, written again in Python (20000
 trials), the value is 4.9, against 4.8 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2585,7 +3090,7 @@ after an exclusion it takes the nearest remaining doses as candidates
 for the next cohort. With its rules, written again in Python (20000
 trials), the value is 8.0, against 8.1 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2594,7 +3099,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 4.3, against 3.9 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2603,7 +3108,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 7.7, against 6.9 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2612,7 +3117,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 85.3, against 89.0 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2621,7 +3126,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 85.6, against 89.4 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2630,7 +3135,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 85.7, against 89.4 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2639,7 +3144,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 85.8, against 88.6 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2648,7 +3153,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 9.3, against 6.9 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2658,7 +3163,7 @@ estimated number of DLTs with the whole-number limits of the exclusion
 rule. With its rules, written again in Python (20000 trials), the value
 is 0.7, against 2.0 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2668,7 +3173,7 @@ estimated number of DLTs with the whole-number limits of the exclusion
 rule. With its rules, written again in Python (20000 trials), the value
 is 23.7, against 22.7 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2678,7 +3183,7 @@ estimated number of DLTs with the whole-number limits of the exclusion
 rule. With its rules, written again in Python (20000 trials), the value
 is 3.1, against 8.2 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2688,7 +3193,7 @@ estimated number of DLTs with the whole-number limits of the exclusion
 rule. With its rules, written again in Python (20000 trials), the value
 is 3.7, against 8.8 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2698,7 +3203,7 @@ estimated number of DLTs with the whole-number limits of the exclusion
 rule. With its rules, written again in Python (20000 trials), the value
 is 39.4, against 33.9 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2708,7 +3213,7 @@ estimated number of DLTs with the whole-number limits of the exclusion
 rule. With its rules, written again in Python (20000 trials), the value
 is 44.2, against 35.6 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2717,7 +3222,7 @@ whole-number limits of the exclusion rule. With its rules, written again
 in Python (20000 trials), the value is 23.8, against 22.1 in the
 package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2726,7 +3231,7 @@ whole-number limits of the exclusion rule. With its rules, written again
 in Python (20000 trials), the value is 43.2, against 37.9 in the
 package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -2735,14 +3240,14 @@ whole-number limits of the exclusion rule. With its rules, written again
 in Python (20000 trials), the value is 51.7, against 56.9 in the
 package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhou2019.R</td>
 <td align="right">16</td>
 <td align="left">The supporting information gives s1 = 9 for Table S8,
 but its U-BOIN-CD rows agree with s1 = 12, which the rows of the design
 U-BOIN use.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Zhou2019.R</td>
 <td align="right">12</td>
 <td align="left">Tables S4 to S6 mark a dose without any response
@@ -2751,7 +3256,7 @@ U-BOIN, efficacy prior Beta(0.05, 0.05)). The simulations of the article
 agree with the default Beta(1, 1) prior, under which these counts are
 admissible.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhou2019.R</td>
 <td align="right">7</td>
 <td align="left">The results of Scenario 7 of Table 3 agree with the
@@ -2759,7 +3264,7 @@ rates of Scenario 7 of Table S8 (DLT 0.03, 0.08, 0.25, 0.40, 0.55;
 efficacy 0.05, 0.25, 0.35, 0.40, 0.45), not with the rates printed in
 Table 3; the rows of the design U-BOIN use the rates of Table S8.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Zhou2019.R</td>
 <td align="right">1</td>
 <td align="left">The article prints 0.358, the value common in the BOIN
@@ -3644,6 +4149,9 @@ e2470.</p>
 <p>Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
 two-stage phase I/II trial design with backfill and joint monitoring for
 dose optimization. <em>Pharmaceutical Statistics</em>, 25, e70092.</p>
+<p>Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design
+for monotherapy and combination therapy. <em>Statistical Methods in
+Medical Research</em>. <a href="doi:10.1177/09622802261488216" class="uri">doi:10.1177/09622802261488216</a>.</p>
 <p>Zhang, L. and Yuan, Y. (2016). A Practical Bayesian Design to
 Identify the Maximum Tolerated Dose Contour for Drug Combination Trials.
 <em>Statistics in Medicine</em>, 35(27), 4924-4936.</p>
@@ -3651,6 +4159,9 @@ Identify the Maximum Tolerated Dose Contour for Drug Combination Trials.
 information to improve dose optimization design with toxicity and
 efficacy endpoints: iBOIN-ET. <em>Pharmaceutical Statistics</em>, 22(3),
 440-460.</p>
+<p>Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A seamless
+two-stage dose optimization design integrating backfill and adaptive
+randomization. <em>Clinical Trials</em>. <a href="doi:10.1177/17407745251350596" class="uri">doi:10.1177/17407745251350596</a>.</p>
 <p>Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 patients in phase I dose-escalation trials using Bayesian optimal
 interval design (BOIN). <em>Clinical Cancer Research</em>, 30(4),
