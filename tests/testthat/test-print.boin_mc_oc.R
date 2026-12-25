@@ -1,0 +1,16 @@
+test_that("print.boin_mc_oc shows the design, the table and the summary", {
+  oc <- do.call(sim_boin_mc, boin_mc_args("A"))
+  out <- capture.output(res <- print(oc))
+  expect_identical(res, oc)
+  expect_true(any(grepl("BOIN-MC operating characteristics", out)))
+  expect_true(any(grepl("3 of drug A, 2 of drug B", out)))
+  expect_true(any(grepl("OBD selected (%)", out, fixed = TRUE)))
+  expect_true(any(grepl("True OBD (highest true utility)", out,
+                        fixed = TRUE)))
+  out <- capture.output(print(oc, percent = TRUE))
+  expect_true(any(grepl("Patients treated (%)", out, fixed = TRUE)))
+  expect_error(capture.output(print(oc, percent = NA)), "percent")
+  skip_if_not_installed("knitr")
+  out <- capture.output(print(oc, kable = TRUE))
+  expect_true(any(grepl("^\\|", out)))
+})

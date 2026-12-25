@@ -1,0 +1,10 @@
+test_that("print.boin_mc_oc_multi shows every scenario", {
+  res <- do.call(sim_boin_mc_multi, boin_mc_multi_args())
+  out <- capture.output(back <- print(res))
+  expect_identical(back, res)
+  expect_true(any(grepl("across 2 scenarios", out)))
+  expect_true(any(grepl("High toxicity", out)))
+  skip_if_not_installed("knitr")
+  out <- capture.output(print(res, kable = TRUE))
+  expect_true(any(grepl("^\\|", out)))
+})

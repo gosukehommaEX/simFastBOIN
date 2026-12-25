@@ -40,6 +40,10 @@
 #'     \item{\code{\link{sim_be_boin}}}{Operating characteristics of BE-BOIN, which combines backfilling with the time-to-event BOIN design, for one scenario.}
 #'     \item{\code{\link{sim_be_boin_multi}}}{The same for several scenarios.}
 #'     \item{\code{\link{be_boin_simulate}}}{Raw trial data from the BE-BOIN engine.}
+#'     \item{\code{\link{sim_bard}}}{Operating characteristics of the BARD design of Zhao, Liu, Lin and Yuan (2025), which compares two doses in a second stage after BF-BOIN, for one scenario.}
+#'     \item{\code{\link{sim_bard_multi}}}{The same for several scenarios.}
+#'     \item{\code{\link{bard_randomize}}}{Assignment probabilities of the next patient of the second stage, by minimization.}
+#'     \item{\code{\link{bard_select_obd}}}{OBD selection from the two doses of the second stage.}
 #'   }
 #'
 #' @section Drug combinations:
@@ -75,6 +79,10 @@
 #'     \item{\code{\link{two_stage_boundary}}}{Futility and efficacy boundaries of the second stage of the design of Takeda, Zhu, Yimer and Hirakawa (2026), with print and plot methods.}
 #'     \item{\code{\link{sim_two_stage_bf_boin_et}}}{Operating characteristics of that design, which compares two doses in a second stage after BF-BOIN-ET, for one scenario.}
 #'     \item{\code{\link{sim_two_stage_bf_boin_et_multi}}}{The same for several scenarios.}
+#'     \item{\code{\link{sim_boin_mc}}}{Operating characteristics of the BOIN-MC design of Takeda and Kojima (2026), which finds the OBD of a drug alone and then together with a second drug, for one scenario.}
+#'     \item{\code{\link{sim_boin_mc_multi}}}{The same for several scenarios.}
+#'     \item{\code{\link{boin_mc_next_subtrial}}}{The combinations of the next subtrial of a trial in progress, with print and plot methods.}
+#'     \item{\code{\link{boin_mc_select_obd}}}{OBD selection from completed trials.}
 #'   }
 #'
 #' @section Optimal biological dose (BOIN12 and TITE-BOIN12):
@@ -179,6 +187,14 @@
 #'   two-stage phase I/II trial design with backfill and joint monitoring for
 #'   dose optimization. Pharmaceutical Statistics, 25, e70092.
 #'   \doi{10.1002/pst.70092}
+#'
+#'   Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
+#'   monotherapy and combination therapy. Statistical Methods in Medical
+#'   Research. \doi{10.1177/09622802261488216}
+#'
+#'   Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A seamless two-stage
+#'   dose optimization design integrating backfill and adaptive randomization.
+#'   Clinical Trials. \doi{10.1177/17407745251350596}
 #'
 #'   Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12: Bayesian
 #'   optimal interval phase I/II trial design for utility-based dose finding

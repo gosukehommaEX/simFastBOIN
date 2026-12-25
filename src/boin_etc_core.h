@@ -347,14 +347,12 @@ inline void etc_simulate_one(const EtcDesign& des, Rng& rng,
   stop_code = ETC_STOP_COMPLETED;
 }
 
-// Unweighted bivariate isotonic estimates of the DLT rates (y + 0.05) /
-// (n + 0.1), non-decreasing in a and in b. Returns false when
+// Unweighted bivariate isotonic regression of the values in iso, which are
+// replaced by the fit, non-decreasing in a and in b. Returns false when
 // ETC_ISO_MAX_CYCLES cycles are not enough.
-inline bool etc_biviso(const int* n, const int* y, int J, int K,
-                       double* iso) {
+inline bool etc_biviso_fit(int J, int K, double* iso) {
   const int m = J * K;
   std::vector<double> wt(m, 1.0), p(m, 0.0), q(m, 0.0), v(m), r(m);
-  for (int c = 0; c < m; ++c) iso[c] = (y[c] + 0.05) / (n[c] + 0.1);
   for (int cycle = 0; cycle < ETC_ISO_MAX_CYCLES; ++cycle) {
     for (int c = 0; c < m; ++c) v[c] = iso[c] + p[c];
     for (int a = 0; a < J; ++a) cb12_pava(&v[a], &wt[a], K, J, &r[a]);
@@ -374,6 +372,13 @@ inline bool etc_biviso(const int* n, const int* y, int J, int K,
     if (change < ETC_ISO_TOL) return true;
   }
   return false;
+}
+
+// The same for the estimates of the DLT rates (y + 0.05) / (n + 0.1).
+inline bool etc_biviso(const int* n, const int* y, int J, int K,
+                       double* iso) {
+  for (int c = 0; c < J * K; ++c) iso[c] = (y[c] + 0.05) / (n[c] + 0.1);
+  return etc_biviso_fit(J, K, iso);
 }
 
 // Select the OBD of one trial from its final data and the excluded flags.

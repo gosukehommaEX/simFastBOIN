@@ -1,0 +1,2001 @@
+table,scenario,design,quantity,dose_a,dose_b,value
+Table 1,1,,Toxicity,1,0,0.01
+Table 1,1,,Response,1,0,0.10
+Table 1,1,,OBDC,1,0,0
+Table 1,1,,Toxicity,1,1,0.05
+Table 1,1,,Response,1,1,0.20
+Table 1,1,,OBDC,1,1,0
+Table 1,1,,Toxicity,1,2,0.07
+Table 1,1,,Response,1,2,0.30
+Table 1,1,,OBDC,1,2,0
+Table 1,1,,Toxicity,2,0,0.04
+Table 1,1,,Response,2,0,0.20
+Table 1,1,,OBDC,2,0,0
+Table 1,1,,Toxicity,2,1,0.10
+Table 1,1,,Response,2,1,0.30
+Table 1,1,,OBDC,2,1,0
+Table 1,1,,Toxicity,2,2,0.13
+Table 1,1,,Response,2,2,0.40
+Table 1,1,,OBDC,2,2,0
+Table 1,1,,Toxicity,3,0,0.11
+Table 1,1,,Response,3,0,0.30
+Table 1,1,,OBDC,3,0,0
+Table 1,1,,Toxicity,3,1,0.15
+Table 1,1,,Response,3,1,0.40
+Table 1,1,,OBDC,3,1,0
+Table 1,1,,Toxicity,3,2,0.30
+Table 1,1,,Response,3,2,0.60
+Table 1,1,,OBDC,3,2,1
+Table 1,1,,Toxicity,4,0,0.15
+Table 1,1,,Response,4,0,0.40
+Table 1,1,,OBDC,4,0,0
+Table 1,1,,Toxicity,4,1,0.30
+Table 1,1,,Response,4,1,0.60
+Table 1,1,,OBDC,4,1,1
+Table 1,1,,Toxicity,4,2,0.45
+Table 1,1,,Response,4,2,0.65
+Table 1,1,,OBDC,4,2,0
+Table 1,1,,Toxicity,5,0,0.30
+Table 1,1,,Response,5,0,0.60
+Table 1,1,,OBDC,5,0,1
+Table 1,1,,Toxicity,5,1,0.45
+Table 1,1,,Response,5,1,0.65
+Table 1,1,,OBDC,5,1,0
+Table 1,1,,Toxicity,5,2,0.55
+Table 1,1,,Response,5,2,0.70
+Table 1,1,,OBDC,5,2,0
+Table 1,2,,Toxicity,1,0,0.05
+Table 1,2,,Response,1,0,0.05
+Table 1,2,,OBDC,1,0,0
+Table 1,2,,Toxicity,1,1,0.15
+Table 1,2,,Response,1,1,0.15
+Table 1,2,,OBDC,1,1,0
+Table 1,2,,Toxicity,1,2,0.25
+Table 1,2,,Response,1,2,0.45
+Table 1,2,,OBDC,1,2,1
+Table 1,2,,Toxicity,2,0,0.10
+Table 1,2,,Response,2,0,0.10
+Table 1,2,,OBDC,2,0,0
+Table 1,2,,Toxicity,2,1,0.25
+Table 1,2,,Response,2,1,0.45
+Table 1,2,,OBDC,2,1,1
+Table 1,2,,Toxicity,2,2,0.45
+Table 1,2,,Response,2,2,0.50
+Table 1,2,,OBDC,2,2,0
+Table 1,2,,Toxicity,3,0,0.15
+Table 1,2,,Response,3,0,0.20
+Table 1,2,,OBDC,3,0,0
+Table 1,2,,Toxicity,3,1,0.45
+Table 1,2,,Response,3,1,0.50
+Table 1,2,,OBDC,3,1,0
+Table 1,2,,Toxicity,3,2,0.55
+Table 1,2,,Response,3,2,0.55
+Table 1,2,,OBDC,3,2,0
+Table 1,2,,Toxicity,4,0,0.25
+Table 1,2,,Response,4,0,0.45
+Table 1,2,,OBDC,4,0,1
+Table 1,2,,Toxicity,4,1,0.55
+Table 1,2,,Response,4,1,0.55
+Table 1,2,,OBDC,4,1,0
+Table 1,2,,Toxicity,4,2,0.65
+Table 1,2,,Response,4,2,0.60
+Table 1,2,,OBDC,4,2,0
+Table 1,2,,Toxicity,5,0,0.45
+Table 1,2,,Response,5,0,0.50
+Table 1,2,,OBDC,5,0,0
+Table 1,2,,Toxicity,5,1,0.65
+Table 1,2,,Response,5,1,0.60
+Table 1,2,,OBDC,5,1,0
+Table 1,2,,Toxicity,5,2,0.75
+Table 1,2,,Response,5,2,0.65
+Table 1,2,,OBDC,5,2,0
+Table 1,3,,Toxicity,1,0,0.10
+Table 1,3,,Response,1,0,0.10
+Table 1,3,,OBDC,1,0,0
+Table 1,3,,Toxicity,1,1,0.10
+Table 1,3,,Response,1,1,0.30
+Table 1,3,,OBDC,1,1,0
+Table 1,3,,Toxicity,1,2,0.15
+Table 1,3,,Response,1,2,0.40
+Table 1,3,,OBDC,1,2,0
+Table 1,3,,Toxicity,2,0,0.20
+Table 1,3,,Response,2,0,0.20
+Table 1,3,,OBDC,2,0,0
+Table 1,3,,Toxicity,2,1,0.15
+Table 1,3,,Response,2,1,0.40
+Table 1,3,,OBDC,2,1,0
+Table 1,3,,Toxicity,2,2,0.25
+Table 1,3,,Response,2,2,0.60
+Table 1,3,,OBDC,2,2,1
+Table 1,3,,Toxicity,3,0,0.30
+Table 1,3,,Response,3,0,0.30
+Table 1,3,,OBDC,3,0,0
+Table 1,3,,Toxicity,3,1,0.25
+Table 1,3,,Response,3,1,0.60
+Table 1,3,,OBDC,3,1,1
+Table 1,3,,Toxicity,3,2,0.45
+Table 1,3,,Response,3,2,0.60
+Table 1,3,,OBDC,3,2,0
+Table 1,3,,Toxicity,4,0,0.45
+Table 1,3,,Response,4,0,0.40
+Table 1,3,,OBDC,4,0,0
+Table 1,3,,Toxicity,4,1,0.50
+Table 1,3,,Response,4,1,0.60
+Table 1,3,,OBDC,4,1,0
+Table 1,3,,Toxicity,4,2,0.60
+Table 1,3,,Response,4,2,0.60
+Table 1,3,,OBDC,4,2,0
+Table 1,3,,Toxicity,5,0,0.55
+Table 1,3,,Response,5,0,0.60
+Table 1,3,,OBDC,5,0,0
+Table 1,3,,Toxicity,5,1,0.60
+Table 1,3,,Response,5,1,0.60
+Table 1,3,,OBDC,5,1,0
+Table 1,3,,Toxicity,5,2,0.70
+Table 1,3,,Response,5,2,0.60
+Table 1,3,,OBDC,5,2,0
+Table 1,4,,Toxicity,1,0,0.10
+Table 1,4,,Response,1,0,0.20
+Table 1,4,,OBDC,1,0,0
+Table 1,4,,Toxicity,1,1,0.30
+Table 1,4,,Response,1,1,0.60
+Table 1,4,,OBDC,1,1,1
+Table 1,4,,Toxicity,1,2,0.50
+Table 1,4,,Response,1,2,0.60
+Table 1,4,,OBDC,1,2,0
+Table 1,4,,Toxicity,2,0,0.30
+Table 1,4,,Response,2,0,0.60
+Table 1,4,,OBDC,2,0,1
+Table 1,4,,Toxicity,2,1,0.45
+Table 1,4,,Response,2,1,0.60
+Table 1,4,,OBDC,2,1,0
+Table 1,4,,Toxicity,2,2,0.60
+Table 1,4,,Response,2,2,0.60
+Table 1,4,,OBDC,2,2,0
+Table 1,4,,Toxicity,3,0,0.45
+Table 1,4,,Response,3,0,0.60
+Table 1,4,,OBDC,3,0,0
+Table 1,4,,Toxicity,3,1,0.55
+Table 1,4,,Response,3,1,0.60
+Table 1,4,,OBDC,3,1,0
+Table 1,4,,Toxicity,3,2,0.70
+Table 1,4,,Response,3,2,0.60
+Table 1,4,,OBDC,3,2,0
+Table 1,4,,Toxicity,4,0,0.55
+Table 1,4,,Response,4,0,0.60
+Table 1,4,,OBDC,4,0,0
+Table 1,4,,Toxicity,4,1,0.65
+Table 1,4,,Response,4,1,0.60
+Table 1,4,,OBDC,4,1,0
+Table 1,4,,Toxicity,4,2,0.80
+Table 1,4,,Response,4,2,0.60
+Table 1,4,,OBDC,4,2,0
+Table 1,4,,Toxicity,5,0,0.65
+Table 1,4,,Response,5,0,0.60
+Table 1,4,,OBDC,5,0,0
+Table 1,4,,Toxicity,5,1,0.75
+Table 1,4,,Response,5,1,0.60
+Table 1,4,,OBDC,5,1,0
+Table 1,4,,Toxicity,5,2,0.85
+Table 1,4,,Response,5,2,0.60
+Table 1,4,,OBDC,5,2,0
+Table 1,5,,Toxicity,1,0,0.30
+Table 1,5,,Response,1,0,0.20
+Table 1,5,,OBDC,1,0,0
+Table 1,5,,Toxicity,1,1,0.30
+Table 1,5,,Response,1,1,0.60
+Table 1,5,,OBDC,1,1,1
+Table 1,5,,Toxicity,1,2,0.45
+Table 1,5,,Response,1,2,0.60
+Table 1,5,,OBDC,1,2,0
+Table 1,5,,Toxicity,2,0,0.45
+Table 1,5,,Response,2,0,0.30
+Table 1,5,,OBDC,2,0,0
+Table 1,5,,Toxicity,2,1,0.45
+Table 1,5,,Response,2,1,0.60
+Table 1,5,,OBDC,2,1,0
+Table 1,5,,Toxicity,2,2,0.55
+Table 1,5,,Response,2,2,0.60
+Table 1,5,,OBDC,2,2,0
+Table 1,5,,Toxicity,3,0,0.55
+Table 1,5,,Response,3,0,0.40
+Table 1,5,,OBDC,3,0,0
+Table 1,5,,Toxicity,3,1,0.55
+Table 1,5,,Response,3,1,0.60
+Table 1,5,,OBDC,3,1,0
+Table 1,5,,Toxicity,3,2,0.66
+Table 1,5,,Response,3,2,0.60
+Table 1,5,,OBDC,3,2,0
+Table 1,5,,Toxicity,4,0,0.65
+Table 1,5,,Response,4,0,0.60
+Table 1,5,,OBDC,4,0,0
+Table 1,5,,Toxicity,4,1,0.65
+Table 1,5,,Response,4,1,0.60
+Table 1,5,,OBDC,4,1,0
+Table 1,5,,Toxicity,4,2,0.71
+Table 1,5,,Response,4,2,0.60
+Table 1,5,,OBDC,4,2,0
+Table 1,5,,Toxicity,5,0,0.75
+Table 1,5,,Response,5,0,0.60
+Table 1,5,,OBDC,5,0,0
+Table 1,5,,Toxicity,5,1,0.75
+Table 1,5,,Response,5,1,0.60
+Table 1,5,,OBDC,5,1,0
+Table 1,5,,Toxicity,5,2,0.75
+Table 1,5,,Response,5,2,0.60
+Table 1,5,,OBDC,5,2,0
+Table 1,6,,Toxicity,1,0,0.15
+Table 1,6,,Response,1,0,0.30
+Table 1,6,,OBDC,1,0,0
+Table 1,6,,Toxicity,1,1,0.20
+Table 1,6,,Response,1,1,0.50
+Table 1,6,,OBDC,1,1,0
+Table 1,6,,Toxicity,1,2,0.25
+Table 1,6,,Response,1,2,0.70
+Table 1,6,,OBDC,1,2,1
+Table 1,6,,Toxicity,2,0,0.30
+Table 1,6,,Response,2,0,0.30
+Table 1,6,,OBDC,2,0,0
+Table 1,6,,Toxicity,2,1,0.40
+Table 1,6,,Response,2,1,0.50
+Table 1,6,,OBDC,2,1,0
+Table 1,6,,Toxicity,2,2,0.50
+Table 1,6,,Response,2,2,0.70
+Table 1,6,,OBDC,2,2,0
+Table 1,6,,Toxicity,3,0,0.45
+Table 1,6,,Response,3,0,0.30
+Table 1,6,,OBDC,3,0,0
+Table 1,6,,Toxicity,3,1,0.50
+Table 1,6,,Response,3,1,0.50
+Table 1,6,,OBDC,3,1,0
+Table 1,6,,Toxicity,3,2,0.60
+Table 1,6,,Response,3,2,0.70
+Table 1,6,,OBDC,3,2,0
+Table 1,6,,Toxicity,4,0,0.55
+Table 1,6,,Response,4,0,0.30
+Table 1,6,,OBDC,4,0,0
+Table 1,6,,Toxicity,4,1,0.60
+Table 1,6,,Response,4,1,0.50
+Table 1,6,,OBDC,4,1,0
+Table 1,6,,Toxicity,4,2,0.70
+Table 1,6,,Response,4,2,0.70
+Table 1,6,,OBDC,4,2,0
+Table 1,6,,Toxicity,5,0,0.65
+Table 1,6,,Response,5,0,0.30
+Table 1,6,,OBDC,5,0,0
+Table 1,6,,Toxicity,5,1,0.70
+Table 1,6,,Response,5,1,0.50
+Table 1,6,,OBDC,5,1,0
+Table 1,6,,Toxicity,5,2,0.80
+Table 1,6,,Response,5,2,0.70
+Table 1,6,,OBDC,5,2,0
+Table 1,7,,Toxicity,1,0,0.01
+Table 1,7,,Response,1,0,0.03
+Table 1,7,,OBDC,1,0,0
+Table 1,7,,Toxicity,1,1,0.03
+Table 1,7,,Response,1,1,0.10
+Table 1,7,,OBDC,1,1,0
+Table 1,7,,Toxicity,1,2,0.05
+Table 1,7,,Response,1,2,0.15
+Table 1,7,,OBDC,1,2,0
+Table 1,7,,Toxicity,2,0,0.03
+Table 1,7,,Response,2,0,0.05
+Table 1,7,,OBDC,2,0,0
+Table 1,7,,Toxicity,2,1,0.05
+Table 1,7,,Response,2,1,0.20
+Table 1,7,,OBDC,2,1,0
+Table 1,7,,Toxicity,2,2,0.10
+Table 1,7,,Response,2,2,0.25
+Table 1,7,,OBDC,2,2,0
+Table 1,7,,Toxicity,3,0,0.05
+Table 1,7,,Response,3,0,0.10
+Table 1,7,,OBDC,3,0,0
+Table 1,7,,Toxicity,3,1,0.10
+Table 1,7,,Response,3,1,0.30
+Table 1,7,,OBDC,3,1,0
+Table 1,7,,Toxicity,3,2,0.15
+Table 1,7,,Response,3,2,0.35
+Table 1,7,,OBDC,3,2,0
+Table 1,7,,Toxicity,4,0,0.10
+Table 1,7,,Response,4,0,0.20
+Table 1,7,,OBDC,4,0,0
+Table 1,7,,Toxicity,4,1,0.15
+Table 1,7,,Response,4,1,0.40
+Table 1,7,,OBDC,4,1,0
+Table 1,7,,Toxicity,4,2,0.25
+Table 1,7,,Response,4,2,0.60
+Table 1,7,,OBDC,4,2,1
+Table 1,7,,Toxicity,5,0,0.15
+Table 1,7,,Response,5,0,0.30
+Table 1,7,,OBDC,5,0,0
+Table 1,7,,Toxicity,5,1,0.25
+Table 1,7,,Response,5,1,0.60
+Table 1,7,,OBDC,5,1,1
+Table 1,7,,Toxicity,5,2,0.45
+Table 1,7,,Response,5,2,0.65
+Table 1,7,,OBDC,5,2,0
+Table 1,8,,Toxicity,1,0,0.01
+Table 1,8,,Response,1,0,0.01
+Table 1,8,,OBDC,1,0,0
+Table 1,8,,Toxicity,1,1,0.03
+Table 1,8,,Response,1,1,0.05
+Table 1,8,,OBDC,1,1,0
+Table 1,8,,Toxicity,1,2,0.05
+Table 1,8,,Response,1,2,0.15
+Table 1,8,,OBDC,1,2,0
+Table 1,8,,Toxicity,2,0,0.03
+Table 1,8,,Response,2,0,0.05
+Table 1,8,,OBDC,2,0,0
+Table 1,8,,Toxicity,2,1,0.05
+Table 1,8,,Response,2,1,0.15
+Table 1,8,,OBDC,2,1,0
+Table 1,8,,Toxicity,2,2,0.08
+Table 1,8,,Response,2,2,0.25
+Table 1,8,,OBDC,2,2,0
+Table 1,8,,Toxicity,3,0,0.05
+Table 1,8,,Response,3,0,0.10
+Table 1,8,,OBDC,3,0,0
+Table 1,8,,Toxicity,3,1,0.08
+Table 1,8,,Response,3,1,0.20
+Table 1,8,,OBDC,3,1,0
+Table 1,8,,Toxicity,3,2,0.10
+Table 1,8,,Response,3,2,0.30
+Table 1,8,,OBDC,3,2,0
+Table 1,8,,Toxicity,4,0,0.08
+Table 1,8,,Response,4,0,0.15
+Table 1,8,,OBDC,4,0,0
+Table 1,8,,Toxicity,4,1,0.10
+Table 1,8,,Response,4,1,0.25
+Table 1,8,,OBDC,4,1,0
+Table 1,8,,Toxicity,4,2,0.15
+Table 1,8,,Response,4,2,0.40
+Table 1,8,,OBDC,4,2,0
+Table 1,8,,Toxicity,5,0,0.10
+Table 1,8,,Response,5,0,0.20
+Table 1,8,,OBDC,5,0,0
+Table 1,8,,Toxicity,5,1,0.15
+Table 1,8,,Response,5,1,0.30
+Table 1,8,,OBDC,5,1,0
+Table 1,8,,Toxicity,5,2,0.25
+Table 1,8,,Response,5,2,0.60
+Table 1,8,,OBDC,5,2,1
+Table 1,9,,Toxicity,1,0,0.05
+Table 1,9,,Response,1,0,0.10
+Table 1,9,,OBDC,1,0,0
+Table 1,9,,Toxicity,1,1,0.10
+Table 1,9,,Response,1,1,0.20
+Table 1,9,,OBDC,1,1,0
+Table 1,9,,Toxicity,1,2,0.15
+Table 1,9,,Response,1,2,0.10
+Table 1,9,,OBDC,1,2,0
+Table 1,9,,Toxicity,2,0,0.10
+Table 1,9,,Response,2,0,0.20
+Table 1,9,,OBDC,2,0,0
+Table 1,9,,Toxicity,2,1,0.15
+Table 1,9,,Response,2,1,0.40
+Table 1,9,,OBDC,2,1,1
+Table 1,9,,Toxicity,2,2,0.30
+Table 1,9,,Response,2,2,0.20
+Table 1,9,,OBDC,2,2,0
+Table 1,9,,Toxicity,3,0,0.15
+Table 1,9,,Response,3,0,0.40
+Table 1,9,,OBDC,3,0,1
+Table 1,9,,Toxicity,3,1,0.30
+Table 1,9,,Response,3,1,0.20
+Table 1,9,,OBDC,3,1,0
+Table 1,9,,Toxicity,3,2,0.45
+Table 1,9,,Response,3,2,0.10
+Table 1,9,,OBDC,3,2,0
+Table 1,9,,Toxicity,4,0,0.30
+Table 1,9,,Response,4,0,0.20
+Table 1,9,,OBDC,4,0,0
+Table 1,9,,Toxicity,4,1,0.45
+Table 1,9,,Response,4,1,0.10
+Table 1,9,,OBDC,4,1,0
+Table 1,9,,Toxicity,4,2,0.65
+Table 1,9,,Response,4,2,0.05
+Table 1,9,,OBDC,4,2,0
+Table 1,9,,Toxicity,5,0,0.45
+Table 1,9,,Response,5,0,0.10
+Table 1,9,,OBDC,5,0,0
+Table 1,9,,Toxicity,5,1,0.65
+Table 1,9,,Response,5,1,0.05
+Table 1,9,,OBDC,5,1,0
+Table 1,9,,Toxicity,5,2,0.75
+Table 1,9,,Response,5,2,0.05
+Table 1,9,,OBDC,5,2,0
+Table 1,10,,Toxicity,1,0,0.10
+Table 1,10,,Response,1,0,0.20
+Table 1,10,,OBDC,1,0,0
+Table 1,10,,Toxicity,1,1,0.80
+Table 1,10,,Response,1,1,0.60
+Table 1,10,,OBDC,1,1,0
+Table 1,10,,Toxicity,1,2,0.90
+Table 1,10,,Response,1,2,0.60
+Table 1,10,,OBDC,1,2,0
+Table 1,10,,Toxicity,2,0,0.30
+Table 1,10,,Response,2,0,0.60
+Table 1,10,,OBDC,2,0,1
+Table 1,10,,Toxicity,2,1,0.80
+Table 1,10,,Response,2,1,0.60
+Table 1,10,,OBDC,2,1,0
+Table 1,10,,Toxicity,2,2,0.90
+Table 1,10,,Response,2,2,0.60
+Table 1,10,,OBDC,2,2,0
+Table 1,10,,Toxicity,3,0,0.55
+Table 1,10,,Response,3,0,0.60
+Table 1,10,,OBDC,3,0,0
+Table 1,10,,Toxicity,3,1,0.80
+Table 1,10,,Response,3,1,0.60
+Table 1,10,,OBDC,3,1,0
+Table 1,10,,Toxicity,3,2,0.90
+Table 1,10,,Response,3,2,0.60
+Table 1,10,,OBDC,3,2,0
+Table 1,10,,Toxicity,4,0,0.65
+Table 1,10,,Response,4,0,0.60
+Table 1,10,,OBDC,4,0,0
+Table 1,10,,Toxicity,4,1,0.80
+Table 1,10,,Response,4,1,0.60
+Table 1,10,,OBDC,4,1,0
+Table 1,10,,Toxicity,4,2,0.90
+Table 1,10,,Response,4,2,0.60
+Table 1,10,,OBDC,4,2,0
+Table 1,10,,Toxicity,5,0,0.75
+Table 1,10,,Response,5,0,0.60
+Table 1,10,,OBDC,5,0,0
+Table 1,10,,Toxicity,5,1,0.80
+Table 1,10,,Response,5,1,0.60
+Table 1,10,,OBDC,5,1,0
+Table 1,10,,Toxicity,5,2,0.90
+Table 1,10,,Response,5,2,0.60
+Table 1,10,,OBDC,5,2,0
+Table 1,11,,Toxicity,1,0,0.15
+Table 1,11,,Response,1,0,0.60
+Table 1,11,,OBDC,1,0,1
+Table 1,11,,Toxicity,1,1,0.15
+Table 1,11,,Response,1,1,0.60
+Table 1,11,,OBDC,1,1,1
+Table 1,11,,Toxicity,1,2,0.15
+Table 1,11,,Response,1,2,0.60
+Table 1,11,,OBDC,1,2,1
+Table 1,11,,Toxicity,2,0,0.20
+Table 1,11,,Response,2,0,0.60
+Table 1,11,,OBDC,2,0,0
+Table 1,11,,Toxicity,2,1,0.20
+Table 1,11,,Response,2,1,0.60
+Table 1,11,,OBDC,2,1,0
+Table 1,11,,Toxicity,2,2,0.20
+Table 1,11,,Response,2,2,0.60
+Table 1,11,,OBDC,2,2,0
+Table 1,11,,Toxicity,3,0,0.25
+Table 1,11,,Response,3,0,0.60
+Table 1,11,,OBDC,3,0,0
+Table 1,11,,Toxicity,3,1,0.25
+Table 1,11,,Response,3,1,0.60
+Table 1,11,,OBDC,3,1,0
+Table 1,11,,Toxicity,3,2,0.25
+Table 1,11,,Response,3,2,0.60
+Table 1,11,,OBDC,3,2,0
+Table 1,11,,Toxicity,4,0,0.30
+Table 1,11,,Response,4,0,0.60
+Table 1,11,,OBDC,4,0,0
+Table 1,11,,Toxicity,4,1,0.30
+Table 1,11,,Response,4,1,0.60
+Table 1,11,,OBDC,4,1,0
+Table 1,11,,Toxicity,4,2,0.30
+Table 1,11,,Response,4,2,0.60
+Table 1,11,,OBDC,4,2,0
+Table 1,11,,Toxicity,5,0,0.35
+Table 1,11,,Response,5,0,0.60
+Table 1,11,,OBDC,5,0,0
+Table 1,11,,Toxicity,5,1,0.35
+Table 1,11,,Response,5,1,0.60
+Table 1,11,,OBDC,5,1,0
+Table 1,11,,Toxicity,5,2,0.35
+Table 1,11,,Response,5,2,0.60
+Table 1,11,,OBDC,5,2,0
+Table 1,12,,Toxicity,1,0,0.01
+Table 1,12,,Response,1,0,0.03
+Table 1,12,,OBDC,1,0,0
+Table 1,12,,Toxicity,1,1,0.03
+Table 1,12,,Response,1,1,0.10
+Table 1,12,,OBDC,1,1,0
+Table 1,12,,Toxicity,1,2,0.05
+Table 1,12,,Response,1,2,0.15
+Table 1,12,,OBDC,1,2,0
+Table 1,12,,Toxicity,2,0,0.03
+Table 1,12,,Response,2,0,0.05
+Table 1,12,,OBDC,2,0,0
+Table 1,12,,Toxicity,2,1,0.05
+Table 1,12,,Response,2,1,0.20
+Table 1,12,,OBDC,2,1,0
+Table 1,12,,Toxicity,2,2,0.10
+Table 1,12,,Response,2,2,0.25
+Table 1,12,,OBDC,2,2,0
+Table 1,12,,Toxicity,3,0,0.05
+Table 1,12,,Response,3,0,0.10
+Table 1,12,,OBDC,3,0,0
+Table 1,12,,Toxicity,3,1,0.10
+Table 1,12,,Response,3,1,0.30
+Table 1,12,,OBDC,3,1,0
+Table 1,12,,Toxicity,3,2,0.25
+Table 1,12,,Response,3,2,0.60
+Table 1,12,,OBDC,3,2,1
+Table 1,12,,Toxicity,4,0,0.10
+Table 1,12,,Response,4,0,0.20
+Table 1,12,,OBDC,4,0,0
+Table 1,12,,Toxicity,4,1,0.15
+Table 1,12,,Response,4,1,0.40
+Table 1,12,,OBDC,4,1,0
+Table 1,12,,Toxicity,4,2,0.25
+Table 1,12,,Response,4,2,0.60
+Table 1,12,,OBDC,4,2,1
+Table 1,12,,Toxicity,5,0,0.25
+Table 1,12,,Response,5,0,0.60
+Table 1,12,,OBDC,5,0,1
+Table 1,12,,Toxicity,5,1,0.25
+Table 1,12,,Response,5,1,0.60
+Table 1,12,,OBDC,5,1,1
+Table 1,12,,Toxicity,5,2,0.25
+Table 1,12,,Response,5,2,0.60
+Table 1,12,,OBDC,5,2,1
+Table S41,13,,Toxicity,1,0,0.04
+Table S41,13,,Response,1,0,0.20
+Table S41,13,,OBDC,1,0,0
+Table S41,13,,Toxicity,1,1,0.10
+Table S41,13,,Response,1,1,0.30
+Table S41,13,,OBDC,1,1,0
+Table S41,13,,Toxicity,1,2,0.13
+Table S41,13,,Response,1,2,0.40
+Table S41,13,,OBDC,1,2,0
+Table S41,13,,Toxicity,2,0,0.11
+Table S41,13,,Response,2,0,0.30
+Table S41,13,,OBDC,2,0,0
+Table S41,13,,Toxicity,2,1,0.15
+Table S41,13,,Response,2,1,0.40
+Table S41,13,,OBDC,2,1,0
+Table S41,13,,Toxicity,2,2,0.30
+Table S41,13,,Response,2,2,0.60
+Table S41,13,,OBDC,2,2,1
+Table S41,13,,Toxicity,3,0,0.15
+Table S41,13,,Response,3,0,0.40
+Table S41,13,,OBDC,3,0,0
+Table S41,13,,Toxicity,3,1,0.30
+Table S41,13,,Response,3,1,0.60
+Table S41,13,,OBDC,3,1,1
+Table S41,13,,Toxicity,3,2,0.45
+Table S41,13,,Response,3,2,0.65
+Table S41,13,,OBDC,3,2,0
+Table S41,13,,Toxicity,4,0,0.30
+Table S41,13,,Response,4,0,0.60
+Table S41,13,,OBDC,4,0,1
+Table S41,13,,Toxicity,4,1,0.45
+Table S41,13,,Response,4,1,0.65
+Table S41,13,,OBDC,4,1,0
+Table S41,13,,Toxicity,4,2,0.55
+Table S41,13,,Response,4,2,0.70
+Table S41,13,,OBDC,4,2,0
+Table S41,14,,Toxicity,1,0,0.10
+Table S41,14,,Response,1,0,0.10
+Table S41,14,,OBDC,1,0,0
+Table S41,14,,Toxicity,1,1,0.25
+Table S41,14,,Response,1,1,0.45
+Table S41,14,,OBDC,1,1,1
+Table S41,14,,Toxicity,1,2,0.45
+Table S41,14,,Response,1,2,0.50
+Table S41,14,,OBDC,1,2,0
+Table S41,14,,Toxicity,2,0,0.15
+Table S41,14,,Response,2,0,0.20
+Table S41,14,,OBDC,2,0,0
+Table S41,14,,Toxicity,2,1,0.45
+Table S41,14,,Response,2,1,0.50
+Table S41,14,,OBDC,2,1,0
+Table S41,14,,Toxicity,2,2,0.55
+Table S41,14,,Response,2,2,0.55
+Table S41,14,,OBDC,2,2,0
+Table S41,14,,Toxicity,3,0,0.25
+Table S41,14,,Response,3,0,0.45
+Table S41,14,,OBDC,3,0,1
+Table S41,14,,Toxicity,3,1,0.55
+Table S41,14,,Response,3,1,0.55
+Table S41,14,,OBDC,3,1,0
+Table S41,14,,Toxicity,3,2,0.65
+Table S41,14,,Response,3,2,0.60
+Table S41,14,,OBDC,3,2,0
+Table S41,14,,Toxicity,4,0,0.45
+Table S41,14,,Response,4,0,0.50
+Table S41,14,,OBDC,4,0,0
+Table S41,14,,Toxicity,4,1,0.65
+Table S41,14,,Response,4,1,0.60
+Table S41,14,,OBDC,4,1,0
+Table S41,14,,Toxicity,4,2,0.75
+Table S41,14,,Response,4,2,0.65
+Table S41,14,,OBDC,4,2,0
+Table S41,15,,Toxicity,1,0,0.01
+Table S41,15,,Response,1,0,0.10
+Table S41,15,,OBDC,1,0,0
+Table S41,15,,Toxicity,1,1,0.05
+Table S41,15,,Response,1,1,0.20
+Table S41,15,,OBDC,1,1,0
+Table S41,15,,Toxicity,1,2,0.07
+Table S41,15,,Response,1,2,0.30
+Table S41,15,,OBDC,1,2,0
+Table S41,15,,Toxicity,1,3,0.10
+Table S41,15,,Response,1,3,0.40
+Table S41,15,,OBDC,1,3,0
+Table S41,15,,Toxicity,2,0,0.04
+Table S41,15,,Response,2,0,0.20
+Table S41,15,,OBDC,2,0,0
+Table S41,15,,Toxicity,2,1,0.10
+Table S41,15,,Response,2,1,0.30
+Table S41,15,,OBDC,2,1,0
+Table S41,15,,Toxicity,2,2,0.13
+Table S41,15,,Response,2,2,0.40
+Table S41,15,,OBDC,2,2,0
+Table S41,15,,Toxicity,2,3,0.30
+Table S41,15,,Response,2,3,0.60
+Table S41,15,,OBDC,2,3,1
+Table S41,15,,Toxicity,3,0,0.11
+Table S41,15,,Response,3,0,0.30
+Table S41,15,,OBDC,3,0,0
+Table S41,15,,Toxicity,3,1,0.15
+Table S41,15,,Response,3,1,0.40
+Table S41,15,,OBDC,3,1,0
+Table S41,15,,Toxicity,3,2,0.30
+Table S41,15,,Response,3,2,0.60
+Table S41,15,,OBDC,3,2,1
+Table S41,15,,Toxicity,3,3,0.45
+Table S41,15,,Response,3,3,0.65
+Table S41,15,,OBDC,3,3,0
+Table S41,15,,Toxicity,4,0,0.15
+Table S41,15,,Response,4,0,0.40
+Table S41,15,,OBDC,4,0,0
+Table S41,15,,Toxicity,4,1,0.30
+Table S41,15,,Response,4,1,0.60
+Table S41,15,,OBDC,4,1,1
+Table S41,15,,Toxicity,4,2,0.45
+Table S41,15,,Response,4,2,0.65
+Table S41,15,,OBDC,4,2,0
+Table S41,15,,Toxicity,4,3,0.55
+Table S41,15,,Response,4,3,0.70
+Table S41,15,,OBDC,4,3,0
+Table S41,15,,Toxicity,5,0,0.30
+Table S41,15,,Response,5,0,0.60
+Table S41,15,,OBDC,5,0,1
+Table S41,15,,Toxicity,5,1,0.45
+Table S41,15,,Response,5,1,0.65
+Table S41,15,,OBDC,5,1,0
+Table S41,15,,Toxicity,5,2,0.55
+Table S41,15,,Response,5,2,0.70
+Table S41,15,,OBDC,5,2,0
+Table S41,15,,Toxicity,5,3,0.65
+Table S41,15,,Response,5,3,0.75
+Table S41,15,,OBDC,5,3,0
+Table S41,16,,Toxicity,1,0,0.05
+Table S41,16,,Response,1,0,0.05
+Table S41,16,,OBDC,1,0,0
+Table S41,16,,Toxicity,1,1,0.15
+Table S41,16,,Response,1,1,0.15
+Table S41,16,,OBDC,1,1,0
+Table S41,16,,Toxicity,1,2,0.25
+Table S41,16,,Response,1,2,0.45
+Table S41,16,,OBDC,1,2,1
+Table S41,16,,Toxicity,1,3,0.45
+Table S41,16,,Response,1,3,0.50
+Table S41,16,,OBDC,1,3,0
+Table S41,16,,Toxicity,2,0,0.10
+Table S41,16,,Response,2,0,0.10
+Table S41,16,,OBDC,2,0,0
+Table S41,16,,Toxicity,2,1,0.25
+Table S41,16,,Response,2,1,0.45
+Table S41,16,,OBDC,2,1,1
+Table S41,16,,Toxicity,2,2,0.45
+Table S41,16,,Response,2,2,0.50
+Table S41,16,,OBDC,2,2,0
+Table S41,16,,Toxicity,2,3,0.55
+Table S41,16,,Response,2,3,0.55
+Table S41,16,,OBDC,2,3,0
+Table S41,16,,Toxicity,3,0,0.15
+Table S41,16,,Response,3,0,0.20
+Table S41,16,,OBDC,3,0,0
+Table S41,16,,Toxicity,3,1,0.45
+Table S41,16,,Response,3,1,0.50
+Table S41,16,,OBDC,3,1,0
+Table S41,16,,Toxicity,3,2,0.55
+Table S41,16,,Response,3,2,0.55
+Table S41,16,,OBDC,3,2,0
+Table S41,16,,Toxicity,3,3,0.65
+Table S41,16,,Response,3,3,0.60
+Table S41,16,,OBDC,3,3,0
+Table S41,16,,Toxicity,4,0,0.25
+Table S41,16,,Response,4,0,0.45
+Table S41,16,,OBDC,4,0,1
+Table S41,16,,Toxicity,4,1,0.55
+Table S41,16,,Response,4,1,0.55
+Table S41,16,,OBDC,4,1,0
+Table S41,16,,Toxicity,4,2,0.65
+Table S41,16,,Response,4,2,0.60
+Table S41,16,,OBDC,4,2,0
+Table S41,16,,Toxicity,4,3,0.75
+Table S41,16,,Response,4,3,0.65
+Table S41,16,,OBDC,4,3,0
+Table S41,16,,Toxicity,5,0,0.45
+Table S41,16,,Response,5,0,0.50
+Table S41,16,,OBDC,5,0,0
+Table S41,16,,Toxicity,5,1,0.65
+Table S41,16,,Response,5,1,0.60
+Table S41,16,,OBDC,5,1,0
+Table S41,16,,Toxicity,5,2,0.75
+Table S41,16,,Response,5,2,0.65
+Table S41,16,,OBDC,5,2,0
+Table S41,16,,Toxicity,5,3,0.80
+Table S41,16,,Response,5,3,0.70
+Table S41,16,,OBDC,5,3,0
+Table S1,1,BOIN-MC-1,Correct OBDC (%),,,50.8
+Table S1,1,BOIN-MC-2,Correct OBDC (%),,,39.6
+Table S1,2,BOIN-MC-1,Correct OBDC (%),,,68.5
+Table S1,2,BOIN-MC-2,Correct OBDC (%),,,59.4
+Table S1,3,BOIN-MC-1,Correct OBDC (%),,,46.0
+Table S1,3,BOIN-MC-2,Correct OBDC (%),,,37.5
+Table S1,4,BOIN-MC-1,Correct OBDC (%),,,83.6
+Table S1,4,BOIN-MC-2,Correct OBDC (%),,,79.5
+Table S1,5,BOIN-MC-1,Correct OBDC (%),,,69.4
+Table S1,5,BOIN-MC-2,Correct OBDC (%),,,69.2
+Table S1,6,BOIN-MC-1,Correct OBDC (%),,,43.2
+Table S1,6,BOIN-MC-2,Correct OBDC (%),,,35.5
+Table S1,7,BOIN-MC-1,Correct OBDC (%),,,60.1
+Table S1,7,BOIN-MC-2,Correct OBDC (%),,,43.0
+Table S1,8,BOIN-MC-1,Correct OBDC (%),,,31.3
+Table S1,8,BOIN-MC-2,Correct OBDC (%),,,25.7
+Table S1,9,BOIN-MC-1,Correct OBDC (%),,,79.6
+Table S1,9,BOIN-MC-2,Correct OBDC (%),,,67.2
+Table S1,10,BOIN-MC-1,Correct OBDC (%),,,72.2
+Table S1,10,BOIN-MC-2,Correct OBDC (%),,,63.9
+Table S1,11,BOIN-MC-1,Correct OBDC (%),,,58.0
+Table S1,11,BOIN-MC-2,Correct OBDC (%),,,55.4
+Table S1,12,BOIN-MC-1,Correct OBDC (%),,,81.8
+Table S1,12,BOIN-MC-2,Correct OBDC (%),,,72.4
+Table S2,1,BOIN-MC-1,Overdosing (%),,,4.3
+Table S2,1,BOIN-MC-2,Overdosing (%),,,2.7
+Table S2,2,BOIN-MC-1,Overdosing (%),,,17.2
+Table S2,2,BOIN-MC-2,Overdosing (%),,,14.9
+Table S2,3,BOIN-MC-1,Overdosing (%),,,3.5
+Table S2,3,BOIN-MC-2,Overdosing (%),,,3.9
+Table S2,4,BOIN-MC-1,Overdosing (%),,,5.0
+Table S2,4,BOIN-MC-2,Overdosing (%),,,6.6
+Table S2,5,BOIN-MC-1,Overdosing (%),,,2.6
+Table S2,5,BOIN-MC-2,Overdosing (%),,,2.8
+Table S2,6,BOIN-MC-1,Overdosing (%),,,4.1
+Table S2,6,BOIN-MC-2,Overdosing (%),,,4.4
+Table S2,7,BOIN-MC-1,Overdosing (%),,,3.0
+Table S2,7,BOIN-MC-2,Overdosing (%),,,2.5
+Table S2,8,BOIN-MC-1,Overdosing (%),,,0.0
+Table S2,8,BOIN-MC-2,Overdosing (%),,,0.0
+Table S2,9,BOIN-MC-1,Overdosing (%),,,0.2
+Table S2,9,BOIN-MC-2,Overdosing (%),,,0.2
+Table S2,10,BOIN-MC-1,Overdosing (%),,,1.2
+Table S2,10,BOIN-MC-2,Overdosing (%),,,2.0
+Table S2,11,BOIN-MC-1,Overdosing (%),,,0.8
+Table S2,11,BOIN-MC-2,Overdosing (%),,,0.7
+Table S2,12,BOIN-MC-1,Overdosing (%),,,0.0
+Table S2,12,BOIN-MC-2,Overdosing (%),,,0.0
+Table S3,1,BOIN-MC-1,Patients,,,86.0
+Table S3,1,BOIN-MC-2,Patients,,,63.2
+Table S3,2,BOIN-MC-1,Patients,,,65.0
+Table S3,2,BOIN-MC-2,Patients,,,53.2
+Table S3,3,BOIN-MC-1,Patients,,,69.5
+Table S3,3,BOIN-MC-2,Patients,,,57.3
+Table S3,4,BOIN-MC-1,Patients,,,49.8
+Table S3,4,BOIN-MC-2,Patients,,,41.6
+Table S3,5,BOIN-MC-1,Patients,,,35.6
+Table S3,5,BOIN-MC-2,Patients,,,31.9
+Table S3,6,BOIN-MC-1,Patients,,,57.8
+Table S3,6,BOIN-MC-2,Patients,,,46.7
+Table S3,7,BOIN-MC-1,Patients,,,78.2
+Table S3,7,BOIN-MC-2,Patients,,,63.9
+Table S3,8,BOIN-MC-1,Patients,,,74.4
+Table S3,8,BOIN-MC-2,Patients,,,61.7
+Table S3,9,BOIN-MC-1,Patients,,,71.4
+Table S3,9,BOIN-MC-2,Patients,,,57.1
+Table S3,10,BOIN-MC-1,Patients,,,35.5
+Table S3,10,BOIN-MC-2,Patients,,,29.0
+Table S3,11,BOIN-MC-1,Patients,,,85.8
+Table S3,11,BOIN-MC-2,Patients,,,57.5
+Table S3,12,BOIN-MC-1,Patients,,,75.5
+Table S3,12,BOIN-MC-2,Patients,,,61.1
+Table S4,1,BOIN-MC-1,Duration,,,25.0
+Table S4,1,BOIN-MC-2,Duration,,,36.0
+Table S4,2,BOIN-MC-1,Duration,,,22.2
+Table S4,2,BOIN-MC-2,Duration,,,30.0
+Table S4,3,BOIN-MC-1,Duration,,,23.7
+Table S4,3,BOIN-MC-2,Duration,,,32.6
+Table S4,4,BOIN-MC-1,Duration,,,17.0
+Table S4,4,BOIN-MC-2,Duration,,,23.5
+Table S4,5,BOIN-MC-1,Duration,,,14.2
+Table S4,5,BOIN-MC-2,Duration,,,18.2
+Table S4,6,BOIN-MC-1,Duration,,,19.4
+Table S4,6,BOIN-MC-2,Duration,,,26.4
+Table S4,7,BOIN-MC-1,Duration,,,25.5
+Table S4,7,BOIN-MC-2,Duration,,,36.9
+Table S4,8,BOIN-MC-1,Duration,,,25.0
+Table S4,8,BOIN-MC-2,Duration,,,36.3
+Table S4,9,BOIN-MC-1,Duration,,,23.1
+Table S4,9,BOIN-MC-2,Duration,,,32.4
+Table S4,10,BOIN-MC-1,Duration,,,12.2
+Table S4,10,BOIN-MC-2,Duration,,,16.5
+Table S4,11,BOIN-MC-1,Duration,,,23.0
+Table S4,11,BOIN-MC-2,Duration,,,32.9
+Table S4,12,BOIN-MC-1,Duration,,,24.7
+Table S4,12,BOIN-MC-2,Duration,,,35.3
+Table S5,1,BOIN-MC-1,Selected (%),1,0,0.3
+Table S5,1,BOIN-MC-1,Selected (%),1,1,0.4
+Table S5,1,BOIN-MC-1,Selected (%),1,2,0.8
+Table S5,1,BOIN-MC-1,Selected (%),2,0,2.4
+Table S5,1,BOIN-MC-1,Selected (%),2,1,2.7
+Table S5,1,BOIN-MC-1,Selected (%),2,2,4.5
+Table S5,1,BOIN-MC-1,Selected (%),3,0,8.7
+Table S5,1,BOIN-MC-1,Selected (%),3,1,9.4
+Table S5,1,BOIN-MC-1,Selected (%),3,2,16.8
+Table S5,1,BOIN-MC-1,Selected (%),4,0,15.6
+Table S5,1,BOIN-MC-1,Selected (%),4,1,19.8
+Table S5,1,BOIN-MC-1,Selected (%),4,2,3.1
+Table S5,1,BOIN-MC-1,Selected (%),5,0,14.2
+Table S5,1,BOIN-MC-1,Selected (%),5,1,1.2
+Table S5,1,BOIN-MC-1,Selected (%),5,2,0.0
+Table S5,1,BOIN-MC-2,Selected (%),1,0,1.7
+Table S5,1,BOIN-MC-2,Selected (%),1,1,1.1
+Table S5,1,BOIN-MC-2,Selected (%),1,2,1.6
+Table S5,1,BOIN-MC-2,Selected (%),2,0,5.7
+Table S5,1,BOIN-MC-2,Selected (%),2,1,4.8
+Table S5,1,BOIN-MC-2,Selected (%),2,2,5.2
+Table S5,1,BOIN-MC-2,Selected (%),3,0,11.5
+Table S5,1,BOIN-MC-2,Selected (%),3,1,10.8
+Table S5,1,BOIN-MC-2,Selected (%),3,2,12.0
+Table S5,1,BOIN-MC-2,Selected (%),4,0,15.4
+Table S5,1,BOIN-MC-2,Selected (%),4,1,13.0
+Table S5,1,BOIN-MC-2,Selected (%),4,2,1.9
+Table S5,1,BOIN-MC-2,Selected (%),5,0,14.6
+Table S5,1,BOIN-MC-2,Selected (%),5,1,0.8
+Table S5,1,BOIN-MC-2,Selected (%),5,2,0.0
+Table S6,2,BOIN-MC-1,Selected (%),1,0,1.4
+Table S6,2,BOIN-MC-1,Selected (%),1,1,3.3
+Table S6,2,BOIN-MC-1,Selected (%),1,2,10.5
+Table S6,2,BOIN-MC-1,Selected (%),2,0,2.1
+Table S6,2,BOIN-MC-1,Selected (%),2,1,18.0
+Table S6,2,BOIN-MC-1,Selected (%),2,2,4.1
+Table S6,2,BOIN-MC-1,Selected (%),3,0,7.5
+Table S6,2,BOIN-MC-1,Selected (%),3,1,5.8
+Table S6,2,BOIN-MC-1,Selected (%),3,2,1.0
+Table S6,2,BOIN-MC-1,Selected (%),4,0,39.9
+Table S6,2,BOIN-MC-1,Selected (%),4,1,0.3
+Table S6,2,BOIN-MC-1,Selected (%),4,2,0.1
+Table S6,2,BOIN-MC-1,Selected (%),5,0,5.9
+Table S6,2,BOIN-MC-1,Selected (%),5,1,0.0
+Table S6,2,BOIN-MC-1,Selected (%),5,2,0.0
+Table S6,2,BOIN-MC-2,Selected (%),1,0,3.8
+Table S6,2,BOIN-MC-2,Selected (%),1,1,3.5
+Table S6,2,BOIN-MC-2,Selected (%),1,2,10.3
+Table S6,2,BOIN-MC-2,Selected (%),2,0,6.0
+Table S6,2,BOIN-MC-2,Selected (%),2,1,16.2
+Table S6,2,BOIN-MC-2,Selected (%),2,2,3.4
+Table S6,2,BOIN-MC-2,Selected (%),3,0,12.3
+Table S6,2,BOIN-MC-2,Selected (%),3,1,4.6
+Table S6,2,BOIN-MC-2,Selected (%),3,2,0.7
+Table S6,2,BOIN-MC-2,Selected (%),4,0,32.9
+Table S6,2,BOIN-MC-2,Selected (%),4,1,0.2
+Table S6,2,BOIN-MC-2,Selected (%),4,2,0.1
+Table S6,2,BOIN-MC-2,Selected (%),5,0,5.9
+Table S6,2,BOIN-MC-2,Selected (%),5,1,0.0
+Table S6,2,BOIN-MC-2,Selected (%),5,2,0.0
+Table S7,3,BOIN-MC-1,Selected (%),1,0,1.6
+Table S7,3,BOIN-MC-1,Selected (%),1,1,12.8
+Table S7,3,BOIN-MC-1,Selected (%),1,2,16.1
+Table S7,3,BOIN-MC-1,Selected (%),2,0,2.6
+Table S7,3,BOIN-MC-1,Selected (%),2,1,14.7
+Table S7,3,BOIN-MC-1,Selected (%),2,2,30.1
+Table S7,3,BOIN-MC-1,Selected (%),3,0,2.4
+Table S7,3,BOIN-MC-1,Selected (%),3,1,15.9
+Table S7,3,BOIN-MC-1,Selected (%),3,2,1.8
+Table S7,3,BOIN-MC-1,Selected (%),4,0,1.1
+Table S7,3,BOIN-MC-1,Selected (%),4,1,0.2
+Table S7,3,BOIN-MC-1,Selected (%),4,2,0.0
+Table S7,3,BOIN-MC-1,Selected (%),5,0,0.3
+Table S7,3,BOIN-MC-1,Selected (%),5,1,0.0
+Table S7,3,BOIN-MC-1,Selected (%),5,2,0.0
+Table S7,3,BOIN-MC-2,Selected (%),1,0,3.8
+Table S7,3,BOIN-MC-2,Selected (%),1,1,14.9
+Table S7,3,BOIN-MC-2,Selected (%),1,2,16.3
+Table S7,3,BOIN-MC-2,Selected (%),2,0,4.8
+Table S7,3,BOIN-MC-2,Selected (%),2,1,15.4
+Table S7,3,BOIN-MC-2,Selected (%),2,2,24.7
+Table S7,3,BOIN-MC-2,Selected (%),3,0,3.2
+Table S7,3,BOIN-MC-2,Selected (%),3,1,12.8
+Table S7,3,BOIN-MC-2,Selected (%),3,2,1.6
+Table S7,3,BOIN-MC-2,Selected (%),4,0,1.4
+Table S7,3,BOIN-MC-2,Selected (%),4,1,0.3
+Table S7,3,BOIN-MC-2,Selected (%),4,2,0.0
+Table S7,3,BOIN-MC-2,Selected (%),5,0,0.6
+Table S7,3,BOIN-MC-2,Selected (%),5,1,0.0
+Table S7,3,BOIN-MC-2,Selected (%),5,2,0.0
+Table S8,4,BOIN-MC-1,Selected (%),1,0,5.5
+Table S8,4,BOIN-MC-1,Selected (%),1,1,41.1
+Table S8,4,BOIN-MC-1,Selected (%),1,2,5.7
+Table S8,4,BOIN-MC-1,Selected (%),2,0,42.5
+Table S8,4,BOIN-MC-1,Selected (%),2,1,1.6
+Table S8,4,BOIN-MC-1,Selected (%),2,2,0.3
+Table S8,4,BOIN-MC-1,Selected (%),3,0,3.0
+Table S8,4,BOIN-MC-1,Selected (%),3,1,0.0
+Table S8,4,BOIN-MC-1,Selected (%),3,2,0.0
+Table S8,4,BOIN-MC-1,Selected (%),4,0,0.1
+Table S8,4,BOIN-MC-1,Selected (%),4,1,0.0
+Table S8,4,BOIN-MC-1,Selected (%),4,2,0.0
+Table S8,4,BOIN-MC-1,Selected (%),5,0,0.0
+Table S8,4,BOIN-MC-1,Selected (%),5,1,0.0
+Table S8,4,BOIN-MC-1,Selected (%),5,2,0.0
+Table S8,4,BOIN-MC-2,Selected (%),1,0,9.6
+Table S8,4,BOIN-MC-2,Selected (%),1,1,41.4
+Table S8,4,BOIN-MC-2,Selected (%),1,2,4.1
+Table S8,4,BOIN-MC-2,Selected (%),2,0,38.1
+Table S8,4,BOIN-MC-2,Selected (%),2,1,1.8
+Table S8,4,BOIN-MC-2,Selected (%),2,2,0.2
+Table S8,4,BOIN-MC-2,Selected (%),3,0,4.4
+Table S8,4,BOIN-MC-2,Selected (%),3,1,0.0
+Table S8,4,BOIN-MC-2,Selected (%),3,2,0.0
+Table S8,4,BOIN-MC-2,Selected (%),4,0,0.3
+Table S8,4,BOIN-MC-2,Selected (%),4,1,0.0
+Table S8,4,BOIN-MC-2,Selected (%),4,2,0.0
+Table S8,4,BOIN-MC-2,Selected (%),5,0,0.0
+Table S8,4,BOIN-MC-2,Selected (%),5,1,0.0
+Table S8,4,BOIN-MC-2,Selected (%),5,2,0.0
+Table S9,5,BOIN-MC-1,Selected (%),1,0,9.0
+Table S9,5,BOIN-MC-1,Selected (%),1,1,69.4
+Table S9,5,BOIN-MC-1,Selected (%),1,2,5.8
+Table S9,5,BOIN-MC-1,Selected (%),2,0,1.8
+Table S9,5,BOIN-MC-1,Selected (%),2,1,0.5
+Table S9,5,BOIN-MC-1,Selected (%),2,2,0.0
+Table S9,5,BOIN-MC-1,Selected (%),3,0,0.3
+Table S9,5,BOIN-MC-1,Selected (%),3,1,0.0
+Table S9,5,BOIN-MC-1,Selected (%),3,2,0.0
+Table S9,5,BOIN-MC-1,Selected (%),4,0,0.0
+Table S9,5,BOIN-MC-1,Selected (%),4,1,0.0
+Table S9,5,BOIN-MC-1,Selected (%),4,2,0.0
+Table S9,5,BOIN-MC-1,Selected (%),5,0,0.0
+Table S9,5,BOIN-MC-1,Selected (%),5,1,0.0
+Table S9,5,BOIN-MC-1,Selected (%),5,2,0.0
+Table S9,5,BOIN-MC-2,Selected (%),1,0,10.2
+Table S9,5,BOIN-MC-2,Selected (%),1,1,69.2
+Table S9,5,BOIN-MC-2,Selected (%),1,2,4.7
+Table S9,5,BOIN-MC-2,Selected (%),2,0,1.8
+Table S9,5,BOIN-MC-2,Selected (%),2,1,0.6
+Table S9,5,BOIN-MC-2,Selected (%),2,2,0.1
+Table S9,5,BOIN-MC-2,Selected (%),3,0,0.3
+Table S9,5,BOIN-MC-2,Selected (%),3,1,0.0
+Table S9,5,BOIN-MC-2,Selected (%),3,2,0.0
+Table S9,5,BOIN-MC-2,Selected (%),4,0,0.0
+Table S9,5,BOIN-MC-2,Selected (%),4,1,0.0
+Table S9,5,BOIN-MC-2,Selected (%),4,2,0.0
+Table S9,5,BOIN-MC-2,Selected (%),5,0,0.0
+Table S9,5,BOIN-MC-2,Selected (%),5,1,0.0
+Table S9,5,BOIN-MC-2,Selected (%),5,2,0.0
+Table S10,6,BOIN-MC-1,Selected (%),1,0,13.2
+Table S10,6,BOIN-MC-1,Selected (%),1,1,33.9
+Table S10,6,BOIN-MC-1,Selected (%),1,2,43.2
+Table S10,6,BOIN-MC-1,Selected (%),2,0,4.5
+Table S10,6,BOIN-MC-1,Selected (%),2,1,2.2
+Table S10,6,BOIN-MC-1,Selected (%),2,2,1.0
+Table S10,6,BOIN-MC-1,Selected (%),3,0,0.8
+Table S10,6,BOIN-MC-1,Selected (%),3,1,0.0
+Table S10,6,BOIN-MC-1,Selected (%),3,2,0.0
+Table S10,6,BOIN-MC-1,Selected (%),4,0,0.0
+Table S10,6,BOIN-MC-1,Selected (%),4,1,0.0
+Table S10,6,BOIN-MC-1,Selected (%),4,2,0.0
+Table S10,6,BOIN-MC-1,Selected (%),5,0,0.0
+Table S10,6,BOIN-MC-1,Selected (%),5,1,0.0
+Table S10,6,BOIN-MC-1,Selected (%),5,2,0.0
+Table S10,6,BOIN-MC-2,Selected (%),1,0,16.0
+Table S10,6,BOIN-MC-2,Selected (%),1,1,37.5
+Table S10,6,BOIN-MC-2,Selected (%),1,2,35.5
+Table S10,6,BOIN-MC-2,Selected (%),2,0,5.3
+Table S10,6,BOIN-MC-2,Selected (%),2,1,2.0
+Table S10,6,BOIN-MC-2,Selected (%),2,2,1.1
+Table S10,6,BOIN-MC-2,Selected (%),3,0,1.1
+Table S10,6,BOIN-MC-2,Selected (%),3,1,0.0
+Table S10,6,BOIN-MC-2,Selected (%),3,2,0.0
+Table S10,6,BOIN-MC-2,Selected (%),4,0,0.1
+Table S10,6,BOIN-MC-2,Selected (%),4,1,0.0
+Table S10,6,BOIN-MC-2,Selected (%),4,2,0.0
+Table S10,6,BOIN-MC-2,Selected (%),5,0,0.0
+Table S10,6,BOIN-MC-2,Selected (%),5,1,0.0
+Table S10,6,BOIN-MC-2,Selected (%),5,2,0.0
+Table S11,7,BOIN-MC-1,Selected (%),1,0,0.0
+Table S11,7,BOIN-MC-1,Selected (%),1,1,0.2
+Table S11,7,BOIN-MC-1,Selected (%),1,2,0.4
+Table S11,7,BOIN-MC-1,Selected (%),2,0,0.0
+Table S11,7,BOIN-MC-1,Selected (%),2,1,1.1
+Table S11,7,BOIN-MC-1,Selected (%),2,2,1.4
+Table S11,7,BOIN-MC-1,Selected (%),3,0,0.6
+Table S11,7,BOIN-MC-1,Selected (%),3,1,6.5
+Table S11,7,BOIN-MC-1,Selected (%),3,2,5.0
+Table S11,7,BOIN-MC-1,Selected (%),4,0,3.0
+Table S11,7,BOIN-MC-1,Selected (%),4,1,15.1
+Table S11,7,BOIN-MC-1,Selected (%),4,2,36.2
+Table S11,7,BOIN-MC-1,Selected (%),5,0,3.6
+Table S11,7,BOIN-MC-1,Selected (%),5,1,23.8
+Table S11,7,BOIN-MC-1,Selected (%),5,2,3.0
+Table S11,7,BOIN-MC-2,Selected (%),1,0,0.2
+Table S11,7,BOIN-MC-2,Selected (%),1,1,0.3
+Table S11,7,BOIN-MC-2,Selected (%),1,2,0.7
+Table S11,7,BOIN-MC-2,Selected (%),2,0,0.8
+Table S11,7,BOIN-MC-2,Selected (%),2,1,2.2
+Table S11,7,BOIN-MC-2,Selected (%),2,2,2.1
+Table S11,7,BOIN-MC-2,Selected (%),3,0,2.7
+Table S11,7,BOIN-MC-2,Selected (%),3,1,7.5
+Table S11,7,BOIN-MC-2,Selected (%),3,2,6.6
+Table S11,7,BOIN-MC-2,Selected (%),4,0,7.7
+Table S11,7,BOIN-MC-2,Selected (%),4,1,19.7
+Table S11,7,BOIN-MC-2,Selected (%),4,2,26.6
+Table S11,7,BOIN-MC-2,Selected (%),5,0,4.1
+Table S11,7,BOIN-MC-2,Selected (%),5,1,16.4
+Table S11,7,BOIN-MC-2,Selected (%),5,2,2.5
+Table S12,8,BOIN-MC-1,Selected (%),1,0,0.0
+Table S12,8,BOIN-MC-1,Selected (%),1,1,0.2
+Table S12,8,BOIN-MC-1,Selected (%),1,2,0.7
+Table S12,8,BOIN-MC-1,Selected (%),2,0,0.2
+Table S12,8,BOIN-MC-1,Selected (%),2,1,1.1
+Table S12,8,BOIN-MC-1,Selected (%),2,2,2.3
+Table S12,8,BOIN-MC-1,Selected (%),3,0,1.2
+Table S12,8,BOIN-MC-1,Selected (%),3,1,3.7
+Table S12,8,BOIN-MC-1,Selected (%),3,2,6.2
+Table S12,8,BOIN-MC-1,Selected (%),4,0,3.5
+Table S12,8,BOIN-MC-1,Selected (%),4,1,12.5
+Table S12,8,BOIN-MC-1,Selected (%),4,2,26.3
+Table S12,8,BOIN-MC-1,Selected (%),5,0,3.5
+Table S12,8,BOIN-MC-1,Selected (%),5,1,7.3
+Table S12,8,BOIN-MC-1,Selected (%),5,2,31.3
+Table S12,8,BOIN-MC-2,Selected (%),1,0,0.2
+Table S12,8,BOIN-MC-2,Selected (%),1,1,0.2
+Table S12,8,BOIN-MC-2,Selected (%),1,2,0.9
+Table S12,8,BOIN-MC-2,Selected (%),2,0,1.3
+Table S12,8,BOIN-MC-2,Selected (%),2,1,1.6
+Table S12,8,BOIN-MC-2,Selected (%),2,2,3.0
+Table S12,8,BOIN-MC-2,Selected (%),3,0,3.9
+Table S12,8,BOIN-MC-2,Selected (%),3,1,4.4
+Table S12,8,BOIN-MC-2,Selected (%),3,2,7.7
+Table S12,8,BOIN-MC-2,Selected (%),4,0,7.4
+Table S12,8,BOIN-MC-2,Selected (%),4,1,12.6
+Table S12,8,BOIN-MC-2,Selected (%),4,2,24.2
+Table S12,8,BOIN-MC-2,Selected (%),5,0,3.1
+Table S12,8,BOIN-MC-2,Selected (%),5,1,3.9
+Table S12,8,BOIN-MC-2,Selected (%),5,2,25.7
+Table S13,9,BOIN-MC-1,Selected (%),1,0,2.3
+Table S13,9,BOIN-MC-1,Selected (%),1,1,4.5
+Table S13,9,BOIN-MC-1,Selected (%),1,2,0.6
+Table S13,9,BOIN-MC-1,Selected (%),2,0,7.8
+Table S13,9,BOIN-MC-1,Selected (%),2,1,27.2
+Table S13,9,BOIN-MC-1,Selected (%),2,2,1.0
+Table S13,9,BOIN-MC-1,Selected (%),3,0,52.4
+Table S13,9,BOIN-MC-1,Selected (%),3,1,1.2
+Table S13,9,BOIN-MC-1,Selected (%),3,2,0.0
+Table S13,9,BOIN-MC-1,Selected (%),4,0,2.7
+Table S13,9,BOIN-MC-1,Selected (%),4,1,0.0
+Table S13,9,BOIN-MC-1,Selected (%),4,2,0.0
+Table S13,9,BOIN-MC-1,Selected (%),5,0,0.1
+Table S13,9,BOIN-MC-1,Selected (%),5,1,0.0
+Table S13,9,BOIN-MC-1,Selected (%),5,2,0.0
+Table S13,9,BOIN-MC-2,Selected (%),1,0,7.0
+Table S13,9,BOIN-MC-2,Selected (%),1,1,5.8
+Table S13,9,BOIN-MC-2,Selected (%),1,2,1.0
+Table S13,9,BOIN-MC-2,Selected (%),2,0,13.0
+Table S13,9,BOIN-MC-2,Selected (%),2,1,25.3
+Table S13,9,BOIN-MC-2,Selected (%),2,2,0.9
+Table S13,9,BOIN-MC-2,Selected (%),3,0,41.9
+Table S13,9,BOIN-MC-2,Selected (%),3,1,1.0
+Table S13,9,BOIN-MC-2,Selected (%),3,2,0.0
+Table S13,9,BOIN-MC-2,Selected (%),4,0,3.8
+Table S13,9,BOIN-MC-2,Selected (%),4,1,0.0
+Table S13,9,BOIN-MC-2,Selected (%),4,2,0.0
+Table S13,9,BOIN-MC-2,Selected (%),5,0,0.1
+Table S13,9,BOIN-MC-2,Selected (%),5,1,0.0
+Table S13,9,BOIN-MC-2,Selected (%),5,2,0.0
+Table S14,10,BOIN-MC-1,Selected (%),1,0,21.8
+Table S14,10,BOIN-MC-1,Selected (%),1,1,4.6
+Table S14,10,BOIN-MC-1,Selected (%),1,2,0.0
+Table S14,10,BOIN-MC-1,Selected (%),2,0,72.2
+Table S14,10,BOIN-MC-1,Selected (%),2,1,0.0
+Table S14,10,BOIN-MC-1,Selected (%),2,2,0.0
+Table S14,10,BOIN-MC-1,Selected (%),3,0,1.2
+Table S14,10,BOIN-MC-1,Selected (%),3,1,0.0
+Table S14,10,BOIN-MC-1,Selected (%),3,2,0.0
+Table S14,10,BOIN-MC-1,Selected (%),4,0,0.0
+Table S14,10,BOIN-MC-1,Selected (%),4,1,0.0
+Table S14,10,BOIN-MC-1,Selected (%),4,2,0.0
+Table S14,10,BOIN-MC-1,Selected (%),5,0,0.0
+Table S14,10,BOIN-MC-1,Selected (%),5,1,0.0
+Table S14,10,BOIN-MC-1,Selected (%),5,2,0.0
+Table S14,10,BOIN-MC-2,Selected (%),1,0,29.7
+Table S14,10,BOIN-MC-2,Selected (%),1,1,4.2
+Table S14,10,BOIN-MC-2,Selected (%),1,2,0.0
+Table S14,10,BOIN-MC-2,Selected (%),2,0,63.9
+Table S14,10,BOIN-MC-2,Selected (%),2,1,0.0
+Table S14,10,BOIN-MC-2,Selected (%),2,2,0.0
+Table S14,10,BOIN-MC-2,Selected (%),3,0,1.9
+Table S14,10,BOIN-MC-2,Selected (%),3,1,0.0
+Table S14,10,BOIN-MC-2,Selected (%),3,2,0.0
+Table S14,10,BOIN-MC-2,Selected (%),4,0,0.0
+Table S14,10,BOIN-MC-2,Selected (%),4,1,0.0
+Table S14,10,BOIN-MC-2,Selected (%),4,2,0.0
+Table S14,10,BOIN-MC-2,Selected (%),5,0,0.0
+Table S14,10,BOIN-MC-2,Selected (%),5,1,0.0
+Table S14,10,BOIN-MC-2,Selected (%),5,2,0.0
+Table S15,11,BOIN-MC-1,Selected (%),1,0,29.8
+Table S15,11,BOIN-MC-1,Selected (%),1,1,18.9
+Table S15,11,BOIN-MC-1,Selected (%),1,2,9.3
+Table S15,11,BOIN-MC-1,Selected (%),2,0,16.0
+Table S15,11,BOIN-MC-1,Selected (%),2,1,6.6
+Table S15,11,BOIN-MC-1,Selected (%),2,2,3.4
+Table S15,11,BOIN-MC-1,Selected (%),3,0,7.8
+Table S15,11,BOIN-MC-1,Selected (%),3,1,2.1
+Table S15,11,BOIN-MC-1,Selected (%),3,2,0.8
+Table S15,11,BOIN-MC-1,Selected (%),4,0,3.0
+Table S15,11,BOIN-MC-1,Selected (%),4,1,0.4
+Table S15,11,BOIN-MC-1,Selected (%),4,2,0.1
+Table S15,11,BOIN-MC-1,Selected (%),5,0,0.7
+Table S15,11,BOIN-MC-1,Selected (%),5,1,0.0
+Table S15,11,BOIN-MC-1,Selected (%),5,2,0.0
+Table S15,11,BOIN-MC-2,Selected (%),1,0,23.8
+Table S15,11,BOIN-MC-2,Selected (%),1,1,19.4
+Table S15,11,BOIN-MC-2,Selected (%),1,2,12.2
+Table S15,11,BOIN-MC-2,Selected (%),2,0,14.4
+Table S15,11,BOIN-MC-2,Selected (%),2,1,7.6
+Table S15,11,BOIN-MC-2,Selected (%),2,2,4.6
+Table S15,11,BOIN-MC-2,Selected (%),3,0,7.5
+Table S15,11,BOIN-MC-2,Selected (%),3,1,2.6
+Table S15,11,BOIN-MC-2,Selected (%),3,2,1.4
+Table S15,11,BOIN-MC-2,Selected (%),4,0,3.8
+Table S15,11,BOIN-MC-2,Selected (%),4,1,0.5
+Table S15,11,BOIN-MC-2,Selected (%),4,2,0.3
+Table S15,11,BOIN-MC-2,Selected (%),5,0,0.6
+Table S15,11,BOIN-MC-2,Selected (%),5,1,0.0
+Table S15,11,BOIN-MC-2,Selected (%),5,2,0.0
+Table S16,12,BOIN-MC-1,Selected (%),1,0,0.1
+Table S16,12,BOIN-MC-1,Selected (%),1,1,0.1
+Table S16,12,BOIN-MC-1,Selected (%),1,2,0.2
+Table S16,12,BOIN-MC-1,Selected (%),2,0,0.1
+Table S16,12,BOIN-MC-1,Selected (%),2,1,0.7
+Table S16,12,BOIN-MC-1,Selected (%),2,2,0.7
+Table S16,12,BOIN-MC-1,Selected (%),3,0,0.4
+Table S16,12,BOIN-MC-1,Selected (%),3,1,3.2
+Table S16,12,BOIN-MC-1,Selected (%),3,2,13.1
+Table S16,12,BOIN-MC-1,Selected (%),4,0,1.7
+Table S16,12,BOIN-MC-1,Selected (%),4,1,10.8
+Table S16,12,BOIN-MC-1,Selected (%),4,2,25.0
+Table S16,12,BOIN-MC-1,Selected (%),5,0,21.1
+Table S16,12,BOIN-MC-1,Selected (%),5,1,18.7
+Table S16,12,BOIN-MC-1,Selected (%),5,2,4.1
+Table S16,12,BOIN-MC-2,Selected (%),1,0,0.1
+Table S16,12,BOIN-MC-2,Selected (%),1,1,0.3
+Table S16,12,BOIN-MC-2,Selected (%),1,2,0.4
+Table S16,12,BOIN-MC-2,Selected (%),2,0,0.6
+Table S16,12,BOIN-MC-2,Selected (%),2,1,1.0
+Table S16,12,BOIN-MC-2,Selected (%),2,2,1.0
+Table S16,12,BOIN-MC-2,Selected (%),3,0,2.3
+Table S16,12,BOIN-MC-2,Selected (%),3,1,4.5
+Table S16,12,BOIN-MC-2,Selected (%),3,2,12.5
+Table S16,12,BOIN-MC-2,Selected (%),4,0,4.4
+Table S16,12,BOIN-MC-2,Selected (%),4,1,12.8
+Table S16,12,BOIN-MC-2,Selected (%),4,2,24.4
+Table S16,12,BOIN-MC-2,Selected (%),5,0,22.8
+Table S16,12,BOIN-MC-2,Selected (%),5,1,9.4
+Table S16,12,BOIN-MC-2,Selected (%),5,2,3.3
+Table S17,1,BOIN-MC-1,Patients at the dose,1,0,5.5
+Table S17,1,BOIN-MC-1,Patients at the dose,1,1,0.3
+Table S17,1,BOIN-MC-1,Patients at the dose,1,2,0.4
+Table S17,1,BOIN-MC-1,Patients at the dose,2,0,8.4
+Table S17,1,BOIN-MC-1,Patients at the dose,2,1,2.0
+Table S17,1,BOIN-MC-1,Patients at the dose,2,2,2.9
+Table S17,1,BOIN-MC-1,Patients at the dose,3,0,10.9
+Table S17,1,BOIN-MC-1,Patients at the dose,3,1,7.8
+Table S17,1,BOIN-MC-1,Patients at the dose,3,2,8.5
+Table S17,1,BOIN-MC-1,Patients at the dose,4,0,12.6
+Table S17,1,BOIN-MC-1,Patients at the dose,4,1,10.1
+Table S17,1,BOIN-MC-1,Patients at the dose,4,2,4.7
+Table S17,1,BOIN-MC-1,Patients at the dose,5,0,9.3
+Table S17,1,BOIN-MC-1,Patients at the dose,5,1,2.0
+Table S17,1,BOIN-MC-1,Patients at the dose,5,2,0.6
+Table S17,1,BOIN-MC-2,Patients at the dose,1,0,3.1
+Table S17,1,BOIN-MC-2,Patients at the dose,1,1,0.4
+Table S17,1,BOIN-MC-2,Patients at the dose,1,2,0.6
+Table S17,1,BOIN-MC-2,Patients at the dose,2,0,3.6
+Table S17,1,BOIN-MC-2,Patients at the dose,2,1,1.8
+Table S17,1,BOIN-MC-2,Patients at the dose,2,2,2.8
+Table S17,1,BOIN-MC-2,Patients at the dose,3,0,4.8
+Table S17,1,BOIN-MC-2,Patients at the dose,3,1,5.9
+Table S17,1,BOIN-MC-2,Patients at the dose,3,2,7.6
+Table S17,1,BOIN-MC-2,Patients at the dose,4,0,6.6
+Table S17,1,BOIN-MC-2,Patients at the dose,4,1,9.0
+Table S17,1,BOIN-MC-2,Patients at the dose,4,2,4.6
+Table S17,1,BOIN-MC-2,Patients at the dose,5,0,9.1
+Table S17,1,BOIN-MC-2,Patients at the dose,5,1,2.6
+Table S17,1,BOIN-MC-2,Patients at the dose,5,2,0.7
+Table S18,2,BOIN-MC-1,Patients at the dose,1,0,4.9
+Table S18,2,BOIN-MC-1,Patients at the dose,1,1,2.4
+Table S18,2,BOIN-MC-1,Patients at the dose,1,2,3.6
+Table S18,2,BOIN-MC-1,Patients at the dose,2,0,7.0
+Table S18,2,BOIN-MC-1,Patients at the dose,2,1,6.8
+Table S18,2,BOIN-MC-1,Patients at the dose,2,2,3.8
+Table S18,2,BOIN-MC-1,Patients at the dose,3,0,9.8
+Table S18,2,BOIN-MC-1,Patients at the dose,3,1,6.9
+Table S18,2,BOIN-MC-1,Patients at the dose,3,2,1.4
+Table S18,2,BOIN-MC-1,Patients at the dose,4,0,11.3
+Table S18,2,BOIN-MC-1,Patients at the dose,4,1,1.9
+Table S18,2,BOIN-MC-1,Patients at the dose,4,2,0.2
+Table S18,2,BOIN-MC-1,Patients at the dose,5,0,5.0
+Table S18,2,BOIN-MC-1,Patients at the dose,5,1,0.0
+Table S18,2,BOIN-MC-1,Patients at the dose,5,2,0.0
+Table S18,2,BOIN-MC-2,Patients at the dose,1,0,3.7
+Table S18,2,BOIN-MC-2,Patients at the dose,1,1,2.4
+Table S18,2,BOIN-MC-2,Patients at the dose,1,2,3.6
+Table S18,2,BOIN-MC-2,Patients at the dose,2,0,4.6
+Table S18,2,BOIN-MC-2,Patients at the dose,2,1,6.2
+Table S18,2,BOIN-MC-2,Patients at the dose,2,2,3.9
+Table S18,2,BOIN-MC-2,Patients at the dose,3,0,6.1
+Table S18,2,BOIN-MC-2,Patients at the dose,3,1,6.3
+Table S18,2,BOIN-MC-2,Patients at the dose,3,2,1.3
+Table S18,2,BOIN-MC-2,Patients at the dose,4,0,8.0
+Table S18,2,BOIN-MC-2,Patients at the dose,4,1,1.9
+Table S18,2,BOIN-MC-2,Patients at the dose,4,2,0.2
+Table S18,2,BOIN-MC-2,Patients at the dose,5,0,5.0
+Table S18,2,BOIN-MC-2,Patients at the dose,5,1,0.0
+Table S18,2,BOIN-MC-2,Patients at the dose,5,2,0.0
+Table S19,3,BOIN-MC-1,Patients at the dose,1,0,7.3
+Table S19,3,BOIN-MC-1,Patients at the dose,1,1,4.0
+Table S19,3,BOIN-MC-1,Patients at the dose,1,2,5.4
+Table S19,3,BOIN-MC-1,Patients at the dose,2,0,10.7
+Table S19,3,BOIN-MC-1,Patients at the dose,2,1,8.3
+Table S19,3,BOIN-MC-1,Patients at the dose,2,2,9.5
+Table S19,3,BOIN-MC-1,Patients at the dose,3,0,9.6
+Table S19,3,BOIN-MC-1,Patients at the dose,3,1,5.9
+Table S19,3,BOIN-MC-1,Patients at the dose,3,2,3.4
+Table S19,3,BOIN-MC-1,Patients at the dose,4,0,4.1
+Table S19,3,BOIN-MC-1,Patients at the dose,4,1,0.5
+Table S19,3,BOIN-MC-1,Patients at the dose,4,2,0.1
+Table S19,3,BOIN-MC-1,Patients at the dose,5,0,0.7
+Table S19,3,BOIN-MC-1,Patients at the dose,5,1,0.0
+Table S19,3,BOIN-MC-1,Patients at the dose,5,2,0.0
+Table S19,3,BOIN-MC-2,Patients at the dose,1,0,5.2
+Table S19,3,BOIN-MC-2,Patients at the dose,1,1,2.8
+Table S19,3,BOIN-MC-2,Patients at the dose,1,2,4.1
+Table S19,3,BOIN-MC-2,Patients at the dose,2,0,7.7
+Table S19,3,BOIN-MC-2,Patients at the dose,2,1,6.8
+Table S19,3,BOIN-MC-2,Patients at the dose,2,2,8.2
+Table S19,3,BOIN-MC-2,Patients at the dose,3,0,7.6
+Table S19,3,BOIN-MC-2,Patients at the dose,3,1,5.9
+Table S19,3,BOIN-MC-2,Patients at the dose,3,2,3.5
+Table S19,3,BOIN-MC-2,Patients at the dose,4,0,3.7
+Table S19,3,BOIN-MC-2,Patients at the dose,4,1,0.9
+Table S19,3,BOIN-MC-2,Patients at the dose,4,2,0.2
+Table S19,3,BOIN-MC-2,Patients at the dose,5,0,0.7
+Table S19,3,BOIN-MC-2,Patients at the dose,5,1,0.0
+Table S19,3,BOIN-MC-2,Patients at the dose,5,2,0.0
+Table S20,4,BOIN-MC-1,Patients at the dose,1,0,10.7
+Table S20,4,BOIN-MC-1,Patients at the dose,1,1,11.8
+Table S20,4,BOIN-MC-1,Patients at the dose,1,2,3.9
+Table S20,4,BOIN-MC-1,Patients at the dose,2,0,13.3
+Table S20,4,BOIN-MC-1,Patients at the dose,2,1,3.1
+Table S20,4,BOIN-MC-1,Patients at the dose,2,2,0.6
+Table S20,4,BOIN-MC-1,Patients at the dose,3,0,5.3
+Table S20,4,BOIN-MC-1,Patients at the dose,3,1,0.1
+Table S20,4,BOIN-MC-1,Patients at the dose,3,2,0.0
+Table S20,4,BOIN-MC-1,Patients at the dose,4,0,0.9
+Table S20,4,BOIN-MC-1,Patients at the dose,4,1,0.0
+Table S20,4,BOIN-MC-1,Patients at the dose,4,2,0.0
+Table S20,4,BOIN-MC-1,Patients at the dose,5,0,0.1
+Table S20,4,BOIN-MC-1,Patients at the dose,5,1,0.0
+Table S20,4,BOIN-MC-1,Patients at the dose,5,2,0.0
+Table S20,4,BOIN-MC-2,Patients at the dose,1,0,7.0
+Table S20,4,BOIN-MC-2,Patients at the dose,1,1,9.9
+Table S20,4,BOIN-MC-2,Patients at the dose,1,2,3.8
+Table S20,4,BOIN-MC-2,Patients at the dose,2,0,10.3
+Table S20,4,BOIN-MC-2,Patients at the dose,2,1,3.6
+Table S20,4,BOIN-MC-2,Patients at the dose,2,2,0.8
+Table S20,4,BOIN-MC-2,Patients at the dose,3,0,4.9
+Table S20,4,BOIN-MC-2,Patients at the dose,3,1,0.2
+Table S20,4,BOIN-MC-2,Patients at the dose,3,2,0.0
+Table S20,4,BOIN-MC-2,Patients at the dose,4,0,1.0
+Table S20,4,BOIN-MC-2,Patients at the dose,4,1,0.0
+Table S20,4,BOIN-MC-2,Patients at the dose,4,2,0.0
+Table S20,4,BOIN-MC-2,Patients at the dose,5,0,0.1
+Table S20,4,BOIN-MC-2,Patients at the dose,5,1,0.0
+Table S20,4,BOIN-MC-2,Patients at the dose,5,2,0.0
+Table S21,5,BOIN-MC-1,Patients at the dose,1,0,12.6
+Table S21,5,BOIN-MC-1,Patients at the dose,1,1,12.4
+Table S21,5,BOIN-MC-1,Patients at the dose,1,2,2.0
+Table S21,5,BOIN-MC-1,Patients at the dose,2,0,6.5
+Table S21,5,BOIN-MC-1,Patients at the dose,2,1,0.6
+Table S21,5,BOIN-MC-1,Patients at the dose,2,2,0.2
+Table S21,5,BOIN-MC-1,Patients at the dose,3,0,1.2
+Table S21,5,BOIN-MC-1,Patients at the dose,3,1,0.0
+Table S21,5,BOIN-MC-1,Patients at the dose,3,2,0.0
+Table S21,5,BOIN-MC-1,Patients at the dose,4,0,0.1
+Table S21,5,BOIN-MC-1,Patients at the dose,4,1,0.0
+Table S21,5,BOIN-MC-1,Patients at the dose,4,2,0.0
+Table S21,5,BOIN-MC-1,Patients at the dose,5,0,0.0
+Table S21,5,BOIN-MC-1,Patients at the dose,5,1,0.0
+Table S21,5,BOIN-MC-1,Patients at the dose,5,2,0.0
+Table S21,5,BOIN-MC-2,Patients at the dose,1,0,10.9
+Table S21,5,BOIN-MC-2,Patients at the dose,1,1,10.3
+Table S21,5,BOIN-MC-2,Patients at the dose,1,2,2.2
+Table S21,5,BOIN-MC-2,Patients at the dose,2,0,6.1
+Table S21,5,BOIN-MC-2,Patients at the dose,2,1,0.8
+Table S21,5,BOIN-MC-2,Patients at the dose,2,2,0.3
+Table S21,5,BOIN-MC-2,Patients at the dose,3,0,1.2
+Table S21,5,BOIN-MC-2,Patients at the dose,3,1,0.0
+Table S21,5,BOIN-MC-2,Patients at the dose,3,2,0.0
+Table S21,5,BOIN-MC-2,Patients at the dose,4,0,0.1
+Table S21,5,BOIN-MC-2,Patients at the dose,4,1,0.0
+Table S21,5,BOIN-MC-2,Patients at the dose,4,2,0.0
+Table S21,5,BOIN-MC-2,Patients at the dose,5,0,0.0
+Table S21,5,BOIN-MC-2,Patients at the dose,5,1,0.0
+Table S21,5,BOIN-MC-2,Patients at the dose,5,2,0.0
+Table S22,6,BOIN-MC-1,Patients at the dose,1,0,12.0
+Table S22,6,BOIN-MC-1,Patients at the dose,1,1,10.1
+Table S22,6,BOIN-MC-1,Patients at the dose,1,2,9.3
+Table S22,6,BOIN-MC-1,Patients at the dose,2,0,12.0
+Table S22,6,BOIN-MC-1,Patients at the dose,2,1,5.0
+Table S22,6,BOIN-MC-1,Patients at the dose,2,2,3.2
+Table S22,6,BOIN-MC-1,Patients at the dose,3,0,4.9
+Table S22,6,BOIN-MC-1,Patients at the dose,3,1,0.2
+Table S22,6,BOIN-MC-1,Patients at the dose,3,2,0.1
+Table S22,6,BOIN-MC-1,Patients at the dose,4,0,0.9
+Table S22,6,BOIN-MC-1,Patients at the dose,4,1,0.0
+Table S22,6,BOIN-MC-1,Patients at the dose,4,2,0.0
+Table S22,6,BOIN-MC-1,Patients at the dose,5,0,0.1
+Table S22,6,BOIN-MC-1,Patients at the dose,5,1,0.0
+Table S22,6,BOIN-MC-1,Patients at the dose,5,2,0.0
+Table S22,6,BOIN-MC-2,Patients at the dose,1,0,7.6
+Table S22,6,BOIN-MC-2,Patients at the dose,1,1,6.9
+Table S22,6,BOIN-MC-2,Patients at the dose,1,2,7.7
+Table S22,6,BOIN-MC-2,Patients at the dose,2,0,9.4
+Table S22,6,BOIN-MC-2,Patients at the dose,2,1,5.7
+Table S22,6,BOIN-MC-2,Patients at the dose,2,2,3.4
+Table S22,6,BOIN-MC-2,Patients at the dose,3,0,4.6
+Table S22,6,BOIN-MC-2,Patients at the dose,3,1,0.3
+Table S22,6,BOIN-MC-2,Patients at the dose,3,2,0.1
+Table S22,6,BOIN-MC-2,Patients at the dose,4,0,0.9
+Table S22,6,BOIN-MC-2,Patients at the dose,4,1,0.0
+Table S22,6,BOIN-MC-2,Patients at the dose,4,2,0.0
+Table S22,6,BOIN-MC-2,Patients at the dose,5,0,0.1
+Table S22,6,BOIN-MC-2,Patients at the dose,5,1,0.0
+Table S22,6,BOIN-MC-2,Patients at the dose,5,2,0.0
+Table S23,7,BOIN-MC-1,Patients at the dose,1,0,3.9
+Table S23,7,BOIN-MC-1,Patients at the dose,1,1,0.3
+Table S23,7,BOIN-MC-1,Patients at the dose,1,2,0.4
+Table S23,7,BOIN-MC-1,Patients at the dose,2,0,4.7
+Table S23,7,BOIN-MC-1,Patients at the dose,2,1,0.7
+Table S23,7,BOIN-MC-1,Patients at the dose,2,2,0.9
+Table S23,7,BOIN-MC-1,Patients at the dose,3,0,6.3
+Table S23,7,BOIN-MC-1,Patients at the dose,3,1,2.7
+Table S23,7,BOIN-MC-1,Patients at the dose,3,2,3.6
+Table S23,7,BOIN-MC-1,Patients at the dose,4,0,9.0
+Table S23,7,BOIN-MC-1,Patients at the dose,4,1,9.1
+Table S23,7,BOIN-MC-1,Patients at the dose,4,2,11.3
+Table S23,7,BOIN-MC-1,Patients at the dose,5,0,11.3
+Table S23,7,BOIN-MC-1,Patients at the dose,5,1,8.7
+Table S23,7,BOIN-MC-1,Patients at the dose,5,2,5.3
+Table S23,7,BOIN-MC-2,Patients at the dose,1,0,3.1
+Table S23,7,BOIN-MC-2,Patients at the dose,1,1,0.4
+Table S23,7,BOIN-MC-2,Patients at the dose,1,2,0.4
+Table S23,7,BOIN-MC-2,Patients at the dose,2,0,3.3
+Table S23,7,BOIN-MC-2,Patients at the dose,2,1,0.8
+Table S23,7,BOIN-MC-2,Patients at the dose,2,2,1.1
+Table S23,7,BOIN-MC-2,Patients at the dose,3,0,3.7
+Table S23,7,BOIN-MC-2,Patients at the dose,3,1,2.3
+Table S23,7,BOIN-MC-2,Patients at the dose,3,2,3.2
+Table S23,7,BOIN-MC-2,Patients at the dose,4,0,4.6
+Table S23,7,BOIN-MC-2,Patients at the dose,4,1,6.5
+Table S23,7,BOIN-MC-2,Patients at the dose,4,2,8.8
+Table S23,7,BOIN-MC-2,Patients at the dose,5,0,11.2
+Table S23,7,BOIN-MC-2,Patients at the dose,5,1,9.2
+Table S23,7,BOIN-MC-2,Patients at the dose,5,2,5.3
+Table S24,8,BOIN-MC-1,Patients at the dose,1,0,3.4
+Table S24,8,BOIN-MC-1,Patients at the dose,1,1,0.4
+Table S24,8,BOIN-MC-1,Patients at the dose,1,2,0.5
+Table S24,8,BOIN-MC-1,Patients at the dose,2,0,4.6
+Table S24,8,BOIN-MC-1,Patients at the dose,2,1,0.8
+Table S24,8,BOIN-MC-1,Patients at the dose,2,2,1.0
+Table S24,8,BOIN-MC-1,Patients at the dose,3,0,6.2
+Table S24,8,BOIN-MC-1,Patients at the dose,3,1,2.1
+Table S24,8,BOIN-MC-1,Patients at the dose,3,2,2.7
+Table S24,8,BOIN-MC-1,Patients at the dose,4,0,7.9
+Table S24,8,BOIN-MC-1,Patients at the dose,4,1,6.1
+Table S24,8,BOIN-MC-1,Patients at the dose,4,2,8.6
+Table S24,8,BOIN-MC-1,Patients at the dose,5,0,11.6
+Table S24,8,BOIN-MC-1,Patients at the dose,5,1,9.2
+Table S24,8,BOIN-MC-1,Patients at the dose,5,2,9.3
+Table S24,8,BOIN-MC-2,Patients at the dose,1,0,3.1
+Table S24,8,BOIN-MC-2,Patients at the dose,1,1,0.4
+Table S24,8,BOIN-MC-2,Patients at the dose,1,2,0.4
+Table S24,8,BOIN-MC-2,Patients at the dose,2,0,3.3
+Table S24,8,BOIN-MC-2,Patients at the dose,2,1,0.9
+Table S24,8,BOIN-MC-2,Patients at the dose,2,2,1.0
+Table S24,8,BOIN-MC-2,Patients at the dose,3,0,3.6
+Table S24,8,BOIN-MC-2,Patients at the dose,3,1,1.9
+Table S24,8,BOIN-MC-2,Patients at the dose,3,2,2.3
+Table S24,8,BOIN-MC-2,Patients at the dose,4,0,4.1
+Table S24,8,BOIN-MC-2,Patients at the dose,4,1,4.7
+Table S24,8,BOIN-MC-2,Patients at the dose,4,2,6.0
+Table S24,8,BOIN-MC-2,Patients at the dose,5,0,11.5
+Table S24,8,BOIN-MC-2,Patients at the dose,5,1,9.3
+Table S24,8,BOIN-MC-2,Patients at the dose,5,2,9.2
+Table S25,9,BOIN-MC-1,Patients at the dose,1,0,6.0
+Table S25,9,BOIN-MC-1,Patients at the dose,1,1,1.5
+Table S25,9,BOIN-MC-1,Patients at the dose,1,2,1.6
+Table S25,9,BOIN-MC-1,Patients at the dose,2,0,8.9
+Table S25,9,BOIN-MC-1,Patients at the dose,2,1,7.4
+Table S25,9,BOIN-MC-1,Patients at the dose,2,2,5.7
+Table S25,9,BOIN-MC-1,Patients at the dose,3,0,12.5
+Table S25,9,BOIN-MC-1,Patients at the dose,3,1,7.3
+Table S25,9,BOIN-MC-1,Patients at the dose,3,2,3.4
+Table S25,9,BOIN-MC-1,Patients at the dose,4,0,10.8
+Table S25,9,BOIN-MC-1,Patients at the dose,4,1,1.4
+Table S25,9,BOIN-MC-1,Patients at the dose,4,2,0.8
+Table S25,9,BOIN-MC-1,Patients at the dose,5,0,4.0
+Table S25,9,BOIN-MC-1,Patients at the dose,5,1,0.1
+Table S25,9,BOIN-MC-1,Patients at the dose,5,2,0.0
+Table S25,9,BOIN-MC-2,Patients at the dose,1,0,3.7
+Table S25,9,BOIN-MC-2,Patients at the dose,1,1,1.8
+Table S25,9,BOIN-MC-2,Patients at the dose,1,2,2.1
+Table S25,9,BOIN-MC-2,Patients at the dose,2,0,4.6
+Table S25,9,BOIN-MC-2,Patients at the dose,2,1,6.4
+Table S25,9,BOIN-MC-2,Patients at the dose,2,2,6.0
+Table S25,9,BOIN-MC-2,Patients at the dose,3,0,6.8
+Table S25,9,BOIN-MC-2,Patients at the dose,3,1,7.1
+Table S25,9,BOIN-MC-2,Patients at the dose,3,2,3.6
+Table S25,9,BOIN-MC-2,Patients at the dose,4,0,8.1
+Table S25,9,BOIN-MC-2,Patients at the dose,4,1,1.7
+Table S25,9,BOIN-MC-2,Patients at the dose,4,2,1.0
+Table S25,9,BOIN-MC-2,Patients at the dose,5,0,4.1
+Table S25,9,BOIN-MC-2,Patients at the dose,5,1,0.1
+Table S25,9,BOIN-MC-2,Patients at the dose,5,2,0.0
+Table S26,10,BOIN-MC-1,Patients at the dose,1,0,10.8
+Table S26,10,BOIN-MC-1,Patients at the dose,1,1,6.0
+Table S26,10,BOIN-MC-1,Patients at the dose,1,2,0.0
+Table S26,10,BOIN-MC-1,Patients at the dose,2,0,13.7
+Table S26,10,BOIN-MC-1,Patients at the dose,2,1,0.3
+Table S26,10,BOIN-MC-1,Patients at the dose,2,2,0.0
+Table S26,10,BOIN-MC-1,Patients at the dose,3,0,4.3
+Table S26,10,BOIN-MC-1,Patients at the dose,3,1,0.0
+Table S26,10,BOIN-MC-1,Patients at the dose,3,2,0.0
+Table S26,10,BOIN-MC-1,Patients at the dose,4,0,0.4
+Table S26,10,BOIN-MC-1,Patients at the dose,4,1,0.0
+Table S26,10,BOIN-MC-1,Patients at the dose,4,2,0.0
+Table S26,10,BOIN-MC-1,Patients at the dose,5,0,0.0
+Table S26,10,BOIN-MC-1,Patients at the dose,5,1,0.0
+Table S26,10,BOIN-MC-1,Patients at the dose,5,2,0.0
+Table S26,10,BOIN-MC-2,Patients at the dose,1,0,7.1
+Table S26,10,BOIN-MC-2,Patients at the dose,1,1,5.8
+Table S26,10,BOIN-MC-2,Patients at the dose,1,2,0.0
+Table S26,10,BOIN-MC-2,Patients at the dose,2,0,11.0
+Table S26,10,BOIN-MC-2,Patients at the dose,2,1,0.4
+Table S26,10,BOIN-MC-2,Patients at the dose,2,2,0.0
+Table S26,10,BOIN-MC-2,Patients at the dose,3,0,4.3
+Table S26,10,BOIN-MC-2,Patients at the dose,3,1,0.0
+Table S26,10,BOIN-MC-2,Patients at the dose,3,2,0.0
+Table S26,10,BOIN-MC-2,Patients at the dose,4,0,0.4
+Table S26,10,BOIN-MC-2,Patients at the dose,4,1,0.0
+Table S26,10,BOIN-MC-2,Patients at the dose,4,2,0.0
+Table S26,10,BOIN-MC-2,Patients at the dose,5,0,0.0
+Table S26,10,BOIN-MC-2,Patients at the dose,5,1,0.0
+Table S26,10,BOIN-MC-2,Patients at the dose,5,2,0.0
+Table S27,11,BOIN-MC-1,Patients at the dose,1,0,12.3
+Table S27,11,BOIN-MC-1,Patients at the dose,1,1,7.8
+Table S27,11,BOIN-MC-1,Patients at the dose,1,2,7.9
+Table S27,11,BOIN-MC-1,Patients at the dose,2,0,11.7
+Table S27,11,BOIN-MC-1,Patients at the dose,2,1,7.6
+Table S27,11,BOIN-MC-1,Patients at the dose,2,2,7.7
+Table S27,11,BOIN-MC-1,Patients at the dose,3,0,9.1
+Table S27,11,BOIN-MC-1,Patients at the dose,3,1,4.8
+Table S27,11,BOIN-MC-1,Patients at the dose,3,2,4.5
+Table S27,11,BOIN-MC-1,Patients at the dose,4,0,5.8
+Table S27,11,BOIN-MC-1,Patients at the dose,4,1,1.8
+Table S27,11,BOIN-MC-1,Patients at the dose,4,2,1.6
+Table S27,11,BOIN-MC-1,Patients at the dose,5,0,2.5
+Table S27,11,BOIN-MC-1,Patients at the dose,5,1,0.4
+Table S27,11,BOIN-MC-1,Patients at the dose,5,2,0.3
+Table S27,11,BOIN-MC-2,Patients at the dose,1,0,5.9
+Table S27,11,BOIN-MC-2,Patients at the dose,1,1,3.8
+Table S27,11,BOIN-MC-2,Patients at the dose,1,2,4.6
+Table S27,11,BOIN-MC-2,Patients at the dose,2,0,6.4
+Table S27,11,BOIN-MC-2,Patients at the dose,2,1,5.8
+Table S27,11,BOIN-MC-2,Patients at the dose,2,2,5.3
+Table S27,11,BOIN-MC-2,Patients at the dose,3,0,5.8
+Table S27,11,BOIN-MC-2,Patients at the dose,3,1,4.7
+Table S27,11,BOIN-MC-2,Patients at the dose,3,2,3.8
+Table S27,11,BOIN-MC-2,Patients at the dose,4,0,4.0
+Table S27,11,BOIN-MC-2,Patients at the dose,4,1,2.3
+Table S27,11,BOIN-MC-2,Patients at the dose,4,2,1.6
+Table S27,11,BOIN-MC-2,Patients at the dose,5,0,2.5
+Table S27,11,BOIN-MC-2,Patients at the dose,5,1,0.6
+Table S27,11,BOIN-MC-2,Patients at the dose,5,2,0.4
+Table S28,12,BOIN-MC-1,Patients at the dose,1,0,3.9
+Table S28,12,BOIN-MC-1,Patients at the dose,1,1,0.2
+Table S28,12,BOIN-MC-1,Patients at the dose,1,2,0.2
+Table S28,12,BOIN-MC-1,Patients at the dose,2,0,4.7
+Table S28,12,BOIN-MC-1,Patients at the dose,2,1,0.4
+Table S28,12,BOIN-MC-1,Patients at the dose,2,2,0.6
+Table S28,12,BOIN-MC-1,Patients at the dose,3,0,6.3
+Table S28,12,BOIN-MC-1,Patients at the dose,3,1,2.5
+Table S28,12,BOIN-MC-1,Patients at the dose,3,2,3.5
+Table S28,12,BOIN-MC-1,Patients at the dose,4,0,9.9
+Table S28,12,BOIN-MC-1,Patients at the dose,4,1,9.1
+Table S28,12,BOIN-MC-1,Patients at the dose,4,2,9.4
+Table S28,12,BOIN-MC-1,Patients at the dose,5,0,11.0
+Table S28,12,BOIN-MC-1,Patients at the dose,5,1,8.0
+Table S28,12,BOIN-MC-1,Patients at the dose,5,2,5.8
+Table S28,12,BOIN-MC-2,Patients at the dose,1,0,3.1
+Table S28,12,BOIN-MC-2,Patients at the dose,1,1,0.2
+Table S28,12,BOIN-MC-2,Patients at the dose,1,2,0.3
+Table S28,12,BOIN-MC-2,Patients at the dose,2,0,3.3
+Table S28,12,BOIN-MC-2,Patients at the dose,2,1,0.5
+Table S28,12,BOIN-MC-2,Patients at the dose,2,2,0.8
+Table S28,12,BOIN-MC-2,Patients at the dose,3,0,3.7
+Table S28,12,BOIN-MC-2,Patients at the dose,3,1,2.0
+Table S28,12,BOIN-MC-2,Patients at the dose,3,2,3.1
+Table S28,12,BOIN-MC-2,Patients at the dose,4,0,5.7
+Table S28,12,BOIN-MC-2,Patients at the dose,4,1,6.8
+Table S28,12,BOIN-MC-2,Patients at the dose,4,2,6.7
+Table S28,12,BOIN-MC-2,Patients at the dose,5,0,10.8
+Table S28,12,BOIN-MC-2,Patients at the dose,5,1,8.4
+Table S28,12,BOIN-MC-2,Patients at the dose,5,2,5.7
+Table S29,1,BOIN-MC-1,Correct MTD of A alone (%),,,65.8
+Table S29,1,BOIN-MC-2,Correct MTD of A alone (%),,,67.9
+Table S29,2,BOIN-MC-1,Correct MTD of A alone (%),,,55.3
+Table S29,2,BOIN-MC-2,Correct MTD of A alone (%),,,53.9
+Table S29,3,BOIN-MC-1,Correct MTD of A alone (%),,,47.5
+Table S29,3,BOIN-MC-2,Correct MTD of A alone (%),,,44.4
+Table S29,4,BOIN-MC-1,Correct MTD of A alone (%),,,65.3
+Table S29,4,BOIN-MC-2,Correct MTD of A alone (%),,,60.9
+Table S29,5,BOIN-MC-1,Correct MTD of A alone (%),,,79.1
+Table S29,5,BOIN-MC-2,Correct MTD of A alone (%),,,76.5
+Table S29,6,BOIN-MC-1,Correct MTD of A alone (%),,,59.3
+Table S29,6,BOIN-MC-2,Correct MTD of A alone (%),,,55.4
+Table S29,7,BOIN-MC-1,Correct MTD of A alone (%),,,91.0
+Table S29,7,BOIN-MC-2,Correct MTD of A alone (%),,,91.4
+Table S29,8,BOIN-MC-1,Correct MTD of A alone (%),,,91.8
+Table S29,8,BOIN-MC-2,Correct MTD of A alone (%),,,92.9
+Table S29,9,BOIN-MC-1,Correct MTD of A alone (%),,,53.7
+Table S29,9,BOIN-MC-2,Correct MTD of A alone (%),,,52.3
+Table S29,10,BOIN-MC-1,Correct MTD of A alone (%),,,75.3
+Table S29,10,BOIN-MC-2,Correct MTD of A alone (%),,,72.1
+Table S29,11,BOIN-MC-1,Correct MTD of A alone (%),,,20.9
+Table S29,11,BOIN-MC-2,Correct MTD of A alone (%),,,21.6
+Table S29,12,BOIN-MC-1,Correct MTD of A alone (%),,,85.9
+Table S29,12,BOIN-MC-2,Correct MTD of A alone (%),,,86.1
+Table S30,1,BOIN-MC-1,Correct MTDC (%),,1,66.7
+Table S30,1,BOIN-MC-1,Correct MTDC (%),,2,56.4
+Table S30,1,BOIN-MC-2,Correct MTDC (%),,1,65.4
+Table S30,1,BOIN-MC-2,Correct MTDC (%),,2,55.2
+Table S30,2,BOIN-MC-1,Correct MTDC (%),,1,31.8
+Table S30,2,BOIN-MC-1,Correct MTDC (%),,2,26.7
+Table S30,2,BOIN-MC-2,Correct MTDC (%),,1,34.3
+Table S30,2,BOIN-MC-2,Correct MTDC (%),,2,29.2
+Table S30,3,BOIN-MC-1,Correct MTDC (%),,1,43.8
+Table S30,3,BOIN-MC-1,Correct MTDC (%),,2,61.0
+Table S30,3,BOIN-MC-2,Correct MTDC (%),,1,45.0
+Table S30,3,BOIN-MC-2,Correct MTDC (%),,2,58.6
+Table S30,4,BOIN-MC-1,Correct MTDC (%),,1,81.8
+Table S30,4,BOIN-MC-1,Correct MTDC (%),,2,42.7
+Table S30,4,BOIN-MC-2,Correct MTDC (%),,1,76.4
+Table S30,4,BOIN-MC-2,Correct MTDC (%),,2,42.1
+Table S30,5,BOIN-MC-1,Correct MTDC (%),,1,97.4
+Table S30,5,BOIN-MC-1,Correct MTDC (%),,2,23.4
+Table S30,5,BOIN-MC-2,Correct MTDC (%),,1,95.4
+Table S30,5,BOIN-MC-2,Correct MTDC (%),,2,24.5
+Table S30,6,BOIN-MC-1,Correct MTDC (%),,1,68.3
+Table S30,6,BOIN-MC-1,Correct MTDC (%),,2,66.4
+Table S30,6,BOIN-MC-2,Correct MTDC (%),,1,61.8
+Table S30,6,BOIN-MC-2,Correct MTDC (%),,2,63.9
+Table S30,7,BOIN-MC-1,Correct MTDC (%),,1,68.5
+Table S30,7,BOIN-MC-1,Correct MTDC (%),,2,66.2
+Table S30,7,BOIN-MC-2,Correct MTDC (%),,1,71.8
+Table S30,7,BOIN-MC-2,Correct MTDC (%),,2,62.3
+Table S30,8,BOIN-MC-1,Correct MTDC (%),,1,85.0
+Table S30,8,BOIN-MC-1,Correct MTDC (%),,2,69.5
+Table S30,8,BOIN-MC-2,Correct MTDC (%),,1,86.2
+Table S30,8,BOIN-MC-2,Correct MTDC (%),,2,70.7
+Table S30,9,BOIN-MC-1,Correct MTDC (%),,1,64.9
+Table S30,9,BOIN-MC-1,Correct MTDC (%),,2,49.8
+Table S30,9,BOIN-MC-2,Correct MTDC (%),,1,61.3
+Table S30,9,BOIN-MC-2,Correct MTDC (%),,2,49.8
+Table S30,10,BOIN-MC-1,Correct MTDC (%),,1,0.0
+Table S30,10,BOIN-MC-1,Correct MTDC (%),,2,0.0
+Table S30,10,BOIN-MC-2,Correct MTDC (%),,1,0.0
+Table S30,10,BOIN-MC-2,Correct MTDC (%),,2,0.0
+Table S30,11,BOIN-MC-1,Correct MTDC (%),,1,10.3
+Table S30,11,BOIN-MC-1,Correct MTDC (%),,2,6.1
+Table S30,11,BOIN-MC-2,Correct MTDC (%),,1,14.8
+Table S30,11,BOIN-MC-2,Correct MTDC (%),,2,8.9
+Table S30,12,BOIN-MC-1,Correct MTDC (%),,1,63.5
+Table S30,12,BOIN-MC-1,Correct MTDC (%),,2,37.9
+Table S30,12,BOIN-MC-2,Correct MTDC (%),,1,66.6
+Table S30,12,BOIN-MC-2,Correct MTDC (%),,2,39.8
+Table S31,1,BOIN-MC-1,Correct OBD in the combination (%),,,62.0
+Table S31,1,BOIN-MC-2,Correct OBD in the combination (%),,,54.3
+Table S31,2,BOIN-MC-1,Correct OBD in the combination (%),,,40.5
+Table S31,2,BOIN-MC-2,Correct OBD in the combination (%),,,44.0
+Table S31,3,BOIN-MC-1,Correct OBD in the combination (%),,,48.7
+Table S31,3,BOIN-MC-2,Correct OBD in the combination (%),,,43.0
+Table S31,4,BOIN-MC-1,Correct OBD in the combination (%),,,79.2
+Table S31,4,BOIN-MC-2,Correct OBD in the combination (%),,,78.7
+Table S31,5,BOIN-MC-1,Correct OBD in the combination (%),,,79.9
+Table S31,5,BOIN-MC-2,Correct OBD in the combination (%),,,80.3
+Table S31,6,BOIN-MC-1,Correct OBD in the combination (%),,,46.0
+Table S31,6,BOIN-MC-2,Correct OBD in the combination (%),,,40.2
+Table S31,7,BOIN-MC-1,Correct OBD in the combination (%),,,62.5
+Table S31,7,BOIN-MC-2,Correct OBD in the combination (%),,,50.0
+Table S31,8,BOIN-MC-1,Correct OBD in the combination (%),,,32.5
+Table S31,8,BOIN-MC-2,Correct OBD in the combination (%),,,29.0
+Table S31,9,BOIN-MC-1,Correct OBD in the combination (%),,,53.8
+Table S31,9,BOIN-MC-2,Correct OBD in the combination (%),,,55.1
+Table S31,10,BOIN-MC-1,Correct OBD in the combination (%),,,99.3
+Table S31,10,BOIN-MC-2,Correct OBD in the combination (%),,,99.6
+Table S31,11,BOIN-MC-1,Correct OBD in the combination (%),,,57.0
+Table S31,11,BOIN-MC-2,Correct OBD in the combination (%),,,54.8
+Table S31,12,BOIN-MC-1,Correct OBD in the combination (%),,,76.0
+Table S31,12,BOIN-MC-2,Correct OBD in the combination (%),,,70.1
+Table S32,1,BOIN-MC-1,SD of the duration,,,4.4
+Table S32,1,BOIN-MC-2,SD of the duration,,,4.7
+Table S32,2,BOIN-MC-1,SD of the duration,,,6.7
+Table S32,2,BOIN-MC-2,SD of the duration,,,6.9
+Table S32,3,BOIN-MC-1,SD of the duration,,,3.6
+Table S32,3,BOIN-MC-2,SD of the duration,,,3.9
+Table S32,4,BOIN-MC-1,SD of the duration,,,3.8
+Table S32,4,BOIN-MC-2,SD of the duration,,,4.3
+Table S32,5,BOIN-MC-1,SD of the duration,,,3.6
+Table S32,5,BOIN-MC-2,SD of the duration,,,4.0
+Table S32,6,BOIN-MC-1,SD of the duration,,,4.3
+Table S32,6,BOIN-MC-2,SD of the duration,,,4.7
+Table S32,7,BOIN-MC-1,SD of the duration,,,3.4
+Table S32,7,BOIN-MC-2,SD of the duration,,,3.7
+Table S32,8,BOIN-MC-1,SD of the duration,,,3.4
+Table S32,8,BOIN-MC-2,SD of the duration,,,3.5
+Table S32,9,BOIN-MC-1,SD of the duration,,,4.2
+Table S32,9,BOIN-MC-2,SD of the duration,,,4.8
+Table S32,10,BOIN-MC-1,SD of the duration,,,0.6
+Table S32,10,BOIN-MC-2,SD of the duration,,,0.6
+Table S32,11,BOIN-MC-1,SD of the duration,,,4.9
+Table S32,11,BOIN-MC-2,SD of the duration,,,5.2
+Table S32,12,BOIN-MC-1,SD of the duration,,,2.9
+Table S32,12,BOIN-MC-2,SD of the duration,,,3.1
+Table S33,1,BOIN-MC-1,SD of the patients,,,18.6
+Table S33,1,BOIN-MC-2,SD of the patients,,,11.9
+Table S33,2,BOIN-MC-1,SD of the patients,,,20.1
+Table S33,2,BOIN-MC-2,SD of the patients,,,16.2
+Table S33,3,BOIN-MC-1,SD of the patients,,,18.7
+Table S33,3,BOIN-MC-2,SD of the patients,,,12.9
+Table S33,4,BOIN-MC-1,SD of the patients,,,15.9
+Table S33,4,BOIN-MC-2,SD of the patients,,,12.1
+Table S33,5,BOIN-MC-1,SD of the patients,,,15.0
+Table S33,5,BOIN-MC-2,SD of the patients,,,12.6
+Table S33,6,BOIN-MC-1,SD of the patients,,,20.4
+Table S33,6,BOIN-MC-2,SD of the patients,,,15.0
+Table S33,7,BOIN-MC-1,SD of the patients,,,16.1
+Table S33,7,BOIN-MC-2,SD of the patients,,,9.6
+Table S33,8,BOIN-MC-1,SD of the patients,,,15.5
+Table S33,8,BOIN-MC-2,SD of the patients,,,9.1
+Table S33,9,BOIN-MC-1,SD of the patients,,,16.0
+Table S33,9,BOIN-MC-2,SD of the patients,,,12.4
+Table S33,10,BOIN-MC-1,SD of the patients,,,8.9
+Table S33,10,BOIN-MC-2,SD of the patients,,,5.3
+Table S33,11,BOIN-MC-1,SD of the patients,,,32.4
+Table S33,11,BOIN-MC-2,SD of the patients,,,17.4
+Table S33,12,BOIN-MC-1,SD of the patients,,,13.8
+Table S33,12,BOIN-MC-2,SD of the patients,,,8.0
+Table S34,1,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,50.8
+Table S34,1,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,39.6
+Table S34,1,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,60.0
+Table S34,1,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,46.0
+Table S34,2,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,68.5
+Table S34,2,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,59.4
+Table S34,2,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,63.8
+Table S34,2,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,58.3
+Table S34,3,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,46.0
+Table S34,3,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,37.5
+Table S34,3,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,51.0
+Table S34,3,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,42.4
+Table S34,4,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,83.6
+Table S34,4,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,79.5
+Table S34,4,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,80.8
+Table S34,4,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,76.7
+Table S34,5,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,69.4
+Table S34,5,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,69.2
+Table S34,5,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,71.3
+Table S34,5,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,71.1
+Table S34,6,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,43.2
+Table S34,6,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,35.5
+Table S34,6,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,47.8
+Table S34,6,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,39.7
+Table S34,7,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,60.1
+Table S34,7,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,43.0
+Table S34,7,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,65.9
+Table S34,7,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,49.7
+Table S34,8,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,31.3
+Table S34,8,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,25.7
+Table S34,8,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,39.9
+Table S34,8,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,32.6
+Table S34,9,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,79.6
+Table S34,9,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,67.2
+Table S34,9,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,80.9
+Table S34,9,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,69.6
+Table S34,10,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,72.2
+Table S34,10,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,63.9
+Table S34,10,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,69.4
+Table S34,10,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,62.9
+Table S34,11,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,58.0
+Table S34,11,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,55.4
+Table S34,11,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,52.8
+Table S34,11,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,52.8
+Table S34,12,BOIN-MC-1,"Correct OBDC (%), utility 100/60/40/0",,,81.8
+Table S34,12,BOIN-MC-2,"Correct OBDC (%), utility 100/60/40/0",,,72.4
+Table S34,12,BOIN-MC-1,"Correct OBDC (%), utility 100/75/25/0",,,87.3
+Table S34,12,BOIN-MC-2,"Correct OBDC (%), utility 100/75/25/0",,,78.6
+Table S35,1,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,50.8
+Table S35,1,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,39.6
+Table S35,1,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,50.5
+Table S35,1,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,37.8
+Table S35,1,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,50.9
+Table S35,1,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,36.7
+Table S35,2,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,68.5
+Table S35,2,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,59.4
+Table S35,2,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,68.4
+Table S35,2,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,59.5
+Table S35,2,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,67.4
+Table S35,2,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,58.7
+Table S35,3,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,46.0
+Table S35,3,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,37.5
+Table S35,3,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,46.2
+Table S35,3,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,36.2
+Table S35,3,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,44.8
+Table S35,3,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,36.0
+Table S35,4,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,83.6
+Table S35,4,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,79.5
+Table S35,4,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,83.3
+Table S35,4,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,78.6
+Table S35,4,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,81.8
+Table S35,4,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,78.4
+Table S35,5,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,69.4
+Table S35,5,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,69.2
+Table S35,5,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,69.4
+Table S35,5,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,68.7
+Table S35,5,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,67.7
+Table S35,5,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,67.0
+Table S35,6,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,43.2
+Table S35,6,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,35.5
+Table S35,6,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,41.3
+Table S35,6,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,33.5
+Table S35,6,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,40.2
+Table S35,6,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,32.6
+Table S35,7,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,60.1
+Table S35,7,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,43.0
+Table S35,7,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,59.4
+Table S35,7,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,42.6
+Table S35,7,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,57.5
+Table S35,7,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,41.7
+Table S35,8,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,31.3
+Table S35,8,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,25.7
+Table S35,8,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,31.0
+Table S35,8,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,23.5
+Table S35,8,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,30.8
+Table S35,8,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,22.5
+Table S35,9,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,79.6
+Table S35,9,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,67.2
+Table S35,9,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,78.9
+Table S35,9,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,67.0
+Table S35,9,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,78.7
+Table S35,9,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,65.2
+Table S35,10,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,72.2
+Table S35,10,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,63.9
+Table S35,10,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,73.0
+Table S35,10,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,63.8
+Table S35,10,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,70.4
+Table S35,10,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,63.8
+Table S35,11,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,58.0
+Table S35,11,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,55.4
+Table S35,11,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,57.3
+Table S35,11,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,55.3
+Table S35,11,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,57.9
+Table S35,11,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,55.5
+Table S35,12,BOIN-MC-1,"Correct OBDC (%), correlation 0.2",,,81.8
+Table S35,12,BOIN-MC-2,"Correct OBDC (%), correlation 0.2",,,72.4
+Table S35,12,BOIN-MC-1,"Correct OBDC (%), correlation 0",,,81.7
+Table S35,12,BOIN-MC-2,"Correct OBDC (%), correlation 0",,,71.4
+Table S35,12,BOIN-MC-1,"Correct OBDC (%), correlation -0.2",,,80.8
+Table S35,12,BOIN-MC-2,"Correct OBDC (%), correlation -0.2",,,70.8
+Table S36,1,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,50.8
+Table S36,1,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,39.6
+Table S36,1,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,43.7
+Table S36,1,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,27.0
+Table S36,2,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,68.5
+Table S36,2,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,59.4
+Table S36,2,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,74.2
+Table S36,2,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,64.8
+Table S36,3,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,46.0
+Table S36,3,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,37.5
+Table S36,3,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,39.6
+Table S36,3,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,31.0
+Table S36,4,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,83.6
+Table S36,4,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,79.5
+Table S36,4,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,83.8
+Table S36,4,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,80.0
+Table S36,5,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,69.4
+Table S36,5,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,69.2
+Table S36,5,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,70.6
+Table S36,5,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,69.6
+Table S36,6,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,43.2
+Table S36,6,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,35.5
+Table S36,6,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,45.2
+Table S36,6,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,36.5
+Table S36,7,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,60.1
+Table S36,7,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,43.0
+Table S36,7,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,50.3
+Table S36,7,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,32.8
+Table S36,8,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,31.3
+Table S36,8,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,25.7
+Table S36,8,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,29.5
+Table S36,8,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,21.5
+Table S36,9,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,79.6
+Table S36,9,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,67.2
+Table S36,9,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,73.3
+Table S36,9,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,61.7
+Table S36,10,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,72.2
+Table S36,10,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,63.9
+Table S36,10,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,72.1
+Table S36,10,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,63.9
+Table S36,11,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,58.0
+Table S36,11,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,55.4
+Table S36,11,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,65.7
+Table S36,11,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,64.2
+Table S36,12,BOIN-MC-1,"Correct OBDC (%), start below the OBD",,,81.8
+Table S36,12,BOIN-MC-2,"Correct OBDC (%), start below the OBD",,,72.4
+Table S36,12,BOIN-MC-1,"Correct OBDC (%), start at the lowest dose",,,79.5
+Table S36,12,BOIN-MC-2,"Correct OBDC (%), start at the lowest dose",,,60.2
+Table S37,1,BOIN-MC-1,Stopping event (a) (%),,,0.3
+Table S37,1,BOIN-MC-1,Stopping event (b) (%),,,15.2
+Table S37,1,BOIN-MC-1,Stopping event (c) (%),,,4.9
+Table S37,1,BOIN-MC-2,Stopping event (b) (%),,,14.7
+Table S37,1,BOIN-MC-2,Stopping event (c) (%),,,3.6
+Table S37,2,BOIN-MC-1,Stopping event (a) (%),,,0.1
+Table S37,2,BOIN-MC-1,Stopping event (b) (%),,,45.4
+Table S37,2,BOIN-MC-1,Stopping event (c) (%),,,6.4
+Table S37,2,BOIN-MC-2,Stopping event (b) (%),,,43.5
+Table S37,2,BOIN-MC-2,Stopping event (c) (%),,,6.2
+Table S37,3,BOIN-MC-1,Stopping event (a) (%),,,0.2
+Table S37,3,BOIN-MC-1,Stopping event (b) (%),,,5.4
+Table S37,3,BOIN-MC-1,Stopping event (c) (%),,,8.9
+Table S37,3,BOIN-MC-2,Stopping event (b) (%),,,6.9
+Table S37,3,BOIN-MC-2,Stopping event (c) (%),,,8.0
+Table S37,4,BOIN-MC-1,Stopping event (a) (%),,,0.0
+Table S37,4,BOIN-MC-1,Stopping event (b) (%),,,25.1
+Table S37,4,BOIN-MC-1,Stopping event (c) (%),,,1.2
+Table S37,4,BOIN-MC-2,Stopping event (b) (%),,,27.9
+Table S37,4,BOIN-MC-2,Stopping event (c) (%),,,1.1
+Table S37,5,BOIN-MC-1,Stopping event (a) (%),,,0.0
+Table S37,5,BOIN-MC-1,Stopping event (b) (%),,,12.9
+Table S37,5,BOIN-MC-1,Stopping event (c) (%),,,0.9
+Table S37,5,BOIN-MC-2,Stopping event (b) (%),,,14.3
+Table S37,5,BOIN-MC-2,Stopping event (c) (%),,,0.6
+Table S37,6,BOIN-MC-1,Stopping event (a) (%),,,0.0
+Table S37,6,BOIN-MC-1,Stopping event (b) (%),,,18.2
+Table S37,6,BOIN-MC-1,Stopping event (c) (%),,,3.7
+Table S37,6,BOIN-MC-2,Stopping event (b) (%),,,20.8
+Table S37,6,BOIN-MC-2,Stopping event (c) (%),,,3.6
+Table S37,7,BOIN-MC-1,Stopping event (a) (%),,,1.5
+Table S37,7,BOIN-MC-1,Stopping event (b) (%),,,4.2
+Table S37,7,BOIN-MC-1,Stopping event (c) (%),,,5.3
+Table S37,7,BOIN-MC-2,Stopping event (b) (%),,,4.2
+Table S37,7,BOIN-MC-2,Stopping event (c) (%),,,4.2
+Table S37,8,BOIN-MC-1,Stopping event (a) (%),,,2.0
+Table S37,8,BOIN-MC-1,Stopping event (b) (%),,,0.8
+Table S37,8,BOIN-MC-1,Stopping event (c) (%),,,30.3
+Table S37,8,BOIN-MC-2,Stopping event (b) (%),,,0.5
+Table S37,8,BOIN-MC-2,Stopping event (c) (%),,,25.4
+Table S37,9,BOIN-MC-1,Stopping event (a) (%),,,2.4
+Table S37,9,BOIN-MC-1,Stopping event (b) (%),,,13.7
+Table S37,9,BOIN-MC-1,Stopping event (c) (%),,,39.9
+Table S37,9,BOIN-MC-2,Stopping event (b) (%),,,11.9
+Table S37,9,BOIN-MC-2,Stopping event (c) (%),,,33.1
+Table S37,10,BOIN-MC-1,Stopping event (a) (%),,,0.0
+Table S37,10,BOIN-MC-1,Stopping event (b) (%),,,99.4
+Table S37,10,BOIN-MC-1,Stopping event (c) (%),,,0.0
+Table S37,10,BOIN-MC-2,Stopping event (b) (%),,,99.2
+Table S37,10,BOIN-MC-2,Stopping event (c) (%),,,0.0
+Table S37,11,BOIN-MC-1,Stopping event (a) (%),,,0.0
+Table S37,11,BOIN-MC-1,Stopping event (b) (%),,,4.7
+Table S37,11,BOIN-MC-1,Stopping event (c) (%),,,1.2
+Table S37,11,BOIN-MC-2,Stopping event (b) (%),,,5.6
+Table S37,11,BOIN-MC-2,Stopping event (c) (%),,,0.9
+Table S37,12,BOIN-MC-1,Stopping event (a) (%),,,0.2
+Table S37,12,BOIN-MC-1,Stopping event (b) (%),,,4.9
+Table S37,12,BOIN-MC-1,Stopping event (c) (%),,,5.8
+Table S37,12,BOIN-MC-2,Stopping event (b) (%),,,4.6
+Table S37,12,BOIN-MC-2,Stopping event (c) (%),,,5.2
+Table S38,1,BOIN-MC-1,Patients above the MTDC,,,7.4
+Table S38,1,BOIN-MC-2,Patients above the MTDC,,,7.9
+Table S38,2,BOIN-MC-1,Patients above the MTDC,,,19.2
+Table S38,2,BOIN-MC-2,Patients above the MTDC,,,18.7
+Table S38,3,BOIN-MC-1,Patients above the MTDC,,,8.8
+Table S38,3,BOIN-MC-2,Patients above the MTDC,,,9.0
+Table S38,4,BOIN-MC-1,Patients above the MTDC,,,10.1
+Table S38,4,BOIN-MC-2,Patients above the MTDC,,,10.6
+Table S38,5,BOIN-MC-1,Patients above the MTDC,,,7.5
+Table S38,5,BOIN-MC-2,Patients above the MTDC,,,7.6
+Table S38,6,BOIN-MC-1,Patients above the MTDC,,,14.1
+Table S38,6,BOIN-MC-2,Patients above the MTDC,,,15.1
+Table S38,7,BOIN-MC-1,Patients above the MTDC,,,5.3
+Table S38,7,BOIN-MC-2,Patients above the MTDC,,,5.3
+Table S38,8,BOIN-MC-1,Patients above the MTDC,,,0.0
+Table S38,8,BOIN-MC-2,Patients above the MTDC,,,0.0
+Table S38,9,BOIN-MC-1,Patients above the MTDC,,,9.6
+Table S38,9,BOIN-MC-2,Patients above the MTDC,,,10.5
+Table S38,10,BOIN-MC-1,Patients above the MTDC,,,4.7
+Table S38,10,BOIN-MC-2,Patients above the MTDC,,,4.8
+Table S38,11,BOIN-MC-1,Patients above the MTDC,,,3.2
+Table S38,11,BOIN-MC-2,Patients above the MTDC,,,3.5
+Table S38,12,BOIN-MC-1,Patients above the MTDC,,,0.0
+Table S38,12,BOIN-MC-2,Patients above the MTDC,,,0.0
+Table S39,1,BOIN-MC-1,Early termination for toxicity (%),,,17.7
+Table S39,1,BOIN-MC-2,Early termination for toxicity (%),,,16.5
+Table S39,2,BOIN-MC-1,Early termination for toxicity (%),,,49.6
+Table S39,2,BOIN-MC-2,Early termination for toxicity (%),,,47.4
+Table S39,3,BOIN-MC-1,Early termination for toxicity (%),,,7.1
+Table S39,3,BOIN-MC-2,Early termination for toxicity (%),,,8.0
+Table S39,4,BOIN-MC-1,Early termination for toxicity (%),,,26.8
+Table S39,4,BOIN-MC-2,Early termination for toxicity (%),,,28.7
+Table S39,5,BOIN-MC-1,Early termination for toxicity (%),,,26.7
+Table S39,5,BOIN-MC-2,Early termination for toxicity (%),,,27.9
+Table S39,6,BOIN-MC-1,Early termination for toxicity (%),,,19.8
+Table S39,6,BOIN-MC-2,Early termination for toxicity (%),,,22.5
+Table S39,7,BOIN-MC-1,Early termination for toxicity (%),,,5.7
+Table S39,7,BOIN-MC-2,Early termination for toxicity (%),,,5.4
+Table S39,8,BOIN-MC-1,Early termination for toxicity (%),,,1.6
+Table S39,8,BOIN-MC-2,Early termination for toxicity (%),,,1.1
+Table S39,9,BOIN-MC-1,Early termination for toxicity (%),,,24.9
+Table S39,9,BOIN-MC-2,Early termination for toxicity (%),,,23.0
+Table S39,10,BOIN-MC-1,Early termination for toxicity (%),,,99.5
+Table S39,10,BOIN-MC-2,Early termination for toxicity (%),,,99.4
+Table S39,11,BOIN-MC-1,Early termination for toxicity (%),,,6.1
+Table S39,11,BOIN-MC-2,Early termination for toxicity (%),,,6.7
+Table S39,12,BOIN-MC-1,Early termination for toxicity (%),,,6.8
+Table S39,12,BOIN-MC-2,Early termination for toxicity (%),,,6.0
+Table S40,1,BOIN-MC-1,Dose levels open,,,1.56
+Table S40,1,BOIN-MC-2,Dose levels open,,,1.32
+Table S40,2,BOIN-MC-1,Dose levels open,,,1.46
+Table S40,2,BOIN-MC-2,Dose levels open,,,1.32
+Table S40,3,BOIN-MC-1,Dose levels open,,,1.43
+Table S40,3,BOIN-MC-2,Dose levels open,,,1.30
+Table S40,4,BOIN-MC-1,Dose levels open,,,1.43
+Table S40,4,BOIN-MC-2,Dose levels open,,,1.30
+Table S40,5,BOIN-MC-1,Dose levels open,,,1.28
+Table S40,5,BOIN-MC-2,Dose levels open,,,1.21
+Table S40,6,BOIN-MC-1,Dose levels open,,,1.44
+Table S40,6,BOIN-MC-2,Dose levels open,,,1.28
+Table S40,7,BOIN-MC-1,Dose levels open,,,1.47
+Table S40,7,BOIN-MC-2,Dose levels open,,,1.30
+Table S40,8,BOIN-MC-1,Dose levels open,,,1.44
+Table S40,8,BOIN-MC-2,Dose levels open,,,1.29
+Table S40,9,BOIN-MC-1,Dose levels open,,,1.53
+Table S40,9,BOIN-MC-2,Dose levels open,,,1.36
+Table S40,10,BOIN-MC-1,Dose levels open,,,1.41
+Table S40,10,BOIN-MC-2,Dose levels open,,,1.30
+Table S40,11,BOIN-MC-1,Dose levels open,,,1.54
+Table S40,11,BOIN-MC-2,Dose levels open,,,1.24
+Table S40,12,BOIN-MC-1,Dose levels open,,,1.45
+Table S40,12,BOIN-MC-2,Dose levels open,,,1.29
+Table S42,13,BOIN-MC-1,Correct OBDC (%),,,52.1
+Table S42,13,BOIN-MC-2,Correct OBDC (%),,,39.7
+Table S42,14,BOIN-MC-1,Correct OBDC (%),,,67.6
+Table S42,14,BOIN-MC-2,Correct OBDC (%),,,59.5
+Table S42,15,BOIN-MC-1,Correct OBDC (%),,,49.5
+Table S42,15,BOIN-MC-2,Correct OBDC (%),,,39.0
+Table S42,16,BOIN-MC-1,Correct OBDC (%),,,65.5
+Table S42,16,BOIN-MC-2,Correct OBDC (%),,,57.2

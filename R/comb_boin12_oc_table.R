@@ -29,7 +29,7 @@ comb_boin12_oc_table <- function(x, digits, percent = FALSE) {
                      "OBD selected (%)", labels)
   rows <- lapply(names(blocks), function(item) {
     values <- matrix(round(as.numeric(blocks[[item]]), digits), n_rows, n_cols)
-    colnames(values) <- paste0("B", seq_len(n_cols))
+    colnames(values) <- colnames(x$sel_percent)
     cbind(
       data.frame(Item = c(item, rep("", n_rows - 1L)),
                  "Drug A" = paste0("A", seq_len(n_rows)),

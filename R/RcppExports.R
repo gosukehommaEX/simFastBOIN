@@ -9,6 +9,14 @@ backfill_replay_cpp <- function(de_u, gap_u, extra_u, estimate, p_true, p_resp, 
     .Call(`_simFastBOIN_backfill_replay_cpp`, de_u, gap_u, extra_u, estimate, p_true, p_resp, cohort_size, start_dose, n_earlystop, early_stop_simple, extrasafe, target, cutoff_eli, offset, b_esc, b_deesc, b_elim, max_total_pts, lambda_e, lambda_d, max_pending_ratio, min_completed, min_follow_up, window, accrual, accrual_rate, dlt_time, late_fraction, resp_window, resp_late_fraction, resp_cor, n_cap, backfill_dose, conflict_dose, no_slot)
 }
 
+bard_stage2_cpp <- function(n_outcome, mtd, duration, rules, stage2, stream_seed) {
+    .Call(`_simFastBOIN_bard_stage2_cpp`, n_outcome, mtd, duration, rules, stage2, stream_seed)
+}
+
+bard_select_cpp <- function(n_outcome, n_trials, n_arms, rules) {
+    .Call(`_simFastBOIN_bard_select_cpp`, n_outcome, n_trials, n_arms, rules)
+}
+
 boin_simulate_cpp <- function(n_trials, p_true, cohort_size, start_dose, n_earlystop, early_stop_simple, titration, titration_doses, extrasafe, target, cutoff_eli, offset, b_esc, b_deesc, b_elim, max_total_pts) {
     .Call(`_simFastBOIN_boin_simulate_cpp`, n_trials, p_true, cohort_size, start_dose, n_earlystop, early_stop_simple, titration, titration_doses, extrasafe, target, cutoff_eli, offset, b_esc, b_deesc, b_elim, max_total_pts)
 }
@@ -35,6 +43,18 @@ boin_etc_simulate_cpp <- function(n_trials, p_true, p_resp, q0, q1, cor_type, re
 
 boin_etc_select_cpp <- function(n_pts, n_tox, n_resp, n_tox_resp, excluded, early_stop, target, psi00, both_weight, alpha, beta) {
     .Call(`_simFastBOIN_boin_etc_select_cpp`, n_pts, n_tox, n_resp, n_tox_resp, excluded, early_stop, target, psi00, both_weight, alpha, beta)
+}
+
+boin_mc_simulate_cpp <- function(n_trials, rules, design, timing) {
+    .Call(`_simFastBOIN_boin_mc_simulate_cpp`, n_trials, rules, design, timing)
+}
+
+boin_mc_select_cpp <- function(n_pts, n_tox, n_resp, early_stop, rules) {
+    .Call(`_simFastBOIN_boin_mc_select_cpp`, n_pts, n_tox, n_resp, early_stop, rules)
+}
+
+boin_mc_next_cpp <- function(n_pts, n_tox, n_resp, rules) {
+    .Call(`_simFastBOIN_boin_mc_next_cpp`, n_pts, n_tox, n_resp, rules)
 }
 
 boin_et_simulate_cpp <- function(n_trials, p_true, p_resp, q0, q1, cor_type, resp_cor, cohort_size, start_dose, n_earlystop, dec, tox_ok, resp_ok, max_n, boinet_compatible, dec_by_dose) {

@@ -30,7 +30,10 @@ Description: Design and evaluate phase I dose-finding trials that use the
     of Zhao and colleagues (2024) <doi:10.1158/1078-0432.CCR-23-2585> and Chen
     and colleagues (2026) <doi:10.1007/s43441-026-00994-0>, the latter with
     the suspension rules of Chen and colleagues (2025)
-    <doi:10.1158/1078-0432.CCR-24-3669>. Trials of two drugs given together
+    <doi:10.1158/1078-0432.CCR-24-3669>, and a second stage can compare the
+    maximum tolerated dose with the dose below it, as in the BARD design of
+    Zhao and colleagues (2025) <doi:10.1177/17407745251350596>.
+    Trials of two drugs given together
     are handled by the drug-combination design of Lin and Yin (2017)
     <doi:10.1177/0962280215594494>, also for selected dose combinations (Chen
     and colleagues, 2026) <doi:10.48550/arXiv.2605.04212>, and the contour of
@@ -57,9 +60,11 @@ Description: Design and evaluate phase I dose-finding trials that use the
     the optimal dose combination is found with the Comb-BOIN12 design of Lu
     and colleagues (2025) <doi:10.1080/19466315.2024.2370403>, also in its
     time-to-event version, and the BOIN-ETC design of Kakizume and colleagues
-    (2024) <doi:10.1177/09622802241236936>. The titration of the BOIN design
-    can be limited to the lowest doses, as in the accelerated design of Kojima
-    and colleagues (2024) <doi:10.1007/s43441-024-00692-9>. The operating
+    (2024) <doi:10.1177/09622802241236936>, and the BOIN-MC design of Takeda
+    and Kojima (2026) <doi:10.1177/09622802261488216> finds the optimal dose
+    of a drug alone and then together with a second drug. The titration of the
+    BOIN design can be limited to the lowest doses, as in the accelerated
+    design of Kojima and colleagues (2024) <doi:10.1007/s43441-024-00692-9>. The operating
     characteristics of several designs can be tabulated and plotted side by
     side.
 License: MIT + file LICENSE

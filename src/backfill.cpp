@@ -145,6 +145,7 @@ List backfill_simulate_cpp(int n_trials,
   IntegerMatrix n_tox(n_trials, n_doses);
   IntegerMatrix n_bf(n_trials, n_doses);
   IntegerMatrix n_resp(n_trials, n_doses);
+  IntegerMatrix n_tox_resp(n_trials, n_doses);
   LogicalMatrix eliminated(n_trials, n_doses);
   IntegerVector cohorts_used(n_trials);
   IntegerVector stop_code(n_trials);
@@ -180,6 +181,12 @@ List backfill_simulate_cpp(int n_trials,
     n_suspensions[t] = susp;
     time_suspended[t] = susp_time;
     n_turned_away[t] = away;
+    const std::vector<int>& dose = trial.patient_dose();
+    for (std::size_t k = 0; k < dose.size(); ++k) {
+      if (trial.patient_dlt()[k] && R_finite(trial.patient_response()[k])) {
+        ++n_tox_resp(t, dose[k]);
+      }
+    }
   }
 
   return List::create(
@@ -187,6 +194,7 @@ List backfill_simulate_cpp(int n_trials,
     _["n_tox"] = n_tox,
     _["n_bf"] = n_bf,
     _["n_resp"] = n_resp,
+    _["n_tox_resp"] = n_tox_resp,
     _["eliminated"] = eliminated,
     _["cohorts_used"] = cohorts_used,
     _["stop_code"] = stop_code,

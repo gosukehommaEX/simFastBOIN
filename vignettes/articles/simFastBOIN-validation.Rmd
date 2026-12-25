@@ -19,22 +19,25 @@ n_of <- function(x, j) sum(x$judgement == j)
 show <- function(df) knitr::kable(df, row.names = FALSE)
 
 scripts <- data.frame(
-  design = c("iBOIN", "gBOIN", "gBOIN", "Accelerated BOIN",
+  design = c("iBOIN", "gBOIN", "gBOIN", "Accelerated BOIN", "BARD",
              "BOIN-CS, BOIN-CE", "Waterfall", "Waterfall", "BOIN-ET",
              "TITE-BOIN-ET", "BOIN-ET, TITE-BOIN-ET", "BF-BOIN-ET",
-             "BF-BOIN-ET", "BOIN-ETC", "BOIN-ETC", "gBOIN-ET", "gBOIN-ET",
+             "BF-BOIN-ET", "BOIN-ETC", "BOIN-ETC", "BOIN-MC", "gBOIN-ET",
+             "gBOIN-ET",
              "TITE-gBOIN-ET", "TITE-gBOIN-ET", "iBOIN-ET",
              "Two-stage BF-BOIN-ET", "BOIN12", "BOIN12", "TITE-BOIN12",
              "Comb-BOIN12, TITE-Comb-BOIN12", "PKBOIN-12, TITE-PKBOIN-12",
              "U-BOIN"),
   script = c("reproduce_Zhou2021.R", "reproduce_Mu2019.R",
              "compare-with-UnifiedDoseFinding.R", "reproduce_Kojima2024.R",
+             "reproduce_Zhao2025.R",
              "reproduce_Chen2026.R", "reproduce_Zhang2016.R",
              "compare-waterfall-with-BOIN.R",
              "reproduce_Takeda2018.R", "reproduce_Takeda2020.R",
              "compare-with-boinet.R", "reproduce_Takeda2025.R",
              "compare-with-bfboinet.R", "reproduce_Kakizume2024.R",
-             "compare-with-BOINETC.R", "reproduce_Takeda2022.R",
+             "compare-with-BOINETC.R", "reproduce_TakedaKojima2026.R",
+             "reproduce_Takeda2022.R",
              "compare-with-gboinet.R", "reproduce_Takeda2023.R",
              "compare-with-tite-gboinet.R", "reproduce_Zhao2023.R",
              "reproduce_Takeda2026.R", "reproduce_Lin2020.R",
@@ -43,11 +46,13 @@ scripts <- data.frame(
              "reproduce_Zhou2019.R"),
   against = c("Zhou et al. (2021)", "Mu et al. (2019)",
               "'UnifiedDoseFinding'", "Kojima et al. (2024)",
+              "Zhao et al. (2025)",
               "Chen et al. (2026)", "Zhang and Yuan (2016)",
               "'BOIN'", "Takeda et al. (2018)",
               "Takeda et al. (2020)", "'boinet'", "Takeda et al. (2025)",
               "'bfboinet'", "Kakizume et al. (2024)",
-              "Code of Kakizume et al. (2024)", "Takeda et al. (2022)",
+              "Code of Kakizume et al. (2024)", "Takeda and Kojima (2026)",
+              "Takeda et al. (2022)",
               "'boinet'", "Takeda et al. (2023)", "'boinet'",
               "Zhao, Liu and Takeda (2023)", "Takeda et al. (2026)",
               "Lin et al. (2020)", "'escalation'", "Zhou et al. (2022)",
@@ -70,6 +75,15 @@ explained <- utils::read.csv(system.file("validation", "explained.csv",
                                          package = "simFastBOIN"),
                              stringsAsFactors = FALSE)
 
+# The tables S1 to S42 of Takeda and Kojima (2026) by what they show.
+mc_quantity <- function(quantity) {
+  ifelse(startsWith(quantity, "Selected"), "selection by dose",
+         ifelse(startsWith(quantity, "Patients at the dose"),
+                "patients by dose",
+                ifelse(startsWith(quantity, "Correct"), "correct selection",
+                       "averages of the trials")))
+}
+
 # The parts of a results file shown in the tables of judgments.
 part <- list(
   "reproduce_Zhou2021.R" = function(x) {
@@ -82,6 +96,10 @@ part <- list(
   "compare-with-UnifiedDoseFinding.R" = function(x) x$design,
   "reproduce_Kojima2024.R" = function(x) {
     paste0("Target ", sub("^target ", "", x$table), ", ", x$design)
+  },
+  "reproduce_Zhao2025.R" = function(x) {
+    paste0(sub(",.*$", "", x$item), ifelse(x$design == "", "", ", "),
+           x$design)
   },
   "reproduce_Chen2026.R" = function(x) {
     paste0(sub(",.*$", "", x$item), ", ", x$design)
@@ -105,6 +123,9 @@ part <- list(
   "compare-with-bfboinet.R" = function(x) x$scenario,
   "reproduce_Kakizume2024.R" = function(x) x$source,
   "compare-with-BOINETC.R" = function(x) x$source,
+  "reproduce_TakedaKojima2026.R" = function(x) {
+    paste0(x$design, ", ", mc_quantity(x$quantity))
+  },
   "reproduce_Takeda2022.R" = function(x) {
     ifelse(startsWith(x$item, "Section"), "Boundaries",
            paste0("Table 1, ", x$design))
@@ -316,6 +337,22 @@ in the package; the tests check the agreement with the 'BOIN' package on
 smaller settings. The decision tables
 of TITE-BOIN are reproduced by the tests entry by entry.
 
+**BARD.** `reproduce_Zhao2025.R` compares the true utilities and the
+intercepts of the logistic model of Tables 3, S1, S6 and S7 of Zhao, Liu, Lin
+and Yuan (2025), within their rounding, and the simulations of Tables 4, S2,
+S3 and S8 for BARD with BF-BOIN in the first stage, for BOIN-SR and for the
+full Pocock-Simon randomization, within four standard errors plus half a unit
+of the printed digit. The article compares the difference between the response
+rates with the margin of 0.05 in double precision, where the package uses a
+tolerance; the INFO rows repeat this selection without the tolerance, and one
+scenario of Table S8 with the response rate that its values belong to. The
+versions of the article with a Bayesian logistic regression model are not
+part of the package.
+
+```{r}
+by_part("reproduce_Zhao2025.R")
+```
+
 ## Drug combinations
 
 **BOIN drug-combination design.** `compare-comb-with-BOIN.R` compares
@@ -458,6 +495,21 @@ lowest dose is too toxic. The EffTox design of Table 3 is not compared.
 
 ```{r}
 by_part("reproduce_Zhao2023.R")
+```
+
+**BOIN-MC.** `reproduce_TakedaKojima2026.R` compares BOIN-MC-1, with
+backfilling, and BOIN-MC-2, without, with the supplementary tables of Takeda
+and Kojima (2026), within four standard errors plus the rounding. The judged
+rows use `boinmc_compatible = TRUE` and the settings of the program of the
+authors, which differ from those stated in the article, and the rows with the
+rules of the article, the default of the package, are INFO. That program was
+run for this comparison, and it reproduces its published tables. The values
+that are explained come from combinations with equal isotonic estimates, which
+the program does not recognize as tied, and from its seeds, which end in a
+cycle, so that some cells rest on few different trials.
+
+```{r}
+by_part("reproduce_TakedaKojima2026.R")
 ```
 
 **Two-stage design with backfill.** `reproduce_Takeda2026.R` compares the
@@ -640,6 +692,10 @@ Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
 two-stage phase I/II trial design with backfill and joint monitoring for dose
 optimization. *Pharmaceutical Statistics*, 25, e70092.
 
+Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
+monotherapy and combination therapy. *Statistical Methods in Medical
+Research*. doi:10.1177/09622802261488216.
+
 Zhang, L. and Yuan, Y. (2016). A Practical Bayesian Design to Identify the
 Maximum Tolerated Dose Contour for Drug Combination Trials. *Statistics in
 Medicine*, 35(27), 4924-4936.
@@ -647,6 +703,10 @@ Medicine*, 35(27), 4924-4936.
 Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical information
 to improve dose optimization design with toxicity and efficacy endpoints:
 iBOIN-ET. *Pharmaceutical Statistics*, 22(3), 440-460.
+
+Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A seamless two-stage
+dose optimization design integrating backfill and adaptive randomization.
+*Clinical Trials*. doi:10.1177/17407745251350596.
 
 Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 patients in phase I dose-escalation trials using Bayesian optimal interval

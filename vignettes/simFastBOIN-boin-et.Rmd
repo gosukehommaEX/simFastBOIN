@@ -22,7 +22,7 @@ the response against the toxicity. The BOIN-ET design of Takeda, Taguri and
 Morita (2018) decides the next dose from both the DLT rate and the response
 rate at the current dose, and selects the OBD at the end of the trial.
 
-The package provides eight designs of this family:
+The package provides nine designs of this family:
 
 * **BOIN-ET** (Takeda et al., 2018), in which every cohort is assessed before
   the next one is dosed: `sim_boin_et()` and `sim_boin_et_multi()`;
@@ -35,6 +35,9 @@ The package provides eight designs of this family:
 * **BOIN-ETC** (Kakizume, Takeda, Taguri and Morita, 2024), for two drugs given
   together, which runs BOIN-ET in subtrials of the dose matrix:
   `sim_boin_etc()` and `sim_boin_etc_multi()`;
+* **BOIN-MC** (Takeda and Kojima, 2026), which finds the optimal dose of a
+  drug alone and then together with a second drug, by BF-BOIN-ET in subtrials
+  of the dose matrix: `sim_boin_mc()` and `sim_boin_mc_multi()`;
 * **gBOIN-ET** (Takeda, Morita and Taguri, 2022), for toxicity and efficacy
   outcomes graded in categories that carry scores: `sim_gboin_et()` and
   `sim_gboin_et_multi()`;
@@ -51,9 +54,9 @@ The package provides eight designs of this family:
 The rules follow the R packages of the authors, 'boinet' (Yamaguchi, Takeda
 and Maruo, 2025) for BOIN-ET, TITE-BOIN-ET, gBOIN-ET and TITE-gBOIN-ET and
 'bfboinet' for BF-BOIN-ET, with the changes described below, and the article
-for BOIN-ETC, iBOIN-ET and the two-stage design, with the rules of the code
-of the authors as options for the first and the last. The trials and the
-selection of the OBD run in C++.
+for BOIN-ETC, BOIN-MC, iBOIN-ET and the two-stage design, with the rules of
+the code of the authors as options for all of them but iBOIN-ET. The trials
+and the selection of the OBD run in C++.
 
 ## The boundaries and the decision table
 
@@ -427,6 +430,84 @@ round(t(sapply(etc_runs, function(o) {
 })), 1)
 ```
 
+## BOIN-MC
+
+BOIN-ETC starts with both drugs. When drug A is new, its optimal dose alone
+is of interest as well, and BOIN-MC (Takeda and Kojima, 2026) looks for both
+in one trial. The matrix has a column B0 for drug A alone, and BF-BOIN-ET runs
+along subtrials of it, each with its own cohorts and backfilling:
+
+1. **Drug A alone**, from A1. The subtrial gives the MTD and the OBD of drug
+   A alone.
+2. **Both drugs**, from the OBD of drug A alone, or from the level below it
+   when the OBD is the MTD, up through the levels of drug B and then, at the
+   highest level of drug B, through those of drug A up to the MTD of drug A
+   alone.
+3. **The rest of the matrix.** When the DLT rate of the first combination is
+   at most `lambda1`, the subtrials go on to higher levels of drug A at the
+   lower levels of drug B. Otherwise they go on to lower levels of drug A.
+
+At the end the data of all subtrials give one matrix of isotonic DLT rates. The
+OBD is the combination, or the dose of drug A alone, with the highest utility
+up to the MTD combination of its level of drug B.
+
+In Scenario 1 of the article drug A has five levels and drug B two. The
+matrices of the true probabilities have B0 as their first column:
+
+```{r}
+p_true_mc <- cbind(B0 = c(0.01, 0.04, 0.11, 0.15, 0.30),
+                   B1 = c(0.05, 0.10, 0.15, 0.30, 0.45),
+                   B2 = c(0.07, 0.13, 0.30, 0.45, 0.55))
+p_resp_mc <- cbind(B0 = c(0.10, 0.20, 0.30, 0.40, 0.60),
+                   B1 = c(0.20, 0.30, 0.40, 0.60, 0.65),
+                   B2 = c(0.30, 0.40, 0.60, 0.65, 0.70))
+
+mc_design <- list(target = 0.30, target_resp = 0.25, p_true = p_true_mc,
+                  p_resp = p_resp_mc, n_cohort = 10, cohort_size = 3,
+                  window = 1, resp_window = 2, accrual_rate = 2,
+                  n_trials = 1000, seed = 123)
+oc_mc <- do.call(sim_boin_mc, mc_design)
+oc_mc
+```
+
+`backfill = FALSE` gives the version of the article without backfilling,
+BOIN-MC-2, which treats fewer patients:
+
+```{r}
+oc_mc2 <- do.call(sim_boin_mc, c(mc_design, list(backfill = FALSE)))
+round(sapply(list("BOIN-MC-1" = oc_mc, "BOIN-MC-2" = oc_mc2), function(o) {
+  c("OBD selected (%)" = o$pct_true_obd_selected,
+    "Patients at OBD (%)" = o$pct_patients_true_obd,
+    "Patients" = o$total_n_pts, "Subtrials" = o$mean_subtrials,
+    "Duration" = o$duration)
+}), 1)
+```
+
+In a running trial, `boin_mc_next_subtrial()` gives the combinations of the
+next subtrial from the data so far. Here drug A alone has been studied at
+four levels. Its MTD is A4 and its OBD is A3, where the combination starts:
+
+```{r}
+n_pts <- cbind(B0 = c(3, 6, 12, 9), B1 = 0, B2 = 0)
+n_tox <- cbind(B0 = c(0, 0, 1, 3), B1 = 0, B2 = 0)
+n_resp <- cbind(B0 = c(0, 1, 6, 4), B1 = 0, B2 = 0)
+next_subtrial <- boin_mc_next_subtrial(n_pts, n_tox, n_resp, target = 0.30,
+                                       target_resp = 0.25)
+next_subtrial
+```
+
+```{r mc-plot, fig.width = 6, fig.height = 4.5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(next_subtrial)
+```
+
+The program of the authors departs from the text of the article in the rules
+listed in the help of `sim_boin_mc()`. The function follows the text, and
+`boinmc_compatible = TRUE` follows the program. One of these rules concerns
+the selection at the end: before the isotonic regression, the program gives
+the untried combinations below the first one tried at a level of drug B the
+DLT rate of that one, where the text leaves them the rate of 0.5 of a
+combination without data.
+
 ## gBOIN-ET
 
 gBOIN-ET (Takeda, Morita and Taguri, 2022) is BOIN-ET for graded outcomes,
@@ -767,6 +848,12 @@ ziu_fail_scenario <- unique(sub("^.*(Scenario [0-9]+).*$", "\\1",
 t26 <- read_result("reproduce", "reproduce_Takeda2026.csv")
 t26_bd <- t26[t26$design == "Boundaries", ]
 t26_sim <- t26[t26$design != "Boundaries" & t26$judgement != "INFO", ]
+
+mc <- read_result("reproduce", "reproduce_TakedaKojima2026.csv")
+mc <- mc[mc$judgement != "INFO", ]
+mc_explained <- mc[mc$judgement == "EXPLAINED", ]
+mc_ties <- sum(grepl("^Table S(29|30),", mc_explained$item))
+mc_tables <- length(unique(sub(",.*$", "", mc$item)))
 ```
 
 The scripts in `inst/reproduce/` and `inst/validation/` compare the package
@@ -885,12 +972,22 @@ the published value.
   and of Tables S2, S3 and S5 to S16 pass. The trials with
   `bfboinet_compatible = TRUE` also agree, trial by trial, with
   `bfboinet::get.oc.backboinet_rp2()` fed with the same random numbers.
-* **Separate implementations.** The trials of the eight engines agree
+* **Takeda and Kojima (2026).** With `boinmc_compatible = TRUE` and the
+  settings of the program of the authors,
+  `r format(n_pass(mc), big.mark = ",")` of the
+  `r format(nrow(mc), big.mark = ",")` cells of `r mc_tables` supplementary
+  tables pass.
+  The `r nrow(mc_explained)` others are explained:
+  `r mc_ties` by combinations with equal isotonic estimates, which the
+  program does not recognize as tied, and `r nrow(mc_explained) - mc_ties` by
+  the seeds of the program, which end in a cycle, so that some published
+  cells rest on few different trials.
+* **Separate implementations.** The trials of the nine engines agree
   exactly, trial by trial, with implementations written in Python, from the
-  R code of 'boinet' and 'bfboinet' and, for BOIN-ETC, gBOIN-ET,
+  R code of 'boinet' and 'bfboinet' and, for BOIN-ETC, BOIN-MC, gBOIN-ET,
   TITE-gBOIN-ET, iBOIN-ET and the two-stage design, from the rules described
-  above, and fed with the same random numbers; so does the selection of
-  BOIN-ETC. With two categories scored 0 and 1, the trials of gBOIN-ET and
+  above, and fed with the same random numbers; so do the selections of
+  BOIN-ETC and BOIN-MC. With two categories scored 0 and 1, the trials of gBOIN-ET and
   TITE-gBOIN-ET are those of BOIN-ET and TITE-BOIN-ET, and without prior
   information the trials of iBOIN-ET are those of BOIN-ET.
 
@@ -943,6 +1040,10 @@ Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC: A
 Bayesian optimal interval design considering efficacy and toxicity to identify
 the optimal dose combinations. *Statistical Methods in Medical Research*,
 33(4), 716-727.
+
+Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
+monotherapy and combination therapy. *Statistical Methods in Medical
+Research*. doi:10.1177/09622802261488216.
 
 Lin, R. and Yin, G. (2017). STEIN: A simple toxicity and efficacy interval
 design for seamless phase I/II clinical trials. *Statistics in Medicine*,

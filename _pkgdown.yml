@@ -86,6 +86,17 @@ reference:
   - print.backfill_oc
   - print.backfill_oc_multi
   - print.backfill_trials
+- title: Two doses in a second stage after BF-BOIN (BARD)
+  desc: >
+    Operating characteristics of the BARD design, the assignment of the next
+    patient by minimization and the selection of the OBD.
+  contents:
+  - sim_bard
+  - sim_bard_multi
+  - bard_randomize
+  - bard_select_obd
+  - print.bard_oc
+  - print.bard_oc_multi
 - title: Drug combinations
   desc: >
     The drug-combination design, on the full matrix or on selected
@@ -247,6 +258,19 @@ reference:
   - print.boin_etc_oc
   - print.boin_etc_oc_multi
   - print.boin_etc_trials
+- title: Optimal dose of a drug alone and in a combination (BOIN-MC)
+  desc: >
+    Operating characteristics of the BOIN-MC design, the next subtrial of a
+    running trial and the selection of the optimal biological dose.
+  contents:
+  - sim_boin_mc
+  - sim_boin_mc_multi
+  - boin_mc_next_subtrial
+  - print.boin_mc_next_subtrial
+  - plot.boin_mc_next_subtrial
+  - boin_mc_select_obd
+  - print.boin_mc_oc
+  - print.boin_mc_oc_multi
 - title: The 3+3 design
   contents:
   - oc_3p3

@@ -1,9 +1,9 @@
 #' Simulate Trials of a BOIN Design with Backfilling
 #'
 #' @description
-#'   Internal workhorse of \code{\link{bf_boin_simulate}} and
-#'   \code{\link{be_boin_simulate}}. Validate the arguments, build the decision
-#'   boundaries and run the C++ engine.
+#'   Internal workhorse of \code{\link{bf_boin_simulate}},
+#'   \code{\link{be_boin_simulate}} and \code{\link{sim_bard}}. Validate the
+#'   arguments, build the decision boundaries and run the C++ engine.
 #'
 #' @param design
 #'   Character scalar, \code{"bf_boin"} or \code{"be_boin"}.
@@ -11,6 +11,10 @@
 #' @param ...
 #'   The arguments of \code{\link{bf_boin_simulate}} or
 #'   \code{\link{be_boin_simulate}}, already matched.
+#'
+#' @param joint
+#'   Logical scalar. Return the numbers of patients with both a DLT and a
+#'   response too, as \code{n_tox_resp}, for \code{\link{sim_bard}}.
 #'
 #' @return
 #'   An object of class \code{c("bf_boin_trials", "backfill_trials")} or
@@ -26,7 +30,7 @@ backfill_simulate <- function(design, target, p_true, p_resp, n_cohort,
                               min_completed, min_follow_up, n_trials,
                               start_dose, n_earlystop, p_saf, p_tox,
                               cutoff_eli, extrasafe, offset, stay_on_1_of_3,
-                              n_earlystop_rule, seed) {
+                              n_earlystop_rule, seed, joint = FALSE) {
 
   imputation <- identical(design, "be_boin")
   if (imputation) {
@@ -186,7 +190,7 @@ backfill_simulate <- function(design, target, p_true, p_resp, n_cohort,
     seed = seed
   ))
 
-  structure(
+  out <- structure(
     list(
       n_pts = res$n_pts,
       n_tox = res$n_tox,
@@ -204,4 +208,6 @@ backfill_simulate <- function(design, target, p_true, p_resp, n_cohort,
     ),
     class = c(paste0(design, "_trials"), "backfill_trials")
   )
+  if (joint) out$n_tox_resp <- res$n_tox_resp
+  out
 }

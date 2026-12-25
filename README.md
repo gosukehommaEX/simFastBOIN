@@ -120,7 +120,7 @@ where one exists, with a reference implementation in another R package, and
 its engine agrees trial by trial with a separate implementation in Python;
 the sections below give the results.
 
-The development version adds four more. The BOIN-CS design of Chen, Zhou et
+The development version adds six more. The BOIN-CS design of Chen, Zhou et
 al. (2026) runs the drug-combination design on selected combinations of the
 dose matrix, given by `dose_set` in `sim_comb_boin()`, and BOIN-CE, from the
 same article, changes the direction of a de-escalation
@@ -132,12 +132,16 @@ pharmacokinetic outcomes of the patients to BOIN12 and TITE-BOIN12
 (`sim_pkboin12()`, `sim_tite_pkboin12()`). The seamless two-stage design of
 Takeda, Zhu, Yimer and Hirakawa (2026) goes on after BF-BOIN-ET with a second
 stage that compares two doses, with futility and efficacy stopping
-(`sim_two_stage_bf_boin_et()`). They are checked in the same way. The
-development version also draws the decision rules of the designs, for a
-protocol or a presentation: `plot()` takes the decision tables and boundaries
-of iBOIN, gBOIN, BOIN-ET, iBOIN-ET, BOIN12, U-BOIN and the two-stage design, as
-it does those of BOIN and TITE-BOIN, and `gboin_boundary()` tabulates the
-boundaries of gBOIN.
+(`sim_two_stage_bf_boin_et()`). BOIN-MC (Takeda and Kojima, 2026) finds the
+optimal dose of a drug alone and then, in the same trial, together with a
+second drug (`sim_boin_mc()`). BARD (Zhao, Liu, Lin and Yuan, 2025) goes on
+after BF-BOIN with a second stage that balances the prognostic factors between
+the MTD and the dose below it (`sim_bard()`). They are checked in the same
+way. The development version also draws the decision rules of the designs, for
+a protocol or a presentation: `plot()` takes the decision tables and
+boundaries of iBOIN, gBOIN, BOIN-ET, iBOIN-ET, BOIN12, U-BOIN and the
+two-stage design, as it does those of BOIN and TITE-BOIN, and
+`gboin_boundary()` tabulates the boundaries of gBOIN.
 
 For every design but the waterfall design, `oc_scenarios()`, `oc_results()`
 and `oc_compare()` set the operating characteristics of several designs and
@@ -328,6 +332,15 @@ sim_comb_boin(
 | `sim_be_boin_multi()` | The same across scenarios |
 | `be_boin_simulate()` | Raw trial data from the BE-BOIN engine |
 
+**Two doses in a second stage after BF-BOIN (BARD)**
+
+| Function | Purpose |
+|---|---|
+| `sim_bard()` | Operating characteristics of the two stages, with the selection of the OBD and the balance of the prognostic factors |
+| `sim_bard_multi()` | The same across scenarios |
+| `bard_randomize()` | Assignment probabilities of the next patient of the second stage |
+| `bard_select_obd()` | OBD selection from the two doses of the second stage |
+
 **Drug combinations**
 
 | Function | Purpose |
@@ -447,6 +460,15 @@ sim_comb_boin(
 | `sim_boin_etc_multi()` | The same across scenarios |
 | `boin_etc_simulate()` | Raw trial data from the BOIN-ETC engine |
 | `boin_etc_select_obd()` | Optimal dose combination selection from completed trials |
+
+**Optimal dose of a drug alone and in a combination (BOIN-MC)**
+
+| Function | Purpose |
+|---|---|
+| `sim_boin_mc()` | Operating characteristics with the selection of the OBD, a dose of drug A alone or a combination |
+| `sim_boin_mc_multi()` | The same across scenarios |
+| `boin_mc_next_subtrial()` | Combinations of the next subtrial of a trial in progress, with `print()` and `plot()` methods |
+| `boin_mc_select_obd()` | OBD selection from completed trials |
 
 **3+3 design**
 
@@ -645,6 +667,42 @@ How the implementation is checked:
 
 See `vignette("simFastBOIN-backfill")` for the rules, the choices made where the
 articles are silent, and the comparison with Table 4.
+
+## Two doses after BF-BOIN: the BARD design
+
+The BARD design of Zhao, Liu, Lin and Yuan (2025) goes on after BF-BOIN, in the
+same trial, with a second stage at the MTD and the dose below it, until
+40 patients have been treated at the two doses, those of the first stage
+included. New patients are assigned by minimization, which balances the known
+prognostic factors over the patients of both stages. The optimal biological
+dose (OBD) is the lower dose when its response rate is at most 5 points below
+that of the MTD, or the dose with the higher utility.
+
+```r
+oc <- sim_bard(
+  target = 0.25,
+  p_true = c(0.04, 0.12, 0.25, 0.43, 0.63),
+  p_resp = c(0.152, 0.181, 0.349, 0.439, 0.519),
+  n_cohort = 10, cohort_size = 3, window = 1, accrual_rate = 3,  # months
+  n_earlystop = 9, stay_on_1_of_3 = TRUE, accrual = "uniform",
+  no_slot = "leave", n_trials = 10000
+)
+oc
+```
+
+How the implementation is checked:
+
+* `inst/reproduce/reproduce_Zhao2025.R` compares BARD, its comparator BOIN-SR
+  and a full Pocock-Simon randomization with the tables of the article: 456 of
+  the 464 values lie within simulation error, and the other eight are
+  explained, four by differences equal to the margin, which the article
+  compares in double precision, and four by misprints in the supporting
+  information.
+* The simulated trials agree exactly with a separate implementation written
+  in Python, fed with the same random numbers, and with the same seed the first
+  stage is the trial of `sim_bf_boin()`.
+
+See `vignette("simFastBOIN-backfill")`.
 
 ## Drug combinations
 
@@ -946,6 +1004,47 @@ How the implementation is checked:
 * The simulated trials agree exactly with a separate implementation written
   in Python and, with `bfboinet_compatible = TRUE`, with the function of
   'bfboinet', fed with the same random numbers.
+
+See `vignette("simFastBOIN-boin-et")`.
+
+## A drug alone and in a combination: the BOIN-MC design
+
+The BOIN-MC design of Takeda and Kojima (2026) finds the optimal dose of a drug
+A alone with BF-BOIN-ET, and then goes on in the same trial with the
+combination with a drug B, in subtrials of the dose matrix that start at that
+dose. At the end the OBD is a combination or a dose of drug A alone. The first
+column of the matrices is drug A alone.
+
+```r
+p_true <- cbind(B0 = c(0.01, 0.04, 0.11, 0.15, 0.30),
+                B1 = c(0.05, 0.10, 0.15, 0.30, 0.45),
+                B2 = c(0.07, 0.13, 0.30, 0.45, 0.55))
+p_resp <- cbind(B0 = c(0.10, 0.20, 0.30, 0.40, 0.60),
+                B1 = c(0.20, 0.30, 0.40, 0.60, 0.65),
+                B2 = c(0.30, 0.40, 0.60, 0.65, 0.70))
+oc <- sim_boin_mc(
+  target = 0.30, target_resp = 0.25, p_true = p_true, p_resp = p_resp,
+  n_cohort = 10, cohort_size = 3,
+  window = 1, resp_window = 2, accrual_rate = 2,  # months
+  n_trials = 10000
+)
+oc
+```
+
+The program published by the authors departs from the text of the article in a
+few rules, listed in the help page. The defaults follow the text, and
+`boinmc_compatible = TRUE` follows the program.
+
+How the implementation is checked:
+
+* `inst/reproduce/reproduce_TakedaKojima2026.R` compares the simulations with
+  38 supplementary tables of the article, with `boinmc_compatible = TRUE` and
+  the settings of the program: 1,077 of the 1,088 cells lie within simulation
+  error, and the other 11 are explained by combinations with equal estimates,
+  which the program does not recognize as tied, and by its seeds, which end in
+  a cycle.
+* The simulated trials and the selection agree exactly with a separate
+  implementation written in Python, fed with the same random numbers.
 
 See `vignette("simFastBOIN-boin-et")`.
 
@@ -1280,6 +1379,10 @@ Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 Optimization Design Accommodating Backfill and Late-Onset Toxicity.
 *Therapeutic Innovation and Regulatory Science*.
 
+Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless Two-Stage
+Dose Optimization Design Integrating Backfill and Adaptive Randomization.
+*Clinical Trials*. doi:10.1177/17407745251350596.
+
 Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose Finding
 in Drug-Combination Trials. *Statistical Methods in Medical Research*, 26(5),
 2155-2167.
@@ -1325,6 +1428,10 @@ Optimization. *Pharmaceutical Statistics*, 25, e70092.
 Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2025). BOP2-FE: Bayesian
 Optimal Phase II Design With Futility and Efficacy Stopping Boundaries.
 *Journal of Biopharmaceutical Statistics*.
+
+Takeda, K. and Kojima, M. (2026). A Seamless Dose-Optimization Design for
+Monotherapy and Combination Therapy. *Statistical Methods in Medical
+Research*. doi:10.1177/09622802261488216.
 
 Yamaguchi, Y., Takeda, K. and Maruo, K. (2025). boinet: An R Package for
 Bayesian Optimal Interval Design for Dose Finding Based on Both Efficacy and

@@ -1,0 +1,569 @@
+table,scenario,design,quantity,dose,value
+Table 3,1,,DLT rate,1,0.12
+Table 3,1,,DLT rate,2,0.25
+Table 3,1,,DLT rate,3,0.42
+Table 3,1,,DLT rate,4,0.49
+Table 3,1,,DLT rate,5,0.55
+Table 3,1,,Response rate,1,0.181
+Table 3,1,,Response rate,2,0.349
+Table 3,1,,Response rate,3,0.439
+Table 3,1,,Response rate,4,0.519
+Table 3,1,,Response rate,5,0.596
+Table 3,1,,Utility,1,38.6
+Table 3,1,,Utility,2,45.2
+Table 3,1,,Utility,3,44.4
+Table 3,1,,Utility,4,46.6
+Table 3,1,,Utility,5,48.7
+Table 3,2,,DLT rate,1,0.04
+Table 3,2,,DLT rate,2,0.12
+Table 3,2,,DLT rate,3,0.25
+Table 3,2,,DLT rate,4,0.43
+Table 3,2,,DLT rate,5,0.63
+Table 3,2,,Response rate,1,0.152
+Table 3,2,,Response rate,2,0.181
+Table 3,2,,Response rate,3,0.349
+Table 3,2,,Response rate,4,0.439
+Table 3,2,,Response rate,5,0.519
+Table 3,2,,Utility,1,39.3
+Table 3,2,,Utility,2,38.6
+Table 3,2,,Utility,3,45.2
+Table 3,2,,Utility,4,44.0
+Table 3,2,,Utility,5,40.9
+Table 3,3,,DLT rate,1,0.02
+Table 3,3,,DLT rate,2,0.06
+Table 3,3,,DLT rate,3,0.1
+Table 3,3,,DLT rate,4,0.25
+Table 3,3,,DLT rate,5,0.4
+Table 3,3,,Response rate,1,0.103
+Table 3,3,,Response rate,2,0.152
+Table 3,3,,Response rate,3,0.181
+Table 3,3,,Response rate,4,0.349
+Table 3,3,,Response rate,5,0.439
+Table 3,3,,Utility,1,36.6
+Table 3,3,,Utility,2,38.6
+Table 3,3,,Utility,3,39.3
+Table 3,3,,Utility,4,45.2
+Table 3,3,,Utility,5,45.2
+Table 3,4,,DLT rate,1,0.02
+Table 3,4,,DLT rate,2,0.05
+Table 3,4,,DLT rate,3,0.08
+Table 3,4,,DLT rate,4,0.11
+Table 3,4,,DLT rate,5,0.25
+Table 3,4,,Response rate,1,0.046
+Table 3,4,,Response rate,2,0.103
+Table 3,4,,Response rate,3,0.152
+Table 3,4,,Response rate,4,0.181
+Table 3,4,,Response rate,5,0.349
+Table 3,4,,Utility,1,32.6
+Table 3,4,,Utility,2,35.6
+Table 3,4,,Utility,3,38.0
+Table 3,4,,Utility,4,38.9
+Table 3,4,,Utility,5,45.2
+Table 3,5,,DLT rate,1,0.12
+Table 3,5,,DLT rate,2,0.25
+Table 3,5,,DLT rate,3,0.42
+Table 3,5,,DLT rate,4,0.49
+Table 3,5,,DLT rate,5,0.55
+Table 3,5,,Response rate,1,0.349
+Table 3,5,,Response rate,2,0.349
+Table 3,5,,Response rate,3,0.359
+Table 3,5,,Response rate,4,0.359
+Table 3,5,,Response rate,5,0.359
+Table 3,5,,Utility,1,50.0
+Table 3,5,,Utility,2,45.2
+Table 3,5,,Utility,3,39.5
+Table 3,5,,Utility,4,36.9
+Table 3,5,,Utility,5,34.7
+Table 3,6,,DLT rate,1,0.04
+Table 3,6,,DLT rate,2,0.12
+Table 3,6,,DLT rate,3,0.25
+Table 3,6,,DLT rate,4,0.43
+Table 3,6,,DLT rate,5,0.63
+Table 3,6,,Response rate,1,0.181
+Table 3,6,,Response rate,2,0.349
+Table 3,6,,Response rate,3,0.349
+Table 3,6,,Response rate,4,0.359
+Table 3,6,,Response rate,5,0.359
+Table 3,6,,Utility,1,41.3
+Table 3,6,,Utility,2,50.0
+Table 3,6,,Utility,3,45.2
+Table 3,6,,Utility,4,39.1
+Table 3,6,,Utility,5,31.7
+Table 3,7,,DLT rate,1,0.02
+Table 3,7,,DLT rate,2,0.06
+Table 3,7,,DLT rate,3,0.1
+Table 3,7,,DLT rate,4,0.25
+Table 3,7,,DLT rate,5,0.4
+Table 3,7,,Response rate,1,0.152
+Table 3,7,,Response rate,2,0.181
+Table 3,7,,Response rate,3,0.349
+Table 3,7,,Response rate,4,0.349
+Table 3,7,,Response rate,5,0.359
+Table 3,7,,Utility,1,40.0
+Table 3,7,,Utility,2,40.6
+Table 3,7,,Utility,3,50.8
+Table 3,7,,Utility,4,45.2
+Table 3,7,,Utility,5,40.3
+Table 3,8,,DLT rate,1,0.02
+Table 3,8,,DLT rate,2,0.05
+Table 3,8,,DLT rate,3,0.08
+Table 3,8,,DLT rate,4,0.11
+Table 3,8,,DLT rate,5,0.25
+Table 3,8,,Response rate,1,0.103
+Table 3,8,,Response rate,2,0.152
+Table 3,8,,Response rate,3,0.181
+Table 3,8,,Response rate,4,0.349
+Table 3,8,,Response rate,5,0.349
+Table 3,8,,Utility,1,36.6
+Table 3,8,,Utility,2,39.0
+Table 3,8,,Utility,3,39.9
+Table 3,8,,Utility,4,50.4
+Table 3,8,,Utility,5,45.2
+Table S1,1,,Intercept,1,-2.197
+Table S1,1,,Intercept,2,-1.099
+Table S1,1,,Intercept,3,-0.619
+Table S1,1,,Intercept,4,-0.201
+Table S1,1,,Intercept,5,0.201
+Table S1,2,,Intercept,1,-2.442
+Table S1,2,,Intercept,2,-2.197
+Table S1,2,,Intercept,3,-1.099
+Table S1,2,,Intercept,4,-0.619
+Table S1,2,,Intercept,5,-0.201
+Table S1,3,,Intercept,1,-2.944
+Table S1,3,,Intercept,2,-2.442
+Table S1,3,,Intercept,3,-2.197
+Table S1,3,,Intercept,4,-1.099
+Table S1,3,,Intercept,5,-0.619
+Table S1,4,,Intercept,1,-3.892
+Table S1,4,,Intercept,2,-2.944
+Table S1,4,,Intercept,3,-2.442
+Table S1,4,,Intercept,4,-2.197
+Table S1,4,,Intercept,5,-1.099
+Table S1,5,,Intercept,1,-1.099
+Table S1,5,,Intercept,2,-1.099
+Table S1,5,,Intercept,3,-1.046
+Table S1,5,,Intercept,4,-1.046
+Table S1,5,,Intercept,5,-1.046
+Table S1,6,,Intercept,1,-2.197
+Table S1,6,,Intercept,2,-1.099
+Table S1,6,,Intercept,3,-1.099
+Table S1,6,,Intercept,4,-1.046
+Table S1,6,,Intercept,5,-1.046
+Table S1,7,,Intercept,1,-2.442
+Table S1,7,,Intercept,2,-2.197
+Table S1,7,,Intercept,3,-1.099
+Table S1,7,,Intercept,4,-1.099
+Table S1,7,,Intercept,5,-1.046
+Table S1,8,,Intercept,1,-2.944
+Table S1,8,,Intercept,2,-2.442
+Table S1,8,,Intercept,3,-2.197
+Table S1,8,,Intercept,4,-1.099
+Table S1,8,,Intercept,5,-1.099
+Table 4,1,BARD-BOIN,Patients,,39.45
+Table 4,1,BARD-BOIN,Duration,,17.77
+Table 4,1,BARD-BOIN,Imbalance X1,,4.50
+Table 4,1,BARD-BOIN,Imbalance X2,,4.48
+Table 4,1,BARD-BOIN,Imbalance X3,,12.59
+Table 4,1,BARD-BOIN,Imbalance allocation,,0.98
+Table 4,1,Pocock-Simon,Imbalance X1,,3.46
+Table 4,1,Pocock-Simon,Imbalance X2,,3.49
+Table 4,1,Pocock-Simon,Imbalance X3,,12.56
+Table 4,1,Pocock-Simon,Imbalance allocation,,0.82
+Table 4,1,BARD-BOIN,PCS1 (%),,51.58
+Table 4,1,BARD-BOIN,PCS2 (%),,48.70
+Table 4,1,BOIN-SR,Patients,,54.83
+Table 4,1,BOIN-SR,Duration,,24.72
+Table 4,1,BOIN-SR,Imbalance X1,,12.56
+Table 4,1,BOIN-SR,Imbalance X2,,12.57
+Table 4,1,BOIN-SR,Imbalance X3,,12.42
+Table 4,1,BOIN-SR,Imbalance allocation,,0
+Table 4,1,BOIN-SR,PCS1 (%),,49.87
+Table 4,1,BOIN-SR,PCS2 (%),,48.34
+Table 4,2,BARD-BOIN,Patients,,48.60
+Table 4,2,BARD-BOIN,Duration,,20.86
+Table 4,2,BARD-BOIN,Imbalance X1,,4.13
+Table 4,2,BARD-BOIN,Imbalance X2,,4.13
+Table 4,2,BARD-BOIN,Imbalance X3,,12.51
+Table 4,2,BARD-BOIN,Imbalance allocation,,0.87
+Table 4,2,Pocock-Simon,Imbalance X1,,3.48
+Table 4,2,Pocock-Simon,Imbalance X2,,3.49
+Table 4,2,Pocock-Simon,Imbalance X3,,12.58
+Table 4,2,Pocock-Simon,Imbalance allocation,,0.82
+Table 4,2,BARD-BOIN,PCS1 (%),,50.26
+Table 4,2,BARD-BOIN,PCS2 (%),,47.63
+Table 4,2,BOIN-SR,Patients,,63.50
+Table 4,2,BOIN-SR,Duration,,28.53
+Table 4,2,BOIN-SR,Imbalance X1,,12.60
+Table 4,2,BOIN-SR,Imbalance X2,,12.51
+Table 4,2,BOIN-SR,Imbalance X3,,12.53
+Table 4,2,BOIN-SR,Imbalance allocation,,0
+Table 4,2,BOIN-SR,PCS1 (%),,49.87
+Table 4,2,BOIN-SR,PCS2 (%),,48.14
+Table 4,3,BARD-BOIN,Patients,,53.35
+Table 4,3,BARD-BOIN,Duration,,22.39
+Table 4,3,BARD-BOIN,Imbalance X1,,3.83
+Table 4,3,BARD-BOIN,Imbalance X2,,3.81
+Table 4,3,BARD-BOIN,Imbalance X3,,12.57
+Table 4,3,BARD-BOIN,Imbalance allocation,,0.78
+Table 4,3,Pocock-Simon,Imbalance X1,,3.47
+Table 4,3,Pocock-Simon,Imbalance X2,,3.47
+Table 4,3,Pocock-Simon,Imbalance X3,,12.57
+Table 4,3,Pocock-Simon,Imbalance allocation,,0.82
+Table 4,3,BARD-BOIN,PCS1 (%),,51.17
+Table 4,3,BARD-BOIN,PCS2 (%),,47.31
+Table 4,3,BOIN-SR,Patients,,65.70
+Table 4,3,BOIN-SR,Duration,,29.86
+Table 4,3,BOIN-SR,Imbalance X1,,12.60
+Table 4,3,BOIN-SR,Imbalance X2,,12.55
+Table 4,3,BOIN-SR,Imbalance X3,,12.58
+Table 4,3,BOIN-SR,Imbalance allocation,,0
+Table 4,3,BOIN-SR,PCS1 (%),,50.30
+Table 4,3,BOIN-SR,PCS2 (%),,47.87
+Table 4,4,BARD-BOIN,Patients,,53.43
+Table 4,4,BARD-BOIN,Duration,,22.87
+Table 4,4,BARD-BOIN,Imbalance X1,,3.35
+Table 4,4,BARD-BOIN,Imbalance X2,,3.28
+Table 4,4,BARD-BOIN,Imbalance X3,,12.46
+Table 4,4,BARD-BOIN,Imbalance allocation,,0.65
+Table 4,4,Pocock-Simon,Imbalance X1,,3.48
+Table 4,4,Pocock-Simon,Imbalance X2,,3.46
+Table 4,4,Pocock-Simon,Imbalance X3,,12.54
+Table 4,4,Pocock-Simon,Imbalance allocation,,0.81
+Table 4,4,BARD-BOIN,PCS1 (%),,49.73
+Table 4,4,BARD-BOIN,PCS2 (%),,46.70
+Table 4,4,BOIN-SR,Patients,,64.83
+Table 4,4,BOIN-SR,Duration,,29.46
+Table 4,4,BOIN-SR,Imbalance X1,,12.55
+Table 4,4,BOIN-SR,Imbalance X2,,12.55
+Table 4,4,BOIN-SR,Imbalance X3,,12.55
+Table 4,4,BOIN-SR,Imbalance allocation,,0
+Table 4,4,BOIN-SR,PCS1 (%),,47.74
+Table 4,4,BOIN-SR,PCS2 (%),,45.25
+Table 4,5,BARD-BOIN,Patients,,39.53
+Table 4,5,BARD-BOIN,Duration,,17.36
+Table 4,5,BARD-BOIN,Imbalance X1,,4.80
+Table 4,5,BARD-BOIN,Imbalance X2,,4.72
+Table 4,5,BARD-BOIN,Imbalance X3,,12.57
+Table 4,5,BARD-BOIN,Imbalance allocation,,1.06
+Table 4,5,Pocock-Simon,Imbalance X1,,3.48
+Table 4,5,Pocock-Simon,Imbalance X2,,3.48
+Table 4,5,Pocock-Simon,Imbalance X3,,12.57
+Table 4,5,Pocock-Simon,Imbalance allocation,,0.82
+Table 4,5,BARD-BOIN,PCS1 (%),,69.42
+Table 4,5,BARD-BOIN,PCS2 (%),,71.51
+Table 4,5,BOIN-SR,Patients,,54.83
+Table 4,5,BOIN-SR,Duration,,24.72
+Table 4,5,BOIN-SR,Imbalance X1,,12.56
+Table 4,5,BOIN-SR,Imbalance X2,,12.57
+Table 4,5,BOIN-SR,Imbalance X3,,12.42
+Table 4,5,BOIN-SR,Imbalance allocation,,0
+Table 4,5,BOIN-SR,PCS1 (%),,66.32
+Table 4,5,BOIN-SR,PCS2 (%),,66.83
+Table 4,6,BARD-BOIN,Patients,,48.90
+Table 4,6,BARD-BOIN,Duration,,20.58
+Table 4,6,BARD-BOIN,Imbalance X1,,4.28
+Table 4,6,BARD-BOIN,Imbalance X2,,4.29
+Table 4,6,BARD-BOIN,Imbalance X3,,12.58
+Table 4,6,BARD-BOIN,Imbalance allocation,,0.90
+Table 4,6,Pocock-Simon,Imbalance X1,,3.47
+Table 4,6,Pocock-Simon,Imbalance X2,,3.50
+Table 4,6,Pocock-Simon,Imbalance X3,,12.53
+Table 4,6,Pocock-Simon,Imbalance allocation,,0.83
+Table 4,6,BARD-BOIN,PCS1 (%),,62.76
+Table 4,6,BARD-BOIN,PCS2 (%),,63.81
+Table 4,6,BOIN-SR,Patients,,63.50
+Table 4,6,BOIN-SR,Duration,,28.53
+Table 4,6,BOIN-SR,Imbalance X1,,12.60
+Table 4,6,BOIN-SR,Imbalance X2,,12.51
+Table 4,6,BOIN-SR,Imbalance X3,,12.53
+Table 4,6,BOIN-SR,Imbalance allocation,,0
+Table 4,6,BOIN-SR,PCS1 (%),,59.87
+Table 4,6,BOIN-SR,PCS2 (%),,61.12
+Table 4,7,BARD-BOIN,Patients,,54.24
+Table 4,7,BARD-BOIN,Duration,,22.16
+Table 4,7,BARD-BOIN,Imbalance X1,,3.91
+Table 4,7,BARD-BOIN,Imbalance X2,,3.94
+Table 4,7,BARD-BOIN,Imbalance X3,,12.61
+Table 4,7,BARD-BOIN,Imbalance allocation,,0.80
+Table 4,7,Pocock-Simon,Imbalance X1,,3.46
+Table 4,7,Pocock-Simon,Imbalance X2,,3.48
+Table 4,7,Pocock-Simon,Imbalance X3,,12.54
+Table 4,7,Pocock-Simon,Imbalance allocation,,0.82
+Table 4,7,BARD-BOIN,PCS1 (%),,57.87
+Table 4,7,BARD-BOIN,PCS2 (%),,61.69
+Table 4,7,BOIN-SR,Patients,,65.70
+Table 4,7,BOIN-SR,Duration,,29.86
+Table 4,7,BOIN-SR,Imbalance X1,,12.60
+Table 4,7,BOIN-SR,Imbalance X2,,12.55
+Table 4,7,BOIN-SR,Imbalance X3,,12.58
+Table 4,7,BOIN-SR,Imbalance allocation,,0
+Table 4,7,BOIN-SR,PCS1 (%),,54.72
+Table 4,7,BOIN-SR,PCS2 (%),,57.92
+Table 4,8,BARD-BOIN,Patients,,55.09
+Table 4,8,BARD-BOIN,Duration,,22.64
+Table 4,8,BARD-BOIN,Imbalance X1,,3.45
+Table 4,8,BARD-BOIN,Imbalance X2,,3.36
+Table 4,8,BARD-BOIN,Imbalance X3,,12.46
+Table 4,8,BARD-BOIN,Imbalance allocation,,0.68
+Table 4,8,Pocock-Simon,Imbalance X1,,3.48
+Table 4,8,Pocock-Simon,Imbalance X2,,3.47
+Table 4,8,Pocock-Simon,Imbalance X3,,12.62
+Table 4,8,Pocock-Simon,Imbalance allocation,,0.82
+Table 4,8,BARD-BOIN,PCS1 (%),,63.25
+Table 4,8,BARD-BOIN,PCS2 (%),,65.64
+Table 4,8,BOIN-SR,Patients,,64.83
+Table 4,8,BOIN-SR,Duration,,29.46
+Table 4,8,BOIN-SR,Imbalance X1,,12.55
+Table 4,8,BOIN-SR,Imbalance X2,,12.55
+Table 4,8,BOIN-SR,Imbalance X3,,12.55
+Table 4,8,BOIN-SR,Imbalance allocation,,0
+Table 4,8,BOIN-SR,PCS1 (%),,62.29
+Table 4,8,BOIN-SR,PCS2 (%),,65.11
+Table S2,1,BARD-BOIN,Bias of the response,,0.000
+Table S2,1,BARD-BOIN,Bias of the DLT,,-0.003
+Table S2,1,BARD-BOIN,MSE of the response,,0.017
+Table S2,1,BARD-BOIN,MSE of the DLT,,0.012
+Table S2,1,BOIN-SR,Bias of the response,,-0.001
+Table S2,1,BOIN-SR,Bias of the DLT,,0.001
+Table S2,1,BOIN-SR,MSE of the response,,0.020
+Table S2,1,BOIN-SR,MSE of the DLT,,0.016
+Table S2,2,BARD-BOIN,Bias of the response,,-0.001
+Table S2,2,BARD-BOIN,Bias of the DLT,,-0.017
+Table S2,2,BARD-BOIN,MSE of the response,,0.015
+Table S2,2,BARD-BOIN,MSE of the DLT,,0.011
+Table S2,2,BOIN-SR,Bias of the response,,0.000
+Table S2,2,BOIN-SR,Bias of the DLT,,0.000
+Table S2,2,BOIN-SR,MSE of the response,,0.018
+Table S2,2,BOIN-SR,MSE of the DLT,,0.013
+Table S2,3,BARD-BOIN,Bias of the response,,0.001
+Table S2,3,BARD-BOIN,Bias of the DLT,,-0.022
+Table S2,3,BARD-BOIN,MSE of the response,,0.015
+Table S2,3,BARD-BOIN,MSE of the DLT,,0.012
+Table S2,3,BOIN-SR,Bias of the response,,0.000
+Table S2,3,BOIN-SR,Bias of the DLT,,0.000
+Table S2,3,BOIN-SR,MSE of the response,,0.018
+Table S2,3,BOIN-SR,MSE of the DLT,,0.013
+Table S2,4,BARD-BOIN,Bias of the response,,0.000
+Table S2,4,BARD-BOIN,Bias of the DLT,,-0.019
+Table S2,4,BARD-BOIN,MSE of the response,,0.014
+Table S2,4,BARD-BOIN,MSE of the DLT,,0.012
+Table S2,4,BOIN-SR,Bias of the response,,0.000
+Table S2,4,BOIN-SR,Bias of the DLT,,0.000
+Table S2,4,BOIN-SR,MSE of the response,,0.017
+Table S2,4,BOIN-SR,MSE of the DLT,,0.012
+Table S2,5,BARD-BOIN,Bias of the response,,0.000
+Table S2,5,BARD-BOIN,Bias of the DLT,,-0.003
+Table S2,5,BARD-BOIN,MSE of the response,,0.019
+Table S2,5,BARD-BOIN,MSE of the DLT,,0.012
+Table S2,5,BOIN-SR,Bias of the response,,-0.002
+Table S2,5,BOIN-SR,Bias of the DLT,,0.001
+Table S2,5,BOIN-SR,MSE of the response,,0.023
+Table S2,5,BOIN-SR,MSE of the DLT,,0.016
+Table S2,6,BARD-BOIN,Bias of the response,,0.000
+Table S2,6,BARD-BOIN,Bias of the DLT,,-0.018
+Table S2,6,BARD-BOIN,MSE of the response,,0.018
+Table S2,6,BARD-BOIN,MSE of the DLT,,0.011
+Table S2,6,BOIN-SR,Bias of the response,,0.000
+Table S2,6,BOIN-SR,Bias of the DLT,,0.000
+Table S2,6,BOIN-SR,MSE of the response,,0.021
+Table S2,6,BOIN-SR,MSE of the DLT,,0.013
+Table S2,7,BARD-BOIN,Bias of the response,,-0.001
+Table S2,7,BARD-BOIN,Bias of the DLT,,-0.022
+Table S2,7,BARD-BOIN,MSE of the response,,0.018
+Table S2,7,BARD-BOIN,MSE of the DLT,,0.012
+Table S2,7,BOIN-SR,Bias of the response,,0.000
+Table S2,7,BOIN-SR,Bias of the DLT,,0.000
+Table S2,7,BOIN-SR,MSE of the response,,0.021
+Table S2,7,BOIN-SR,MSE of the DLT,,0.013
+Table S2,8,BARD-BOIN,Bias of the response,,0.001
+Table S2,8,BARD-BOIN,Bias of the DLT,,-0.020
+Table S2,8,BARD-BOIN,MSE of the response,,0.017
+Table S2,8,BARD-BOIN,MSE of the DLT,,0.012
+Table S2,8,BOIN-SR,Bias of the response,,0.000
+Table S2,8,BOIN-SR,Bias of the DLT,,0.000
+Table S2,8,BOIN-SR,MSE of the response,,0.021
+Table S2,8,BOIN-SR,MSE of the DLT,,0.012
+Table S3,1,BARD-BOIN,Stage 1 patients,,25.24
+Table S3,1,BARD-BOIN,PCS of the Stage 2 doses (%),,68.34
+Table S3,1,BARD-BOIN,Stage 1 patients at the lower dose,,10.55
+Table S3,1,BARD-BOIN,Stage 1 patients at the higher dose,,12.73
+Table S3,1,BARD-BOIN,Stage 1 difference,,4.6
+Table S3,1,BOIN-SR,Stage 1 patients,,20.91
+Table S3,1,BOIN-SR,PCS of the Stage 2 doses (%),,68.45
+Table S3,2,BARD-BOIN,Stage 1 patients,,31.62
+Table S3,2,BARD-BOIN,PCS of the Stage 2 doses (%),,66.27
+Table S3,2,BARD-BOIN,Stage 1 patients at the lower dose,,10.55
+Table S3,2,BARD-BOIN,Stage 1 patients at the higher dose,,12.29
+Table S3,2,BARD-BOIN,Stage 1 difference,,4.35
+Table S3,2,BOIN-SR,Stage 1 patients,,24.03
+Table S3,2,BOIN-SR,PCS of the Stage 2 doses (%),,68.10
+Table S3,3,BARD-BOIN,Stage 1 patients,,35.90
+Table S3,3,BARD-BOIN,PCS of the Stage 2 doses (%),,69.91
+Table S3,3,BARD-BOIN,Stage 1 patients at the lower dose,,10.97
+Table S3,3,BARD-BOIN,Stage 1 patients at the higher dose,,11.55
+Table S3,3,BARD-BOIN,Stage 1 difference,,3.92
+Table S3,3,BOIN-SR,Stage 1 patients,,25.80
+Table S3,3,BOIN-SR,PCS of the Stage 2 doses (%),,69.97
+Table S3,4,BARD-BOIN,Stage 1 patients,,34.12
+Table S3,4,BARD-BOIN,PCS of the Stage 2 doses (%),,62.73
+Table S3,4,BARD-BOIN,Stage 1 patients at the lower dose,,10.52
+Table S3,4,BARD-BOIN,Stage 1 patients at the higher dose,,10.13
+Table S3,4,BARD-BOIN,Stage 1 difference,,3.40
+Table S3,4,BOIN-SR,Stage 1 patients,,24.92
+Table S3,4,BOIN-SR,PCS of the Stage 2 doses (%),,64.05
+Table S3,5,BARD-BOIN,Stage 1 patients,,26.47
+Table S3,5,BARD-BOIN,PCS of the Stage 2 doses (%),,89.33
+Table S3,5,BARD-BOIN,Stage 1 patients at the lower dose,,11.94
+Table S3,5,BARD-BOIN,Stage 1 patients at the higher dose,,12.79
+Table S3,5,BARD-BOIN,Stage 1 difference,,3.96
+Table S3,5,BOIN-SR,Stage 1 patients,,20.91
+Table S3,5,BOIN-SR,PCS of the Stage 2 doses (%),,84.76
+Table S3,6,BARD-BOIN,Stage 1 patients,,32.72
+Table S3,6,BARD-BOIN,PCS of the Stage 2 doses (%),,88.19
+Table S3,6,BARD-BOIN,Stage 1 patients at the lower dose,,11.25
+Table S3,6,BARD-BOIN,Stage 1 patients at the higher dose,,12.41
+Table S3,6,BARD-BOIN,Stage 1 difference,,4.08
+Table S3,6,BOIN-SR,Stage 1 patients,,24.03
+Table S3,6,BOIN-SR,PCS of the Stage 2 doses (%),,84.82
+Table S3,7,BARD-BOIN,Stage 1 patients,,37.47
+Table S3,7,BARD-BOIN,PCS of the Stage 2 doses (%),,81.71
+Table S3,7,BARD-BOIN,Stage 1 patients at the lower dose,,11.59
+Table S3,7,BARD-BOIN,Stage 1 patients at the higher dose,,11.62
+Table S3,7,BARD-BOIN,Stage 1 difference,,3.71
+Table S3,7,BOIN-SR,Stage 1 patients,,25.80
+Table S3,7,BOIN-SR,PCS of the Stage 2 doses (%),,78.12
+Table S3,8,BARD-BOIN,Stage 1 patients,,36.66
+Table S3,8,BARD-BOIN,PCS of the Stage 2 doses (%),,88.85
+Table S3,8,BARD-BOIN,Stage 1 patients at the lower dose,,11.34
+Table S3,8,BARD-BOIN,Stage 1 patients at the higher dose,,10.20
+Table S3,8,BARD-BOIN,Stage 1 difference,,3.23
+Table S3,8,BOIN-SR,Stage 1 patients,,24.92
+Table S3,8,BOIN-SR,PCS of the Stage 2 doses (%),,89.02
+Table S6,1,,DLT rate,1,0.12
+Table S6,1,,DLT rate,2,0.25
+Table S6,1,,DLT rate,3,0.40
+Table S6,1,,Response rate,1,0.181
+Table S6,1,,Response rate,2,0.349
+Table S6,1,,Response rate,3,0.439
+Table S6,1,,Utility,1,38.6
+Table S6,1,,Utility,2,45.2
+Table S6,1,,Utility,3,44.4
+Table S6,2,,DLT rate,1,0.04
+Table S6,2,,DLT rate,2,0.12
+Table S6,2,,DLT rate,3,0.25
+Table S6,2,,Response rate,1,0.152
+Table S6,2,,Response rate,2,0.181
+Table S6,2,,Response rate,3,0.349
+Table S6,2,,Utility,1,39.3
+Table S6,2,,Utility,2,38.6
+Table S6,2,,Utility,3,45.2
+Table S6,3,,DLT rate,1,0.12
+Table S6,3,,DLT rate,2,0.25
+Table S6,3,,DLT rate,3,0.42
+Table S6,3,,Response rate,1,0.349
+Table S6,3,,Response rate,2,0.349
+Table S6,3,,Response rate,3,0.359
+Table S6,3,,Utility,1,50.0
+Table S6,3,,Utility,2,45.2
+Table S6,3,,Utility,3,39.5
+Table S6,4,,DLT rate,1,0.04
+Table S6,4,,DLT rate,2,0.12
+Table S6,4,,DLT rate,3,0.25
+Table S6,4,,Response rate,1,0.181
+Table S6,4,,Response rate,2,0.349
+Table S6,4,,Response rate,3,0.349
+Table S6,4,,Utility,1,41.3
+Table S6,4,,Utility,2,50.0
+Table S6,4,,Utility,3,45.2
+Table S7,1,,Intercept,1,-2.197
+Table S7,1,,Intercept,2,-1.099
+Table S7,1,,Intercept,3,-0.619
+Table S7,2,,Intercept,1,-2.442
+Table S7,2,,Intercept,2,-2.197
+Table S7,2,,Intercept,3,-1.099
+Table S7,3,,Intercept,1,-1.099
+Table S7,3,,Intercept,2,-1.099
+Table S7,3,,Intercept,3,-1.046
+Table S7,4,,Intercept,1,-2.197
+Table S7,4,,Intercept,2,-1.099
+Table S7,4,,Intercept,3,-1.099
+Table S8,1,BARD-BOIN,Patients,,37.85
+Table S8,1,BARD-BOIN,Duration,,16.45
+Table S8,1,BARD-BOIN,Imbalance X1,,3.00
+Table S8,1,BARD-BOIN,Imbalance X2,,2.93
+Table S8,1,BARD-BOIN,Imbalance X3,,12.44
+Table S8,1,BARD-BOIN,Imbalance allocation,,0.57
+Table S8,1,Pocock-Simon,Imbalance X1,,3.46
+Table S8,1,Pocock-Simon,Imbalance X2,,3.52
+Table S8,1,Pocock-Simon,Imbalance X3,,12.57
+Table S8,1,Pocock-Simon,Imbalance allocation,,0.82
+Table S8,1,BARD-BOIN,PCS1 (%),,50.05
+Table S8,1,BARD-BOIN,PCS2 (%),,47.58
+Table S8,1,BOIN-SR,Patients,,50.12
+Table S8,1,BOIN-SR,Duration,,21.88
+Table S8,1,BOIN-SR,Imbalance X1,,12.55
+Table S8,1,BOIN-SR,Imbalance X2,,12.62
+Table S8,1,BOIN-SR,Imbalance X3,,12.61
+Table S8,1,BOIN-SR,Imbalance allocation,,0
+Table S8,1,BOIN-SR,PCS1 (%),,50.65
+Table S8,1,BOIN-SR,PCS2 (%),,48.89
+Table S8,2,BARD-BOIN,Patients,,43.94
+Table S8,2,BARD-BOIN,Duration,,18.59
+Table S8,2,BARD-BOIN,Imbalance X1,,2.85
+Table S8,2,BARD-BOIN,Imbalance X2,,2.80
+Table S8,2,BARD-BOIN,Imbalance X3,,12.54
+Table S8,2,BARD-BOIN,Imbalance allocation,,0.53
+Table S8,2,Pocock-Simon,Imbalance X1,,3.45
+Table S8,2,Pocock-Simon,Imbalance X2,,3.50
+Table S8,2,Pocock-Simon,Imbalance X3,,12.47
+Table S8,2,Pocock-Simon,Imbalance allocation,,0.82
+Table S8,2,BARD-BOIN,PCS1 (%),,50.54
+Table S8,2,BARD-BOIN,PCS2 (%),,48.11
+Table S8,2,BOIN-SR,Patients,,56.18
+Table S8,2,BOIN-SR,Duration,,24.22
+Table S8,2,BOIN-SR,Imbalance X1,,12.57
+Table S8,2,BOIN-SR,Imbalance X2,,12.47
+Table S8,2,BOIN-SR,Imbalance X3,,12.57
+Table S8,2,BOIN-SR,Imbalance allocation,,0
+Table S8,2,BOIN-SR,PCS1 (%),,47.91
+Table S8,2,BOIN-SR,PCS2 (%),,46.03
+Table S8,3,BARD-BOIN,Patients,,37.88
+Table S8,3,BARD-BOIN,Duration,,16.07
+Table S8,3,BARD-BOIN,Imbalance X1,,3.11
+Table S8,3,BARD-BOIN,Imbalance X2,,3.02
+Table S8,3,BARD-BOIN,Imbalance X3,,12.42
+Table S8,3,BARD-BOIN,Imbalance allocation,,0.58
+Table S8,3,Pocock-Simon,Imbalance X1,,3.44
+Table S8,3,Pocock-Simon,Imbalance X2,,3.48
+Table S8,3,Pocock-Simon,Imbalance X3,,12.69
+Table S8,3,Pocock-Simon,Imbalance allocation,,0.82
+Table S8,3,BARD-BOIN,PCS1 (%),,68.07
+Table S8,3,BARD-BOIN,PCS2 (%),,69.92
+Table S8,3,BOIN-SR,Patients,,50.11
+Table S8,3,BOIN-SR,Duration,,21.87
+Table S8,3,BOIN-SR,Imbalance X1,,12.53
+Table S8,3,BOIN-SR,Imbalance X2,,12.65
+Table S8,3,BOIN-SR,Imbalance X3,,12.61
+Table S8,3,BOIN-SR,Imbalance allocation,,0
+Table S8,3,BOIN-SR,PCS1 (%),,65.34
+Table S8,3,BOIN-SR,PCS2 (%),,65.92
+Table S8,4,BARD-BOIN,Patients,,43.96
+Table S8,4,BARD-BOIN,Duration,,18.38
+Table S8,4,BARD-BOIN,Imbalance X1,,2.89
+Table S8,4,BARD-BOIN,Imbalance X2,,2.87
+Table S8,4,BARD-BOIN,Imbalance X3,,12.48
+Table S8,4,BARD-BOIN,Imbalance allocation,,0.55
+Table S8,4,Pocock-Simon,Imbalance X1,,3.45
+Table S8,4,Pocock-Simon,Imbalance X2,,3.50
+Table S8,4,Pocock-Simon,Imbalance X3,,12.45
+Table S8,4,Pocock-Simon,Imbalance allocation,,0.82
+Table S8,4,BARD-BOIN,PCS1 (%),,71.49
+Table S8,4,BARD-BOIN,PCS2 (%),,72.05
+Table S8,4,BOIN-SR,Patients,,56.18
+Table S8,4,BOIN-SR,Duration,,24.22
+Table S8,4,BOIN-SR,Imbalance X1,,12.57
+Table S8,4,BOIN-SR,Imbalance X2,,12.47
+Table S8,4,BOIN-SR,Imbalance X3,,12.57
+Table S8,4,BOIN-SR,Imbalance allocation,,0
+Table S8,4,BOIN-SR,PCS1 (%),,70.89
+Table S8,4,BOIN-SR,PCS2 (%),,72.05

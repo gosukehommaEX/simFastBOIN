@@ -61,6 +61,15 @@ struct BfEtDesign {
   int max_n;
   double target;                 // target DLT probability (OBD selection)
   double psi00, psi01, psi10, psi11;  // scores of the utility
+  // The two switches below are used by the subtrials of BOIN-MC only.
+  bool no_backfill;              // the patients arriving between two cohorts
+                                 // are not enrolled
+  bool shared_resp_n;            // the response rates behind the choice of a
+                                 // backfill dose divide by the effective
+                                 // number of patients of the highest tried
+                                 // dose at the last decision (the code of
+                                 // Takeda and Kojima, 2026)
+  BfEtDesign() : no_backfill(false), shared_resp_n(false) {}
 };
 
 // Utility of a dose with response rate pe and DLT rate pt, rounded to ten
@@ -81,6 +90,19 @@ inline double quantile_type7(std::vector<double> x, double prob) {
   const int lo = static_cast<int>(std::floor(h));
   if (lo >= n - 1) return x[n - 1];
   return x[lo] + (h - lo) * (x[lo + 1] - x[lo]);
+}
+
+// Effective number of patients for the response rate of dose j at time t, the
+// denominator of et_tite_rates().
+inline double bf_effective_resp_n(const std::vector<EtPatient>& pts, int j,
+                                  double t, const EtTiming& tm) {
+  int done = 0;
+  double followed = 0.0;
+  for (std::size_t i = 0; i < pts.size(); ++i) {
+    if (pts[i].dose != j) continue;
+    if (pts[i].end_resp <= t) ++done; else followed += t - pts[i].enter;
+  }
+  return static_cast<double>(done) + followed / tm.resp_window;
 }
 
 // OBD among the evaluated doses (0-based positions) from the isotonic DLT
@@ -122,26 +144,25 @@ inline int bf_obd_choose(const std::vector<double>& probt,
   return -1;
 }
 
-// Simulate a single BF-BOIN-ET trial and select its OBD.
+// Enroll and treat the patients of a single BF-BOIN-ET trial.
 //
 // nn, nb, yy and xx receive the patients, the backfilled patients, and the
 // DLTs and responses observed at the last decision at every dose; yb and xb
-// the DLTs and responses among the backfilled patients. obd is 1-based, or 0
-// when none is selected; early_stop is the early stop of the reference, when
-// every dose is excluded. duration is the time at which the last patient
-// finishes both assessments.
+// the DLTs and responses among the backfilled patients. pts receives the
+// patients and n_esc the number of them in the escalation cohorts. early_stop
+// is the early stop of the reference, when every dose is excluded. duration is
+// the time at which the last patient finishes both assessments.
 //
 // For every cohort, rng() is called for the times between the arrivals of its
 // patients, twice for each of its patients in arrival order, then for the
 // arrivals until the next cohort, then twice for each backfilled patient.
 template <class Rng>
-inline void simulate_bf_et_one(const BfEtDesign& des, const EtTiming& tm,
-                               Rng& rng, std::vector<int>& nn,
-                               std::vector<int>& nb, std::vector<int>& yy,
-                               std::vector<int>& xx, std::vector<int>& yb,
-                               std::vector<int>& xb, int& cohorts_used,
-                               int& stop_code, bool& early_stop, int& obd,
-                               double& duration) {
+inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
+                        std::vector<EtPatient>& pts, std::vector<int>& nn,
+                        std::vector<int>& nb, std::vector<int>& yy,
+                        std::vector<int>& xx, std::vector<int>& yb,
+                        std::vector<int>& xb, int& n_esc, int& cohorts_used,
+                        int& stop_code, bool& early_stop, double& duration) {
   const int n_doses = static_cast<int>(des.p_true.size());
   const int n_cohorts = static_cast<int>(des.cohort_size.size());
   const int w = des.max_n + 1;
@@ -154,11 +175,12 @@ inline void simulate_bf_et_one(const BfEtDesign& des, const EtTiming& tm,
   std::vector<double> pt(n_doses, 0.0), pe(n_doses, 0.0);
   std::vector<char> elim_tox(n_doses, 0), elim_eff(n_doses, 0), adm(n_doses);
   std::vector<int> bdose;        // backfill doses (0-based), ascending
-  std::vector<EtPatient> pts;
+  double resp_n = 1.0;           // used with shared_resp_n only
+  pts.clear();
 
   int n_esc_max = 0;
   for (int i = 0; i < n_cohorts; ++i) n_esc_max += des.cohort_size[i];
-  int n_esc = 0;
+  n_esc = 0;
   double t_curr = 0.0;
   int cur = des.start_dose;
   cohorts_used = 0;
@@ -214,7 +236,7 @@ inline void simulate_bf_et_one(const BfEtDesign& des, const EtTiming& tm,
     queue.pop_back();
 
     // Backfilling.
-    if (cur != 1 && !bdose.empty()) {
+    if (!des.no_backfill && cur != 1 && !bdose.empty()) {
       for (std::size_t qi = 0; qi < queue.size(); ++qi) {
         const double tq = queue[qi];
         std::vector<int> eva;
@@ -223,7 +245,14 @@ inline void simulate_bf_et_one(const BfEtDesign& des, const EtTiming& tm,
           if (nn[j] != 0 && nn[j] < des.n_stop) eva.push_back(j);
         }
         if (eva.empty()) break;
-        if (qi != 0) et_tite_rates(pts, tq, tm, nn, yy, xx, pt, pe);
+        if (qi != 0) {
+          et_tite_rates(pts, tq, tm, nn, yy, xx, pt, pe);
+          if (des.shared_resp_n) {
+            for (int j = 0; j < n_doses; ++j) {
+              if (nn[j] > 0) pe[j] = xx[j] / resp_n;
+            }
+          }
+        }
         std::vector<double> est(eva.size());
         for (std::size_t k = 0; k < eva.size(); ++k) est[k] = pt[eva[k]];
         pava_equal(est);
@@ -247,6 +276,13 @@ inline void simulate_bf_et_one(const BfEtDesign& des, const EtTiming& tm,
 
     // Decision for the next cohort.
     et_tite_rates(pts, t_curr, tm, nn, yy, xx, pt, pe);
+    if (des.shared_resp_n) {
+      int top_tried = 0;
+      for (int j = 0; j < n_doses; ++j) {
+        if (nn[j] > 0) top_tried = j;
+      }
+      resp_n = bf_effective_resp_n(pts, top_tried, t_curr, tm);
+    }
     std::fill(yb.begin(), yb.end(), 0);
     std::fill(xb.begin(), xb.end(), 0);
     for (std::size_t q = 0; q < pts.size(); ++q) {
@@ -358,8 +394,30 @@ inline void simulate_bf_et_one(const BfEtDesign& des, const EtTiming& tm,
   for (std::size_t q = 0; q < pts.size(); ++q) {
     duration = std::max(duration, std::max(pts[q].end_tox, pts[q].end_resp));
   }
+}
 
-  // OBD from the data at the last decision.
+// Simulate a single BF-BOIN-ET trial with bf_et_treat() and select its OBD
+// from the data at the last decision. obd is 1-based, or 0 when none is
+// selected.
+template <class Rng>
+inline void simulate_bf_et_one(const BfEtDesign& des, const EtTiming& tm,
+                               Rng& rng, std::vector<int>& nn,
+                               std::vector<int>& nb, std::vector<int>& yy,
+                               std::vector<int>& xx, std::vector<int>& yb,
+                               std::vector<int>& xb, int& cohorts_used,
+                               int& stop_code, bool& early_stop, int& obd,
+                               double& duration) {
+  const int n_doses = static_cast<int>(des.p_true.size());
+  const int w = des.max_n + 1;
+  int n_esc_max = 0;
+  for (std::size_t i = 0; i < des.cohort_size.size(); ++i) {
+    n_esc_max += des.cohort_size[i];
+  }
+  std::vector<EtPatient> pts;
+  int n_esc = 0;
+  bf_et_treat(des, tm, rng, pts, nn, nb, yy, xx, yb, xb, n_esc, cohorts_used,
+              stop_code, early_stop, duration);
+
   obd = 0;
   if (static_cast<int>(pts.size()) < n_esc_max && early_stop) return;
   std::vector<int> eva;
