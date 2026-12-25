@@ -88,7 +88,7 @@ machine. The times are read from
 <div class="section level2">
 <h2 id="what-is-measured">What is measured<a class="anchor" aria-label="anchor" href="#what-is-measured"></a>
 </h2>
-<p>The time of 11 designs is compared with that of a reference
+<p>The time of 12 designs is compared with that of a reference
 implementation, in another R package or in the code of the authors of
 the design. Both run the same settings and the same number of trials:
 those of the comparison of the design in <code>inst/validation/</code>
@@ -148,6 +148,15 @@ these runs, each on a number of designs:</p>
 <td align="right">21</td>
 </tr>
 <tr class="even">
+<td align="left">2026-12-26</td>
+<td align="left">Windows 11 x64 (build 26300)</td>
+<td align="left">Intel(R) Core(TM) Ultra 7 155H</td>
+<td align="right">16</td>
+<td align="left">4.6.1</td>
+<td align="left">2.3.0.9000</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
 <td align="left">2026-12-25</td>
 <td align="left">Windows 11 x64 (build 26300)</td>
 <td align="left">Intel(R) Core(TM) Ultra 7 155H</td>
@@ -185,6 +194,10 @@ have no version; the versions of the reference packages were</p>
 <td align="left">0.1.10</td>
 </tr>
 <tr class="odd">
+<td align="left">PoPdesign</td>
+<td align="left">1.1.0</td>
+</tr>
+<tr class="even">
 <td align="left">escalation</td>
 <td align="left">0.2.3</td>
 </tr>
@@ -306,6 +319,15 @@ al. (2023)</td>
 <td align="left">240</td>
 </tr>
 <tr class="odd">
+<td align="left">PoP</td>
+<td align="left">10,000</td>
+<td align="left">PoPdesign::get.oc.pop()</td>
+<td align="left">5.4</td>
+<td align="left">sim_pop()</td>
+<td align="left">0.051</td>
+<td align="left">110</td>
+</tr>
+<tr class="even">
 <td align="left">BOIN12</td>
 <td align="left">2,000</td>
 <td align="left">escalation::simulate_trials()</td>
@@ -314,7 +336,7 @@ al. (2023)</td>
 <td align="left">0.031</td>
 <td align="left">3,900</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BOIN-ETC</td>
 <td align="left">1,000</td>
 <td align="left">get.oc.BOINETC() of Kakizume et al. (2024)</td>
@@ -547,113 +569,118 @@ one month, three patients a month (compare-with-bfboinet.R)</td>
 elim_rule = “count” (compare-with-UnifiedDoseFinding.R)</td>
 </tr>
 <tr class="odd">
+<td align="left">PoP</td>
+<td align="left">Scenario 2 of Fu, Zhou and Lee (2025), 12 cohorts of
+three (compare-with-PoPdesign.R)</td>
+</tr>
+<tr class="even">
 <td align="left">BOIN12</td>
 <td align="left">Scenario 1 of Lin et al. (2020), 12 cohorts of three
 (compare-with-escalation.R)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">iBOIN</td>
 <td align="left">Scenario 3 of Zhou et al. (2021), prior_ess = 3, 10
 cohorts of three (vignette)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Accelerated BOIN</td>
 <td align="left">titration_doses = 2, n_earlystop = 6, eight cohorts of
 three (vignette)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">TITE-BOIN, imputation</td>
 <td align="left">Window of three months, two patients a month, 10
 cohorts of three (vignette)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">TITE-BOIN, ESS</td>
 <td align="left">Window of three months, two patients a month, 10
 cohorts of three (vignette)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BF-BOIN</td>
 <td align="left">Setting of Zhao et al. (2024), window of one month,
 three patients a month (vignette)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">BE-BOIN</td>
 <td align="left">Scenario of Zhao et al. (2024), window of three months,
 two patients a month (vignette)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">TITE-BOIN12</td>
 <td align="left">Scenario 1 of Lin et al. (2020), windows of 45 and 60
 days, three patients every 30 days, 12 cohorts of three (vignette)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">U-BOIN</td>
 <td align="left">Scenario 1 of Simulation A of Zhou, Lee and Yuan
 (2019), 18 cohorts of three (vignette)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Comb-BOIN12</td>
 <td align="left">Scenario 16 of Lu et al. (2025) (2 x 3), 14 cohorts of
 three (vignette)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">TITE-Comb-BOIN12</td>
 <td align="left">Scenario 16 of Lu et al. (2025), windows of one and two
 months, two patients a month (vignette)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BOIN-ETC</td>
 <td align="left">Scenario 1 of Kakizume et al. (2024) (2 x 3),
 BOIN-ETC1, eight cohorts of three, n_earlystop = 6, the rules of the
 code of the authors (compare-with-BOINETC.R)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">BOIN-CS</td>
 <td align="left">Scenario 8 of Chen, Zhou et al. (2026), eight
 combinations of a 4 x 4 matrix, 15 cohorts of three, n_earlystop = 9
 (vignette)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">BOIN-CE</td>
 <td align="left">Scenario 8 of Chen, Zhou et al. (2026), the
 combinations of BOIN-CS, 15 cohorts of three, n_earlystop = 9
 (vignette)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">iBOIN-ET</td>
 <td align="left">Five doses, prior_ess = 5, 10 cohorts of three
 (vignette)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">PKBOIN-12</td>
 <td align="left">Scenario 5 of Sun and Tu (2025), 15 cohorts of three
 (vignette)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">TITE-PKBOIN-12</td>
 <td align="left">Scenario 5 of Sun and Tu (2025), windows of 30 and 60
 days, a patient every 10 days, 15 cohorts of three (vignette)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Two-stage design with backfill</td>
 <td align="left">Scenario 4 of Takeda et al. (2026), window of one
 month, three patients a month, up to 48 patients at a dose, the
 boundaries of the second stage found beforehand by two_stage_boundary()
 (vignette)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">BOIN-MC</td>
 <td align="left">Scenario 1 of Takeda and Kojima (2026) (5 x 2 and drug
 A alone), windows of one and two months, two patients a month, 10
 cohorts of three in a subtrial (vignette)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">MAB-BOIN</td>
 <td align="left">Scenario 2 of Kojima and Takeda (2026), windows of 30
 and 45 days, one patient every ten days, upper confidence bound
 (vignette)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">BARD</td>
 <td align="left">Scenario 2 of Zhao et al. (2025), window of one month,
 three patients a month, three prognostic factors (vignette)</td>

@@ -8,7 +8,7 @@ written by `inst/benchmark/benchmark.R`.
 
 ## What is measured
 
-The time of 11 designs is compared with that of a reference
+The time of 12 designs is compared with that of a reference
 implementation, in another R package or in the code of the authors of
 the design. Both run the same settings and the same number of trials:
 those of the comparison of the design in `inst/validation/` or
@@ -43,6 +43,7 @@ these runs, each on a number of designs:
 | Date | System | Processor | Cores | R | simFastBOIN | Designs |
 |:---|:---|:---|---:|:---|:---|---:|
 | 2026-11-27 | Windows 11 x64 (build 26200) | Intel(R) Core(TM) Ultra 7 155H | 16 | 4.6.1 | 2.3.0 | 21 |
+| 2026-12-26 | Windows 11 x64 (build 26300) | Intel(R) Core(TM) Ultra 7 155H | 16 | 4.6.1 | 2.3.0.9000 | 1 |
 | 2026-12-25 | Windows 11 x64 (build 26300) | Intel(R) Core(TM) Ultra 7 155H | 16 | 4.6.1 | 2.3.0.9000 | 9 |
 
 “Cores” are the physical cores; the simulations of the package run on
@@ -56,6 +57,7 @@ version; the versions of the reference packages were
 | boinet             | 1.6.0   |
 | bfboinet           | 1.1.0   |
 | UnifiedDoseFinding | 0.1.10  |
+| PoPdesign          | 1.1.0   |
 | escalation         | 0.2.3   |
 
 ## Designs compared with a reference implementation
@@ -72,6 +74,7 @@ version; the versions of the reference packages were
 | TITE-gBOIN-ET, program of the article | 1,000 | simulation1_TITE-gBOIN-ET.R of Takeda et al. (2023) | 23 | sim_tite_gboin_et() | 0.085 | 270 |
 | BF-BOIN-ET | 1,000 | bfboinet::get.oc.backboinet() | 280 | sim_bf_boin_et() | 0.026 | 11,000 |
 | gBOIN | 4,000 | UnifiedDoseFinding::get_oc_QuasiBOIN() | 8 | sim_gboin() | 0.033 | 240 |
+| PoP | 10,000 | PoPdesign::get.oc.pop() | 5.4 | sim_pop() | 0.051 | 110 |
 | BOIN12 | 2,000 | escalation::simulate_trials() | 120 | sim_boin12() | 0.031 | 3,900 |
 | BOIN-ETC | 1,000 | get.oc.BOINETC() of Kakizume et al. (2024) | 0.41 | sim_boin_etc() | 0.015 | 28 |
 
@@ -136,6 +139,7 @@ observed response rates, the selection is much faster.
 | TITE-gBOIN-ET, program of the article | Scenario 1 of Takeda et al. (2023), windows of 30 and 60 days, a patient every 10 days, 12 cohorts of three; the program of the supporting information as published (reproduce_Takeda2023.R) |
 | BF-BOIN-ET | Example of ‘bfboinet’, 10 cohorts of three, windows of one month, three patients a month (compare-with-bfboinet.R) |
 | gBOIN | Scenario 1 of Mu et al. (2019), 10 cohorts of three, elim_rule = “count” (compare-with-UnifiedDoseFinding.R) |
+| PoP | Scenario 2 of Fu, Zhou and Lee (2025), 12 cohorts of three (compare-with-PoPdesign.R) |
 | BOIN12 | Scenario 1 of Lin et al. (2020), 12 cohorts of three (compare-with-escalation.R) |
 | iBOIN | Scenario 3 of Zhou et al. (2021), prior_ess = 3, 10 cohorts of three (vignette) |
 | Accelerated BOIN | titration_doses = 2, n_earlystop = 6, eight cohorts of three (vignette) |
