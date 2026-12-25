@@ -30,7 +30,8 @@ comb_boin12_simulate(
   no_candidate = c("nearest", "stop"),
   resp_cor = 0,
   resp_cor_type = c("copula", "binary"),
-  seed = 123
+  seed = 123,
+  paired = FALSE
 )
 }
 \arguments{
@@ -126,6 +127,11 @@ in \code{\link{sim_boin12}}.}
 
 \item{seed}{Integer scalar or \code{NULL}. Random seed. The state of the calling
 session is restored on exit. Defaults to 123.}
+
+\item{paired}{Logical scalar. Give each simulated patient the same latent outcomes
+whatever the design, so that designs simulated with the same \code{seed}
+can be compared with few trials, see \code{\link{oc_difference}}.
+Defaults to \code{FALSE}.}
 }
 \value{
 An object of class \code{comb_boin12_trials}, which is a list with

@@ -98,7 +98,7 @@ sim_tite_gboin_et <- function(target, target_resp, p_grade, p_resp_grade,
                               t_low = NULL, t_upp = NULL, e_low = NULL,
                               e_upp = NULL, psi00 = 40, psi11 = 60,
                               keep_trials = FALSE, verbose = FALSE,
-                              seed = 123) {
+                              seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   accrual <- match.arg(accrual)
@@ -123,7 +123,7 @@ sim_tite_gboin_et <- function(target, target_resp, p_grade, p_resp_grade,
     lambda2 = lambda2, eta1 = eta1, cutoff_eli = cutoff_eli,
     cutoff_eli_resp = cutoff_eli_resp, p_eli = p_eli,
     p_eli_resp = p_eli_resp, boinet_compatible = boinet_compatible,
-    prior = prior, seed = seed
+    prior = prior, seed = seed, paired = paired
   )
 
   if (verbose) message("Selecting the OBD ...")

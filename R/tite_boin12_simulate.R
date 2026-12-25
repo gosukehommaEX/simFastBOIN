@@ -179,7 +179,7 @@ tite_boin12_simulate <- function(target, target_resp, p_true, p_resp,
                                  explore_from = c("any", "admissible"),
                                  resp_cor = 0,
                                  resp_cor_type = c("copula", "binary"),
-                                 seed = 123) {
+                                 seed = 123, paired = FALSE) {
 
   accrual <- match.arg(accrual)
   event_time <- match.arg(event_time)
@@ -280,7 +280,8 @@ tite_boin12_simulate <- function(target, target_resp, p_true, p_resp,
     scale_t = par_t$scale,
     shape_e = par_e$shape,
     scale_e = par_e$scale,
-    min_completed_share = as.numeric(min_completed_share)
+    min_completed_share = as.numeric(min_completed_share),
+    paired_key = paired_key(paired)
   )
 
   dose_names <- paste0("DL", seq_len(n_doses))
@@ -337,7 +338,8 @@ tite_boin12_simulate <- function(target, target_resp, p_true, p_resp,
         resp_cor = resp_cor,
         resp_cor_type = resp_cor_type,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "boin12_trials"

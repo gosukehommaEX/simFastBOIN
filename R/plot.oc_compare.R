@@ -50,19 +50,8 @@ plot.oc_compare <- function(x,
       !all(c("design", "scenario", "pct_correct") %in% names(x))) {
     stop("'x' must be the result of oc_compare()", call. = FALSE)
   }
-  labels <- c(pct_correct = "Correct selection (%)",
-              n_pts_correct = "Patients at the correct dose",
-              pct_patients_correct = "Patients at the correct dose (%)",
-              pct_overdose_selected = "Overdose selected (%)",
-              n_pts_overdose = "Patients at overdoses",
-              pct_patients_overdose = "Patients at overdoses (%)",
-              pct_no_selection = "No selection (%)",
-              total_n_pts = "Patients", duration = "Duration")
-  if (!is.character(metrics) || length(metrics) == 0L ||
-      !all(metrics %in% names(labels))) {
-    stop("'metrics' must name columns among ",
-         paste0("'", names(labels), "'", collapse = ", "), call. = FALSE)
-  }
+  labels <- oc_metric_labels()
+  oc_check_metrics(metrics)
   if (!is.numeric(text_size) || length(text_size) != 1L ||
       !is.finite(text_size) || text_size <= 0) {
     stop("'text_size' must be a single positive number", call. = FALSE)

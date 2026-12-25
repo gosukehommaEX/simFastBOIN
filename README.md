@@ -120,7 +120,9 @@ where one exists, with a reference implementation in another R package, and
 its engine agrees trial by trial with a separate implementation in Python;
 the sections below give the results.
 
-The development version adds seven more. The BOIN-CS design of Chen, Zhou et
+The development version adds eight more. The PoP design of Fu, Zhou and Lee
+(2025) decides from a predictive Bayes factor in the place of a fixed interval
+(`sim_pop()`). The BOIN-CS design of Chen, Zhou et
 al. (2026) runs the drug-combination design on selected combinations of the
 dose matrix, given by `dose_set` in `sim_comb_boin()`, and BOIN-CE, from the
 same article, changes the direction of a de-escalation
@@ -144,7 +146,7 @@ same way.
 The development version also serves the conduct of a trial with every design.
 Where the decisions fit in a table, there is a function for it, with a figure
 for a protocol or a presentation: `plot()` takes the decision tables and
-boundaries of iBOIN, gBOIN, BOIN-ET, iBOIN-ET, gBOIN-ET, TITE-BOIN-ET,
+boundaries of iBOIN, gBOIN, PoP, BOIN-ET, iBOIN-ET, gBOIN-ET, TITE-BOIN-ET,
 TITE-gBOIN-ET, BOIN12, U-BOIN and the two-stage design, as it does those of
 BOIN and TITE-BOIN. For the other designs, a function such as
 `bf_boin_next()` takes the data of the trial and returns the next dose with the
@@ -154,7 +156,11 @@ For every design but the waterfall design, `oc_scenarios()`, `oc_results()`
 and `oc_compare()` set the operating characteristics of several designs and
 scenarios side by side and judge them against the true MTDs and OBDs, with
 `print()` and `plot()` methods; `vignette("simFastBOIN-comparison")` applies
-them to every family of designs.
+them to every family of designs. With `paired = TRUE`, new in the development
+version, the simulation functions treat the same simulated patients in every
+design, the potential outcome simulation of Sweeting et al. (2025), and
+`oc_difference()` estimates the difference between designs from far fewer
+trials.
 
 ## Installation
 
@@ -318,6 +324,17 @@ sim_comb_boin(
 | `sim_gboin_multi()` | Operating characteristics across scenarios |
 | `gboin_simulate()` | Raw trial data from the engine, with the patients of each grade |
 | `gboin_select_mtd()` | MTD selection from the total scores |
+
+**Predictive Bayes factor (PoP)**
+
+| Function | Purpose |
+|---|---|
+| `pop_cutoff()` | Cutoffs of the predictive Bayes factor from the losses of wrong decisions |
+| `pop_boundary()` | Integer decision boundaries by sample size |
+| `pop_decision_table()` | Decision table indexed by DLTs and patients, with `print()` and `plot()` methods |
+| `sim_pop()` | Operating characteristics for one scenario |
+| `sim_pop_multi()` | Operating characteristics across scenarios |
+| `pop_simulate()` | Raw trial data from the engine |
 
 **Time-to-event BOIN (TITE-BOIN)**
 
@@ -521,6 +538,7 @@ sim_comb_boin(
 | `oc_scenarios()` | True scenarios with the utilities and the true MTDs and OBDs |
 | `oc_results()` | Results of several designs and scenarios in one long table |
 | `oc_compare()` | Several designs judged against the true doses: correct selection, overdosing, sample size |
+| `oc_difference()` | Differences between designs with their Monte Carlo errors, most precise for designs simulated with `paired = TRUE` |
 
 ## Design options
 
@@ -628,6 +646,44 @@ How the implementation is checked:
   in Python, fed with the same random numbers.
 
 See `vignette("simFastBOIN-introduction")` for both designs.
+
+## A predictive Bayes factor: the PoP design
+
+The posterior predictive (PoP) design of Fu, Zhou and Lee (2025) compares the
+current dose with the target by a predictive Bayes factor. Below a first cutoff
+the dose changes, and below a second one the current dose is also excluded,
+with all higher doses when it is too toxic and with all lower doses when it is
+subtherapeutic. Like that of BOIN, the rule fits in a table, but the interval in
+which a dose is repeated becomes narrower as patients are treated there.
+
+```r
+decisions <- pop_decision_table(target = 0.25, max_n = 18)
+print(decisions, cohort_size = 3)
+plot(decisions)                      # needs ggplot2
+
+oc <- sim_pop(
+  target = 0.25, p_true = c(0.10, 0.25, 0.40, 0.60, 0.70, 0.80),
+  n_cohort = 12, cohort_size = 3, n_trials = 10000
+)
+oc
+```
+
+The two cutoffs default to those of the article, 2.5 and 5 / 24, and
+`pop_cutoff()` derives others from the losses of the wrong decisions. The MTD is
+selected as in the BOIN design.
+
+How the implementation is checked:
+
+* `inst/reproduce/reproduce_Fu2025.R` compares the package with Tables 1, 2, 3,
+  A1 and A2 of the article for PoP and BOIN: all 546 values are equal or lie
+  within simulation error.
+* `inst/validation/compare-with-PoPdesign.R` compares it with the 'PoPdesign'
+  package of the authors: all 14,400 boundary values are equal, and all 104
+  simulated values agree within simulation error.
+* The simulated trials agree exactly with a separate implementation written
+  in Python, fed with the same random numbers.
+
+See `vignette("simFastBOIN-introduction")`.
 
 ## Late-onset toxicity: the TITE-BOIN design
 
@@ -1368,6 +1424,51 @@ compared with every decision and every backfilled patient of simulated trials
 in several settings per design, without a difference. See
 `vignette("simFastBOIN-next-dose")`.
 
+## The difference between two designs
+
+Simulated operating characteristics have a Monte Carlo error, and the
+difference between two designs has the errors of both. The potential outcome
+simulation of Sweeting et al. (2025) treats the same patients in both designs:
+every patient has a DLT at the doses whose DLT rate is above a tolerance drawn
+beforehand. `paired = TRUE` does this in all simulation functions but
+`sim_3p3()`, also for the responses, the grades, the exposure and the arrival
+times, and `oc_difference()` gives the differences with their standard errors.
+
+```r
+scenarios <- list(
+  "MTD at dose 2" = c(0.15, 0.30, 0.45, 0.60, 0.75),
+  "MTD at dose 4" = c(0.02, 0.06, 0.15, 0.30, 0.50)
+)
+settings <- list(target = 0.30, scenarios = scenarios, n_cohort = 10,
+                 cohort_size = 3, n_trials = 2000, seed = 123,
+                 paired = TRUE, keep_trials = TRUE)
+difference <- oc_difference(
+  BOIN = do.call(sim_boin_multi, settings),
+  PoP = do.call(sim_pop_multi, settings),
+  truth = oc_scenarios(scenarios, target = 0.30)
+)
+difference
+plot(difference)
+```
+
+The column `Efficiency` says how many times as many trials independent
+simulations would need for the same precision. The operating characteristics of
+a single design have the same distribution with and without pairing.
+
+How the implementation is checked:
+
+* The trials of every design agree, count by count, with the latent variables
+  generated by a separate program in Python, and `oc_difference()` with a
+  separate calculation.
+* Over 1,000 repeated simulations the standard errors agree with the variation
+  of the differences.
+* `inst/reproduce/reproduce_Sweeting2025.R` reproduces the 20 exact selection
+  percentages of BOIN in Table 2 of the article. Its comparison of two variants
+  of BOIN12 is shown for information, because the article uses the BOIN12
+  design of the 'escalation' package, which has other rules.
+
+See `vignette("simFastBOIN-comparison")`.
+
 ## Why the trials stop
 
 `boin_simulate()` records a reason for every trial, and `sim_boin()` reports the
@@ -1404,8 +1505,8 @@ all.equal(ours$percent_no_mtd, reference$percentstop)
 
 The simulation engines are written in C++. Measured on one Windows laptop
 with the settings and the numbers of trials of the comparisons in
-`inst/validation/` and `inst/reproduce/`, the package ran the eleven designs
-that were timed with a reference implementation, in another R package or
+`inst/validation/` and `inst/reproduce/`, the package ran the designs that
+were timed with a reference implementation, in another R package or
 in the code of their authors, between about 8 and 11,000 times faster than
 the reference. For the setting of the previous section, 10,000 trials took
 0.031 seconds with `sim_boin()` and 8 seconds with `BOIN::get.oc()`. The
@@ -1459,6 +1560,14 @@ Yan, F., Zhang, L., Zhou, Y., Pan, H., Liu, S. and Yuan, Y. (2020). BOIN: An R
 Package for Designing Single-Agent and Drug-Combination Dose-Finding Trials Using
 Bayesian Optimal Interval Designs. *Journal of Statistical Software*, 94(13),
 1-32.
+
+Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior Predictive Design for Phase I
+Clinical Trials. *Journal of the American Statistical Association*, 120(552),
+2646-2657.
+
+Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential Outcome
+Simulation for Efficient Head-to-Head Comparison of Adaptive Dose-Finding
+Designs. *Biometrics*, 81(1), ujaf012.
 
 Yuan, Y., Lin, R., Li, D., Nie, L. and Warren, K. E. (2018). Time-to-Event
 Bayesian Optimal Interval Design to Accelerate Phase I Trials. *Clinical Cancer

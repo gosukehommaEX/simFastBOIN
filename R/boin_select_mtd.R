@@ -47,6 +47,10 @@
 #'   Integer scalar. Smallest number of patients a dose must have received to be
 #'   eligible. Defaults to 1, which admits every dose that treated a patient.
 #'
+#' @param n_elimination
+#'   Integer scalar. Number of patients a dose needs before it can be
+#'   eliminated. Defaults to 3, the value of the BOIN design.
+#'
 #' @return
 #'   A data frame with one row per trial and columns
 #'   \item{trial}{Trial index.}
@@ -96,7 +100,8 @@
 boin_select_mtd <- function(n_pts, n_tox, target, cutoff_eli = 0.95,
                             extrasafe = FALSE, offset = 0.05,
                             bound_mtd = FALSE, p_tox = NULL,
-                            mtd_max_estimate = NULL, min_mtd_sample = 1) {
+                            mtd_max_estimate = NULL, min_mtd_sample = 1,
+                            n_elimination = 3) {
 
   n_pts <- as_count_matrix(n_pts, "n_pts")
   n_tox <- as_count_matrix(n_tox, "n_tox")
@@ -109,6 +114,7 @@ boin_select_mtd <- function(n_pts, n_tox, target, cutoff_eli = 0.95,
   }
   check_scalar_prob(cutoff_eli, "cutoff_eli")
   check_count(min_mtd_sample, "min_mtd_sample", 1L)
+  check_count(n_elimination, "n_elimination", 1L)
 
   check_flag(bound_mtd, "bound_mtd")
 
@@ -131,7 +137,8 @@ boin_select_mtd <- function(n_pts, n_tox, target, cutoff_eli = 0.95,
     offset = as.numeric(offset),
     bound_mtd = apply_bound,
     lambda_d = as.numeric(upper_bound),
-    min_mtd_sample = as.integer(min_mtd_sample)
+    min_mtd_sample = as.integer(min_mtd_sample),
+    n_elimination = as.integer(n_elimination)
   )
 
   reasons <- c("selected", "lowest_dose_eliminated",

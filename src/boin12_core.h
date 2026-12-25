@@ -133,7 +133,7 @@ template <class Rng>
 inline int b12_break_tie(const int* tied, int n_tied, const B12Design& des,
                          Rng& rng) {
   if (n_tied == 1 || !des.tie_random) return tied[n_tied - 1];
-  int i = static_cast<int>(rng() * n_tied);
+  int i = static_cast<int>(rng(DRAW_TIE) * n_tied);
   if (i >= n_tied) i = n_tied - 1;
   return tied[i];
 }
@@ -235,8 +235,8 @@ inline void b12_simulate_one(const B12Design& des, Rng& rng, const Pb& pb,
     ++cohorts_used;
     const int d = cur - 1;
     for (int k = 0; k < des.cohort_size[i]; ++k) {
-      const double u = rng();
-      const double v = rng();
+      const double u = rng(DRAW_TOX);
+      const double v = rng(DRAW_RESP);
       bool dlt, resp;
       b12_patient(des, d, u, v, dlt, resp);
       nn[d] += 1;

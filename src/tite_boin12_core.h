@@ -101,8 +101,8 @@ struct Tb12Interim {
 template <class Rng>
 inline Tb12Patient tb12_new_patient(const B12Design& des, const EtTiming& tm,
                                     int d, double t, Rng& rng) {
-  const double u = rng();
-  const double v = rng();
+  const double u = rng(DRAW_TOX);
+  const double v = rng(DRAW_RESP);
   bool dlt, resp;
   b12_patient(des, d, u, v, dlt, resp);
   Tb12Patient pt;

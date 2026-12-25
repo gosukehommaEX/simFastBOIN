@@ -67,7 +67,7 @@ struct EtTiming {
 template <class Rng>
 inline double et_gap(const EtTiming& tm, Rng& rng) {
   if (tm.arrival == ET_ARRIVAL_FIXED) return 1.0 / tm.accrual_rate;
-  const double u = rng();
+  const double u = rng(DRAW_ARRIVAL);
   if (tm.arrival == ET_ARRIVAL_EXPONENTIAL) return -std::log(u) / tm.accrual_rate;
   return u * 2.0 / tm.accrual_rate;
 }
@@ -100,8 +100,8 @@ template <class Rng>
 inline EtPatient et_new_patient(int d, double t, const std::vector<double>& p_true,
                                 const std::vector<double>& p_resp,
                                 double resp_cor, const EtTiming& tm, Rng& rng) {
-  const double u = rng();
-  const double v = rng();
+  const double u = rng(DRAW_TOX);
+  const double v = rng(DRAW_RESP);
   const double w = response_variate(u, v, resp_cor);
   EtPatient pt;
   pt.dose = d;
@@ -197,7 +197,7 @@ inline int et_next_dose_rates(int cur, const std::vector<int>& nn,
   }
   if (ties.size() == 1) return ties[0];
   const int k = static_cast<int>(ties.size());
-  int pick = static_cast<int>(rng() * k);
+  int pick = static_cast<int>(rng(DRAW_TIE) * k);
   if (pick >= k) pick = k - 1;
   return ties[pick];
 }

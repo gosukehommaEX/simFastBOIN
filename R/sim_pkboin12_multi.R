@@ -65,7 +65,7 @@ sim_pkboin12_multi <- function(target, target_resp, scenarios, pk_target,
                                               "tail_probability"),
                                pk_min_rule = c("closest", "closest_below"),
                                keep_trials = FALSE, verbose = FALSE,
-                               seed = 123) {
+                               seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   n_earlystop_rule <- match.arg(n_earlystop_rule)
@@ -99,7 +99,7 @@ sim_pkboin12_multi <- function(target, target_resp, scenarios, pk_target,
       tie_break = tie_break, pk_low = pk_low, cutoff_eli_pk = cutoff_eli_pk,
       n_eli_pk = n_eli_pk, pk_cv = pk_cv, pk_effect = pk_effect,
       resp_cor = resp_cor, est_method = est_method, pk_min_rule = pk_min_rule,
-      keep_trials = keep_trials, verbose = FALSE, seed = seed
+      keep_trials = keep_trials, verbose = FALSE, seed = seed, paired = paired
     )
   }
 

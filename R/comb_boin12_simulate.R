@@ -125,6 +125,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{comb_boin12_trials}, which is a list with
 #'   components
@@ -242,7 +248,7 @@ comb_boin12_simulate <- function(target, target_resp, p_true, p_resp,
                                  no_candidate = c("nearest", "stop"),
                                  resp_cor = 0,
                                  resp_cor_type = c("copula", "binary"),
-                                 seed = 123) {
+                                 seed = 123, paired = FALSE) {
 
   n_earlystop_rule <- match.arg(n_earlystop_rule)
   tie_break <- match.arg(tie_break)
@@ -313,7 +319,8 @@ comb_boin12_simulate <- function(target, target_resp, p_true, p_resp,
     max_n = as.integer(max_total_pts),
     tox_ok = adm$tox_ok,
     tox_ok_lowest = adm$tox_ok_lowest,
-    resp_ok = adm$resp_ok
+    resp_ok = adm$resp_ok,
+    paired_key = paired_key(paired)
   )
 
   trial_names <- list(NULL, paste0("A", seq_len(n_rows)),
@@ -361,7 +368,8 @@ comb_boin12_simulate <- function(target, target_resp, p_true, p_resp,
         resp_cor = resp_cor,
         resp_cor_type = resp_cor_type,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "comb_boin12_trials"

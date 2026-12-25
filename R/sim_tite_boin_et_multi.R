@@ -58,7 +58,7 @@ sim_tite_boin_et_multi <- function(target, target_resp, scenarios, n_cohort,
                                    t_upp = NULL, e_low = NULL, e_upp = NULL,
                                    psi00 = 40, psi11 = 60,
                                    keep_trials = FALSE, verbose = FALSE,
-                                   seed = 123) {
+                                   seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   accrual <- match.arg(accrual)
@@ -94,7 +94,7 @@ sim_tite_boin_et_multi <- function(target, target_resp, scenarios, n_cohort,
       prior = prior, est_method = est_method, obd_method = obd_method,
       w1 = w1, w2 = w2, t_low = t_low, t_upp = t_upp, e_low = e_low,
       e_upp = e_upp, psi00 = psi00, psi11 = psi11,
-      keep_trials = keep_trials, verbose = FALSE, seed = seed
+      keep_trials = keep_trials, verbose = FALSE, seed = seed, paired = paired
     )
   }
 

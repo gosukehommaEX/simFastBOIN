@@ -83,6 +83,12 @@
 #'   state of the random number generator is used. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{boin_trials}, which is a list with components
 #'   \item{n_pts}{Integer matrix, \code{n_trials} by number of doses, of patients treated.}
@@ -136,7 +142,7 @@ boin_simulate <- function(target, p_true, n_cohort, cohort_size,
                           extrasafe = FALSE, offset = 0.05, titration = FALSE,
                           stay_on_1_of_3 = FALSE,
                           n_earlystop_rule = c("with_stay", "simple"),
-                          seed = 123, titration_doses = NULL) {
+                          seed = 123, titration_doses = NULL, paired = FALSE) {
 
   n_earlystop_rule <- match.arg(n_earlystop_rule)
 
@@ -202,7 +208,8 @@ boin_simulate <- function(target, p_true, n_cohort, cohort_size,
     b_esc = bound$b_esc,
     b_deesc = bound$b_deesc,
     b_elim = as.integer(b_elim),
-    max_total_pts = as.integer(max_total_pts)
+    max_total_pts = as.integer(max_total_pts),
+    paired_key = paired_key(paired)
   )
 
   reasons <- c("lowest_dose_eliminated", "lowest_dose_too_toxic",
@@ -240,7 +247,8 @@ boin_simulate <- function(target, p_true, n_cohort, cohort_size,
         stay_on_1_of_3 = stay_on_1_of_3,
         stay_on_1_of_3_applied = bound$stay_on_1_of_3_applied,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "boin_trials"

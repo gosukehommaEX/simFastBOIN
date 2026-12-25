@@ -27,6 +27,12 @@
 #'   that a scenario simulated here matches the same scenario simulated on its
 #'   own with \code{\link{sim_bf_boin}}. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{c("bf_boin_oc_multi", "backfill_oc_multi",
 #'   "boin_oc_multi")}, which is a list with components
@@ -82,7 +88,7 @@ sim_bf_boin_multi <- function(target, scenarios, n_cohort, cohort_size,
                               min_mtd_sample = 1, overdose_cutoff = NULL,
                               n_earlystop_rule = c("with_stay", "simple"),
                               keep_trials = FALSE, verbose = FALSE,
-                              seed = 123) {
+                              seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   backfill_dose <- match.arg(backfill_dose)
@@ -117,7 +123,7 @@ sim_bf_boin_multi <- function(target, scenarios, n_cohort, cohort_size,
       stay_on_1_of_3 = stay_on_1_of_3, bound_mtd = bound_mtd,
       mtd_max_estimate = mtd_max_estimate, min_mtd_sample = min_mtd_sample,
       overdose_cutoff = overdose_cutoff, n_earlystop_rule = n_earlystop_rule,
-      keep_trials = keep_trials, verbose = FALSE, seed = seed
+      keep_trials = keep_trials, verbose = FALSE, seed = seed, paired = paired
     )
   }
 

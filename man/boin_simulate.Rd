@@ -21,7 +21,8 @@ boin_simulate(
   stay_on_1_of_3 = FALSE,
   n_earlystop_rule = c("with_stay", "simple"),
   seed = 123,
-  titration_doses = NULL
+  titration_doses = NULL,
+  paired = FALSE
 )
 }
 \arguments{
@@ -85,6 +86,11 @@ accelerated BOIN design of Kojima et al. (2024). Needs
 titration of the BOIN package. When it is set, a value of
 \code{n_earlystop} of 6 or less, which the accelerated design uses, gives
 no warning.}
+
+\item{paired}{Logical scalar. Give each simulated patient the same latent outcomes
+whatever the design, so that designs simulated with the same \code{seed}
+can be compared with few trials, see \code{\link{oc_difference}}.
+Defaults to \code{FALSE}.}
 }
 \value{
 An object of class \code{boin_trials}, which is a list with components

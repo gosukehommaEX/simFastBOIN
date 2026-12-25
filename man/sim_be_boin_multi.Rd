@@ -39,7 +39,8 @@ sim_be_boin_multi(
   n_earlystop_rule = c("with_stay", "simple"),
   keep_trials = FALSE,
   verbose = FALSE,
-  seed = 123
+  seed = 123,
+  paired = FALSE
 )
 }
 \arguments{
@@ -174,6 +175,11 @@ Defaults to \code{FALSE}.}
 \item{seed}{Integer scalar or \code{NULL}. Random seed, applied to every scenario, so
 that a scenario simulated here matches the same scenario simulated on its
 own with \code{\link{sim_be_boin}}. Defaults to 123.}
+
+\item{paired}{Logical scalar. Give each simulated patient the same latent outcomes
+whatever the design, so that designs simulated with the same \code{seed}
+can be compared with few trials, see \code{\link{oc_difference}}.
+Defaults to \code{FALSE}.}
 }
 \value{
 An object of class \code{c("be_boin_oc_multi", "backfill_oc_multi",

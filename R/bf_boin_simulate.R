@@ -139,6 +139,12 @@
 #'   state of the random number generator is used. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{c("bf_boin_trials", "backfill_trials")}, which is
 #'   a list with components
@@ -277,7 +283,7 @@ bf_boin_simulate <- function(target, p_true, p_resp, n_cohort, cohort_size,
                              extrasafe = FALSE, offset = 0.05,
                              stay_on_1_of_3 = FALSE,
                              n_earlystop_rule = c("with_stay", "simple"),
-                             seed = 123) {
+                             seed = 123, paired = FALSE) {
 
   backfill_simulate(
     design = "bf_boin", target = target, p_true = p_true, p_resp = p_resp,
@@ -292,6 +298,7 @@ bf_boin_simulate <- function(target, p_true, p_resp, n_cohort, cohort_size,
     n_trials = n_trials, start_dose = start_dose, n_earlystop = n_earlystop,
     p_saf = p_saf, p_tox = p_tox, cutoff_eli = cutoff_eli,
     extrasafe = extrasafe, offset = offset, stay_on_1_of_3 = stay_on_1_of_3,
-    n_earlystop_rule = match.arg(n_earlystop_rule), seed = seed
+    n_earlystop_rule = match.arg(n_earlystop_rule), seed = seed,
+    paired = paired
   )
 }

@@ -154,7 +154,7 @@ window.MathJax = {
   <div class="step"><h3>1. Rules</h3><p>Decision boundaries and tables for the protocol: <code>boin_boundary()</code>, <code>boin_decision_table()</code> and the tables of the other designs, drawn by <code>plot()</code>.</p></div>
   <div class="step plan"><h3>2. Scenarios</h3><p>True DLT rates, and response rates for the OBD, with the true MTD and OBD: <code>oc_scenarios()</code>.</p></div>
   <div class="step plan"><h3>3. Simulate</h3><p>Operating characteristics of one scenario with <code>sim_*()</code>, of several with <code>sim_*_multi()</code>.</p></div>
-  <div class="step plan"><h3>4. Compare</h3><p>Designs side by side and judged against the true doses: <code>oc_results()</code>, <code>oc_compare()</code> and <code>plot()</code>.</p></div>
+  <div class="step plan"><h3>4. Compare</h3><p>Designs side by side and judged against the true doses: <code>oc_results()</code>, <code>oc_compare()</code>, <code>oc_difference()</code> and <code>plot()</code>.</p></div>
   <div class="step decide"><h3>5. Conduct</h3><p>The next dose from the decision table or the <code>*_next()</code> function of the design, the MTD or OBD at the end with the <code>*_select_*()</code> functions.</p></div>
 </div>
 
@@ -170,6 +170,7 @@ window.MathJax = {
         <tr><td>Accelerated BOIN</td><td>MTD</td><td><code>sim_boin(titration = TRUE, titration_doses = 2, n_earlystop = 6)</code></td><td><a href="../reference/sim_boin_multi.html"><code>sim_boin_multi()</code></a></td><td><a href="../reference/boin_decision_table.html"><code>boin_decision_table()</code></a></td><td><a href="../reference/boin_select_mtd.html"><code>boin_select_mtd()</code></a></td></tr>
         <tr><td>iBOIN</td><td>MTD, with prior information</td><td><a href="../reference/sim_iboin.html"><code>sim_iboin()</code></a></td><td><a href="../reference/sim_iboin_multi.html"><code>sim_iboin_multi()</code></a></td><td><a href="../reference/iboin_boundary.html"><code>iboin_boundary()</code></a></td><td><a href="../reference/iboin_select_mtd.html"><code>iboin_select_mtd()</code></a></td></tr>
         <tr><td>gBOIN</td><td>MTD, from toxicity grades</td><td><a href="../reference/sim_gboin.html"><code>sim_gboin()</code></a></td><td><a href="../reference/sim_gboin_multi.html"><code>sim_gboin_multi()</code></a></td><td><a href="../reference/gboin_boundary.html"><code>gboin_boundary()</code></a></td><td><a href="../reference/gboin_select_mtd.html"><code>gboin_select_mtd()</code></a></td></tr>
+        <tr><td>PoP</td><td>MTD, by a predictive Bayes factor</td><td><a href="../reference/sim_pop.html"><code>sim_pop()</code></a></td><td><a href="../reference/sim_pop_multi.html"><code>sim_pop_multi()</code></a></td><td><a href="../reference/pop_boundary.html"><code>pop_boundary()</code></a>, <a href="../reference/pop_decision_table.html"><code>pop_decision_table()</code></a></td><td><a href="../reference/boin_select_mtd.html"><code>boin_select_mtd()</code></a></td></tr>
         <tr><td>TITE-BOIN</td><td>MTD, late-onset toxicity</td><td><a href="../reference/sim_tite_boin.html"><code>sim_tite_boin()</code></a></td><td><a href="../reference/sim_tite_boin_multi.html"><code>sim_tite_boin_multi()</code></a></td><td><a href="../reference/tite_boin_decision_table.html"><code>tite_boin_decision_table()</code></a></td><td><a href="../reference/boin_select_mtd.html"><code>boin_select_mtd()</code></a></td></tr>
         <tr><td>BF-BOIN, BE-BOIN</td><td>MTD, with backfilling</td><td><a href="../reference/sim_bf_boin.html"><code>sim_bf_boin()</code></a>, <a href="../reference/sim_be_boin.html"><code>sim_be_boin()</code></a></td><td><a href="../reference/sim_bf_boin_multi.html"><code>sim_bf_boin_multi()</code></a>, <a href="../reference/sim_be_boin_multi.html"><code>sim_be_boin_multi()</code></a></td><td><a href="../reference/bf_boin_next.html"><code>bf_boin_next()</code></a>, <a href="../reference/be_boin_next.html"><code>be_boin_next()</code></a></td><td></td></tr>
         <tr><td>BARD</td><td>OBD of two doses compared after BF-BOIN</td><td><a href="../reference/sim_bard.html"><code>sim_bard()</code></a></td><td><a href="../reference/sim_bard_multi.html"><code>sim_bard_multi()</code></a></td><td><a href="../reference/bf_boin_next.html"><code>bf_boin_next()</code></a>, <a href="../reference/bard_randomize.html"><code>bard_randomize()</code></a></td><td><a href="../reference/bard_select_obd.html"><code>bard_select_obd()</code></a></td></tr>
@@ -253,6 +254,7 @@ oc$percent_no_mtd   # trials ending without an MTD (%)</code></pre>
       <tr><td><code>titration</code></td><td>One patient per dose until the first DLT; <code>titration_doses</code> ends it at a dose</td></tr>
       <tr><td><code>window</code>, <code>accrual_rate</code></td><td>Assessment window and patients per unit of time, for the designs with time</td></tr>
       <tr><td><code>keep_trials</code></td><td>Keep the simulated trials in the result</td></tr>
+      <tr><td><code>paired</code></td><td>Treat the same simulated patients in all designs with the same seed, for <code>oc_difference()</code></td></tr>
       <tr><td><code>boin_compatible</code>, <code>boinet_compatible</code></td><td>The rules of 'BOIN' (waterfall) and of 'boinet' (BOIN-ET, TITE-BOIN-ET, gBOIN-ET and TITE-gBOIN-ET) where they differ from those of the package</td></tr>
     </tbody>
   </table>
@@ -260,7 +262,7 @@ oc$percent_no_mtd   # trials ending without an MTD (%)</code></pre>
 </section>
 
 <section class="card">
-  <h2>Prior information and toxicity grades</h2>
+  <h2>Prior information, toxicity grades and PoP</h2>
   <p><strong>iBOIN</strong> moves the boundaries of every dose by a skeleton, a prior DLT rate for every dose, worth <code>prior_ess</code> patients.</p>
 <pre><code class="language-r">skeleton &lt;- c(0.10, 0.19, 0.30, 0.42, 0.54)
 bd &lt;- iboin_boundary(target = 0.30, skeleton = skeleton, prior_ess = 3,
@@ -286,6 +288,13 @@ sim_gboin(target = 0.47 / 1.5, p_grade = p_grade,
           score = c(0, 0.5, 1, 1.5), n_cohort = 10, cohort_size = 3,
           n_earlystop = 100, n_trials = 2000, seed = 123)</code></pre>
   <p class="note">The target is on the scale of the score divided by its maximum: a target of 0.47 for scores up to 1.5 is <code>0.47 / 1.5</code>. <code>elim_rule = "count"</code> eliminates doses with the rule of 'UnifiedDoseFinding'.</p>
+  <p><strong>PoP</strong> decides from a predictive Bayes factor, which also excludes doses far below the target. The interval in which a dose is repeated becomes narrower as patients are treated there.</p>
+<pre><code class="language-r">pop &lt;- pop_decision_table(target = 0.25, max_n = 12)
+print(pop, cohort_size = 3)
+plot(pop)
+
+sim_pop(target = 0.25, p_true = c(0.10, 0.25, 0.40, 0.60, 0.70, 0.80),
+        n_cohort = 12, cohort_size = 3, n_trials = 2000, seed = 123)</code></pre>
 </section>
 
 <section class="card plan">
@@ -407,6 +416,13 @@ plot(comparison)</code></pre>
     <img src="figures/compare.png" alt="Panels of the percentage of trials selecting the true MTD, the percentage of patients treated there, the percentage of trials selecting an overdose and the number of patients treated at overdoses, by scenario and design." loading="lazy">
     <figcaption><code>plot(comparison)</code>: correct selection, patients at the true MTD, overdose selection and patients at overdoses.</figcaption>
   </figure>
+  <p><code>oc_difference()</code> gives the differences from the first design with their Monte Carlo errors. They are far more precise when the designs treat the same simulated patients, with <code>paired = TRUE</code>.</p>
+<pre><code class="language-r">same &lt;- c(design, list(paired = TRUE, keep_trials = TRUE))
+difference &lt;- oc_difference(BOIN = do.call(sim_boin_multi, same),
+                            PoP = do.call(sim_pop_multi, same),
+                            truth = truth)
+difference
+plot(difference)</code></pre>
   <p class="note">The designs must be all for one drug or all for two drugs, with the same doses. A design is given as the result of a <code>sim_*()</code> function, of its <code>_multi()</code> version, or as a list of results named by the scenarios. The waterfall design has its own summaries of the contour.</p>
 </section>
 
@@ -444,7 +460,7 @@ boin_isotonic(n_pts, n_tox)        # isotonic estimates of the DLT rates</code><
   <h2>How the package is checked</h2>
   <ul>
     <li><code>inst/reproduce/</code>: scripts that reproduce the tables and figures of the articles of the designs.</li>
-    <li><code>inst/validation/</code>: scripts that compare the package with 'BOIN', 'boinet', 'bfboinet', 'UnifiedDoseFinding', 'escalation' and the code of the authors; where the rules and the random numbers are the same, the results are equal.</li>
+    <li><code>inst/validation/</code>: scripts that compare the package with 'BOIN', 'boinet', 'bfboinet', 'UnifiedDoseFinding', 'PoPdesign', 'escalation' and the code of the authors; where the rules and the random numbers are the same, the results are equal.</li>
     <li>Every compared value is PASS, EXPLAINED (a reason was found, listed in <code>inst/validation/explained.csv</code>), FAIL or INFO: <a href="../articles/simFastBOIN-validation.html">How the package is checked</a>.</li>
     <li><code>inst/benchmark/benchmark.R</code> times the package against the reference packages: <a href="../articles/simFastBOIN-speed.html">Computation time</a>.</li>
   </ul>
@@ -462,7 +478,7 @@ vignette("simFastBOIN-introduction", package = "simFastBOIN")</code></pre>
     <li><a href="../reference/index.html">Reference</a> of all functions and <a href="../news/index.html">changelog</a>.</li>
     <li>Source and issues: <a href="https://github.com/gosukehommaEX/simFastBOIN">github.com/gosukehommaEX/simFastBOIN</a>.</li>
   </ul>
-  <p class="note">This sheet describes the development version, 2.3.0.9000. BOIN-CS, BOIN-CE, iBOIN-ET, PKBOIN-12, TITE-PKBOIN-12, MAB-BOIN, BOIN-MC, BARD, the two-stage design after BF-BOIN-ET and the <code>*_next()</code> functions but <code>comb_boin_next()</code> are not in the released version, 2.3.0.</p>
+  <p class="note">This sheet describes the development version, 2.3.0.9000. PoP, BOIN-CS, BOIN-CE, iBOIN-ET, PKBOIN-12, TITE-PKBOIN-12, MAB-BOIN, BOIN-MC, BARD, the two-stage design after BF-BOIN-ET, the <code>*_next()</code> functions but <code>comb_boin_next()</code>, the argument <code>paired</code> and <code>oc_difference()</code> are not in the released version, 2.3.0.</p>
 </section>
 
 </main>

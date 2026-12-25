@@ -232,7 +232,7 @@ inline int et_next_dose(int cur, const std::vector<int>& nn,
   }
   if (ties.size() == 1) return ties[0];
   const int k = static_cast<int>(ties.size());
-  int pick = static_cast<int>(rng() * k);
+  int pick = static_cast<int>(rng(DRAW_TIE) * k);
   if (pick >= k) pick = k - 1;
   return ties[pick];
 }
@@ -261,8 +261,8 @@ inline void simulate_et_one(const EtDesign& des, Rng& rng,
     ++cohorts_used;
     const int d = cur - 1;
     for (int k = 0; k < des.cohort_size[i]; ++k) {
-      const double u = rng();
-      const double v = rng();
+      const double u = rng(DRAW_TOX);
+      const double v = rng(DRAW_RESP);
       const bool dlt = u < des.p_true[d];
       bool resp;
       if (des.cor_type == ET_COR_BINARY) {

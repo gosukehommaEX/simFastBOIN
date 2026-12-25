@@ -1,0 +1,66 @@
+table,setting,quantity,published
+Table 2,Scenario 1,No selection (%),12
+Table 2,Scenario 1,Selection (%) DL1,62
+Table 2,Scenario 1,Selection (%) DL2,23
+Table 2,Scenario 1,Selection (%) DL3,3
+Table 2,Scenario 1,Selection (%) DL4,0
+Table 2,Scenario 2,No selection (%),0
+Table 2,Scenario 2,Selection (%) DL1,22
+Table 2,Scenario 2,Selection (%) DL2,60
+Table 2,Scenario 2,Selection (%) DL3,18
+Table 2,Scenario 2,Selection (%) DL4,1
+Table 2,Scenario 3,No selection (%),0
+Table 2,Scenario 3,Selection (%) DL1,1
+Table 2,Scenario 3,Selection (%) DL2,26
+Table 2,Scenario 3,Selection (%) DL3,49
+Table 2,Scenario 3,Selection (%) DL4,25
+Table 2,Scenario 4,No selection (%),0
+Table 2,Scenario 4,Selection (%) DL1,0
+Table 2,Scenario 4,Selection (%) DL2,1
+Table 2,Scenario 4,Selection (%) DL3,18
+Table 2,Scenario 4,Selection (%) DL4,81
+Section 4.4,"Case study 1, correlation 0","Correct selection, Variant 1 (%)",33.9
+Section 4.4,"Case study 1, correlation 0","Correct selection, Variant 2 (%)",34.2
+Section 4.4,"Case study 1, correlation 0",Difference (%),0.23
+Section 4.4,"Case study 1, correlation 0",Correlation,0.98
+Section 4.4,"Case study 1, correlation 0",Efficiency,48
+Section 4.4,"Case study 1, correlation -0.5",Correlation,0.99
+Section 4.4,"Case study 1, correlation -0.5",Efficiency,104
+Section 4.4,"Case study 1, correlation 0.5",Correlation,0.96
+Section 4.4,"Case study 1, correlation 0.5",Efficiency,26
+Web Table A3,Scenario 1,"Correct selection, Variant 1 (%)",41.7
+Web Table A3,Scenario 1,"Correct selection, Variant 2 (%)",40.9
+Web Table A3,Scenario 1,Difference (%),-0.80
+Web Table A3,Scenario 1,Efficiency,13.7
+Web Table A3,Scenario 2,"Correct selection, Variant 1 (%)",36.2
+Web Table A3,Scenario 2,"Correct selection, Variant 2 (%)",28.5
+Web Table A3,Scenario 2,Difference (%),-7.66
+Web Table A3,Scenario 2,Efficiency,5.6
+Web Table A3,Scenario 3,"Correct selection, Variant 1 (%)",51.3
+Web Table A3,Scenario 3,"Correct selection, Variant 2 (%)",47.3
+Web Table A3,Scenario 3,Difference (%),-3.94
+Web Table A3,Scenario 3,Efficiency,10.6
+Web Table A3,Scenario 4,"Correct selection, Variant 1 (%)",28.7
+Web Table A3,Scenario 4,"Correct selection, Variant 2 (%)",21.4
+Web Table A3,Scenario 4,Difference (%),-7.29
+Web Table A3,Scenario 4,Efficiency,5.4
+Web Table A3,Scenario 5,"Correct selection, Variant 1 (%)",42.3
+Web Table A3,Scenario 5,"Correct selection, Variant 2 (%)",41.3
+Web Table A3,Scenario 5,Difference (%),-1.02
+Web Table A3,Scenario 5,Efficiency,14.8
+Web Table A3,Scenario 6,"Correct selection, Variant 1 (%)",42.4
+Web Table A3,Scenario 6,"Correct selection, Variant 2 (%)",41.3
+Web Table A3,Scenario 6,Difference (%),-1.15
+Web Table A3,Scenario 6,Efficiency,17.3
+Web Table A3,Scenario 7,"Correct selection, Variant 1 (%)",49.4
+Web Table A3,Scenario 7,"Correct selection, Variant 2 (%)",50.0
+Web Table A3,Scenario 7,Difference (%),0.65
+Web Table A3,Scenario 7,Efficiency,25.1
+Web Table A3,Scenario 8,"Correct selection, Variant 1 (%)",61.6
+Web Table A3,Scenario 8,"Correct selection, Variant 2 (%)",57.6
+Web Table A3,Scenario 8,Difference (%),-3.99
+Web Table A3,Scenario 8,Efficiency,9.7
+Web Table A3,Scenario 9,"Correct selection, Variant 1 (%)",66.6
+Web Table A3,Scenario 9,"Correct selection, Variant 2 (%)",66.4
+Web Table A3,Scenario 9,Difference (%),-0.17
+Web Table A3,Scenario 9,Efficiency,162.5

@@ -71,7 +71,7 @@ inline void simulate_one_by_dose(const std::vector<double>& p_true,
     const int cs = cohort_size[i];
 
     for (int k = 0; k < cs; ++k) {
-      cohort_dlt[k] = (rng() < p_true[d]) ? 1 : 0;
+      cohort_dlt[k] = (rng(DRAW_TOX) < p_true[d]) ? 1 : 0;
     }
 
     if (total + cs >= max_total_pts) {

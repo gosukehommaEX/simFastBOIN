@@ -82,6 +82,12 @@
 #'   state of the random number generator is used. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{comb_boin_trials}, which is a list with components
 #'   \item{n_pts}{Integer array of patients treated, with dimensions trial by level of drug A by level of drug B.}
@@ -196,7 +202,7 @@ comb_boin_simulate <- function(target, p_true, n_cohort, cohort_size,
                                cutoff_eli = 0.95, extrasafe = FALSE,
                                offset = 0.05, titration = FALSE,
                                dose_set = NULL, explore_deescalation = FALSE,
-                               seed = 123) {
+                               seed = 123, paired = FALSE) {
 
   check_p_true_matrix(p_true, dose_set)
   check_count(n_cohort, "n_cohort", 1L)
@@ -258,7 +264,8 @@ comb_boin_simulate <- function(target, p_true, n_cohort, cohort_size,
     b_deesc = bound$b_deesc,
     b_elim = as.integer(b_elim),
     dose_set = as.logical(dose_set),
-    explore_deesc = explore_deescalation
+    explore_deesc = explore_deescalation,
+    paired_key = paired_key(paired)
   )
   # Elimination spreads over the matrix; only the set of the trial matters.
   res$eliminated <- res$eliminated & rep(dose_set, each = n_trials)
@@ -297,7 +304,8 @@ comb_boin_simulate <- function(target, p_true, n_cohort, cohort_size,
         dose_set = dose_set,
         explore_deescalation = explore_deescalation,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "comb_boin_trials"

@@ -14,6 +14,7 @@
 #include <vector>
 #include <algorithm>
 #include <cmath>
+#include "draws.h"
 
 namespace simfastboin {
 
@@ -95,7 +96,9 @@ inline void phat_and_weight(int y, int n, double& phat, double& weight) {
 // rng() must return one uniform variate on (0, 1) per call. Exactly one variate
 // is consumed per patient, drawn in enrollment order, and the titration phase
 // draws one variate per dose level unconditionally. This reproduces the random
-// number consumption of the reference implementation.
+// number consumption of the reference implementation. rng receives the kind of
+// the variate (draws.h) and give_back() the number of variates that the
+// titration has not used.
 //
 // titration_doses limits the titration to the doses 1..titration_doses (0 for
 // every dose). When no DLT is seen up to that dose, the trial goes on at the
@@ -153,7 +156,7 @@ inline void simulate_one(const std::vector<double>& p_true,
       titration_doses : n_doses;
     int first_dlt = -1;
     for (int j = 0; j < n_doses; ++j) {
-      const double u = rng();
+      const double u = rng(DRAW_TOX);
       if (first_dlt < 0 && j < k_max && u < p_true[j]) first_dlt = j;
     }
     if (first_dlt < 0 && k_max == n_doses) {
@@ -172,6 +175,7 @@ inline void simulate_one(const std::vector<double>& p_true,
       y[first_dlt] = 1;
       total = first_dlt + 1;
     }
+    rng.give_back(DRAW_TOX, n_doses - total);
   }
 
   for (int i = 0; i < n_cohort; ++i) {
@@ -185,7 +189,7 @@ inline void simulate_one(const std::vector<double>& p_true,
       const int add = cs - 1;
       int dlt = 0;
       for (int k = 0; k < add; ++k) {
-        if (rng() < p_true[d]) ++dlt;
+        if (rng(DRAW_TOX) < p_true[d]) ++dlt;
       }
       y[d] += dlt;
       n[d] += add;
@@ -194,7 +198,7 @@ inline void simulate_one(const std::vector<double>& p_true,
     } else {
 
       for (int k = 0; k < cs; ++k) {
-        cohort_dlt[k] = (rng() < p_true[d]) ? 1 : 0;
+        cohort_dlt[k] = (rng(DRAW_TOX) < p_true[d]) ? 1 : 0;
       }
 
       if (total + cs >= max_total_pts) {
@@ -268,23 +272,26 @@ inline void simulate_one(const std::vector<double>& p_true,
 // Select the MTD from the final data of a single trial.
 //
 // Dose elimination is re-derived from the final data rather than carried over
-// from the trial, which is what the reference implementation does.
+// from the trial, which is what the reference implementation does. A dose needs
+// n_elimination patients to be eliminated.
 // Returns the selected dose (1-based) or 0 when no dose is selected.
 inline int select_mtd_one(const int* n, const int* y, int n_doses,
                           double target, double cutoff_eli,
                           bool extrasafe, double offset,
                           bool bound_mtd, double lambda_d,
-                          int min_mtd_sample, int& reason) {
+                          int min_mtd_sample, int& reason,
+                          int n_elimination = 3) {
 
   std::vector<char> elim(n_doses, 0);
 
   for (int j = 0; j < n_doses; ++j) {
-    if (n[j] >= 3 && post_prob_above(target, y[j], n[j]) > cutoff_eli) {
+    if (n[j] >= n_elimination &&
+        post_prob_above(target, y[j], n[j]) > cutoff_eli) {
       for (int k = j; k < n_doses; ++k) elim[k] = 1;
       break;
     }
   }
-  if (extrasafe && n[0] >= 3 &&
+  if (extrasafe && n[0] >= n_elimination &&
       post_prob_above(target, y[0], n[0]) > cutoff_eli - offset) {
     std::fill(elim.begin(), elim.end(), static_cast<char>(1));
   }

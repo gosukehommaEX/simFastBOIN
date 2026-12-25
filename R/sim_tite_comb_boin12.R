@@ -76,7 +76,7 @@ sim_tite_comb_boin12 <- function(target, target_resp, p_true, p_resp,
                                  dose_a = NULL, dose_b = NULL,
                                  logistic_scale = c(2.5, 2.5),
                                  n_draws = 4000, keep_trials = FALSE,
-                                 verbose = FALSE, seed = 123) {
+                                 verbose = FALSE, seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   accrual <- match.arg(accrual)
@@ -108,7 +108,8 @@ sim_tite_comb_boin12 <- function(target, target_resp, p_true, p_resp,
     extrasafe = extrasafe, offset = offset, psi00 = psi00, psi11 = psi11,
     benchmark_weight = benchmark_weight, utility_prior = utility_prior,
     n_star = n_star, tie_break = tie_break, no_candidate = no_candidate,
-    resp_cor = resp_cor, resp_cor_type = resp_cor_type, seed = seed
+    resp_cor = resp_cor, resp_cor_type = resp_cor_type, seed = seed,
+    paired = paired
   )
 
   if (verbose) message("Selecting the OBD combination ...")

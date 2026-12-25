@@ -95,6 +95,10 @@ print.boin_oc <- function(x, digits = 1, percent = FALSE, kable = FALSE,
         "\n", sep = "")
     cat("  prior ESS       : ", paste(x$prior_ess, collapse = " "), "\n",
         sep = "")
+  } else if (identical(x$design, "PoP")) {
+    cat("  cutoffs         : ", format(round(x$cutoff_transition, 4)),
+        " (transition), ", format(round(x$cutoff_exclusion, 4)),
+        " (exclusion)\n", sep = "")
   } else {
     cat("  lambda_e / _d   : ", format(round(x$lambda_e, 4)), " / ",
         format(round(x$lambda_d, 4)), "\n", sep = "")

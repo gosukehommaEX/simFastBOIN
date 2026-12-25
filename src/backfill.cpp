@@ -2,16 +2,12 @@
 // post_prob_above() is defined in boin.cpp.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "backfill_core.h"
 
 using namespace Rcpp;
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifBackfill {
-  double operator()() { return unif_rand(); }
-};
 
 // Returns given values one after the other, for replaying a scripted trial.
 struct ScriptedStream {
@@ -20,7 +16,7 @@ struct ScriptedStream {
   const char* name;
   ScriptedStream(const std::vector<double>& v, const char* nm)
     : values(v), next(0), name(nm) {}
-  double operator()() {
+  double operator()(int) {
     if (next >= values.size()) {
       Rcpp::stop(std::string("the scripted stream '") + name + "' ran out");
     }
@@ -129,7 +125,8 @@ List backfill_simulate_cpp(int n_trials,
                            int backfill_dose,
                            int conflict_dose,
                            int no_slot,
-                           double stream_seed) {
+                           double stream_seed,
+                           double paired_key) {
 
   const int n_doses = p_true.size();
 
@@ -156,14 +153,15 @@ List backfill_simulate_cpp(int n_trials,
 
   std::vector<int> nn(n_doses), yy(n_doses), bb(n_doses), rr(n_doses);
   std::vector<char> el(n_doses);
-  RUnifBackfill rng;
+  simfastboin::EngineRng rng(paired_key);
   const std::uint64_t seed64 =
     static_cast<std::uint64_t>(static_cast<std::int64_t>(stream_seed));
-  simfastboin::Xoshiro256 rng2(seed64);
-  simfastboin::Xoshiro256 rng3(seed64 ^ simfastboin::BACKFILL_STREAM_KEY);
+  simfastboin::SideRng rng2(seed64, rng);
+  simfastboin::SideRng rng3(seed64 ^ simfastboin::BACKFILL_STREAM_KEY, rng);
   simfastboin::BackfillTrial trial(des);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0, code = 0, susp = 0, away = 0;
     double dur = 0.0, susp_time = 0.0;
     trial.run(rng, rng2, rng3, nn, yy, bb, rr, el, used, code, dur, susp,

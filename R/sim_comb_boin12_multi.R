@@ -70,7 +70,8 @@ sim_comb_boin12_multi <- function(target, target_resp, scenarios, n_cohort,
                                   dose_a = NULL, dose_b = NULL,
                                   logistic_scale = c(2.5, 2.5),
                                   n_draws = 4000, keep_trials = FALSE,
-                                  verbose = FALSE, seed = 123) {
+                                  verbose = FALSE, seed = 123,
+                                  paired = FALSE) {
 
   call_expr <- match.call()
   n_earlystop_rule <- match.arg(n_earlystop_rule)
@@ -105,7 +106,7 @@ sim_comb_boin12_multi <- function(target, target_resp, scenarios, n_cohort,
       resp_cor = resp_cor, resp_cor_type = resp_cor_type,
       est_method = est_method, obd_bound = obd_bound, dose_a = dose_a,
       dose_b = dose_b, logistic_scale = logistic_scale, n_draws = n_draws,
-      keep_trials = keep_trials, verbose = FALSE, seed = seed
+      keep_trials = keep_trials, verbose = FALSE, seed = seed, paired = paired
     )
   }
 

@@ -98,6 +98,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling session
 #'   is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{comb_boin_oc}, which is a list with components
 #'   \item{sel_percent}{Matrix of the percentage of trials selecting each combination as the MTD.}
@@ -222,7 +228,7 @@ sim_comb_boin <- function(target, p_true, n_cohort, cohort_size,
                           titration = FALSE, bound_mtd = FALSE,
                           dose_set = NULL, explore_deescalation = FALSE,
                           overdose_cutoff = NULL, keep_trials = FALSE,
-                          verbose = FALSE, seed = 123) {
+                          verbose = FALSE, seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
 
@@ -241,7 +247,7 @@ sim_comb_boin <- function(target, p_true, n_cohort, cohort_size,
     n_earlystop = n_earlystop, p_saf = p_saf, p_tox = p_tox,
     cutoff_eli = cutoff_eli, extrasafe = extrasafe, offset = offset,
     titration = titration, dose_set = dose_set,
-    explore_deescalation = explore_deescalation, seed = seed
+    explore_deescalation = explore_deescalation, seed = seed, paired = paired
   )
   dose_set <- trials$settings$dose_set
 

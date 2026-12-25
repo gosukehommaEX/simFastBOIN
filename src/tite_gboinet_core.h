@@ -71,10 +71,10 @@ inline TgetPatient tget_new_patient(int d, double t, const GetDesign& des,
                                     const EtTiming& tm, Rng& rng) {
   const int n_cat_t = static_cast<int>(des.score_tox.size());
   const int n_cat_e = static_cast<int>(des.score_resp.size());
-  const double u = rng();
-  const double v = rng();
-  const double g = (n_cat_t > 2) ? rng() : 0.0;
-  const double h = (n_cat_e > 2) ? rng() : 0.0;
+  const double u = rng(DRAW_TOX);
+  const double v = rng(DRAW_RESP);
+  const double g = (n_cat_t > 2) ? rng(DRAW_GRADE_TOX) : 0.0;
+  const double h = (n_cat_e > 2) ? rng(DRAW_GRADE_RESP) : 0.0;
   const double w = response_variate(u, v, des.resp_cor);
   const double* cum_t = &des.cum_tox[d * n_cat_t];
   const double* cum_e = &des.cum_resp[d * n_cat_e];

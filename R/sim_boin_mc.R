@@ -225,7 +225,7 @@ sim_boin_mc <- function(target, target_resp, p_true, p_resp, n_cohort,
                         psi_dlt_no_resp = 0,
                         backfill_extension = 4 * window,
                         boinmc_compatible = FALSE, keep_trials = FALSE,
-                        verbose = FALSE, seed = 123) {
+                        verbose = FALSE, seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   comb_start <- match.arg(comb_start)
@@ -297,7 +297,8 @@ sim_boin_mc <- function(target, target_resp, p_true, p_resp, n_cohort,
       event_time = match(event_time, c("weibull", "uniform")) - 1L,
       shape_t = par_t$shape, scale_t = par_t$scale, shape_e = par_e$shape,
       scale_e = par_e$scale
-    )
+    ),
+    paired_key = paired_key(paired)
   )
   selection <- boin_mc_select_cpp(
     n_pts = res$n_pts, n_tox = res$n_tox, n_resp = res$n_resp,
@@ -323,7 +324,7 @@ sim_boin_mc <- function(target, target_resp, p_true, p_resp, n_cohort,
     cutoff_eli_resp = cutoff_eli_resp, psi00 = psi00, psi11 = psi11,
     psi_resp_no_dlt = psi_resp_no_dlt, psi_dlt_no_resp = psi_dlt_no_resp,
     backfill_extension = backfill_extension,
-    boinmc_compatible = boinmc_compatible, seed = seed
+    boinmc_compatible = boinmc_compatible, seed = seed, paired = paired
   )
   boin_mc_summarize(res, selection, bounds, settings, keep_trials, call_expr)
 }

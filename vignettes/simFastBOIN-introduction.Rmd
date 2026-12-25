@@ -1,8 +1,8 @@
 ---
-title: "Getting started with simFastBOIN: BOIN, iBOIN and gBOIN"
+title: "Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting started with simFastBOIN: BOIN, iBOIN and gBOIN}
+  %\VignetteIndexEntry{Getting started with simFastBOIN: BOIN, iBOIN, gBOIN and PoP}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -470,6 +470,83 @@ package, which the first author of the article co-wrote. With
 exactly with an implementation written in Python and fed with the same
 random numbers.
 
+## The predictive Bayes factor: PoP
+
+The posterior predictive (PoP) design of Fu, Zhou and Lee (2025) is run like
+the BOIN design: the decision depends on the numbers of patients and of DLTs
+at the current dose and is read off a table. It has no fixed interval,
+however. A Bayes factor compares the hypothesis that the DLT rate of the dose
+is the target with the hypothesis that it is not, on the basis of the posterior
+predictive distribution. It is about $e$ when the observed rate is close to
+the target and falls toward 0 as the two move apart. Below a first cutoff the
+dose changes. Below a second one the current dose is excluded as well, with
+all higher doses when it is too toxic, and with all lower doses when its rate
+is far below the target.
+
+`pop_cutoff()` computes the two cutoffs from the losses of the wrong
+decisions. Its defaults are the losses of the article.
+
+```{r}
+pop_cutoff()
+```
+
+`pop_decision_table()` gives the decisions, and `pop_boundary()` the numbers
+of DLTs behind them.
+
+```{r}
+pop_table <- pop_decision_table(target = 0.30, max_n = 18)
+print(pop_table, cohort_size = 3)
+```
+
+```{r pop-plot, fig.width = 7, fig.height = 6, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(pop_table)
+```
+
+```{r, include = FALSE}
+pop_bd <- pop_boundary(target = 0.30, max_n = 30)
+pop_rate <- function(n) {
+  paste0(round(100 * pop_bd$b_esc[n] / n), " and ",
+         round(100 * pop_bd$b_deesc[n] / n))
+}
+```
+
+The interval in which the dose is repeated becomes narrower as patients are
+treated there. After 6 patients it lies between observed DLT rates of
+`r pop_rate(6)` percent, after 30 patients between `r pop_rate(30)` percent.
+
+`sim_pop()` simulates the design. Its result has the same components as that
+of `sim_boin()`, and the MTD is selected in the same way.
+
+```{r}
+oc_pop <- sim_pop(target = 0.30, p_true = c(0.05, 0.15, 0.30, 0.45, 0.60),
+                  n_cohort = 10, cohort_size = 3, n_trials = 2000, seed = 123)
+oc_pop
+```
+
+The article simulates cohorts of one patient after a titration
+(`cohort_size = 1`, `titration = TRUE`). The titration of the PoP design
+treats one patient per dose until the first DLT.
+`vignette("simFastBOIN-comparison")` compares PoP with BOIN on the same
+simulated patients.
+
+```{r, include = FALSE}
+fu <- read_result("reproduce", "reproduce_Fu2025.csv")
+pop_pkg <- read_result("validation", "compare-with-PoPdesign.csv")
+pop_pkg_bd <- pop_pkg[pop_pkg$design == "Boundaries", ]
+pop_pkg_oc <- pop_pkg[pop_pkg$design != "Boundaries", ]
+```
+
+`inst/reproduce/reproduce_Fu2025.R` compares the boundaries of Table 1 of the
+article and the simulations of its other tables, for PoP and BOIN, with the
+package: `r n_pass(fu)` of the `r nrow(fu)` values are equal or lie within
+simulation error. `inst/validation/compare-with-PoPdesign.R` compares the
+package with 'PoPdesign', the package of the authors:
+`r format(sum(pop_pkg_bd$simFastBOIN), big.mark = ",")` of
+`r format(sum(pop_pkg_bd$PoPdesign), big.mark = ",")` boundary values are
+equal, and `r n_pass(pop_pkg_oc)` of `r nrow(pop_pkg_oc)` simulated quantities
+lie within simulation error. The trials agree exactly with an implementation
+written in Python and fed with the same random numbers.
+
 ## Working with the trial data
 
 `boin_simulate()` returns the raw counts, which is useful when a summary other
@@ -617,6 +694,10 @@ all.equal(unname(ours$n_pts_dose), reference$npatients)
 ```
 
 ## References
+
+Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for phase
+I clinical trials. *Journal of the American Statistical Association*,
+120(552), 2646-2657.
 
 Kojima, M., Wende, W. and Zhao, H. (2024). Tips for Accelerating BOIN Design.
 *Therapeutic Innovation & Regulatory Science*, 58, 1129-1137.

@@ -64,7 +64,8 @@ sim_two_stage_bf_boin_et_multi <- function(target, target_resp, scenarios,
                                            psi_dlt_no_resp = 0,
                                            bfboinet_compatible = FALSE,
                                            keep_trials = FALSE,
-                                           verbose = FALSE, seed = 123) {
+                                           verbose = FALSE, seed = 123,
+                                           paired = FALSE) {
 
   call_expr <- match.call()
   accrual <- match.arg(accrual)
@@ -99,7 +100,7 @@ sim_two_stage_bf_boin_et_multi <- function(target, target_resp, scenarios,
       psi11 = psi11, psi_resp_no_dlt = psi_resp_no_dlt,
       psi_dlt_no_resp = psi_dlt_no_resp,
       bfboinet_compatible = bfboinet_compatible, keep_trials = keep_trials,
-      verbose = FALSE, seed = seed
+      verbose = FALSE, seed = seed, paired = paired
     )
   }
 

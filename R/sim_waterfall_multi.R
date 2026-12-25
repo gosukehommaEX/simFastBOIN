@@ -77,6 +77,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling session
 #'   is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{waterfall_oc_multi}, which is a list with components
 #'   \item{results}{Named list of \code{waterfall_oc} objects, one per scenario.}
@@ -124,7 +130,7 @@ sim_waterfall_multi <- function(target, scenarios, cohort_size,
                                 offset = 0.05, titration = FALSE,
                                 bound_mtd = FALSE, boin_compatible = FALSE,
                                 keep_trials = FALSE, verbose = FALSE,
-                                seed = 123) {
+                                seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
 
@@ -149,7 +155,7 @@ sim_waterfall_multi <- function(target, scenarios, cohort_size,
       cutoff_eli = cutoff_eli, extrasafe = extrasafe, offset = offset,
       titration = titration, bound_mtd = bound_mtd,
       boin_compatible = boin_compatible, keep_trials = keep_trials,
-      verbose = FALSE, seed = seed
+      verbose = FALSE, seed = seed, paired = paired
     )
   }
 

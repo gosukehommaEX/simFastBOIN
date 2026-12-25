@@ -535,7 +535,7 @@ class BackfillTrial {
 
   template <class Rng3>
   void enroll(int dose, double t, double u, bool bf, int cohort, Rng3& rng3) {
-    const double v = rng3();
+    const double v = rng3(bf ? backfill_kind(DRAW_RESP) : DRAW_RESP);
     const double w = response_variate(u, v, des_.resp_cor);
     const bool dlt = u < des_.p_true[dose];
     pt_dose_.push_back(dose);
@@ -604,7 +604,7 @@ void BackfillTrial::run(Rng& rng, Rng2& rng2, Rng3& rng3,
           // The arriving patient is backfilled if a dose is open.
           const int b = backfill_dose(d, t, eliminated);
           if (b >= 0) {
-            enroll(b, t, rng3(), true, -1, rng3);
+            enroll(b, t, rng3(backfill_kind(DRAW_TOX)), true, -1, rng3);
             const double g = arrival_gap(des_.accrual, des_.accrual_rate, rng2);
             time_suspended += g;
             t += g;
@@ -656,7 +656,7 @@ void BackfillTrial::run(Rng& rng, Rng2& rng2, Rng3& rng3,
 
     // One variate per patient for the whole cohort, drawn before the check on
     // the maximum sample size, as in simulate_one().
-    for (int k = 0; k < cs; ++k) cohort_u[k] = rng();
+    for (int k = 0; k < cs; ++k) cohort_u[k] = rng(DRAW_TOX);
 
     int n_enrol = cs;
     bool last = false;

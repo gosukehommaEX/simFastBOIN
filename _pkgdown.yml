@@ -64,6 +64,22 @@ reference:
   - sim_gboin_multi
   - gboin_simulate
   - gboin_select_mtd
+- title: Predictive Bayes factor (PoP)
+  desc: >
+    Cutoffs, boundaries, decision table, simulated trials and operating
+    characteristics of the PoP design, which compares the current dose with
+    the target by a predictive Bayes factor.
+  contents:
+  - pop_cutoff
+  - pop_boundary
+  - print.pop_boundary
+  - as.data.frame.pop_boundary
+  - pop_decision_table
+  - print.pop_decision_table
+  - plot.pop_decision_table
+  - sim_pop
+  - sim_pop_multi
+  - pop_simulate
 - title: Late-onset toxicity (TITE-BOIN)
   contents:
   - tite_boin_decision_table
@@ -320,8 +336,9 @@ reference:
   - plot.decision_table_3p3
 - title: Tables and figures
   desc: >
-    True scenarios, and the results of several designs set side by side and
-    judged against the true doses.
+    True scenarios, the results of several designs set side by side and judged
+    against the true doses, and the differences between designs with their
+    Monte Carlo errors.
   contents:
   - oc_scenarios
   - print.oc_scenarios
@@ -332,6 +349,9 @@ reference:
   - oc_compare
   - print.oc_compare
   - plot.oc_compare
+  - oc_difference
+  - print.oc_difference
+  - plot.oc_difference
 
 articles:
 - title: Articles

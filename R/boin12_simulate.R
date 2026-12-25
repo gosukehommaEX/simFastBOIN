@@ -127,6 +127,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{boin12_trials}, which is a list with components
 #'   \item{n_pts, n_tox, n_resp, n_tox_resp}{Integer matrices, one row per
@@ -236,7 +242,7 @@ boin12_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
                             explore_from = c("any", "admissible"),
                             resp_cor = 0,
                             resp_cor_type = c("copula", "binary"),
-                            seed = 123) {
+                            seed = 123, paired = FALSE) {
 
   n_earlystop_rule <- match.arg(n_earlystop_rule)
   tie_break <- match.arg(tie_break)
@@ -312,7 +318,8 @@ boin12_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
     u_benchmark = des$u_benchmark / 100,
     max_n = as.integer(max_total_pts),
     tox_ok = adm$tox_ok,
-    resp_ok = adm$resp_ok
+    resp_ok = adm$resp_ok,
+    paired_key = paired_key(paired)
   )
 
   dose_names <- paste0("DL", seq_len(n_doses))
@@ -359,7 +366,8 @@ boin12_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
         resp_cor = resp_cor,
         resp_cor_type = resp_cor_type,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "boin12_trials"

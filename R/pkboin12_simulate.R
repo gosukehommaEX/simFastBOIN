@@ -166,7 +166,7 @@ pkboin12_simulate <- function(target, target_resp, p_true, p_resp, pk_true,
                               tie_break = c("higher", "random"),
                               pk_low = NULL, cutoff_eli_pk = 0.95,
                               n_eli_pk = 6, pk_cv = 0.25, pk_effect = 1,
-                              resp_cor = 0, seed = 123) {
+                              resp_cor = 0, seed = 123, paired = FALSE) {
 
   n_earlystop_rule <- match.arg(n_earlystop_rule)
   tie_break <- match.arg(tie_break)
@@ -181,7 +181,7 @@ pkboin12_simulate <- function(target, target_resp, p_true, p_resp, pk_true,
     utility_prior = utility_prior, n_star = n_star, n_explore = n_explore,
     tie_break = tie_break, pk_low = pk_low, cutoff_eli_pk = cutoff_eli_pk,
     n_eli_pk = n_eli_pk, pk_cv = pk_cv, pk_effect = pk_effect,
-    resp_cor = resp_cor, seed = seed
+    resp_cor = resp_cor, seed = seed, paired = paired
   )
 
   if (!is.null(seed)) {
@@ -191,6 +191,6 @@ pkboin12_simulate <- function(target, target_resp, p_true, p_resp, pk_true,
   }
 
   res <- pkboin12_simulate_cpp(as.integer(n_trials), set$design, set$pk_part,
-                               list())
+                               list(), paired_key = paired_key(paired))
   pkboin12_trials(res, "PKBOIN-12", set$boundary, set$settings)
 }

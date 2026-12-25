@@ -55,6 +55,18 @@ Tools for designing and evaluating phase I dose-finding trials that use the
   }
 }
 
+\section{Predictive Bayes factor (PoP)}{
+
+  \describe{
+    \item{\code{\link{pop_cutoff}}}{Cutoffs of the predictive Bayes factor from the losses of wrong decisions.}
+    \item{\code{\link{pop_boundary}}}{Decision boundaries of the PoP design of Fu, Zhou and Lee (2025) as a function of sample size.}
+    \item{\code{\link{pop_decision_table}}}{Decision table indexed by DLTs and patients, with print and plot methods.}
+    \item{\code{\link{sim_pop}}}{Operating characteristics of the PoP design for one scenario.}
+    \item{\code{\link{sim_pop_multi}}}{The same for several scenarios.}
+    \item{\code{\link{pop_simulate}}}{Raw trial data from the PoP engine.}
+  }
+}
+
 \section{Backfilling}{
 
   \describe{
@@ -222,6 +234,7 @@ Tools for designing and evaluating phase I dose-finding trials that use the
     \item{\code{\link{oc_scenarios}}}{True scenarios with the utilities and the true MTDs and OBDs, with print and plot methods.}
     \item{\code{\link{oc_results}}}{Results of several designs in one long table, with print and plot methods.}
     \item{\code{\link{oc_compare}}}{Several designs judged against the true doses, with print and plot methods.}
+    \item{\code{\link{oc_difference}}}{Differences between designs with their Monte Carlo errors, for designs simulated on the same patients (\code{paired = TRUE}, Sweeting et al., 2025) or on independent ones, with print and plot methods.}
   }
 }
 
@@ -248,6 +261,15 @@ Liu S. and Yuan, Y. (2015). Bayesian Optimal Interval Designs for Phase I Clinic
   unified model-assisted phase I trial design accounting for toxicity
   grades, and binary or continuous end points. Journal of the Royal
   Statistical Society: Series C, 68, 289-308. \doi{10.1111/rssc.12263}
+
+  Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for
+  phase I clinical trials. Journal of the American Statistical Association,
+  120, 2646-2657. \doi{10.1080/01621459.2025.2484044}
+
+  Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
+  outcome simulation for efficient head-to-head comparison of adaptive
+  dose-finding designs. Biometrics, 81, ujaf012.
+  \doi{10.1093/biomtc/ujaf012}
 
   Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
   Patients in Phase I Dose-Escalation Trials Using Bayesian Optimal Interval

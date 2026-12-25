@@ -179,7 +179,7 @@ sim_bf_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
                            psi00 = 40, psi11 = 60, psi_resp_no_dlt = 100,
                            psi_dlt_no_resp = 0,
                            backfill_extension = 100, keep_trials = FALSE,
-                           verbose = FALSE, seed = 123) {
+                           verbose = FALSE, seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   accrual <- match.arg(accrual)
@@ -273,7 +273,8 @@ sim_bf_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
     shape_t = par_t$shape,
     scale_t = par_t$scale,
     shape_e = par_e$shape,
-    scale_e = par_e$scale
+    scale_e = par_e$scale,
+    paired_key = paired_key(paired)
   )
 
   found <- bf_boin_et_summarize(res)
@@ -304,7 +305,7 @@ sim_bf_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
       cutoff_eli_resp = cutoff_eli_resp, psi00 = psi00, psi11 = psi11,
       psi_resp_no_dlt = psi_resp_no_dlt, psi_dlt_no_resp = psi_dlt_no_resp,
       backfill_extension = backfill_extension,
-      max_total_pts = max_total_pts, seed = seed
+      max_total_pts = max_total_pts, seed = seed, paired = paired
     ),
     call = call_expr
   ))

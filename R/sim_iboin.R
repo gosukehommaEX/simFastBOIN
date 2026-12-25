@@ -97,7 +97,8 @@ sim_iboin <- function(target, p_true, skeleton, prior_ess, n_cohort,
                       robust = FALSE, select_with_prior = TRUE,
                       min_mtd_sample = 1, overdose_cutoff = NULL,
                       n_earlystop_rule = c("with_stay", "simple"),
-                      keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                      keep_trials = FALSE, verbose = FALSE, seed = 123,
+                      paired = FALSE) {
 
   call_expr <- match.call()
   n_earlystop_rule <- match.arg(n_earlystop_rule)
@@ -110,7 +111,7 @@ sim_iboin <- function(target, p_true, skeleton, prior_ess, n_cohort,
     n_trials = n_trials, start_dose = start_dose, n_earlystop = n_earlystop,
     p_saf = p_saf, p_tox = p_tox, cutoff_eli = cutoff_eli,
     extrasafe = extrasafe, offset = offset, robust = robust,
-    n_earlystop_rule = n_earlystop_rule, seed = seed
+    n_earlystop_rule = n_earlystop_rule, seed = seed, paired = paired
   )
 
   if (verbose) message("Selecting the MTD ...")

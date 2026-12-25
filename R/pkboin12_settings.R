@@ -11,8 +11,8 @@
 #'   The same.
 #' @param p_saf,p_tox,cutoff_eli,cutoff_eli_resp,psi00,psi11 The same.
 #' @param benchmark_weight,utility_prior,n_star,n_explore,tie_break The same.
-#' @param pk_low,cutoff_eli_pk,n_eli_pk,pk_cv,pk_effect,resp_cor,seed The
-#'   same.
+#' @param pk_low,cutoff_eli_pk,n_eli_pk,pk_cv,pk_effect,resp_cor,seed,paired
+#'   The same.
 #'
 #' @return A list with \code{design} and \code{pk_part}, the lists passed to
 #'   C++, \code{boundary} and \code{settings}, components of the result.
@@ -25,7 +25,7 @@ pkboin12_settings <- function(target, target_resp, p_true, p_resp, pk_true,
                               psi00, psi11, benchmark_weight, utility_prior,
                               n_star, n_explore, tie_break, pk_low,
                               cutoff_eli_pk, n_eli_pk, pk_cv, pk_effect,
-                              resp_cor, seed) {
+                              resp_cor, seed, paired) {
 
   check_p_true(p_true)
   n_doses <- length(p_true)
@@ -142,7 +142,8 @@ pkboin12_settings <- function(target, target_resp, p_true, p_resp, pk_true,
       resp_cor = resp_cor,
       resp_cor_type = "copula",
       max_total_pts = max_total_pts,
-      seed = seed
+      seed = seed,
+      paired = paired
     )
   )
 }

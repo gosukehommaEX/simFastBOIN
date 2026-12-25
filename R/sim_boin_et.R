@@ -94,7 +94,8 @@ sim_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
                                        "utility_scoring"),
                         w1 = 0.33, w2 = 1.09, t_low = NULL, t_upp = NULL,
                         e_low = NULL, e_upp = NULL, psi00 = 40, psi11 = 60,
-                        keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                        keep_trials = FALSE, verbose = FALSE, seed = 123,
+                        paired = FALSE) {
 
   call_expr <- match.call()
   resp_cor_type <- match.arg(resp_cor_type)
@@ -113,7 +114,7 @@ sim_boin_et <- function(target, target_resp, p_true, p_resp, n_cohort,
     cutoff_eli = cutoff_eli, cutoff_eli_resp = cutoff_eli_resp,
     p_eli = p_eli, p_eli_resp = p_eli_resp, resp_cor = resp_cor,
     resp_cor_type = resp_cor_type, boinet_compatible = boinet_compatible,
-    prior = prior, seed = seed
+    prior = prior, seed = seed, paired = paired
   )
 
   if (verbose) message("Selecting the OBD ...")

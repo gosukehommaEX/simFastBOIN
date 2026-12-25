@@ -223,8 +223,8 @@ struct MabChoice {
 // otherwise. rng() must return one uniform variate on (0, 1) per call.
 template <class Rng>
 inline double beta_draw(double a, double b, Rng& rng) {
-  if (a <= 1.0) return 1.0 - std::pow(rng(), 1.0 / b);
-  if (b <= 1.0) return std::pow(rng(), 1.0 / a);
+  if (a <= 1.0) return 1.0 - std::pow(rng(DRAW_BANDIT), 1.0 / b);
+  if (b <= 1.0) return std::pow(rng(DRAW_BANDIT), 1.0 / a);
   const double lo = std::min(a, b);
   const double hi = std::max(a, b);
   const double sum = lo + hi;
@@ -232,8 +232,8 @@ inline double beta_draw(double a, double b, Rng& rng) {
   const double shift = lo + 1.0 / scale;
   double w = 0.0;
   for (;;) {
-    const double u1 = rng();
-    const double u2 = rng();
+    const double u1 = rng(DRAW_BANDIT);
+    const double u2 = rng(DRAW_BANDIT);
     const double v = scale * std::log(u1 / (1.0 - u1));
     w = lo * std::exp(v);
     const double z = u1 * u1 * u2;
@@ -470,6 +470,7 @@ inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
   std::vector<int> bdose;        // backfill doses (0-based), ascending
   std::vector<double> util;
   MabChoice mab;
+  BackfillDraws<Rng> bf_rng(rng);  // the outcomes of the backfilled patients
   double resp_n = 1.0;           // used with shared_resp_n only
   pts.clear();
 
@@ -539,7 +540,7 @@ inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
                                  mab);
         if (s < 0) continue;
         EtPatient p = et_new_patient(s, tq, des.p_true, des.p_resp,
-                                     des.resp_cor, tm, rng);
+                                     des.resp_cor, tm, bf_rng);
         p.backfill = 1;
         pts.push_back(p);
         nn[s] += 1;
@@ -560,7 +561,7 @@ inline void bf_et_treat(const BfEtDesign& des, const EtTiming& tm, Rng& rng,
         }
         const int s = bf_et_choose(des, eva, pt, pe, util);
         EtPatient p = et_new_patient(s, tq, des.p_true, des.p_resp,
-                                     des.resp_cor, tm, rng);
+                                     des.resp_cor, tm, bf_rng);
         p.backfill = 1;
         pts.push_back(p);
         nn[s] += 1;

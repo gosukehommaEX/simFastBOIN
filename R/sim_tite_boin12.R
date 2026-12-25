@@ -68,7 +68,7 @@ sim_tite_boin12 <- function(target, target_resp, p_true, p_resp, n_cohort,
                             est_method = c("posterior_mean", "observed",
                                            "tail_probability"),
                             keep_trials = FALSE, verbose = FALSE,
-                            seed = 123) {
+                            seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   accrual <- match.arg(accrual)
@@ -100,7 +100,7 @@ sim_tite_boin12 <- function(target, target_resp, p_true, p_resp, n_cohort,
     utility_prior = utility_prior, n_star = n_star, n_explore = n_explore,
     tie_break = tie_break, no_candidate = no_candidate,
     explore_from = explore_from, resp_cor = resp_cor,
-    resp_cor_type = resp_cor_type, seed = seed
+    resp_cor_type = resp_cor_type, seed = seed, paired = paired
   )
 
   if (verbose) message("Selecting the OBD ...")

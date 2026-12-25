@@ -117,7 +117,8 @@ sim_tite_boin <- function(target, p_true, n_cohort, cohort_size,
                           bound_mtd = FALSE, mtd_max_estimate = NULL,
                           min_mtd_sample = 1, overdose_cutoff = NULL,
                           n_earlystop_rule = c("with_stay", "simple"),
-                          keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                          keep_trials = FALSE, verbose = FALSE, seed = 123,
+                          paired = FALSE) {
 
   call_expr <- match.call()
   method <- match.arg(method)
@@ -137,7 +138,8 @@ sim_tite_boin <- function(target, p_true, n_cohort, cohort_size,
     n_trials = n_trials,
     start_dose = start_dose, n_earlystop = n_earlystop, p_saf = p_saf,
     p_tox = p_tox, cutoff_eli = cutoff_eli, extrasafe = extrasafe,
-    offset = offset, n_earlystop_rule = n_earlystop_rule, seed = seed
+    offset = offset, n_earlystop_rule = n_earlystop_rule, seed = seed,
+    paired = paired
   )
 
   if (verbose) message("Selecting the MTD ...")

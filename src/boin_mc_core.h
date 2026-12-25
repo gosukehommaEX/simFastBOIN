@@ -281,6 +281,7 @@ inline void mc_run_subtrial(const McDesign& des, const std::vector<int>& path,
   y.assign(m, 0);
   x.assign(m, 0);
   int n_esc = 0, cohorts = 0, stop_code = 0;
+  rng.start_part(trial.n_subtrials);
   double duration = 0.0;
   bf_et_treat(rule, tm, rng, pts, n, nb, y, x, yb, xb, n_esc, cohorts,
               stop_code, stopped, duration);

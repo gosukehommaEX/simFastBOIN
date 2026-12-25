@@ -3,6 +3,7 @@
 // can be compiled and verified outside of R as well.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "bard_core.h"
 
 using namespace Rcpp;
@@ -30,7 +31,7 @@ IntegerVector bard_na_dose(int n) { return IntegerVector(n, NA_INTEGER); }
 // [[Rcpp::export]]
 List bard_stage2_cpp(IntegerVector n_outcome, IntegerVector mtd,
                      NumericVector duration, List rules, List stage2,
-                     double stream_seed) {
+                     double stream_seed, double paired_key) {
   simfastboin::BardDesign des;
   bard_rules(rules, des);
   des.n_doses = as<int>(stage2["n_doses"]);
@@ -64,13 +65,15 @@ List bard_stage2_cpp(IntegerVector n_outcome, IntegerVector mtd,
 
   const std::uint64_t seed64 =
     static_cast<std::uint64_t>(static_cast<std::int64_t>(stream_seed));
-  simfastboin::Xoshiro256 rng(seed64 ^ simfastboin::BARD_STREAM_KEY);
+  simfastboin::EngineRng engine(paired_key);
+  simfastboin::SideRng rng(seed64 ^ simfastboin::BARD_STREAM_KEY, engine);
   std::vector<int> stage1(n_doses * n_out);
   simfastboin::BardResult res;
 
   for (int t = 0; t < n_trials; ++t) {
     if (t % 1000 == 0) checkUserInterrupt();
     if (mtd[t] == NA_INTEGER) continue;
+    rng.start_trial(t);
     for (int j = 0; j < n_doses; ++j) {
       for (int h = 0; h < n_out; ++h) {
         stage1[j * n_out + h] = n_outcome[t + n_trials * (j + n_doses * h)];

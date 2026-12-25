@@ -2,6 +2,7 @@
 // it can be compiled and verified outside of R as well.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "gboin_core.h"
 
 using namespace Rcpp;
@@ -16,15 +17,6 @@ double post_prob_above_real(double target, double x, int n) {
 }
 
 }  // namespace simfastboin
-
-namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifGboin {
-  double operator()() { return unif_rand(); }
-};
-
-}  // namespace
 
 // [[Rcpp::export]]
 List gboin_simulate_cpp(int n_trials,
@@ -42,7 +34,8 @@ List gboin_simulate_cpp(int n_trials,
                         double offset,
                         bool elim_by_count,
                         IntegerVector b_elim,
-                        int max_total_pts) {
+                        int max_total_pts,
+                        double paired_key) {
 
   // cum_prob has one row per category and one column per dose.
   const int n_cat = cum_prob.nrow();
@@ -68,9 +61,10 @@ List gboin_simulate_cpp(int n_trials,
 
   std::vector<int> nn(n_doses), cnt(n_doses * n_cat);
   std::vector<char> el(n_doses);
-  RUnifGboin rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int code = 0;
     simfastboin::simulate_one_gboin(cp, sc, cs, n_doses, start_dose,

@@ -7,16 +7,12 @@
 
 #include <Rcpp.h>
 #include <cmath>
+#include "engine_rng.h"
 #include "tite_comb_boin12_core.h"
 
 using namespace Rcpp;
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifTcb12 {
-  double operator()() { return unif_rand(); }
-};
 
 // Lower or upper tail of the beta distribution.
 struct RPbetaTcb12 {
@@ -49,7 +45,8 @@ List tite_comb_boin12_simulate_cpp(int n_trials, NumericVector p_true,
                                    NumericVector scale_t,
                                    NumericVector shape_e,
                                    NumericVector scale_e,
-                                   double min_completed_share) {
+                                   double min_completed_share,
+                                   double paired_key) {
 
   simfastboin::Tcb12Design des;
   simfastboin::Cb12Design& cb = des.cb;
@@ -114,10 +111,11 @@ List tite_comb_boin12_simulate_cpp(int n_trials, NumericVector p_true,
 
   std::vector<int> nn(n_cells), yy(n_cells), xx(n_cells), zz(n_cells);
   std::vector<simfastboin::Tb12Patient> pts;
-  RUnifTcb12 rng;
+  simfastboin::EngineRng rng(paired_key);
   RPbetaTcb12 pb;
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int code = 0;
     double dur = 0.0;

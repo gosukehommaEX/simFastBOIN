@@ -3,6 +3,7 @@
 // well.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "gboinet_core.h"
 
 using namespace Rcpp;
@@ -11,11 +12,6 @@ using namespace Rcpp;
 // incomplete beta function.
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifGet {
-  double operator()() { return unif_rand(); }
-};
 
 // Copies a matrix with one row per category and one column per dose into
 // the layout of the core, one block per dose.
@@ -48,7 +44,8 @@ List gboin_et_simulate_cpp(int n_trials,
                            double p_eli_resp,
                            double cutoff_eli,
                            double cutoff_eli_resp,
-                           int boinet_compatible) {
+                           int boinet_compatible,
+                           double paired_key) {
 
   const int n_cat_t = cum_tox.nrow();
   const int n_cat_e = cum_resp.nrow();
@@ -83,9 +80,10 @@ List gboin_et_simulate_cpp(int n_trials,
   IntegerVector stop_code(n_trials);
 
   std::vector<int> nn(n_doses), ct(n_doses * n_cat_t), ce(n_doses * n_cat_e);
-  RUnifGet rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int code = 0;
     simfastboin::simulate_get_one(des, rng, nn, ct, ce, used, code);

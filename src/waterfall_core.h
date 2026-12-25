@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numeric>
+#include "draws.h"
 
 namespace simfastboin {
 
@@ -270,7 +271,7 @@ inline int waterfall_subtrial(const WaterfallDesign& des,
     // variates of every dose are drawn, as in the reference implementation.
     int first_dlt = -1;
     for (int i = 0; i < n_dose; ++i) {
-      const bool dlt = rng() < des.p_true[dose[i]];
+      const bool dlt = rng(DRAW_TOX) < des.p_true[dose[i]];
       if (dlt && first_dlt < 0) first_dlt = i;
     }
     if (first_dlt < 0) {
@@ -281,6 +282,7 @@ inline int waterfall_subtrial(const WaterfallDesign& des,
       for (int i = 0; i <= d; ++i) n[i] = 1;
       y[d] = 1;
     }
+    rng.give_back(DRAW_TOX, n_dose - 1 - d);
   }
 
   bool first_top_up = true;
@@ -297,7 +299,7 @@ inline int waterfall_subtrial(const WaterfallDesign& des,
     int dlt = 0;
     const double p = des.p_true[dose[d]];
     for (int k = 0; k < add; ++k) {
-      if (rng() < p) ++dlt;
+      if (rng(DRAW_TOX) < p) ++dlt;
     }
     y[d] += dlt;
     n[d] += add;
@@ -373,6 +375,7 @@ inline void waterfall_simulate_one(const WaterfallDesign& des,
   while (total < max_total) {
     if (sub >= n_planned) break;
     bool is_escalation = false;
+    rng.start_part(sub);
     const int sel = waterfall_subtrial(des, dose, des.n_cohort[sub], start,
                                        des.titration && sub == 0, rng, n, y,
                                        elm, is_escalation);
@@ -411,6 +414,7 @@ inline void waterfall_simulate_one(const WaterfallDesign& des,
         ++sub;
         const std::vector<int> dose_row = waterfall_row_path(J, K, di);
         bool row_escalation = false;
+        rng.start_part(sub);
         const int sel_row = waterfall_subtrial(des, dose_row,
                                                des.n_cohort[sub], 0, false,
                                                rng, n, y, elm,

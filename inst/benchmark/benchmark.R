@@ -31,8 +31,8 @@
 #   res <- run_benchmark(designs = c("BOIN-MC", "BARD"))
 #
 # The reference packages are 'BOIN', 'boinet', 'bfboinet',
-# 'UnifiedDoseFinding' and 'escalation'; a design whose package is not
-# installed is recorded with the status "not installed". The code of the
+# 'UnifiedDoseFinding', 'PoPdesign' and 'escalation'; a design whose package is
+# not installed is recorded with the status "not installed". The code of the
 # authors of BOIN-ETC (the zip file of https://github.com/kakizume/BOINETC)
 # and the R program of the supporting information of Takeda et al. (2023)
 # (its zip file) are unpacked into a temporary folder. The code of BOIN-ETC
@@ -79,6 +79,7 @@ benchmark_cases <- function(boinetc_prog = NULL, takeda2023_prog = NULL) {
   bf_tox <- c(0.03, 0.05, 0.20, 0.22, 0.45)
   bf_eff <- c(0.05, 0.10, 0.50, 0.68, 0.70)
   score <- c(0, 0.5, 1, 1.5)
+  pop_curve <- c(0.10, 0.25, 0.40, 0.60, 0.70, 0.80)
   comb12_tox <- matrix(c(0.05, 0.10, 0.15, 0.15, 0.20, 0.45), nrow = 2)
   comb12_eff <- matrix(c(0.10, 0.20, 0.30, 0.40, 0.50, 0.60), nrow = 2)
   etc_tox <- matrix(c(0.05, 0.10, 0.10, 0.30, 0.30, 0.50), nrow = 2)
@@ -330,6 +331,19 @@ benchmark_cases <- function(boinetc_prog = NULL, takeda2023_prog = NULL) {
              ntrial = n, seed = 2020
            )
          }, "UnifiedDoseFinding", "UnifiedDoseFinding::get_oc_QuasiBOIN()"),
+    case("PoP",
+         paste("Scenario 2 of Fu, Zhou and Lee (2025), 12 cohorts of three",
+               "(compare-with-PoPdesign.R)"),
+         10000,
+         function(n) {
+           sim_pop(target = 0.25, p_true = pop_curve, n_cohort = 12,
+                   cohort_size = 3, n_trials = n, seed = 2025)
+         }, "sim_pop()",
+         function(n) {
+           PoPdesign::get.oc.pop(target = 0.25, n = 36, cohortsize = 3,
+                                 titration = FALSE, skeleton = pop_curve,
+                                 n.trial = n, seed = 2025)
+         }, "PoPdesign", "PoPdesign::get.oc.pop()"),
     case("BOIN12",
          paste("Scenario 1 of Lin et al. (2020), 12 cohorts of three",
                "(compare-with-escalation.R)"),

@@ -148,8 +148,8 @@ inline std::vector<int> etc_lshape_subtrial(int J, int K, int j) {
 template <class Rng>
 inline void etc_patient(const EtcDesign& des, int c, Rng& rng, bool& dlt,
                         bool& resp) {
-  const double u = rng();
-  const double v = rng();
+  const double u = rng(DRAW_TOX);
+  const double v = rng(DRAW_RESP);
   dlt = u < des.p_true[c];
   if (des.cor_type == ET_COR_BINARY) {
     resp = v < (dlt ? des.q1[c] : des.q0[c]);
@@ -194,7 +194,7 @@ inline int etc_rule4(int i, const std::vector<int>& dose,
     }
     if (pos.size() == 1) return elig[pos[0]];
     const int nn = static_cast<int>(pos.size());
-    const double u = rng();
+    const double u = rng(DRAW_TIE);
     int pick = static_cast<int>(std::ceil(u * nn)) - 1;
     if (pick < 0) pick = 0;
     if (pick >= nn) pick = nn - 1;
@@ -216,7 +216,7 @@ inline int etc_rule4(int i, const std::vector<int>& dose,
   }
   if (ties.size() == 1) return ties[0];
   const int mt = static_cast<int>(ties.size());
-  const double u = rng();
+  const double u = rng(DRAW_TIE);
   int pick = static_cast<int>(u * mt);
   if (pick >= mt) pick = mt - 1;
   return ties[pick];
@@ -339,6 +339,7 @@ inline void etc_simulate_one(const EtcDesign& des, Rng& rng,
 
   if (des.subtrials == ETC_ETC3) {
     for (int j = 1; j < std::min(J, K); ++j) {
+      rng.start_part(n_subtrials);
       etc_run_subtrial(des, etc_lshape_subtrial(J, K, j), 0, rng, n, y, x, z,
                        excluded, cohort, full);
       ++n_subtrials;
@@ -354,6 +355,7 @@ inline void etc_simulate_one(const EtcDesign& des, Rng& rng,
 
   int prev = cand;
   for (int r = etc_second_row(J, cand); r >= 0; --r) {
+    rng.start_part(n_subtrials);
     prev = etc_run_subtrial(des, etc_row_subtrial(J, K, r),
                             etc_row_start(des, prev), rng, n, y, x, z,
                             excluded, cohort, full);

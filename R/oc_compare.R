@@ -76,39 +76,15 @@ oc_compare <- function(..., truth, overdose_cutoff = NULL) {
   if (is.null(overdose_cutoff)) overdose_cutoff <- attr(truth, "tox_limit")
   check_scalar_prob(overdose_cutoff, "overdose_cutoff")
   sets <- oc_collect(list(...))
-  type <- sets[[1L]]$type
-  if (type != attr(truth, "type")) {
-    stop("the designs and 'truth' must be both for a single agent or both ",
-         "for a drug combination", call. = FALSE)
-  }
-  n_cells <- length(sets[[1L]]$scenarios[[1L]]$sel)
-  if (n_cells != prod(attr(truth, "dims"))) {
-    stop("the designs and 'truth' must have the same number of doses",
-         call. = FALSE)
-  }
-  has_resp <- "true_obd" %in% names(truth)
+  oc_check_truth(truth, sets)
 
   rows <- list()
   for (set in sets) {
-    if (set$target_type == "OBD" && !has_resp) {
-      stop("design '", set$design, "' selects an OBD, so 'truth' needs ",
-           "response probabilities", call. = FALSE)
-    }
     for (s in names(set$scenarios)) {
-      if (!s %in% levels(truth$scenario)) {
-        stop("scenario '", s, "' of design '", set$design, "' is not in ",
-             "'truth'", call. = FALSE)
-      }
       z <- set$scenarios[[s]]
-      tr <- truth[truth$scenario == s, , drop = FALSE]
-      p_true <- as.vector(z$p_true)
-      if (length(p_true) != nrow(tr) ||
-          any(abs(p_true - tr$p_true) > 1e-10)) {
-        stop("the DLT probabilities of scenario '", s, "' differ between ",
-             "design '", set$design, "' and 'truth'", call. = FALSE)
-      }
-      correct <- if (set$target_type == "MTD") tr$true_mtd else tr$true_obd
-      over <- tr$p_true - overdose_cutoff > 1e-12
+      cells <- oc_truth_cells(set, s, truth, overdose_cutoff)
+      correct <- cells$correct
+      over <- cells$over
       sel <- as.vector(z$sel)
       n_pts <- as.vector(z$n_pts)
       n_all <- sum(n_pts)

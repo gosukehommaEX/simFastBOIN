@@ -33,6 +33,7 @@ has functions whose names end in `_next()`.
 | BOIN | `boin_decision_table()`, `boin_boundary()` | |
 | iBOIN | `iboin_boundary()` | |
 | gBOIN | `gboin_boundary()` | |
+| PoP | `pop_decision_table()`, `pop_boundary()` | |
 | TITE-BOIN | `tite_boin_decision_table()` | |
 | BF-BOIN | | `bf_boin_next()` |
 | BE-BOIN | | `be_boin_next()` |
@@ -58,8 +59,8 @@ has functions whose names end in `_next()`.
 | BOIN-MC | | `boin_mc_next_subtrial()` for the next subtrial, `bf_boin_et_next()` along the combinations of a subtrial |
 | 3+3 | `decision_table_3p3()` | |
 
-All of them can be printed, and all but `boin_boundary()` and
-`bard_randomize()` have a `plot()` method. The functions take the
+All of them can be printed, and all but `boin_boundary()`, `pop_boundary()`
+and `bard_randomize()` have a `plot()` method. The functions take the
 arguments of the simulation function of the design, apply the same rules and
 were compared with the simulated trials decision by decision (see the last
 section). None of them knows the planned number of cohorts, so the trial ends

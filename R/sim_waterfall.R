@@ -79,6 +79,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling session
 #'   is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{waterfall_oc}, which is a list with components
 #'   \item{sel_percent}{Matrix of the percentage of trials selecting each combination as the MTD of its level of drug A. A trial can select one combination per level of drug A, so the percentages can add up to more than 100.}
@@ -164,7 +170,7 @@ sim_waterfall <- function(target, p_true, cohort_size, n_cohort = NULL,
                           p_tox = NULL, cutoff_eli = 0.95, extrasafe = FALSE,
                           offset = 0.05, titration = FALSE, bound_mtd = FALSE,
                           boin_compatible = FALSE, keep_trials = FALSE,
-                          verbose = FALSE, seed = 123) {
+                          verbose = FALSE, seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
 
@@ -178,7 +184,8 @@ sim_waterfall <- function(target, p_true, cohort_size, n_cohort = NULL,
     n_cohort = n_cohort, n_trials = n_trials, n_earlystop = n_earlystop,
     p_saf = p_saf, p_tox = p_tox, cutoff_eli = cutoff_eli,
     extrasafe = extrasafe, offset = offset, titration = titration,
-    bound_mtd = bound_mtd, boin_compatible = boin_compatible, seed = seed
+    bound_mtd = bound_mtd, boin_compatible = boin_compatible, seed = seed,
+    paired = paired
   )
 
   if (verbose) message("Selecting the MTD contour ...")

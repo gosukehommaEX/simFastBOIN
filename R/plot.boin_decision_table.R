@@ -66,19 +66,6 @@ plot.boin_decision_table <- function(x, text_size = 1, colors = NULL, ...) {
     stop("'colors' must be a character vector named 'E', 'S', 'D' and 'DE'",
          call. = FALSE)
   }
-  colors <- colors[levels_decision]
-
-  n_tox_levels <- as.integer(rownames(x))
-  n_pts_levels <- as.integer(colnames(x))
-
-  cells <- data.frame(
-    n_pts = rep(n_pts_levels, each = length(n_tox_levels)),
-    n_tox = rep(n_tox_levels, times = length(n_pts_levels)),
-    decision = as.vector(unclass(x)),
-    stringsAsFactors = FALSE
-  )
-  cells <- cells[!is.na(cells$decision), , drop = FALSE]
-  cells$decision <- factor(cells$decision, levels = levels_decision)
 
   legend_labels <- c(
     E = "E = escalate to the next higher dose",
@@ -86,36 +73,5 @@ plot.boin_decision_table <- function(x, text_size = 1, colors = NULL, ...) {
     D = "D = de-escalate to the next lower dose",
     DE = "DE = de-escalate and eliminate this dose and all higher doses"
   )
-
-  ggplot2::ggplot(
-    cells,
-    ggplot2::aes(x = n_pts, y = n_tox, fill = decision)
-  ) +
-    # show.legend = TRUE keeps the legend keys of levels absent from the
-    # figure, which ggplot2 3.5.0 and later otherwise leave blank.
-    ggplot2::geom_tile(colour = "white", linewidth = 0.6, show.legend = TRUE) +
-    ggplot2::geom_text(
-      ggplot2::aes(label = decision),
-      colour = "black", fontface = "bold", size = 4 * text_size
-    ) +
-    ggplot2::scale_fill_manual(
-      values = colors, labels = legend_labels, drop = FALSE, name = NULL
-    ) +
-    ggplot2::scale_x_continuous(breaks = n_pts_levels, expand = c(0, 0)) +
-    ggplot2::scale_y_continuous(breaks = n_tox_levels, expand = c(0, 0)) +
-    ggplot2::labs(
-      x = "Number of evaluable patients treated at the current dose",
-      y = "Number of patients with a DLT"
-    ) +
-    ggplot2::theme_minimal() +
-    ggplot2::theme(
-      axis.text = ggplot2::element_text(size = 11 * text_size),
-      axis.title = ggplot2::element_text(size = 12 * text_size, face = "bold"),
-      legend.position = "bottom",
-      legend.text = ggplot2::element_text(size = 10 * text_size),
-      panel.grid = ggplot2::element_blank(),
-      panel.border = ggplot2::element_rect(colour = "black", fill = NA,
-                                           linewidth = 0.8)
-    ) +
-    ggplot2::guides(fill = ggplot2::guide_legend(ncol = 1, byrow = TRUE))
+  plot_tox_cells(x, text_size, colors[levels_decision], legend_labels)
 }

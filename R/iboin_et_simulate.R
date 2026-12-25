@@ -95,7 +95,7 @@ iboin_et_simulate <- function(target, target_resp, p_true, p_resp, skeleton,
                               cutoff_eli = 0.90, cutoff_eli_resp = 0.90,
                               p_eli = NULL, p_eli_resp = NULL, resp_cor = 0.2,
                               resp_cor_type = c("copula", "binary"),
-                              seed = 123) {
+                              seed = 123, paired = FALSE) {
 
   method <- match.arg(method)
   resp_cor_type <- match.arg(resp_cor_type)
@@ -163,7 +163,8 @@ iboin_et_simulate <- function(target, target_resp, p_true, p_resp, skeleton,
     resp_ok = as.integer(adm$resp_ok),
     max_n = as.integer(max_total_pts),
     boinet_compatible = 0L,
-    dec_by_dose = TRUE
+    dec_by_dose = TRUE,
+    paired_key = paired_key(paired)
   )
 
   dose_names <- paste0("DL", seq_len(n_doses))
@@ -206,7 +207,8 @@ iboin_et_simulate <- function(target, target_resp, p_true, p_resp, skeleton,
         resp_cor = resp_cor,
         resp_cor_type = resp_cor_type,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "boin_et_trials"

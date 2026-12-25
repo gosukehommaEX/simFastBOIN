@@ -77,7 +77,7 @@ sim_boin_mc_multi <- function(target, target_resp, scenarios, n_cohort,
                               psi_resp_no_dlt = 100, psi_dlt_no_resp = 0,
                               backfill_extension = 4 * window,
                               boinmc_compatible = FALSE, keep_trials = FALSE,
-                              verbose = FALSE, seed = 123) {
+                              verbose = FALSE, seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   comb_start <- match.arg(comb_start)
@@ -111,7 +111,7 @@ sim_boin_mc_multi <- function(target, target_resp, scenarios, n_cohort,
       psi_dlt_no_resp = psi_dlt_no_resp,
       backfill_extension = backfill_extension,
       boinmc_compatible = boinmc_compatible, keep_trials = keep_trials,
-      verbose = FALSE, seed = seed
+      verbose = FALSE, seed = seed, paired = paired
     )
   }
 

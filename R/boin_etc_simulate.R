@@ -91,6 +91,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{boin_etc_trials}, which is a list with
 #'   components
@@ -225,7 +231,7 @@ boin_etc_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
                               prior = rep(1 / 6, 6), cutoff_eli = 0.95,
                               p_eli = NULL, resp_cor = 0,
                               resp_cor_type = c("copula", "binary"),
-                              seed = 123) {
+                              seed = 123, paired = FALSE) {
 
   subtrials <- match.arg(subtrials)
   etc1_start <- match.arg(etc1_start)
@@ -284,7 +290,8 @@ boin_etc_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
     n_stop = as.integer(n_earlystop),
     max_n = as.integer(max_total_pts),
     dec = dec,
-    tox_ok = tox_ok
+    tox_ok = tox_ok,
+    paired_key = paired_key(paired)
   )
 
   trial_names <- list(NULL, paste0("A", seq_len(n_rows)),
@@ -333,7 +340,8 @@ boin_etc_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
         resp_cor = resp_cor,
         resp_cor_type = resp_cor_type,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "boin_etc_trials"

@@ -44,6 +44,16 @@
 #'     \item{\code{\link{gboin_select_mtd}}}{MTD selection from the total toxicity scores.}
 #'   }
 #'
+#' @section Predictive Bayes factor (PoP):
+#'   \describe{
+#'     \item{\code{\link{pop_cutoff}}}{Cutoffs of the predictive Bayes factor from the losses of wrong decisions.}
+#'     \item{\code{\link{pop_boundary}}}{Decision boundaries of the PoP design of Fu, Zhou and Lee (2025) as a function of sample size.}
+#'     \item{\code{\link{pop_decision_table}}}{Decision table indexed by DLTs and patients, with print and plot methods.}
+#'     \item{\code{\link{sim_pop}}}{Operating characteristics of the PoP design for one scenario.}
+#'     \item{\code{\link{sim_pop_multi}}}{The same for several scenarios.}
+#'     \item{\code{\link{pop_simulate}}}{Raw trial data from the PoP engine.}
+#'   }
+#'
 #' @section Backfilling:
 #'   \describe{
 #'     \item{\code{\link{sim_bf_boin}}}{Operating characteristics of the BOIN design with backfilling (BF-BOIN) for one scenario of DLT and response probabilities.}
@@ -190,6 +200,7 @@
 #'     \item{\code{\link{oc_scenarios}}}{True scenarios with the utilities and the true MTDs and OBDs, with print and plot methods.}
 #'     \item{\code{\link{oc_results}}}{Results of several designs in one long table, with print and plot methods.}
 #'     \item{\code{\link{oc_compare}}}{Several designs judged against the true doses, with print and plot methods.}
+#'     \item{\code{\link{oc_difference}}}{Differences between designs with their Monte Carlo errors, for designs simulated on the same patients (\code{paired = TRUE}, Sweeting et al., 2025) or on independent ones, with print and plot methods.}
 #'   }
 #'
 #' @references
@@ -215,6 +226,15 @@
 #'   unified model-assisted phase I trial design accounting for toxicity
 #'   grades, and binary or continuous end points. Journal of the Royal
 #'   Statistical Society: Series C, 68, 289-308. \doi{10.1111/rssc.12263}
+#'
+#'   Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for
+#'   phase I clinical trials. Journal of the American Statistical Association,
+#'   120, 2646-2657. \doi{10.1080/01621459.2025.2484044}
+#'
+#'   Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
+#'   outcome simulation for efficient head-to-head comparison of adaptive
+#'   dose-finding designs. Biometrics, 81, ujaf012.
+#'   \doi{10.1093/biomtc/ujaf012}
 #'
 #'   Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 #'   Patients in Phase I Dose-Escalation Trials Using Bayesian Optimal Interval
@@ -326,7 +346,7 @@
 ## usethis namespace: end
 NULL
 
-# Column names of the data frames built inside plot.boin_decision_table(),
+# Column names of the data frames built inside plot_tox_cells(),
 # plot.tite_boin_decision_table(), plot.decision_table_3p3(),
 # plot.comb_boin_next() and plot.dose_next(), which ggplot2 resolves by
 # non-standard evaluation.
@@ -340,5 +360,6 @@ globalVariables(c("n_resp", "cell_size", "shade", "region", "position",
                   "xmin", "xmax", "ymin", "ymax", "at", "vjust"))
 
 # Column names of the data frames built inside plot.oc_scenarios(),
-# plot.oc_results() and plot.oc_compare().
-globalVariables(c("dose", "value", "series", "p_true", "design", "scenario"))
+# plot.oc_results(), plot.oc_compare() and plot.oc_difference().
+globalVariables(c("dose", "value", "series", "p_true", "design", "scenario",
+                  "difference", "lower", "upper", "from_bottom"))

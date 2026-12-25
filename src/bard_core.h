@@ -216,6 +216,7 @@ void bard_stage2(const BardDesign& des, const int* stage1, int mtd,
     res.n_new[a] = res.new_tox[a] = res.new_resp[a] = 0;
   }
 
+  rng.start_part(1);
   if (des.combine) {
     for (int a = 0; a < res.n_arms; ++a) {
       BardArm& arm = res.arm[a];
@@ -227,7 +228,8 @@ void bard_stage2(const BardDesign& des, const int* stage1, int mtd,
         const int first = (part == 0) ? 2 : 0;
         for (int h = first; h < first + 2; ++h) {
           for (int i = 0; i < o[h]; ++i) {
-            bard_add(arm, bard_profile(cum[part], n_profiles, rng()), h);
+            bard_add(arm, bard_profile(cum[part], n_profiles,
+                                       rng(DRAW_COVARIATE)), h);
           }
         }
       }
@@ -246,10 +248,12 @@ void bard_stage2(const BardDesign& des, const int* stage1, int mtd,
     remaining[1] = n_enroll - remaining[0];
   }
 
+  rng.start_part(2);
   double t = duration1;
   for (int i = 0; i < n_enroll; ++i) {
     t += arrival_gap(des.accrual, des.accrual_rate, rng);
-    const int profile = bard_profile(&des.profile_cum[0], n_profiles, rng());
+    const int profile = bard_profile(&des.profile_cum[0], n_profiles,
+                                     rng(DRAW_COVARIATE));
     int a = 0;
     if (res.n_arms == 2) {
       double p_low;
@@ -264,13 +268,13 @@ void bard_stage2(const BardDesign& des, const int* stage1, int mtd,
         p_low = (g_low < g_high) ? des.prob_min :
           (g_low > g_high) ? 1.0 - des.prob_min : 0.5;
       }
-      a = (rng() < p_low) ? 0 : 1;
+      a = (rng(DRAW_ALLOCATION) < p_low) ? 0 : 1;
       --remaining[a];
     }
     const int dose = res.arm[a].dose;
-    const bool resp = rng() < des.p_resp[dose * n_profiles + profile];
-    const bool dlt = rng() < (resp ? des.p_dlt_resp[dose] :
-                              des.p_dlt_no_resp[dose]);
+    const bool resp = rng(DRAW_RESP) < des.p_resp[dose * n_profiles + profile];
+    const bool dlt = rng(DRAW_TOX) < (resp ? des.p_dlt_resp[dose] :
+                                      des.p_dlt_no_resp[dose]);
     bard_add(res.arm[a], profile, bard_outcome(resp, dlt));
     ++res.n_new[a];
     if (dlt) ++res.new_tox[a];

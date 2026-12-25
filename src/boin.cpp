@@ -2,6 +2,7 @@
 // boin_core.h so that they can be compiled and verified outside of R as well.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "boin_core.h"
 
 using namespace Rcpp;
@@ -15,15 +16,6 @@ double post_prob_above(double target, int y, int n) {
 }
 
 }  // namespace simfastboin
-
-namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnif {
-  double operator()() { return unif_rand(); }
-};
-
-}  // namespace
 
 // [[Rcpp::export]]
 List boin_simulate_cpp(int n_trials,
@@ -41,7 +33,8 @@ List boin_simulate_cpp(int n_trials,
                        IntegerVector b_esc,
                        IntegerVector b_deesc,
                        IntegerVector b_elim,
-                       int max_total_pts) {
+                       int max_total_pts,
+                       double paired_key) {
 
   const int n_doses = p_true.size();
 
@@ -59,9 +52,10 @@ List boin_simulate_cpp(int n_trials,
 
   std::vector<int> nn(n_doses), yy(n_doses);
   std::vector<char> el(n_doses);
-  RUnif rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int code = 0;
     simfastboin::simulate_one(p, cs, start_dose, n_earlystop, early_stop_simple,
@@ -96,7 +90,8 @@ List boin_select_mtd_cpp(IntegerMatrix n_pts,
                          double offset,
                          bool bound_mtd,
                          double lambda_d,
-                         int min_mtd_sample) {
+                         int min_mtd_sample,
+                         int n_elimination) {
 
   const int n_trials = n_pts.nrow();
   const int n_doses = n_pts.ncol();
@@ -115,7 +110,8 @@ List boin_select_mtd_cpp(IntegerMatrix n_pts,
     const int d = simfastboin::select_mtd_one(&nn[0], &yy[0], n_doses, target,
                                               cutoff_eli, extrasafe, offset,
                                               bound_mtd, lambda_d,
-                                              min_mtd_sample, code);
+                                              min_mtd_sample, code,
+                                              n_elimination);
     mtd[t] = (d == 0) ? NA_INTEGER : d;
     reason[t] = code;
   }

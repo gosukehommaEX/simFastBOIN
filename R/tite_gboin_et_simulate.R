@@ -194,7 +194,8 @@ tite_gboin_et_simulate <- function(target, target_resp, p_grade,
                                    cutoff_eli_resp = 0.99, p_eli = NULL,
                                    p_eli_resp = NULL,
                                    boinet_compatible = FALSE,
-                                   prior = rep(1 / 6, 6), seed = 123) {
+                                   prior = rep(1 / 6, 6), seed = 123,
+                                   paired = FALSE) {
 
   accrual <- match.arg(accrual)
   event_time <- match.arg(event_time)
@@ -277,7 +278,8 @@ tite_gboin_et_simulate <- function(target, target_resp, p_grade,
     scale_t = par_t$scale,
     shape_e = par_e$shape,
     scale_e = par_e$scale,
-    min_completed_share = as.numeric(min_completed_share)
+    min_completed_share = as.numeric(min_completed_share),
+    paired_key = paired_key(paired)
   )
 
   reasons <- boin_et_stop_reasons()
@@ -347,7 +349,8 @@ tite_gboin_et_simulate <- function(target, target_resp, p_grade,
         boinet_compatible = boinet_compatible,
         prior = prior,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "boin_et_trials"

@@ -57,6 +57,12 @@
 #'   state of the random number generator is used. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{boin_et_trials}, which is a list with components
 #'   \item{n_pts}{Integer matrix, \code{n_trials} by number of doses, of
@@ -146,7 +152,8 @@ boin_et_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
                              p_eli_resp = NULL, resp_cor = 0.2,
                              resp_cor_type = c("copula", "binary"),
                              boinet_compatible = FALSE,
-                             prior = rep(1 / 6, 6), seed = 123) {
+                             prior = rep(1 / 6, 6), seed = 123,
+                             paired = FALSE) {
 
   resp_cor_type <- match.arg(resp_cor_type)
   check_flag(boinet_compatible, "boinet_compatible")
@@ -210,7 +217,8 @@ boin_et_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
     resp_ok = as.integer(adm$resp_ok),
     max_n = as.integer(max_total_pts),
     boinet_compatible = as.integer(boinet_compatible),
-    dec_by_dose = FALSE
+    dec_by_dose = FALSE,
+    paired_key = paired_key(paired)
   )
 
   reasons <- boin_et_stop_reasons()
@@ -252,7 +260,8 @@ boin_et_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
         boinet_compatible = boinet_compatible,
         prior = prior,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "boin_et_trials"

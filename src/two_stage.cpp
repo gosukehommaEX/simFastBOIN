@@ -4,16 +4,12 @@
 // verified outside of R as well.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "two_stage_core.h"
 
 using namespace Rcpp;
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifTs {
-  double operator()() { return unif_rand(); }
-};
 
 // The posterior probabilities at the looks, one list entry per look.
 simfastboin::BopPosterior make_posterior(IntegerVector looks, List resp,
@@ -85,7 +81,8 @@ NumericVector bop2_fe_oc_cpp(IntegerVector looks,
 }
 
 // [[Rcpp::export]]
-List two_stage_simulate_cpp(int n_trials, List design, List timing) {
+List two_stage_simulate_cpp(int n_trials, List design, List timing,
+                            double paired_key) {
 
   simfastboin::TwoStageDesign des;
   simfastboin::BfEtDesign& bf = des.bf;
@@ -143,9 +140,10 @@ List two_stage_simulate_cpp(int n_trials, List design, List timing) {
     esc_stop(n_trials), outcome(n_trials), looks_used(n_trials);
   NumericVector duration1(n_trials), duration(n_trials);
 
-  RUnifTs rng;
+  simfastboin::EngineRng rng(paired_key);
   simfastboin::TwoStageTrial tr;
   for (int i = 0; i < n_trials; ++i) {
+    rng.start_trial(i);
     simfastboin::simulate_two_stage_one(des, tm, rng, tr);
     const std::vector<int>* const from[] = {
       &tr.n1, &tr.nb, &tr.n2, &tr.y1, &tr.x1, &tr.yy, &tr.xx, &tr.candidate,

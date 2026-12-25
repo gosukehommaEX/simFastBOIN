@@ -7,16 +7,12 @@
 // is drug A alone.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "boin_mc_core.h"
 
 using namespace Rcpp;
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifMc {
-  double operator()() { return unif_rand(); }
-};
 
 IntegerVector mc_dims(int n_trials, int n_rows, int n_cols) {
   return IntegerVector::create(n_trials, n_rows, n_cols);
@@ -47,7 +43,8 @@ simfastboin::McDesign mc_design(List rules) {
 }  // namespace
 
 // [[Rcpp::export]]
-List boin_mc_simulate_cpp(int n_trials, List rules, List design, List timing) {
+List boin_mc_simulate_cpp(int n_trials, List rules, List design, List timing,
+                          double paired_key) {
 
   simfastboin::McDesign des = mc_design(rules);
   des.n_rows = as<int>(design["n_rows"]);
@@ -85,9 +82,10 @@ List boin_mc_simulate_cpp(int n_trials, List rules, List design, List timing) {
     n_subtrials(n_trials), stop_code(n_trials);
   NumericVector duration(n_trials), duration_mono(n_trials);
   simfastboin::McTrial trial;
-  RUnifMc rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     if (t % 1000 == 0) checkUserInterrupt();
     simfastboin::mc_simulate_one(des, rng, trial);
     for (int c = 0; c < n_cells; ++c) {

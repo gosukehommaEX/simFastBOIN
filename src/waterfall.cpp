@@ -6,16 +6,12 @@
 // drug A, level of drug B), stored as R stores them.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "waterfall_core.h"
 
 using namespace Rcpp;
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct WaterfallUnif {
-  double operator()() { return unif_rand(); }
-};
 
 IntegerVector waterfall_dims(int n_trials, int n_rows, int n_cols) {
   return IntegerVector::create(n_trials, n_rows, n_cols);
@@ -41,7 +37,8 @@ List waterfall_simulate_cpp(int n_trials,
                             double lambda_d,
                             IntegerVector b_esc,
                             IntegerVector b_deesc,
-                            IntegerVector b_elim) {
+                            IntegerVector b_elim,
+                            double paired_key) {
 
   const int n_cells = n_rows * n_cols;
 
@@ -73,9 +70,10 @@ List waterfall_simulate_cpp(int n_trials,
 
   std::vector<int> nn(n_cells), yy(n_cells);
   std::vector<char> el(n_cells);
-  WaterfallUnif rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int subtrials = 0;
     int enrolled = 0;
     int code = 0;

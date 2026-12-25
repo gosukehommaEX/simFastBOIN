@@ -144,12 +144,13 @@ inline int ts_backfill_dose(const TwoStageDesign& des,
   if (des.equal_backfill) {
     if (des.compat && k_open == 1) {
       // sample(j, 1) of R draws from 1, ..., j
-      const int j = static_cast<int>(rng() * (open[0] + 1));
+      const int j = static_cast<int>(rng(DRAW_ALLOCATION) * (open[0] + 1));
       const int s = std::min(j, open[0]);
       return (nn[s] < des.bf.n_stop) ? s : -1;
     }
     if (k_open == 1) return open[0];
-    return open[std::min(static_cast<int>(rng() * k_open), k_open - 1)];
+    return open[std::min(static_cast<int>(rng(DRAW_ALLOCATION) * k_open),
+                         k_open - 1)];
   }
   std::vector<double> t(k_open);
   for (int k = 0; k < k_open; ++k) t[k] = pt[open[k]];
@@ -311,6 +312,7 @@ inline void simulate_two_stage_one(const TwoStageDesign& des,
   std::vector<char> elim(n_doses, 0);
   std::vector<int> bdose;        // backfill doses (0-based), ascending
   std::vector<EtPatient> pts;
+  BackfillDraws<Rng> bf_rng(rng);  // the outcomes of the backfilled patients
 
   // Stage 1.
   int n_esc = 0;
@@ -354,7 +356,7 @@ inline void simulate_two_stage_one(const TwoStageDesign& des,
         const int s = ts_backfill_dose(des, bdose, nn, pt, pe, rng);
         if (s < 0) continue;
         pts.push_back(et_new_patient(s, queue[q], bf.p_true, bf.p_resp,
-                                     bf.resp_cor, tm, rng));
+                                     bf.resp_cor, tm, bf_rng));
         nn[s] += 1;
         out.nb[s] += 1;
       }
@@ -376,7 +378,7 @@ inline void simulate_two_stage_one(const TwoStageDesign& des,
       const int s = ts_backfill_dose(des, bdose, nn, pt, pe, rng);
       if (s < 0) break;
       pts.push_back(et_new_patient(s, t_curr, bf.p_true, bf.p_resp,
-                                   bf.resp_cor, tm, rng));
+                                   bf.resp_cor, tm, bf_rng));
       nn[s] += 1;
       out.nb[s] += 1;
       t_curr += et_gap(tm, rng);
@@ -405,6 +407,7 @@ inline void simulate_two_stage_one(const TwoStageDesign& des,
   }
 
   // Stage 2.
+  rng.start_part(1);
   std::vector<int> cand, active, every;
   for (int j = 0; j < n_doses; ++j) {
     every.push_back(j);
@@ -448,7 +451,7 @@ inline void simulate_two_stage_one(const TwoStageDesign& des,
         first = false;
         if (k_open > 1) {
           // Every order of the missing patients is equally likely.
-          double v = rng() * missing;
+          double v = rng(DRAW_ALLOCATION) * missing;
           for (int a = 0; a < n_act; ++a) {
             const int room = std::max(0, des.looks[k] - total[active[a]]);
             if (room > 0 && v < room) {

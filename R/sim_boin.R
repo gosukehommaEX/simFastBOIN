@@ -104,6 +104,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling session
 #'   is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{boin_oc}, which is a list with components
 #'   \item{sel_percent}{Percentage of trials selecting each dose as the MTD.}
@@ -187,7 +193,7 @@ sim_boin <- function(target, p_true, n_cohort, cohort_size,
                      overdose_cutoff = NULL,
                      n_earlystop_rule = c("with_stay", "simple"),
                      keep_trials = FALSE, verbose = FALSE, seed = 123,
-                     titration_doses = NULL) {
+                     titration_doses = NULL, paired = FALSE) {
 
   call_expr <- match.call()
   n_earlystop_rule <- match.arg(n_earlystop_rule)
@@ -200,7 +206,7 @@ sim_boin <- function(target, p_true, n_cohort, cohort_size,
     n_earlystop = n_earlystop, p_saf = p_saf, p_tox = p_tox,
     cutoff_eli = cutoff_eli, extrasafe = extrasafe, offset = offset,
     titration = titration, stay_on_1_of_3 = stay_on_1_of_3,
-    n_earlystop_rule = n_earlystop_rule, seed = seed,
+    n_earlystop_rule = n_earlystop_rule, seed = seed, paired = paired,
     titration_doses = titration_doses
   )
 

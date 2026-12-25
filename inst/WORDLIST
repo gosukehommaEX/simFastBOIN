@@ -10,6 +10,7 @@ Biopharmaceutical
 Biostatistics
 CCR
 CMD
+CRM
 CX
 Cauchy
 Chappell
@@ -29,6 +30,7 @@ ETS
 EffTox
 Elim
 Freidlin
+Fu
 Gelman
 Gibbs
 Halton
@@ -70,6 +72,8 @@ PESS
 PKBOIN
 Pharmacokinetics
 Pittau
+PoP
+PoPdesign
 Pocock
 Pre
 Pts
@@ -83,7 +87,9 @@ SAS
 STEIN
 STFT
 Sato
+Slade
 Su
+Sweeting
 TITE
 TITEgBOIN
 Taguri
@@ -110,6 +116,7 @@ backfilled
 backfilling
 bfboinet
 bimj
+biomtc
 biostatistics
 biviso
 boin
@@ -155,6 +162,7 @@ subtrials
 th
 titration
 toolchain
+ujaf
 unimodal
 unweighted
 xoshiro

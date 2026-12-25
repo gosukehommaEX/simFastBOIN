@@ -218,7 +218,7 @@ sim_two_stage_bf_boin_et <- function(target, target_resp, p_true, p_resp,
                                      psi_dlt_no_resp = 0,
                                      bfboinet_compatible = FALSE,
                                      keep_trials = FALSE, verbose = FALSE,
-                                     seed = 123) {
+                                     seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   accrual <- match.arg(accrual)
@@ -305,7 +305,8 @@ sim_two_stage_bf_boin_et <- function(target, target_resp, p_true, p_resp,
       event_time = match(event_time, c("weibull", "uniform")) - 1L,
       shape_t = par_t$shape, scale_t = par_t$scale, shape_e = par_e$shape,
       scale_e = par_e$scale
-    )
+    ),
+    paired_key = paired_key(paired)
   )
 
   dose_names <- paste0("DL", seq_len(n_doses))
@@ -380,7 +381,7 @@ sim_two_stage_bf_boin_et <- function(target, target_resp, p_true, p_resp,
       p_tox = bounds$p_tox, p_saf_resp = bounds$p_saf_resp,
       cutoff_eli = cutoff_eli, psi00 = psi00, psi11 = psi11,
       psi_resp_no_dlt = psi_resp_no_dlt, psi_dlt_no_resp = psi_dlt_no_resp,
-      bfboinet_compatible = bfboinet_compatible, seed = seed
+      bfboinet_compatible = bfboinet_compatible, seed = seed, paired = paired
     ),
     call = call_expr
   )

@@ -112,5 +112,5 @@ oc_extract <- function(x, label = NULL) {
   list(design = design, target_type = target_type,
        type = if (is.matrix(first[["sel_percent"]])) "combination" else
          "single",
-       scenarios = scen)
+       scenarios = scen, results = results)
 }

@@ -91,7 +91,8 @@ sim_gboin <- function(target, p_grade, score, n_cohort, cohort_size,
                       elim_rule = c("posterior", "count"),
                       min_mtd_sample = 1, overdose_cutoff = NULL,
                       n_earlystop_rule = c("with_stay", "simple"),
-                      keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                      keep_trials = FALSE, verbose = FALSE, seed = 123,
+                      paired = FALSE) {
 
   call_expr <- match.call()
   elim_rule <- match.arg(elim_rule)
@@ -104,7 +105,8 @@ sim_gboin <- function(target, p_grade, score, n_cohort, cohort_size,
     cohort_size = cohort_size, n_trials = n_trials, start_dose = start_dose,
     n_earlystop = n_earlystop, p_saf = p_saf, p_tox = p_tox,
     cutoff_eli = cutoff_eli, extrasafe = extrasafe, offset = offset,
-    elim_rule = elim_rule, n_earlystop_rule = n_earlystop_rule, seed = seed
+    elim_rule = elim_rule, n_earlystop_rule = n_earlystop_rule, seed = seed,
+    paired = paired
   )
 
   if (verbose) message("Selecting the MTD ...")

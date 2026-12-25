@@ -23,6 +23,7 @@
 #include <vector>
 #include <algorithm>
 #include <cmath>
+#include "draws.h"
 
 namespace simfastboin {
 
@@ -119,11 +120,21 @@ inline int ub_category(const UbDesign& des, int d, double u) {
   return 3;
 }
 
+// The category of a patient at dose d from the variate u of the DLT and the
+// variate v of the response, given the DLT status. The DLT status is then the
+// one of the other designs for the same u.
+inline int ub_category_pair(const UbDesign& des, int d, double u, double v) {
+  const double* p = &des.p_outcome[4 * d];
+  if (u < p[0] + p[2]) return v * (p[0] + p[2]) < p[2] ? 2 : 0;
+  return v * (p[1] + p[3]) < p[3] ? 3 : 1;
+}
+
 // Simulate a single U-BOIN trial.
 //
 // rng() must return one uniform variate on (0, 1) per call; one is drawn per
-// patient, in enrollment order. nk receives the counts of every dose and
-// category, eliminated the doses eliminated in stage I.
+// patient, in enrollment order, or two when the trials are paired. nk receives
+// the counts of every dose and category, eliminated the doses eliminated in
+// stage I.
 //
 // Stage I is the BOIN design: after each cohort, a dose whose DLTs reach the
 // elimination table is eliminated together with every higher dose (the trial
@@ -152,7 +163,9 @@ inline void uboin_simulate_one(const UbDesign& des, Rng& rng,
   for (int cohort = 0; cohort < des.n_cohort; ++cohort) {
     cohorts_used = cohort + 1;
     for (int i = 0; i < des.cohort_size; ++i) {
-      const int k = ub_category(des, d, rng());
+      const double u = rng(DRAW_TOX);
+      const int k = rng.paired() ?
+        ub_category_pair(des, d, u, rng(DRAW_RESP)) : ub_category(des, d, u);
       ++nk[4 * d + k];
     }
     const int* c = &nk[4 * d];

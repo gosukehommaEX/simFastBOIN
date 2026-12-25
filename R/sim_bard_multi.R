@@ -63,7 +63,8 @@ sim_bard_multi <- function(target, scenarios, n_cohort, cohort_size, window,
                            stay_on_1_of_3 = FALSE, bound_mtd = FALSE,
                            mtd_max_estimate = NULL, min_mtd_sample = 1,
                            n_earlystop_rule = c("with_stay", "simple"),
-                           keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                           keep_trials = FALSE, verbose = FALSE, seed = 123,
+                           paired = FALSE) {
 
   call_expr <- match.call()
   randomization <- match.arg(randomization)
@@ -108,7 +109,7 @@ sim_bard_multi <- function(target, scenarios, n_cohort, cohort_size, window,
       stay_on_1_of_3 = stay_on_1_of_3, bound_mtd = bound_mtd,
       mtd_max_estimate = mtd_max_estimate, min_mtd_sample = min_mtd_sample,
       n_earlystop_rule = n_earlystop_rule, keep_trials = keep_trials,
-      verbose = FALSE, seed = seed
+      verbose = FALSE, seed = seed, paired = paired
     )
   }
 

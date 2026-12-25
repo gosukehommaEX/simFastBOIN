@@ -48,7 +48,9 @@ class Xoshiro256 {
     for (int i = 0; i < 4; ++i) s_[i] = splitmix64(x);
   }
 
-  double operator()() {
+  // The kind of the variate (draws.h) does not matter: the variates are used in
+  // the order of the calls.
+  double operator()(int) {
     return static_cast<double>(next() >> 11) * (1.0 / 9007199254740992.0);
   }
 
@@ -196,7 +198,7 @@ inline double weighted_follow_up(double u, const std::vector<double>& w) {
 template <class Rng2>
 inline double arrival_gap(int accrual, double rate, Rng2& rng2) {
   if (accrual == ACCRUAL_FIXED) return 1.0 / rate;
-  const double v = rng2();
+  const double v = rng2(DRAW_ARRIVAL);
   if (accrual == ACCRUAL_UNIFORM) return v * 2.0 / rate;
   return -std::log(1.0 - v) / rate;
 }
@@ -416,7 +418,7 @@ inline void simulate_tite_one(const std::vector<double>& p_true,
 
     // One variate per patient for the whole cohort, drawn before the check on
     // the maximum sample size, as in simulate_one().
-    for (int k = 0; k < cs; ++k) cohort_u[k] = rng();
+    for (int k = 0; k < cs; ++k) cohort_u[k] = rng(DRAW_TOX);
 
     int n_enrol = cs;
     bool last = false;

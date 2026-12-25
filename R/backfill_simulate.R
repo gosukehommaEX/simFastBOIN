@@ -30,7 +30,8 @@ backfill_simulate <- function(design, target, p_true, p_resp, n_cohort,
                               min_completed, min_follow_up, n_trials,
                               start_dose, n_earlystop, p_saf, p_tox,
                               cutoff_eli, extrasafe, offset, stay_on_1_of_3,
-                              n_earlystop_rule, seed, joint = FALSE) {
+                              n_earlystop_rule, seed, joint = FALSE,
+                              paired = FALSE) {
 
   imputation <- identical(design, "be_boin")
   if (imputation) {
@@ -138,7 +139,8 @@ backfill_simulate <- function(design, target, p_true, p_resp, n_cohort,
     backfill_dose = match(backfill_dose, c("highest", "lowest")) - 1L,
     conflict_dose = match(conflict_dose, c("highest", "lowest")) - 1L,
     no_slot = match(no_slot, c("wait", "leave")) - 1L,
-    stream_seed = as.numeric(stream_seed)
+    stream_seed = as.numeric(stream_seed),
+    paired_key = paired_key(paired)
   )
 
   reasons <- c("lowest_dose_eliminated", "lowest_dose_too_toxic",
@@ -187,7 +189,8 @@ backfill_simulate <- function(design, target, p_true, p_resp, n_cohort,
     extrasafe = extrasafe,
     offset = offset,
     max_total_pts = max_total_pts,
-    seed = seed
+    seed = seed,
+    paired = paired
   ))
 
   out <- structure(

@@ -2,18 +2,10 @@
 // post_prob_above() is defined in boin.cpp.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "tite_core.h"
 
 using namespace Rcpp;
-
-namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifTite {
-  double operator()() { return unif_rand(); }
-};
-
-}  // namespace
 
 // [[Rcpp::export]]
 List tite_boin_simulate_cpp(int n_trials,
@@ -43,7 +35,8 @@ List tite_boin_simulate_cpp(int n_trials,
                             double late_fraction,
                             bool weighted,
                             NumericVector prior_weights,
-                            double stream_seed) {
+                            double stream_seed,
+                            double paired_key) {
 
   const int n_doses = p_true.size();
 
@@ -71,11 +64,12 @@ List tite_boin_simulate_cpp(int n_trials,
 
   std::vector<int> nn(n_doses), yy(n_doses);
   std::vector<char> el(n_doses);
-  RUnifTite rng;
-  simfastboin::Xoshiro256 rng2(
-    static_cast<std::uint64_t>(static_cast<std::int64_t>(stream_seed)));
+  simfastboin::EngineRng rng(paired_key);
+  simfastboin::SideRng rng2(
+    static_cast<std::uint64_t>(static_cast<std::int64_t>(stream_seed)), rng);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0, code = 0, susp = 0;
     double dur = 0.0, susp_time = 0.0;
     simfastboin::simulate_tite_one(p, cs, start_dose, n_earlystop,

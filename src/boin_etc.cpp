@@ -7,16 +7,12 @@
 
 #include <Rcpp.h>
 #include <cmath>
+#include "engine_rng.h"
 #include "boin_etc_core.h"
 
 using namespace Rcpp;
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifEtc {
-  double operator()() { return unif_rand(); }
-};
 
 IntegerVector etc_dims(int n_trials, int n_rows, int n_cols) {
   return IntegerVector::create(n_trials, n_rows, n_cols);
@@ -31,7 +27,8 @@ List boin_etc_simulate_cpp(int n_trials, NumericVector p_true,
                            int n_rows, int n_cols, IntegerVector cohort_size,
                            int subtrials, int start_rule, int rule4,
                            int n_stop, int max_n, IntegerVector dec,
-                           IntegerVector tox_ok) {
+                           IntegerVector tox_ok,
+                           double paired_key) {
 
   simfastboin::EtcDesign des;
   des.n_rows = n_rows;
@@ -63,9 +60,10 @@ List boin_etc_simulate_cpp(int n_trials, NumericVector p_true,
 
   std::vector<int> nn(n_cells), yy(n_cells), xx(n_cells), zz(n_cells);
   std::vector<char> ex(n_cells);
-  RUnifEtc rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int subs = 0;
     int code = 0;

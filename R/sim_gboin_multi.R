@@ -75,7 +75,7 @@ sim_gboin_multi <- function(target, scenarios, score, n_cohort, cohort_size,
                             min_mtd_sample = 1, overdose_cutoff = NULL,
                             n_earlystop_rule = c("with_stay", "simple"),
                             keep_trials = FALSE, verbose = FALSE,
-                            seed = 123) {
+                            seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   elim_rule <- match.arg(elim_rule)
@@ -128,7 +128,7 @@ sim_gboin_multi <- function(target, scenarios, score, n_cohort, cohort_size,
       offset = offset, elim_rule = elim_rule,
       min_mtd_sample = min_mtd_sample, overdose_cutoff = overdose_cutoff,
       n_earlystop_rule = n_earlystop_rule, keep_trials = keep_trials,
-      verbose = FALSE, seed = seed
+      verbose = FALSE, seed = seed, paired = paired
     )
   }
 

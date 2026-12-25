@@ -2,18 +2,10 @@
 // it can be compiled and verified outside of R as well.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "iboin_core.h"
 
 using namespace Rcpp;
-
-namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifIboin {
-  double operator()() { return unif_rand(); }
-};
-
-}  // namespace
 
 // [[Rcpp::export]]
 List iboin_simulate_cpp(int n_trials,
@@ -29,7 +21,8 @@ List iboin_simulate_cpp(int n_trials,
                         IntegerMatrix b_esc,
                         IntegerMatrix b_deesc,
                         IntegerVector b_elim,
-                        int max_total_pts) {
+                        int max_total_pts,
+                        double paired_key) {
 
   const int n_doses = p_true.size();
   const int max_n = b_elim.size();
@@ -55,9 +48,10 @@ List iboin_simulate_cpp(int n_trials,
 
   std::vector<int> nn(n_doses), yy(n_doses);
   std::vector<char> el(n_doses);
-  RUnifIboin rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int code = 0;
     simfastboin::simulate_one_by_dose(p, cs, start_dose, n_earlystop,

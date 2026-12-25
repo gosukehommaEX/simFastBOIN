@@ -102,6 +102,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{uboin_oc}, which is a list with components
 #'   \item{sel_percent}{Percentage of trials selecting each dose as the OBD.}
@@ -163,7 +169,8 @@ sim_uboin <- function(tox_upper, resp_lower, p_true = NULL, p_resp = NULL,
                       n_stop = NULL, start_dose = 1, p_saf = NULL,
                       p_tox = NULL, cutoff_eli = 0.95, cutoff_eli_resp = 0.90,
                       prior_tox = c(1, 1), prior_resp = c(1, 1),
-                      keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                      keep_trials = FALSE, verbose = FALSE, seed = 123,
+                      paired = FALSE) {
 
   call_expr <- match.call()
   check_flag(keep_trials, "keep_trials")
@@ -178,7 +185,8 @@ sim_uboin <- function(tox_upper, resp_lower, p_true = NULL, p_resp = NULL,
     p_outcome = p_outcome, utility = utility, n_stage1 = n_stage1,
     n_stop = n_stop, start_dose = start_dose, p_saf = p_saf, p_tox = p_tox,
     cutoff_eli = cutoff_eli, cutoff_eli_resp = cutoff_eli_resp,
-    prior_tox = prior_tox, prior_resp = prior_resp, seed = seed
+    prior_tox = prior_tox, prior_resp = prior_resp, seed = seed,
+    paired = paired
   )
 
   if (verbose) message("Selecting the OBD ...")

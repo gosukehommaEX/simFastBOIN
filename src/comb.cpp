@@ -6,6 +6,7 @@
 // drug A, level of drug B), stored as R stores them.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "comb_core.h"
 
 using namespace Rcpp;
@@ -21,11 +22,6 @@ double beta_cdf(double x, double shape1, double shape2) {
 }  // namespace simfastboin
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct CombUnif {
-  double operator()() { return unif_rand(); }
-};
 
 IntegerVector trial_dims(int n_trials, int n_rows, int n_cols) {
   return IntegerVector::create(n_trials, n_rows, n_cols);
@@ -53,7 +49,8 @@ List comb_boin_simulate_cpp(int n_trials,
                             IntegerVector b_deesc,
                             IntegerVector b_elim,
                             LogicalVector dose_set,
-                            bool explore_deesc) {
+                            bool explore_deesc,
+                            double paired_key) {
 
   const int n_cells = n_rows * n_cols;
 
@@ -72,9 +69,10 @@ List comb_boin_simulate_cpp(int n_trials,
   std::vector<int> nn(n_cells), yy(n_cells);
   std::vector<char> el(n_cells), in_set(n_cells);
   for (int c = 0; c < n_cells; ++c) in_set[c] = (dose_set[c] == TRUE) ? 1 : 0;
-  CombUnif rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int code = 0;
     simfastboin::comb_simulate_one(p, n_rows, n_cols, cs, start_row - 1,

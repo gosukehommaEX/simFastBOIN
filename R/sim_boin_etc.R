@@ -102,7 +102,7 @@ sim_boin_etc <- function(target, target_resp, p_true, p_resp, n_cohort,
                          resp_cor_type = c("copula", "binary"),
                          psi00 = 40, psi11 = 60, utility_prior = c(1, 1),
                          odc_tie = c("lowest", "all"), keep_trials = FALSE,
-                         verbose = FALSE, seed = 123) {
+                         verbose = FALSE, seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   subtrials <- match.arg(subtrials)
@@ -123,7 +123,8 @@ sim_boin_etc <- function(target, target_resp, p_true, p_resp, n_cohort,
     etc1_start = etc1_start, rule4 = rule4, p_saf = p_saf, p_tox = p_tox,
     p_saf_resp = p_saf_resp, prior = prior, cutoff_eli = cutoff_eli,
     p_eli = p_eli, resp_cor = resp_cor, resp_cor_type = resp_cor_type,
-    seed = seed
+    seed = seed,
+    paired = paired
   )
 
   if (verbose) message("Selecting the optimal dose combination ...")

@@ -94,6 +94,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{uboin_trials}, which is a list with components
 #'   \item{n_outcome}{Integer array with dimensions trial by dose by outcome:
@@ -185,7 +191,7 @@ uboin_simulate <- function(tox_upper, resp_lower, p_true = NULL,
                            n_stage1 = 12, n_stop = NULL, start_dose = 1,
                            p_saf = NULL, p_tox = NULL, cutoff_eli = 0.95,
                            cutoff_eli_resp = 0.90, prior_tox = c(1, 1),
-                           prior_resp = c(1, 1), seed = 123) {
+                           prior_resp = c(1, 1), seed = 123, paired = FALSE) {
 
   if (is.null(p_outcome)) {
     if (is.null(p_true) || is.null(p_resp)) {
@@ -250,7 +256,8 @@ uboin_simulate <- function(tox_upper, resp_lower, p_true = NULL,
     toxic = tab$toxic,
     futile = tab$futile,
     b_esc = tab$b_esc,
-    b_deesc = tab$b_deesc
+    b_deesc = tab$b_deesc,
+    paired_key = paired_key(paired)
   )
 
   dose_names <- paste0("DL", seq_len(n_doses))
@@ -291,7 +298,8 @@ uboin_simulate <- function(tox_upper, resp_lower, p_true = NULL,
         p_saf = des$p_saf, p_tox = des$p_tox, cutoff_eli = cutoff_eli,
         cutoff_eli_resp = cutoff_eli_resp, prior_tox = des$prior_tox,
         prior_resp = des$prior_resp, max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "uboin_trials"

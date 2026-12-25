@@ -84,6 +84,12 @@
 #'   that a scenario simulated here matches the same scenario simulated on its own
 #'   with \code{\link{sim_comb_boin}}.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{comb_boin_oc_multi}, which is a list with components
 #'   \item{results}{Named list of \code{comb_boin_oc} objects, one per scenario.}
@@ -128,7 +134,7 @@ sim_comb_boin_multi <- function(target, scenarios, n_cohort, cohort_size,
                                 explore_deescalation = FALSE,
                                 overdose_cutoff = NULL,
                                 keep_trials = FALSE, verbose = FALSE,
-                                seed = 123) {
+                                seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
 
@@ -151,7 +157,7 @@ sim_comb_boin_multi <- function(target, scenarios, n_cohort, cohort_size,
       titration = titration, bound_mtd = bound_mtd, dose_set = dose_set,
       explore_deescalation = explore_deescalation,
       overdose_cutoff = overdose_cutoff, keep_trials = keep_trials,
-      verbose = FALSE, seed = seed
+      verbose = FALSE, seed = seed, paired = paired
     )
   }
 

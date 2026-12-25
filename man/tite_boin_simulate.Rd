@@ -28,7 +28,8 @@ tite_boin_simulate(
   extrasafe = FALSE,
   offset = 0.05,
   n_earlystop_rule = c("with_stay", "simple"),
-  seed = 123
+  seed = 123,
+  paired = FALSE
 )
 }
 \arguments{
@@ -116,6 +117,11 @@ relaxed for the safety stopping rule. Defaults to 0.05.}
 \item{seed}{Integer scalar or \code{NULL}. Random seed. When \code{NULL} the current
 state of the random number generator is used. The state of the calling
 session is restored on exit. Defaults to 123.}
+
+\item{paired}{Logical scalar. Give each simulated patient the same latent outcomes
+whatever the design, so that designs simulated with the same \code{seed}
+can be compared with few trials, see \code{\link{oc_difference}}.
+Defaults to \code{FALSE}.}
 }
 \value{
 An object of class \code{tite_boin_trials}, which is a list with components

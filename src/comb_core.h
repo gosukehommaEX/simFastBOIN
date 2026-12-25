@@ -20,6 +20,7 @@
 #include <vector>
 #include <algorithm>
 #include <cmath>
+#include "draws.h"
 
 namespace simfastboin {
 
@@ -73,7 +74,7 @@ inline int comb_pick(const double* score, Rng& rng) {
   for (int k = 0; k < 2; ++k) {
     if (score[k] == best) ties[n_ties++] = k;
   }
-  const double u = rng();
+  const double u = rng(DRAW_TIE);
   const int pick = static_cast<int>(u * n_ties + 1.0) - 1;
   return ties[pick];
 }
@@ -234,7 +235,7 @@ inline void comb_simulate_one(const std::vector<double>& p_true,
   // drug at random, until the first DLT or the highest combination.
   if (titration) {
     int idx = a + J * b;
-    y[idx] = (rng() < p_true[idx]) ? 1 : 0;
+    y[idx] = (rng(DRAW_TOX) < p_true[idx]) ? 1 : 0;
     n[idx] = 1;
     int n_dlt = y[idx];
     for (;;) {
@@ -246,14 +247,14 @@ inline void comb_simulate_one(const std::vector<double>& p_true,
       if (n_dlt == 1) break;
       if (up_a && up_b) {
         // rbinom(1, 1, 0.5) is 0 exactly when its single variate is below 0.5.
-        if (rng() < 0.5) a = a + 1; else b = b + 1;
+        if (rng(DRAW_TIE) < 0.5) a = a + 1; else b = b + 1;
       } else if (up_b) {
         b = b + 1;
       } else {
         a = a + 1;
       }
       idx = a + J * b;
-      y[idx] = (rng() < p_true[idx]) ? 1 : 0;
+      y[idx] = (rng(DRAW_TOX) < p_true[idx]) ? 1 : 0;
       n[idx] = 1;
       n_dlt += y[idx];
     }
@@ -270,14 +271,14 @@ inline void comb_simulate_one(const std::vector<double>& p_true,
       const int add = cs - 1;
       int dlt = 0;
       for (int k = 0; k < add; ++k) {
-        if (rng() < p_true[idx]) ++dlt;
+        if (rng(DRAW_TOX) < p_true[idx]) ++dlt;
       }
       y[idx] += dlt;
       n[idx] += add;
     } else {
       int dlt = 0;
       for (int k = 0; k < cs; ++k) {
-        if (rng() < p_true[idx]) ++dlt;
+        if (rng(DRAW_TOX) < p_true[idx]) ++dlt;
       }
       y[idx] += dlt;
       n[idx] += cs;

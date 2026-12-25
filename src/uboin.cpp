@@ -6,16 +6,12 @@
 // stores them.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "uboin_core.h"
 
 using namespace Rcpp;
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct UbUnif {
-  double operator()() { return unif_rand(); }
-};
 
 simfastboin::UbDesign ub_design(NumericMatrix p_outcome, NumericVector utility,
                                 double prior_a, int max_n,
@@ -58,7 +54,8 @@ List uboin_simulate_cpp(int n_trials,
                         IntegerVector toxic,
                         IntegerVector futile,
                         IntegerVector b_esc,
-                        IntegerVector b_deesc) {
+                        IntegerVector b_deesc,
+                        double paired_key) {
 
   simfastboin::UbDesign des = ub_design(p_outcome, utility, prior_a, max_n,
                                         elim, toxic, futile);
@@ -79,9 +76,10 @@ List uboin_simulate_cpp(int n_trials,
 
   std::vector<int> nk(4 * J);
   std::vector<char> el(J);
-  UbUnif rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int second = 0;
     int code = 0;

@@ -30,11 +30,11 @@ const int N_TIE_VARIATES = 12;
 struct FixedUnif {
   double value;
   explicit FixedUnif(int i) : value((i + 0.5) / N_TIE_VARIATES) {}
-  double operator()() { return value; }
+  double operator()(int) { return value; }
 };
 
 struct RUnifNext {
-  double operator()() { return unif_rand(); }
+  double operator()(int) { return unif_rand(); }
 };
 
 struct RPbetaNext {

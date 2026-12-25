@@ -122,7 +122,7 @@ tite_comb_boin12_simulate <- function(target, target_resp, p_true, p_resp,
                                       no_candidate = c("nearest", "stop"),
                                       resp_cor = 0,
                                       resp_cor_type = c("copula", "binary"),
-                                      seed = 123) {
+                                      seed = 123, paired = FALSE) {
 
   accrual <- match.arg(accrual)
   event_time <- match.arg(event_time)
@@ -221,7 +221,8 @@ tite_comb_boin12_simulate <- function(target, target_resp, p_true, p_resp,
     scale_t = par_t$scale,
     shape_e = par_e$shape,
     scale_e = par_e$scale,
-    min_completed_share = as.numeric(min_completed_share)
+    min_completed_share = as.numeric(min_completed_share),
+    paired_key = paired_key(paired)
   )
 
   trial_names <- list(NULL, paste0("A", seq_len(n_rows)),
@@ -280,7 +281,8 @@ tite_comb_boin12_simulate <- function(target, target_resp, p_true, p_resp,
         resp_cor = resp_cor,
         resp_cor_type = resp_cor_type,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "comb_boin12_trials"

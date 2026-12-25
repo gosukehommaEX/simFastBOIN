@@ -62,7 +62,7 @@ sim_boin_etc_multi <- function(target, target_resp, scenarios, n_cohort,
                                utility_prior = c(1, 1),
                                odc_tie = c("lowest", "all"),
                                keep_trials = FALSE, verbose = FALSE,
-                               seed = 123) {
+                               seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   subtrials <- match.arg(subtrials)
@@ -93,7 +93,8 @@ sim_boin_etc_multi <- function(target, target_resp, scenarios, n_cohort,
       p_eli = p_eli, resp_cor = resp_cor, resp_cor_type = resp_cor_type,
       psi00 = psi00, psi11 = psi11, utility_prior = utility_prior,
       odc_tie = odc_tie, keep_trials = keep_trials, verbose = FALSE,
-      seed = seed
+      seed = seed,
+      paired = paired
     )
   }
 

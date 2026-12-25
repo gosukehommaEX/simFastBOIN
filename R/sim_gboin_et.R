@@ -123,7 +123,8 @@ sim_gboin_et <- function(target, target_resp, p_grade, p_resp_grade, score,
                          min_obd_sample = 1, w1 = 0.33, w2 = 1.09,
                          t_low = NULL, t_upp = NULL, e_low = NULL,
                          e_upp = NULL, psi00 = 40, psi11 = 60,
-                         keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                         keep_trials = FALSE, verbose = FALSE, seed = 123,
+                         paired = FALSE) {
 
   call_expr <- match.call()
   est_method <- match.arg(est_method)
@@ -142,7 +143,8 @@ sim_gboin_et <- function(target, target_resp, p_grade, p_resp_grade, score,
     lambda2 = lambda2, eta1 = eta1, cutoff_eli = cutoff_eli,
     cutoff_eli_resp = cutoff_eli_resp, p_eli = p_eli,
     p_eli_resp = p_eli_resp, resp_cor = resp_cor,
-    boinet_compatible = boinet_compatible, prior = prior, seed = seed
+    boinet_compatible = boinet_compatible, prior = prior, seed = seed,
+    paired = paired
   )
 
   if (verbose) message("Selecting the OBD ...")

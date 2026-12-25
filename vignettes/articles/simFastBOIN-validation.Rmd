@@ -19,17 +19,18 @@ n_of <- function(x, j) sum(x$judgement == j)
 show <- function(df) knitr::kable(df, row.names = FALSE)
 
 scripts <- data.frame(
-  design = c("iBOIN", "gBOIN", "gBOIN", "Accelerated BOIN", "BARD",
-             "BOIN-CS, BOIN-CE", "Waterfall", "Waterfall", "BOIN-ET",
+  design = c("iBOIN", "gBOIN", "gBOIN", "PoP", "PoP", "Accelerated BOIN",
+             "BARD", "BOIN-CS, BOIN-CE", "Waterfall", "Waterfall", "BOIN-ET",
              "TITE-BOIN-ET", "BOIN-ET, TITE-BOIN-ET", "BF-BOIN-ET",
              "BF-BOIN-ET", "MAB-BOIN", "BOIN-ETC", "BOIN-ETC", "BOIN-MC",
              "gBOIN-ET", "gBOIN-ET",
              "TITE-gBOIN-ET", "TITE-gBOIN-ET", "iBOIN-ET",
              "Two-stage BF-BOIN-ET", "BOIN12", "BOIN12", "TITE-BOIN12",
              "Comb-BOIN12, TITE-Comb-BOIN12", "PKBOIN-12, TITE-PKBOIN-12",
-             "U-BOIN"),
+             "U-BOIN", "Paired simulation"),
   script = c("reproduce_Zhou2021.R", "reproduce_Mu2019.R",
-             "compare-with-UnifiedDoseFinding.R", "reproduce_Kojima2024.R",
+             "compare-with-UnifiedDoseFinding.R", "reproduce_Fu2025.R",
+             "compare-with-PoPdesign.R", "reproduce_Kojima2024.R",
              "reproduce_Zhao2025.R",
              "reproduce_Chen2026.R", "reproduce_Zhang2016.R",
              "compare-waterfall-with-BOIN.R",
@@ -44,9 +45,10 @@ scripts <- data.frame(
              "reproduce_Takeda2026.R", "reproduce_Lin2020.R",
              "compare-with-escalation.R", "reproduce_Zhou2022.R",
              "reproduce_Lu2025.R", "reproduce_Sun2025.R",
-             "reproduce_Zhou2019.R"),
+             "reproduce_Zhou2019.R", "reproduce_Sweeting2025.R"),
   against = c("Zhou et al. (2021)", "Mu et al. (2019)",
-              "'UnifiedDoseFinding'", "Kojima et al. (2024)",
+              "'UnifiedDoseFinding'", "Fu, Zhou and Lee (2025)",
+              "'PoPdesign'", "Kojima et al. (2024)",
               "Zhao et al. (2025)",
               "Chen et al. (2026)", "Zhang and Yuan (2016)",
               "'BOIN'", "Takeda et al. (2018)",
@@ -59,7 +61,7 @@ scripts <- data.frame(
               "Zhao, Liu and Takeda (2023)", "Takeda et al. (2026)",
               "Lin et al. (2020)", "'escalation'", "Zhou et al. (2022)",
               "Lu et al. (2025)", "Sun and Tu (2025)",
-              "Zhou, Lee and Yuan (2019)"),
+              "Zhou, Lee and Yuan (2019)", "Sweeting et al. (2025)"),
   stringsAsFactors = FALSE
 )
 scripts$dir <- ifelse(startsWith(scripts$script, "reproduce"), "reproduce",
@@ -96,6 +98,8 @@ part <- list(
     ifelse(x$item == "Table 2", "Table 2", paste0("Table 5, ", x$design))
   },
   "compare-with-UnifiedDoseFinding.R" = function(x) x$design,
+  "reproduce_Fu2025.R" = function(x) paste0(x$item, ", ", x$design),
+  "compare-with-PoPdesign.R" = function(x) x$design,
   "reproduce_Kojima2024.R" = function(x) {
     paste0("Target ", sub("^target ", "", x$table), ", ", x$design)
   },
@@ -162,7 +166,8 @@ part <- list(
   },
   "reproduce_Zhou2019.R" = function(x) {
     paste0(sub(",.*$", "", x$item), ", ", x$design)
-  }
+  },
+  "reproduce_Sweeting2025.R" = function(x) x$item
 )
 
 # The judgments of one results file by part.
@@ -192,7 +197,7 @@ fails <- function(script) {
   data.frame(Script = rep(script, nrow(x)), Value = label,
              Published = first(c("published", "boinet", "bfboinet",
                                  "escalation", "UnifiedDoseFinding",
-                                 "BOIN")),
+                                 "PoPdesign", "BOIN")),
              Reproduced = first(c("reproduced", "simFastBOIN")),
              Tolerance = first(c("tolerance", "se")),
              stringsAsFactors = FALSE)
@@ -321,6 +326,26 @@ package, judging the rows with its elimination rule.
 ```{r}
 by_part("reproduce_Mu2019.R")
 by_part("compare-with-UnifiedDoseFinding.R")
+```
+
+**PoP.** `reproduce_Fu2025.R` compares the decision boundaries of Table 1 of
+Fu, Zhou and Lee (2025), exactly, and the simulations of PoP and BOIN with
+Tables 2, 3, A1 and A2, within four standard errors plus 0.05. Tables 2 and
+A2 are averages over random scenarios, and the standard error there comes from
+the differences between the scenarios. Two details of the published
+simulations are in the program of the authors only: the rule that eliminates
+doses from the selection of the MTD applies to any number of patients
+(`n_elimination = 1`), and every random scenario has a dose with a DLT rate
+within 0.05 of the target. Table A2 prints the loss 0.15 of the text as 0.2.
+The Keyboard design and the CRM of the article are not in the package.
+`compare-with-PoPdesign.R` compares the package with 'PoPdesign': the
+boundaries for 12 targets and four pairs of cutoffs, where a row has the
+number of equal values, and the operating characteristics of the scenarios of
+Table 3 for cohorts of three patients.
+
+```{r}
+by_part("reproduce_Fu2025.R")
+by_part("compare-with-PoPdesign.R")
 ```
 
 **Accelerated BOIN.** `reproduce_Kojima2024.R` compares the accelerated
@@ -626,6 +651,27 @@ judged as well.
 by_part("reproduce_Zhou2019.R")
 ```
 
+## Paired simulation
+
+With `paired = TRUE` the designs treat the same simulated patients, the
+potential outcome simulation of Sweeting et al. (2025), and `oc_difference()`
+estimates the difference between designs. `reproduce_Sweeting2025.R` compares
+the BOIN design with Table 2 of the article, whose values are exact and
+rounded to whole percentages. The other rows are the comparison of two
+variants of BOIN12 in Section 4.4 and in Web Table A3. They are INFO, because
+the article uses the BOIN12 design of the 'escalation' package, which departs
+from Lin et al. (2020) in the rules listed at the top of the script.
+
+```{r}
+by_part("reproduce_Sweeting2025.R")
+```
+
+The trials of every design with paired patients were also compared with a
+separate generation of the latent variables in Python, count by count, and with
+trials without pairing in distribution, and the standard errors of
+`oc_difference()` with the variation of the differences over repeated
+simulations.
+
 ## Values that are explained
 
 The rows of `inst/validation/explained.csv`, grouped by script and reason.
@@ -658,6 +704,10 @@ show(fail_table)
 Chen, Y., Zhou, H., Nakajima, K. and He, P. (2026). BOIN Designs for Dose
 Escalation With Selected Dose Combinations in Oncology Phase I Trials.
 arXiv:2605.04212.
+
+Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for phase
+I clinical trials. *Journal of the American Statistical Association*,
+120(552), 2646-2657.
 
 Kakizume, T., Takeda, K., Taguri, M. and Morita, S. (2024). BOIN-ETC: A
 Bayesian optimal interval design considering efficacy and toxicity to
@@ -693,6 +743,10 @@ Society: Series C*, 68, 289-308.
 Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase I/II
 design incorporating pharmacokinetics outcomes to find the optimal biological
 dose. *Pharmaceutical Statistics*, 24(1), e2444.
+
+Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential outcome
+simulation for efficient head-to-head comparison of adaptive dose-finding
+designs. *Biometrics*, 81(1), ujaf012.
 
 Takeda, K., Taguri, M. and Morita, S. (2018). BOIN-ET: Bayesian optimal
 interval design for dose finding based on both efficacy and toxicity

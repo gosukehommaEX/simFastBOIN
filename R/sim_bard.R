@@ -211,7 +211,8 @@ sim_bard <- function(target, p_true, p_resp, n_cohort, cohort_size, window,
                      stay_on_1_of_3 = FALSE, bound_mtd = FALSE,
                      mtd_max_estimate = NULL, min_mtd_sample = 1,
                      n_earlystop_rule = c("with_stay", "simple"),
-                     keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                     keep_trials = FALSE, verbose = FALSE, seed = 123,
+                     paired = FALSE) {
 
   call_expr <- match.call()
   randomization <- match.arg(randomization)
@@ -254,7 +255,8 @@ sim_bard <- function(target, p_true, p_resp, n_cohort, cohort_size, window,
     n_trials = n_trials, start_dose = start_dose, n_earlystop = n_earlystop,
     p_saf = p_saf, p_tox = p_tox, cutoff_eli = cutoff_eli,
     extrasafe = extrasafe, offset = offset, stay_on_1_of_3 = stay_on_1_of_3,
-    n_earlystop_rule = match.arg(n_earlystop_rule), seed = seed, joint = TRUE
+    n_earlystop_rule = match.arg(n_earlystop_rule), seed = seed,
+    paired = paired, joint = TRUE
   )
   stage1 <- backfill_oc(trials, bound_mtd = bound_mtd,
                         mtd_max_estimate = mtd_max_estimate,
@@ -297,11 +299,13 @@ sim_bard <- function(target, p_true, p_resp, n_cohort, cohort_size, window,
       floor(stats::runif(1L) * 2147483647)
     } else {
       as.numeric(seed)
-    }
+    },
+    paired_key = bard_paired_key(paired, seed)
   )
 
   settings <- c(
-    trials$settings[!names(trials$settings) %in% c("design", "seed")],
+    trials$settings[!names(trials$settings) %in%
+                      c("design", "seed", "paired")],
     list(n2 = n2, covariate_effects = covariate_effects,
          covariate_prob = covariate_prob,
          covariate_balanced = covariate_balanced,
@@ -310,7 +314,8 @@ sim_bard <- function(target, p_true, p_resp, n_cohort, cohort_size, window,
          obd_rule = obd_rule, margin = margin, utility = utility,
          tox_upper = tox_upper, resp_lower = resp_lower,
          cutoff_tox = cutoff_tox, cutoff_resp = cutoff_resp,
-         prior_tox = prior_tox, prior_resp = prior_resp, seed = seed)
+         prior_tox = prior_tox, prior_resp = prior_resp, seed = seed,
+         paired = paired)
   )
   settings$n_cap <- if (backfill) n_cap else NA_integer_
 

@@ -86,6 +86,21 @@ test_that("the MTD is chosen from the isotonic fit over admissible doses only", 
   expect_equal(unname(which.min(abs(est[1, 1:2] - 0.30))), 2L)
 })
 
+test_that("n_elimination is the number of patients that elimination needs", {
+  # With a uniform prior, P(p > 0.30 | 2 DLTs of 2) = 1 - 0.3^3 = 0.973 and
+  # P(p > 0.30 | 1 DLT of 1) = 1 - 0.3^2 = 0.91.
+  select <- function(n_pts, n_tox, ...) {
+    boin_select_mtd(n_pts, n_tox, target = 0.30, ...)
+  }
+  expect_equal(select(c(2, 0), c(2, 0))$mtd, 1L)
+  expect_equal(select(c(2, 0), c(2, 0), n_elimination = 2)$reason,
+               "lowest_dose_eliminated")
+  expect_equal(select(c(1, 0), c(1, 0), n_elimination = 1)$mtd, 1L)
+  expect_equal(select(c(3, 0), c(3, 0))$reason, "lowest_dose_eliminated")
+  expect_equal(select(c(3, 0), c(3, 0), n_elimination = 4)$mtd, 1L)
+  expect_error(select(c(3, 0), c(3, 0), n_elimination = 0), "at least 1")
+})
+
 test_that("boin_select_mtd validates its arguments", {
   expect_error(boin_select_mtd(c(3, 6), c(0, 1, 2), target = 0.3), "same dimensions")
   expect_error(boin_select_mtd(c(3, 6), c(0, 9), target = 0.3), "must not exceed")

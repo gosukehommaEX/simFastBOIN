@@ -4,6 +4,7 @@
 // compiled and verified outside of R as well.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "boinet_core.h"
 #include "tite_boinet_core.h"
 #include "bf_boinet_core.h"
@@ -12,15 +13,11 @@ using namespace Rcpp;
 
 namespace {
 
-// Draws one uniform variate from R's random number stream.
-struct RUnifEt {
-  double operator()() { return unif_rand(); }
-};
-
 // Simulate the trials of BF-BOIN-ET or of MAB-BOIN and return them as matrices
 // with one row per trial.
 List run_bf_et(const simfastboin::BfEtDesign& des,
-               const simfastboin::EtTiming& tm, int n_trials) {
+               const simfastboin::EtTiming& tm, int n_trials,
+               double paired_key) {
   const int n_doses = static_cast<int>(des.p_true.size());
   IntegerMatrix n_pts(n_trials, n_doses);
   IntegerMatrix n_bf(n_trials, n_doses);
@@ -36,9 +33,10 @@ List run_bf_et(const simfastboin::BfEtDesign& des,
 
   std::vector<int> nn(n_doses), nb(n_doses), yy(n_doses), xx(n_doses),
     yb(n_doses), xb(n_doses);
-  RUnifEt rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int code = 0;
     bool early = false;
@@ -94,7 +92,8 @@ List boin_et_simulate_cpp(int n_trials,
                           IntegerVector resp_ok,
                           int max_n,
                           int boinet_compatible,
-                          bool dec_by_dose) {
+                          bool dec_by_dose,
+                          double paired_key) {
 
   simfastboin::EtDesign des;
   des.p_true.assign(p_true.begin(), p_true.end());
@@ -122,9 +121,10 @@ List boin_et_simulate_cpp(int n_trials,
   IntegerVector stop_code(n_trials);
 
   std::vector<int> nn(n_doses), yy(n_doses), xx(n_doses);
-  RUnifEt rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int code = 0;
     simfastboin::simulate_et_one(des, rng, nn, yy, xx, used, code);
@@ -261,7 +261,8 @@ List tite_boin_et_simulate_cpp(int n_trials,
                                NumericVector scale_t,
                                NumericVector shape_e,
                                NumericVector scale_e,
-                               double min_completed_share) {
+                               double min_completed_share,
+                               double paired_key) {
 
   simfastboin::EtDesign des;
   des.p_true.assign(p_true.begin(), p_true.end());
@@ -288,9 +289,10 @@ List tite_boin_et_simulate_cpp(int n_trials,
   NumericVector duration(n_trials);
 
   std::vector<int> nn(n_doses), yy(n_doses), xx(n_doses);
-  RUnifEt rng;
+  simfastboin::EngineRng rng(paired_key);
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     int used = 0;
     int code = 0;
     double dur = 0.0;
@@ -346,7 +348,8 @@ List bf_boin_et_simulate_cpp(int n_trials,
                              NumericVector shape_t,
                              NumericVector scale_t,
                              NumericVector shape_e,
-                             NumericVector scale_e) {
+                             NumericVector scale_e,
+                             double paired_key) {
 
   simfastboin::BfEtDesign des;
   des.p_true.assign(p_true.begin(), p_true.end());
@@ -374,7 +377,7 @@ List bf_boin_et_simulate_cpp(int n_trials,
     window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t,
     shape_e, scale_e, 0.0);
 
-  return run_bf_et(des, tm, n_trials);
+  return run_bf_et(des, tm, n_trials, paired_key);
 }
 
 // Simulate MAB-BOIN trials: BF-BOIN-ET with the backfill dose chosen by a
@@ -411,7 +414,8 @@ List mab_boin_simulate_cpp(int n_trials,
                            NumericVector shape_t,
                            NumericVector scale_t,
                            NumericVector shape_e,
-                           NumericVector scale_e) {
+                           NumericVector scale_e,
+                           double paired_key) {
 
   simfastboin::BfEtDesign des;
   des.p_true.assign(p_true.begin(), p_true.end());
@@ -443,5 +447,5 @@ List mab_boin_simulate_cpp(int n_trials,
     window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t,
     shape_e, scale_e, 0.0);
 
-  return run_bf_et(des, tm, n_trials);
+  return run_bf_et(des, tm, n_trials, paired_key);
 }

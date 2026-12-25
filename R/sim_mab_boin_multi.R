@@ -55,7 +55,7 @@ sim_mab_boin_multi <- function(target, target_resp, scenarios, n_cohort,
                                psi00 = 40, psi11 = 60, psi_resp_no_dlt = 100,
                                psi_dlt_no_resp = 0, backfill_extension = 0,
                                keep_trials = FALSE, verbose = FALSE,
-                               seed = 123) {
+                               seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   algorithm <- match.arg(algorithm)
@@ -91,7 +91,7 @@ sim_mab_boin_multi <- function(target, target_resp, scenarios, n_cohort,
       cutoff_eli_resp = cutoff_eli_resp, psi00 = psi00, psi11 = psi11,
       psi_resp_no_dlt = psi_resp_no_dlt, psi_dlt_no_resp = psi_dlt_no_resp,
       backfill_extension = backfill_extension, keep_trials = keep_trials,
-      verbose = FALSE, seed = seed
+      verbose = FALSE, seed = seed, paired = paired
     )
   }
 

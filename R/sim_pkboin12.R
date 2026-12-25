@@ -63,7 +63,8 @@ sim_pkboin12 <- function(target, target_resp, p_true, p_resp, pk_true,
                          est_method = c("posterior_mean", "observed",
                                         "tail_probability"),
                          pk_min_rule = c("closest", "closest_below"),
-                         keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                         keep_trials = FALSE, verbose = FALSE, seed = 123,
+                         paired = FALSE) {
 
   call_expr <- match.call()
   n_earlystop_rule <- match.arg(n_earlystop_rule)
@@ -86,7 +87,7 @@ sim_pkboin12 <- function(target, target_resp, p_true, p_resp, pk_true,
     utility_prior = utility_prior, n_star = n_star, n_explore = n_explore,
     tie_break = tie_break, pk_low = pk_low, cutoff_eli_pk = cutoff_eli_pk,
     n_eli_pk = n_eli_pk, pk_cv = pk_cv, pk_effect = pk_effect,
-    resp_cor = resp_cor, seed = seed
+    resp_cor = resp_cor, seed = seed, paired = paired
   )
 
   if (verbose) message("Selecting the OBD ...")

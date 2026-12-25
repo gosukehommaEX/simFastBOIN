@@ -14,7 +14,8 @@ boin_select_mtd(
   bound_mtd = FALSE,
   p_tox = NULL,
   mtd_max_estimate = NULL,
-  min_mtd_sample = 1
+  min_mtd_sample = 1,
+  n_elimination = 3
 )
 }
 \arguments{
@@ -50,6 +51,9 @@ still be selected. Supplying it bounds the selection whatever
 
 \item{min_mtd_sample}{Integer scalar. Smallest number of patients a dose must have received to be
 eligible. Defaults to 1, which admits every dose that treated a patient.}
+
+\item{n_elimination}{Integer scalar. Number of patients a dose needs before it can be
+eliminated. Defaults to 3, the value of the BOIN design.}
 }
 \value{
 A data frame with one row per trial and columns

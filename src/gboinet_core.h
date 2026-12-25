@@ -165,7 +165,7 @@ inline int get_next_dose(int cur, const std::vector<int>& nn,
   }
   if (ties.size() == 1) return ties[0];
   const int k = static_cast<int>(ties.size());
-  int pick = static_cast<int>(rng() * k);
+  int pick = static_cast<int>(rng(DRAW_TIE) * k);
   if (pick >= k) pick = k - 1;
   return ties[pick];
 }
@@ -212,10 +212,10 @@ inline void simulate_get_one(const GetDesign& des, Rng& rng,
     ++cohorts_used;
     const int d = cur - 1;
     for (int k = 0; k < des.cohort_size[i]; ++k) {
-      const double u = rng();
-      const double v = rng();
-      const double g = (n_cat_t > 2) ? rng() : 0.0;
-      const double h = (n_cat_e > 2) ? rng() : 0.0;
+      const double u = rng(DRAW_TOX);
+      const double v = rng(DRAW_RESP);
+      const double g = (n_cat_t > 2) ? rng(DRAW_GRADE_TOX) : 0.0;
+      const double h = (n_cat_e > 2) ? rng(DRAW_GRADE_RESP) : 0.0;
       const double w = response_variate(u, v, des.resp_cor);
       const int ct = get_category(&des.cum_tox[d * n_cat_t], n_cat_t, u, g);
       const int ce = get_category(&des.cum_resp[d * n_cat_e], n_cat_e, w, h);

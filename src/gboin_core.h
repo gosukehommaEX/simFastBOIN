@@ -134,7 +134,7 @@ inline void simulate_one_gboin(const std::vector<double>& cum_prob,
     const int cs = cohort_size[i];
 
     for (int k = 0; k < cs; ++k) {
-      const double u = rng();
+      const double u = rng(DRAW_TOX);
       int cat = 0;
       for (int c = n_cat - 1; c >= 1; --c) {
         if (u < cum_prob[d * n_cat + c]) { cat = c; break; }

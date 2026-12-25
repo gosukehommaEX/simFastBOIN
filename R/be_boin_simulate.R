@@ -125,7 +125,7 @@ be_boin_simulate <- function(target, p_true, p_resp, n_cohort, cohort_size,
                              p_saf = NULL, p_tox = NULL, cutoff_eli = 0.95,
                              extrasafe = FALSE, offset = 0.05,
                              n_earlystop_rule = c("with_stay", "simple"),
-                             seed = 123) {
+                             seed = 123, paired = FALSE) {
 
   backfill_simulate(
     design = "be_boin", target = target, p_true = p_true, p_resp = p_resp,
@@ -141,6 +141,7 @@ be_boin_simulate <- function(target, p_true, p_resp, n_cohort, cohort_size,
     start_dose = start_dose, n_earlystop = n_earlystop, p_saf = p_saf,
     p_tox = p_tox, cutoff_eli = cutoff_eli, extrasafe = extrasafe,
     offset = offset, stay_on_1_of_3 = FALSE,
-    n_earlystop_rule = match.arg(n_earlystop_rule), seed = seed
+    n_earlystop_rule = match.arg(n_earlystop_rule), seed = seed,
+    paired = paired
   )
 }

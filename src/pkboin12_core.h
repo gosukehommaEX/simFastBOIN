@@ -232,9 +232,9 @@ inline void pk12_simulate_one(const B12Design& des, const Pk12Design& pk,
     ++res.cohorts_used;
     const int d = cur - 1;
     for (int k = 0; k < des.cohort_size[i]; ++k) {
-      const double r = pk12_value(pk, d, rng());
-      const double u = rng();
-      const double v = rng();
+      const double r = pk12_value(pk, d, rng(DRAW_PK));
+      const double u = rng(DRAW_TOX);
+      const double v = rng(DRAW_RESP);
       const bool dlt = u < pk12_probability(pk, d, r, des.p_true[d]);
       const bool resp = response_variate(u, v, des.resp_cor) <
         pk12_probability(pk, d, r, des.p_resp[d]);
@@ -275,9 +275,9 @@ template <class Rng>
 inline Tb12Patient pk12_new_patient(const B12Design& des,
                                     const Pk12Design& pk, const EtTiming& tm,
                                     int d, double t, Rng& rng, double& r) {
-  r = pk12_value(pk, d, rng());
-  const double u = rng();
-  const double v = rng();
+  r = pk12_value(pk, d, rng(DRAW_PK));
+  const double u = rng(DRAW_TOX);
+  const double v = rng(DRAW_RESP);
   const double p = pk12_probability(pk, d, r, des.p_true[d]);
   const double q = pk12_probability(pk, d, r, des.p_resp[d]);
   const double w = response_variate(u, v, des.resp_cor);

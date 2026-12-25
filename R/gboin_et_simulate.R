@@ -200,7 +200,8 @@ gboin_et_simulate <- function(target, target_resp, p_grade, p_resp_grade,
                               cutoff_eli_resp = 0.99, p_eli = NULL,
                               p_eli_resp = NULL, resp_cor = 0.2,
                               boinet_compatible = FALSE,
-                              prior = rep(1 / 6, 6), seed = 123) {
+                              prior = rep(1 / 6, 6), seed = 123,
+                              paired = FALSE) {
 
   check_flag(boinet_compatible, "boinet_compatible")
 
@@ -250,7 +251,8 @@ gboin_et_simulate <- function(target, target_resp, p_grade, p_resp_grade,
     p_eli_resp = as.numeric(eli$p_eli_resp),
     cutoff_eli = as.numeric(cutoff_eli),
     cutoff_eli_resp = as.numeric(cutoff_eli_resp),
-    boinet_compatible = as.integer(boinet_compatible)
+    boinet_compatible = as.integer(boinet_compatible),
+    paired_key = paired_key(paired)
   )
 
   reasons <- boin_et_stop_reasons()
@@ -311,7 +313,8 @@ gboin_et_simulate <- function(target, target_resp, p_grade, p_resp_grade,
         boinet_compatible = boinet_compatible,
         prior = prior,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "boin_et_trials"

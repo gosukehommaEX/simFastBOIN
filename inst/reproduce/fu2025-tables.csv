@@ -1,0 +1,547 @@
+table,target,setting,design,quantity,published
+Table 1,0.25,3 patients,PoP,b_esc,0
+Table 1,0.25,6 patients,PoP,b_esc,0
+Table 1,0.25,9 patients,PoP,b_esc,1
+Table 1,0.25,12 patients,PoP,b_esc,2
+Table 1,0.25,15 patients,PoP,b_esc,2
+Table 1,0.25,18 patients,PoP,b_esc,3
+Table 1,0.25,21 patients,PoP,b_esc,4
+Table 1,0.25,24 patients,PoP,b_esc,4
+Table 1,0.25,27 patients,PoP,b_esc,5
+Table 1,0.25,30 patients,PoP,b_esc,6
+Table 1,0.25,3 patients,PoP,b_deesc,2
+Table 1,0.25,6 patients,PoP,b_deesc,3
+Table 1,0.25,9 patients,PoP,b_deesc,3
+Table 1,0.25,12 patients,PoP,b_deesc,4
+Table 1,0.25,15 patients,PoP,b_deesc,5
+Table 1,0.25,18 patients,PoP,b_deesc,6
+Table 1,0.25,21 patients,PoP,b_deesc,7
+Table 1,0.25,24 patients,PoP,b_deesc,7
+Table 1,0.25,27 patients,PoP,b_deesc,8
+Table 1,0.25,30 patients,PoP,b_deesc,9
+Table 1,0.25,3 patients,PoP,b_low,NA
+Table 1,0.25,6 patients,PoP,b_low,NA
+Table 1,0.25,9 patients,PoP,b_low,NA
+Table 1,0.25,12 patients,PoP,b_low,NA
+Table 1,0.25,15 patients,PoP,b_low,0
+Table 1,0.25,18 patients,PoP,b_low,0
+Table 1,0.25,21 patients,PoP,b_low,1
+Table 1,0.25,24 patients,PoP,b_low,1
+Table 1,0.25,27 patients,PoP,b_low,2
+Table 1,0.25,30 patients,PoP,b_low,2
+Table 1,0.25,3 patients,PoP,b_elim,3
+Table 1,0.25,6 patients,PoP,b_elim,5
+Table 1,0.25,9 patients,PoP,b_elim,6
+Table 1,0.25,12 patients,PoP,b_elim,7
+Table 1,0.25,15 patients,PoP,b_elim,8
+Table 1,0.25,18 patients,PoP,b_elim,9
+Table 1,0.25,21 patients,PoP,b_elim,11
+Table 1,0.25,24 patients,PoP,b_elim,12
+Table 1,0.25,27 patients,PoP,b_elim,13
+Table 1,0.25,30 patients,PoP,b_elim,14
+Table 2,0.2,"K = 4, N = 30",PoP,PCS (%),58.2
+Table 2,0.2,"K = 4, N = 30",BOIN,PCS (%),54.0
+Table 2,0.25,"K = 4, N = 30",PoP,PCS (%),59.4
+Table 2,0.25,"K = 4, N = 30",BOIN,PCS (%),54.2
+Table 2,0.3,"K = 4, N = 30",PoP,PCS (%),58.6
+Table 2,0.3,"K = 4, N = 30",BOIN,PCS (%),54.2
+Table 2,0.2,"K = 4, N = 30",PoP,PCA (%),46.3
+Table 2,0.2,"K = 4, N = 30",BOIN,PCA (%),44.5
+Table 2,0.25,"K = 4, N = 30",PoP,PCA (%),46.7
+Table 2,0.25,"K = 4, N = 30",BOIN,PCA (%),44.5
+Table 2,0.3,"K = 4, N = 30",PoP,PCA (%),45.6
+Table 2,0.3,"K = 4, N = 30",BOIN,PCA (%),44.6
+Table 2,0.2,"K = 4, N = 30",PoP,Risk of overdosing (%),7.9
+Table 2,0.2,"K = 4, N = 30",BOIN,Risk of overdosing (%),9.3
+Table 2,0.25,"K = 4, N = 30",PoP,Risk of overdosing (%),9.1
+Table 2,0.25,"K = 4, N = 30",BOIN,Risk of overdosing (%),9.2
+Table 2,0.3,"K = 4, N = 30",PoP,Risk of overdosing (%),8.4
+Table 2,0.3,"K = 4, N = 30",BOIN,Risk of overdosing (%),10.1
+Table 2,0.2,"K = 4, N = 30",PoP,POS (%),13.4
+Table 2,0.2,"K = 4, N = 30",BOIN,POS (%),13.5
+Table 2,0.25,"K = 4, N = 30",PoP,POS (%),15.5
+Table 2,0.25,"K = 4, N = 30",BOIN,POS (%),14.5
+Table 2,0.3,"K = 4, N = 30",PoP,POS (%),16.0
+Table 2,0.3,"K = 4, N = 30",BOIN,POS (%),15.8
+Table 2,0.2,"K = 4, N = 30",PoP,Patients,29.1
+Table 2,0.2,"K = 4, N = 30",BOIN,Patients,28.6
+Table 2,0.25,"K = 4, N = 30",PoP,Patients,29.4
+Table 2,0.25,"K = 4, N = 30",BOIN,Patients,28.8
+Table 2,0.3,"K = 4, N = 30",PoP,Patients,29.0
+Table 2,0.3,"K = 4, N = 30",BOIN,Patients,28.8
+Table 2,0.2,"K = 6, N = 36",PoP,PCS (%),49.6
+Table 2,0.2,"K = 6, N = 36",BOIN,PCS (%),46.8
+Table 2,0.25,"K = 6, N = 36",PoP,PCS (%),51.5
+Table 2,0.25,"K = 6, N = 36",BOIN,PCS (%),47.4
+Table 2,0.3,"K = 6, N = 36",PoP,PCS (%),50.4
+Table 2,0.3,"K = 6, N = 36",BOIN,PCS (%),47.1
+Table 2,0.2,"K = 6, N = 36",PoP,PCA (%),37.4
+Table 2,0.2,"K = 6, N = 36",BOIN,PCA (%),36.5
+Table 2,0.25,"K = 6, N = 36",PoP,PCA (%),38.0
+Table 2,0.25,"K = 6, N = 36",BOIN,PCA (%),36.6
+Table 2,0.3,"K = 6, N = 36",PoP,PCA (%),37.0
+Table 2,0.3,"K = 6, N = 36",BOIN,PCA (%),36.6
+Table 2,0.2,"K = 6, N = 36",PoP,Risk of overdosing (%),9.7
+Table 2,0.2,"K = 6, N = 36",BOIN,Risk of overdosing (%),11.2
+Table 2,0.25,"K = 6, N = 36",PoP,Risk of overdosing (%),10.4
+Table 2,0.25,"K = 6, N = 36",BOIN,Risk of overdosing (%),10.7
+Table 2,0.3,"K = 6, N = 36",PoP,Risk of overdosing (%),9.6
+Table 2,0.3,"K = 6, N = 36",BOIN,Risk of overdosing (%),11.7
+Table 2,0.2,"K = 6, N = 36",PoP,POS (%),15.5
+Table 2,0.2,"K = 6, N = 36",BOIN,POS (%),16.0
+Table 2,0.25,"K = 6, N = 36",PoP,POS (%),17.6
+Table 2,0.25,"K = 6, N = 36",BOIN,POS (%),16.9
+Table 2,0.3,"K = 6, N = 36",PoP,POS (%),18.2
+Table 2,0.3,"K = 6, N = 36",BOIN,POS (%),18.2
+Table 2,0.2,"K = 6, N = 36",PoP,Patients,35.0
+Table 2,0.2,"K = 6, N = 36",BOIN,Patients,34.7
+Table 2,0.25,"K = 6, N = 36",PoP,Patients,35.4
+Table 2,0.25,"K = 6, N = 36",BOIN,Patients,34.9
+Table 2,0.3,"K = 6, N = 36",PoP,Patients,34.9
+Table 2,0.3,"K = 6, N = 36",BOIN,Patients,34.9
+Table 2,0.2,"K = 6, N = 60",PoP,PCS (%),55.2
+Table 2,0.2,"K = 6, N = 60",BOIN,PCS (%),49.4
+Table 2,0.25,"K = 6, N = 60",PoP,PCS (%),57.7
+Table 2,0.25,"K = 6, N = 60",BOIN,PCS (%),50.8
+Table 2,0.3,"K = 6, N = 60",PoP,PCS (%),56.4
+Table 2,0.3,"K = 6, N = 60",BOIN,PCS (%),50.4
+Table 2,0.2,"K = 6, N = 60",PoP,PCA (%),41.5
+Table 2,0.2,"K = 6, N = 60",BOIN,PCA (%),40.5
+Table 2,0.25,"K = 6, N = 60",PoP,PCA (%),42.5
+Table 2,0.25,"K = 6, N = 60",BOIN,PCA (%),40.9
+Table 2,0.3,"K = 6, N = 60",PoP,PCA (%),41.4
+Table 2,0.3,"K = 6, N = 60",BOIN,PCA (%),40.9
+Table 2,0.2,"K = 6, N = 60",PoP,Risk of overdosing (%),7.5
+Table 2,0.2,"K = 6, N = 60",BOIN,Risk of overdosing (%),8.9
+Table 2,0.25,"K = 6, N = 60",PoP,Risk of overdosing (%),8.5
+Table 2,0.25,"K = 6, N = 60",BOIN,Risk of overdosing (%),9.0
+Table 2,0.3,"K = 6, N = 60",PoP,Risk of overdosing (%),8.4
+Table 2,0.3,"K = 6, N = 60",BOIN,Risk of overdosing (%),10.4
+Table 2,0.2,"K = 6, N = 60",PoP,POS (%),12.7
+Table 2,0.2,"K = 6, N = 60",BOIN,POS (%),11.5
+Table 2,0.25,"K = 6, N = 60",PoP,POS (%),14.7
+Table 2,0.25,"K = 6, N = 60",BOIN,POS (%),12.7
+Table 2,0.3,"K = 6, N = 60",PoP,POS (%),15.5
+Table 2,0.3,"K = 6, N = 60",BOIN,POS (%),14.0
+Table 2,0.2,"K = 6, N = 60",PoP,Patients,56.9
+Table 2,0.2,"K = 6, N = 60",BOIN,Patients,57.4
+Table 2,0.25,"K = 6, N = 60",PoP,Patients,57.8
+Table 2,0.25,"K = 6, N = 60",BOIN,Patients,57.8
+Table 2,0.3,"K = 6, N = 60",PoP,Patients,56.9
+Table 2,0.3,"K = 6, N = 60",BOIN,Patients,57.8
+Table 2,0.2,"K = 6, N = 96",PoP,PCS (%),59.7
+Table 2,0.2,"K = 6, N = 96",BOIN,PCS (%),50.7
+Table 2,0.25,"K = 6, N = 96",PoP,PCS (%),62.6
+Table 2,0.25,"K = 6, N = 96",BOIN,PCS (%),52.5
+Table 2,0.3,"K = 6, N = 96",PoP,PCS (%),61.2
+Table 2,0.3,"K = 6, N = 96",BOIN,PCS (%),52.2
+Table 2,0.2,"K = 6, N = 96",PoP,PCA (%),44.9
+Table 2,0.2,"K = 6, N = 96",BOIN,PCA (%),43.5
+Table 2,0.25,"K = 6, N = 96",PoP,PCA (%),46.4
+Table 2,0.25,"K = 6, N = 96",BOIN,PCA (%),44.4
+Table 2,0.3,"K = 6, N = 96",PoP,PCA (%),45.1
+Table 2,0.3,"K = 6, N = 96",BOIN,PCA (%),44.4
+Table 2,0.2,"K = 6, N = 96",PoP,Risk of overdosing (%),6.0
+Table 2,0.2,"K = 6, N = 96",BOIN,Risk of overdosing (%),7.0
+Table 2,0.25,"K = 6, N = 96",PoP,Risk of overdosing (%),6.9
+Table 2,0.25,"K = 6, N = 96",BOIN,Risk of overdosing (%),7.6
+Table 2,0.3,"K = 6, N = 96",PoP,Risk of overdosing (%),7.1
+Table 2,0.3,"K = 6, N = 96",BOIN,Risk of overdosing (%),9.0
+Table 2,0.2,"K = 6, N = 96",PoP,POS (%),10.1
+Table 2,0.2,"K = 6, N = 96",BOIN,POS (%),8.3
+Table 2,0.25,"K = 6, N = 96",PoP,POS (%),11.9
+Table 2,0.25,"K = 6, N = 96",BOIN,POS (%),9.4
+Table 2,0.3,"K = 6, N = 96",PoP,POS (%),12.7
+Table 2,0.3,"K = 6, N = 96",BOIN,POS (%),10.6
+Table 2,0.2,"K = 6, N = 96",PoP,Patients,88.3
+Table 2,0.2,"K = 6, N = 96",BOIN,Patients,91.1
+Table 2,0.25,"K = 6, N = 96",PoP,Patients,90.1
+Table 2,0.25,"K = 6, N = 96",BOIN,Patients,91.8
+Table 2,0.3,"K = 6, N = 96",PoP,Patients,88.3
+Table 2,0.3,"K = 6, N = 96",BOIN,Patients,91.8
+Table 3,0.25,Scenario 1,PoP,Selection (%) DL1,63.7
+Table 3,0.25,Scenario 1,PoP,Selection (%) DL2,26.1
+Table 3,0.25,Scenario 1,PoP,Selection (%) DL3,1.9
+Table 3,0.25,Scenario 1,PoP,Selection (%) DL4,0.1
+Table 3,0.25,Scenario 1,PoP,Selection (%) DL5,0.0
+Table 3,0.25,Scenario 1,PoP,Selection (%) DL6,0.0
+Table 3,0.25,Scenario 1,PoP,No selection (%),8.1
+Table 3,0.25,Scenario 1,PoP,Risk of overdosing (%),19.5
+Table 3,0.25,Scenario 1,PoP,Patients DL1,20.4
+Table 3,0.25,Scenario 1,PoP,Patients DL2,10.2
+Table 3,0.25,Scenario 1,PoP,Patients DL3,3.0
+Table 3,0.25,Scenario 1,PoP,Patients DL4,0.7
+Table 3,0.25,Scenario 1,PoP,Patients DL5,0.2
+Table 3,0.25,Scenario 1,PoP,Patients DL6,0.0
+Table 3,0.25,Scenario 1,BOIN,Selection (%) DL1,54.4
+Table 3,0.25,Scenario 1,BOIN,Selection (%) DL2,23.2
+Table 3,0.25,Scenario 1,BOIN,Selection (%) DL3,1.8
+Table 3,0.25,Scenario 1,BOIN,Selection (%) DL4,0.1
+Table 3,0.25,Scenario 1,BOIN,Selection (%) DL5,0.0
+Table 3,0.25,Scenario 1,BOIN,Selection (%) DL6,0.0
+Table 3,0.25,Scenario 1,BOIN,No selection (%),20.5
+Table 3,0.25,Scenario 1,BOIN,Risk of overdosing (%),20.1
+Table 3,0.25,Scenario 1,BOIN,Patients DL1,17.9
+Table 3,0.25,Scenario 1,BOIN,Patients DL2,9.2
+Table 3,0.25,Scenario 1,BOIN,Patients DL3,2.9
+Table 3,0.25,Scenario 1,BOIN,Patients DL4,0.9
+Table 3,0.25,Scenario 1,BOIN,Patients DL5,0.3
+Table 3,0.25,Scenario 1,BOIN,Patients DL6,0.1
+Table 3,0.25,Scenario 2,PoP,Selection (%) DL1,15.0
+Table 3,0.25,Scenario 2,PoP,Selection (%) DL2,68.1
+Table 3,0.25,Scenario 2,PoP,Selection (%) DL3,16.5
+Table 3,0.25,Scenario 2,PoP,Selection (%) DL4,0.3
+Table 3,0.25,Scenario 2,PoP,Selection (%) DL5,0.0
+Table 3,0.25,Scenario 2,PoP,Selection (%) DL6,0.0
+Table 3,0.25,Scenario 2,PoP,No selection (%),0.2
+Table 3,0.25,Scenario 2,PoP,Risk of overdosing (%),8.6
+Table 3,0.25,Scenario 2,PoP,Patients DL1,8.7
+Table 3,0.25,Scenario 2,PoP,Patients DL2,16.6
+Table 3,0.25,Scenario 2,PoP,Patients DL3,8.3
+Table 3,0.25,Scenario 2,PoP,Patients DL4,1.6
+Table 3,0.25,Scenario 2,PoP,Patients DL5,0.3
+Table 3,0.25,Scenario 2,PoP,Patients DL6,0.1
+Table 3,0.25,Scenario 2,BOIN,Selection (%) DL1,23.0
+Table 3,0.25,Scenario 2,BOIN,Selection (%) DL2,60.6
+Table 3,0.25,Scenario 2,BOIN,Selection (%) DL3,14.7
+Table 3,0.25,Scenario 2,BOIN,Selection (%) DL4,0.5
+Table 3,0.25,Scenario 2,BOIN,Selection (%) DL5,0.1
+Table 3,0.25,Scenario 2,BOIN,Selection (%) DL6,0.0
+Table 3,0.25,Scenario 2,BOIN,No selection (%),1.0
+Table 3,0.25,Scenario 2,BOIN,Risk of overdosing (%),9.1
+Table 3,0.25,Scenario 2,BOIN,Patients DL1,10.2
+Table 3,0.25,Scenario 2,BOIN,Patients DL2,15.8
+Table 3,0.25,Scenario 2,BOIN,Patients DL3,7.4
+Table 3,0.25,Scenario 2,BOIN,Patients DL4,1.8
+Table 3,0.25,Scenario 2,BOIN,Patients DL5,0.5
+Table 3,0.25,Scenario 2,BOIN,Patients DL6,0.1
+Table 3,0.25,Scenario 3,PoP,Selection (%) DL1,0.2
+Table 3,0.25,Scenario 3,PoP,Selection (%) DL2,15.7
+Table 3,0.25,Scenario 3,PoP,Selection (%) DL3,50.7
+Table 3,0.25,Scenario 3,PoP,Selection (%) DL4,30.3
+Table 3,0.25,Scenario 3,PoP,Selection (%) DL5,3.0
+Table 3,0.25,Scenario 3,PoP,Selection (%) DL6,0.1
+Table 3,0.25,Scenario 3,PoP,No selection (%),0.0
+Table 3,0.25,Scenario 3,PoP,Risk of overdosing (%),18.5
+Table 3,0.25,Scenario 3,PoP,Patients DL1,2.2
+Table 3,0.25,Scenario 3,PoP,Patients DL2,7.7
+Table 3,0.25,Scenario 3,PoP,Patients DL3,13.0
+Table 3,0.25,Scenario 3,PoP,Patients DL4,9.1
+Table 3,0.25,Scenario 3,PoP,Patients DL5,3.1
+Table 3,0.25,Scenario 3,PoP,Patients DL6,0.7
+Table 3,0.25,Scenario 3,BOIN,Selection (%) DL1,1.1
+Table 3,0.25,Scenario 3,BOIN,Selection (%) DL2,21.8
+Table 3,0.25,Scenario 3,BOIN,Selection (%) DL3,45.2
+Table 3,0.25,Scenario 3,BOIN,Selection (%) DL4,28.5
+Table 3,0.25,Scenario 3,BOIN,Selection (%) DL5,3.1
+Table 3,0.25,Scenario 3,BOIN,Selection (%) DL6,0.2
+Table 3,0.25,Scenario 3,BOIN,No selection (%),0.1
+Table 3,0.25,Scenario 3,BOIN,Risk of overdosing (%),18.6
+Table 3,0.25,Scenario 3,BOIN,Patients DL1,2.4
+Table 3,0.25,Scenario 3,BOIN,Patients DL2,8.8
+Table 3,0.25,Scenario 3,BOIN,Patients DL3,11.9
+Table 3,0.25,Scenario 3,BOIN,Patients DL4,8.9
+Table 3,0.25,Scenario 3,BOIN,Patients DL5,3.1
+Table 3,0.25,Scenario 3,BOIN,Patients DL6,0.9
+Table 3,0.25,Scenario 4,PoP,Selection (%) DL1,0.0
+Table 3,0.25,Scenario 4,PoP,Selection (%) DL2,0.0
+Table 3,0.25,Scenario 4,PoP,Selection (%) DL3,0.0
+Table 3,0.25,Scenario 4,PoP,Selection (%) DL4,0.1
+Table 3,0.25,Scenario 4,PoP,Selection (%) DL5,12.5
+Table 3,0.25,Scenario 4,PoP,Selection (%) DL6,87.4
+Table 3,0.25,Scenario 4,PoP,No selection (%),0.0
+Table 3,0.25,Scenario 4,PoP,Risk of overdosing (%),0.0
+Table 3,0.25,Scenario 4,PoP,Patients DL1,1.1
+Table 3,0.25,Scenario 4,PoP,Patients DL2,1.3
+Table 3,0.25,Scenario 4,PoP,Patients DL3,1.4
+Table 3,0.25,Scenario 4,PoP,Patients DL4,1.7
+Table 3,0.25,Scenario 4,PoP,Patients DL5,7.7
+Table 3,0.25,Scenario 4,PoP,Patients DL6,21.9
+Table 3,0.25,Scenario 4,BOIN,Selection (%) DL1,0.0
+Table 3,0.25,Scenario 4,BOIN,Selection (%) DL2,0.0
+Table 3,0.25,Scenario 4,BOIN,Selection (%) DL3,0.0
+Table 3,0.25,Scenario 4,BOIN,Selection (%) DL4,0.2
+Table 3,0.25,Scenario 4,BOIN,Selection (%) DL5,22.2
+Table 3,0.25,Scenario 4,BOIN,Selection (%) DL6,77.5
+Table 3,0.25,Scenario 4,BOIN,No selection (%),0.0
+Table 3,0.25,Scenario 4,BOIN,Risk of overdosing (%),0.0
+Table 3,0.25,Scenario 4,BOIN,Patients DL1,1.1
+Table 3,0.25,Scenario 4,BOIN,Patients DL2,1.2
+Table 3,0.25,Scenario 4,BOIN,Patients DL3,1.3
+Table 3,0.25,Scenario 4,BOIN,Patients DL4,1.6
+Table 3,0.25,Scenario 4,BOIN,Patients DL5,9.5
+Table 3,0.25,Scenario 4,BOIN,Patients DL6,21.1
+Table A1,0.2,Scenario 1,PoP,Selection (%) DL1,65.0
+Table A1,0.2,Scenario 1,PoP,Selection (%) DL2,9.7
+Table A1,0.2,Scenario 1,PoP,Selection (%) DL3,0.4
+Table A1,0.2,Scenario 1,PoP,Selection (%) DL4,0.0
+Table A1,0.2,Scenario 1,PoP,Selection (%) DL5,0.0
+Table A1,0.2,Scenario 1,PoP,Selection (%) DL6,0.0
+Table A1,0.2,Scenario 1,PoP,No selection (%),24.9
+Table A1,0.2,Scenario 1,PoP,Risk of overdosing (%),7.8
+Table A1,0.2,Scenario 1,PoP,Patients DL1,22.8
+Table A1,0.2,Scenario 1,PoP,Patients DL2,6.4
+Table A1,0.2,Scenario 1,PoP,Patients DL3,1.7
+Table A1,0.2,Scenario 1,PoP,Patients DL4,0.5
+Table A1,0.2,Scenario 1,PoP,Patients DL5,0.2
+Table A1,0.2,Scenario 1,PoP,Patients DL6,0.0
+Table A1,0.2,Scenario 1,BOIN,Selection (%) DL1,49.5
+Table A1,0.2,Scenario 1,BOIN,Selection (%) DL2,9.4
+Table A1,0.2,Scenario 1,BOIN,Selection (%) DL3,0.4
+Table A1,0.2,Scenario 1,BOIN,Selection (%) DL4,0.0
+Table A1,0.2,Scenario 1,BOIN,Selection (%) DL5,0.0
+Table A1,0.2,Scenario 1,BOIN,Selection (%) DL6,0.0
+Table A1,0.2,Scenario 1,BOIN,No selection (%),40.7
+Table A1,0.2,Scenario 1,BOIN,Risk of overdosing (%),9.7
+Table A1,0.2,Scenario 1,BOIN,Patients DL1,17.3
+Table A1,0.2,Scenario 1,BOIN,Patients DL2,6.4
+Table A1,0.2,Scenario 1,BOIN,Patients DL3,2.1
+Table A1,0.2,Scenario 1,BOIN,Patients DL4,0.7
+Table A1,0.2,Scenario 1,BOIN,Patients DL5,0.2
+Table A1,0.2,Scenario 1,BOIN,Patients DL6,0.1
+Table A1,0.2,Scenario 2,PoP,Selection (%) DL1,37.6
+Table A1,0.2,Scenario 2,PoP,Selection (%) DL2,55.7
+Table A1,0.2,Scenario 2,PoP,Selection (%) DL3,5.4
+Table A1,0.2,Scenario 2,PoP,Selection (%) DL4,0.1
+Table A1,0.2,Scenario 2,PoP,Selection (%) DL5,0.0
+Table A1,0.2,Scenario 2,PoP,Selection (%) DL6,0.0
+Table A1,0.2,Scenario 2,PoP,No selection (%),1.3
+Table A1,0.2,Scenario 2,PoP,Risk of overdosing (%),2.6
+Table A1,0.2,Scenario 2,PoP,Patients DL1,13.8
+Table A1,0.2,Scenario 2,PoP,Patients DL2,15.2
+Table A1,0.2,Scenario 2,PoP,Patients DL3,4.8
+Table A1,0.2,Scenario 2,PoP,Patients DL4,1.0
+Table A1,0.2,Scenario 2,PoP,Patients DL5,0.3
+Table A1,0.2,Scenario 2,PoP,Patients DL6,0.1
+Table A1,0.2,Scenario 2,BOIN,Selection (%) DL1,42.2
+Table A1,0.2,Scenario 2,BOIN,Selection (%) DL2,48.8
+Table A1,0.2,Scenario 2,BOIN,Selection (%) DL3,5.2
+Table A1,0.2,Scenario 2,BOIN,Selection (%) DL4,0.2
+Table A1,0.2,Scenario 2,BOIN,Selection (%) DL5,0.0
+Table A1,0.2,Scenario 2,BOIN,Selection (%) DL6,0.0
+Table A1,0.2,Scenario 2,BOIN,No selection (%),3.6
+Table A1,0.2,Scenario 2,BOIN,Risk of overdosing (%),3.5
+Table A1,0.2,Scenario 2,BOIN,Patients DL1,14.2
+Table A1,0.2,Scenario 2,BOIN,Patients DL2,13.9
+Table A1,0.2,Scenario 2,BOIN,Patients DL3,5.0
+Table A1,0.2,Scenario 2,BOIN,Patients DL4,1.4
+Table A1,0.2,Scenario 2,BOIN,Patients DL5,0.4
+Table A1,0.2,Scenario 2,BOIN,Patients DL6,0.1
+Table A1,0.2,Scenario 3,PoP,Selection (%) DL1,2.4
+Table A1,0.2,Scenario 3,PoP,Selection (%) DL2,36.5
+Table A1,0.2,Scenario 3,PoP,Selection (%) DL3,47.1
+Table A1,0.2,Scenario 3,PoP,Selection (%) DL4,13.1
+Table A1,0.2,Scenario 3,PoP,Selection (%) DL5,0.6
+Table A1,0.2,Scenario 3,PoP,Selection (%) DL6,0.0
+Table A1,0.2,Scenario 3,PoP,No selection (%),0.3
+Table A1,0.2,Scenario 3,PoP,Risk of overdosing (%),8.3
+Table A1,0.2,Scenario 3,PoP,Patients DL1,3.6
+Table A1,0.2,Scenario 3,PoP,Patients DL2,11.5
+Table A1,0.2,Scenario 3,PoP,Patients DL3,12.3
+Table A1,0.2,Scenario 3,PoP,Patients DL4,5.9
+Table A1,0.2,Scenario 3,PoP,Patients DL5,1.7
+Table A1,0.2,Scenario 3,PoP,Patients DL6,0.4
+Table A1,0.2,Scenario 3,BOIN,Selection (%) DL1,4.0
+Table A1,0.2,Scenario 3,BOIN,Selection (%) DL2,39.4
+Table A1,0.2,Scenario 3,BOIN,Selection (%) DL3,41.0
+Table A1,0.2,Scenario 3,BOIN,Selection (%) DL4,14.0
+Table A1,0.2,Scenario 3,BOIN,Selection (%) DL5,0.9
+Table A1,0.2,Scenario 3,BOIN,Selection (%) DL6,0.1
+Table A1,0.2,Scenario 3,BOIN,No selection (%),0.6
+Table A1,0.2,Scenario 3,BOIN,Risk of overdosing (%),9.8
+Table A1,0.2,Scenario 3,BOIN,Patients DL1,3.6
+Table A1,0.2,Scenario 3,BOIN,Patients DL2,11.8
+Table A1,0.2,Scenario 3,BOIN,Patients DL3,11.1
+Table A1,0.2,Scenario 3,BOIN,Patients DL4,6.4
+Table A1,0.2,Scenario 3,BOIN,Patients DL5,2.1
+Table A1,0.2,Scenario 3,BOIN,Patients DL6,0.7
+Table A1,0.2,Scenario 4,PoP,Selection (%) DL1,0.0
+Table A1,0.2,Scenario 4,PoP,Selection (%) DL2,0.1
+Table A1,0.2,Scenario 4,PoP,Selection (%) DL3,0.3
+Table A1,0.2,Scenario 4,PoP,Selection (%) DL4,1.1
+Table A1,0.2,Scenario 4,PoP,Selection (%) DL5,31.2
+Table A1,0.2,Scenario 4,PoP,Selection (%) DL6,67.2
+Table A1,0.2,Scenario 4,PoP,No selection (%),0.0
+Table A1,0.2,Scenario 4,PoP,Risk of overdosing (%),0.0
+Table A1,0.2,Scenario 4,PoP,Patients DL1,1.2
+Table A1,0.2,Scenario 4,PoP,Patients DL2,1.4
+Table A1,0.2,Scenario 4,PoP,Patients DL3,1.7
+Table A1,0.2,Scenario 4,PoP,Patients DL4,2.4
+Table A1,0.2,Scenario 4,PoP,Patients DL5,11.2
+Table A1,0.2,Scenario 4,PoP,Patients DL6,17.3
+Table A1,0.2,Scenario 4,BOIN,Selection (%) DL1,0.1
+Table A1,0.2,Scenario 4,BOIN,Selection (%) DL2,0.2
+Table A1,0.2,Scenario 4,BOIN,Selection (%) DL3,0.4
+Table A1,0.2,Scenario 4,BOIN,Selection (%) DL4,1.0
+Table A1,0.2,Scenario 4,BOIN,Selection (%) DL5,40.8
+Table A1,0.2,Scenario 4,BOIN,Selection (%) DL6,57.4
+Table A1,0.2,Scenario 4,BOIN,No selection (%),0.0
+Table A1,0.2,Scenario 4,BOIN,Risk of overdosing (%),0.0
+Table A1,0.2,Scenario 4,BOIN,Patients DL1,1.2
+Table A1,0.2,Scenario 4,BOIN,Patients DL2,1.3
+Table A1,0.2,Scenario 4,BOIN,Patients DL3,1.5
+Table A1,0.2,Scenario 4,BOIN,Patients DL4,2.1
+Table A1,0.2,Scenario 4,BOIN,Patients DL5,13.2
+Table A1,0.2,Scenario 4,BOIN,Patients DL6,16.7
+Table A2,0.15,,BOIN,PCS (%),56.6
+Table A2,0.15,,BOIN,PCA (%),48.8
+Table A2,0.15,,BOIN,Risk of overdosing (%),11
+Table A2,0.2,,BOIN,PCS (%),56.8
+Table A2,0.2,,BOIN,PCA (%),48.0
+Table A2,0.2,,BOIN,Risk of overdosing (%),10.1
+Table A2,0.25,,BOIN,PCS (%),57.3
+Table A2,0.25,,BOIN,PCA (%),48.6
+Table A2,0.25,,BOIN,Risk of overdosing (%),9.7
+Table A2,0.15,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCS (%),59.8
+Table A2,0.15,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCA (%),52.2
+Table A2,0.15,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),9.9
+Table A2,0.2,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCS (%),61.0
+Table A2,0.2,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCA (%),52.0
+Table A2,0.2,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),10.4
+Table A2,0.25,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCS (%),61.3
+Table A2,0.25,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCA (%),51.7
+Table A2,0.25,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),11.1
+Table A2,0.15,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCS (%),59.7
+Table A2,0.15,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCA (%),52.3
+Table A2,0.15,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),10.5
+Table A2,0.2,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCS (%),60.0
+Table A2,0.2,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCA (%),51.4
+Table A2,0.2,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),10.4
+Table A2,0.25,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCS (%),61.1
+Table A2,0.25,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCA (%),51.5
+Table A2,0.25,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),10.0
+Table A2,0.15,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCS (%),60.0
+Table A2,0.15,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCA (%),51.5
+Table A2,0.15,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),8.1
+Table A2,0.2,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCS (%),61.3
+Table A2,0.2,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCA (%),51.1
+Table A2,0.2,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),9.2
+Table A2,0.25,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCS (%),61.5
+Table A2,0.25,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCA (%),50.9
+Table A2,0.25,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),9.7
+Table A2,0.15,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCS (%),60.4
+Table A2,0.15,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCA (%),52.0
+Table A2,0.15,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),9.2
+Table A2,0.2,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCS (%),60.2
+Table A2,0.2,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCA (%),50.6
+Table A2,0.2,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),9.1
+Table A2,0.25,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCS (%),61.5
+Table A2,0.25,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCA (%),51.4
+Table A2,0.25,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),10.6
+Table A2,0.15,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCS (%),60.1
+Table A2,0.15,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCA (%),53.1
+Table A2,0.15,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),13.1
+Table A2,0.2,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCS (%),59.2
+Table A2,0.2,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCA (%),51.5
+Table A2,0.2,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),11.1
+Table A2,0.25,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCS (%),60.8
+Table A2,0.25,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCA (%),52.3
+Table A2,0.25,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),14.2
+Table A2,0.15,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCS (%),60.1
+Table A2,0.15,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCA (%),53.1
+Table A2,0.15,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),13.1
+Table A2,0.2,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCS (%),59.6
+Table A2,0.2,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCA (%),51.9
+Table A2,0.2,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),13.6
+Table A2,0.25,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCS (%),60.5
+Table A2,0.25,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCA (%),52.1
+Table A2,0.25,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),12.7
+Table A2,0.15,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCS (%),59.7
+Table A2,0.15,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCA (%),52.4
+Table A2,0.15,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),10.5
+Table A2,0.2,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCS (%),60.1
+Table A2,0.2,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCA (%),51.7
+Table A2,0.2,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),11.8
+Table A2,0.25,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCS (%),60.7
+Table A2,0.25,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCA (%),51.8
+Table A2,0.25,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),10.7
+Table A2,0.15,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCS (%),60.4
+Table A2,0.15,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCA (%),53.0
+Table A2,0.15,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),11.8
+Table A2,0.2,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCS (%),59.7
+Table A2,0.2,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCA (%),51.7
+Table A2,0.2,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),11.8
+Table A2,0.25,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCS (%),61.1
+Table A2,0.25,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCA (%),52.2
+Table A2,0.25,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),13.3
+Table A2,0.3,,BOIN,PCS (%),57.3
+Table A2,0.3,,BOIN,PCA (%),48.6
+Table A2,0.3,,BOIN,Risk of overdosing (%),10.2
+Table A2,0.35,,BOIN,PCS (%),58.4
+Table A2,0.35,,BOIN,PCA (%),49.1
+Table A2,0.35,,BOIN,Risk of overdosing (%),10.5
+Table A2,0.4,,BOIN,PCS (%),56.8
+Table A2,0.4,,BOIN,PCA (%),47.9
+Table A2,0.4,,BOIN,Risk of overdosing (%),8.2
+Table A2,0.3,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCS (%),60.9
+Table A2,0.3,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCA (%),51.3
+Table A2,0.3,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),10.9
+Table A2,0.35,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCS (%),61.7
+Table A2,0.35,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCA (%),51.9
+Table A2,0.35,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),12.0
+Table A2,0.4,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCS (%),61.8
+Table A2,0.4,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,PCA (%),51.6
+Table A2,0.4,"b1 = 0.2, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),10.2
+Table A2,0.3,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCS (%),60.4
+Table A2,0.3,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCA (%),51.2
+Table A2,0.3,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),11.4
+Table A2,0.35,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCS (%),61.6
+Table A2,0.35,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCA (%),51.7
+Table A2,0.35,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),11.9
+Table A2,0.4,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCS (%),61.6
+Table A2,0.4,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,PCA (%),51.8
+Table A2,0.4,"b1 = 0.2, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),10.8
+Table A2,0.3,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCS (%),60.9
+Table A2,0.3,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCA (%),50.2
+Table A2,0.3,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),9.2
+Table A2,0.35,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCS (%),61.7
+Table A2,0.35,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCA (%),50.6
+Table A2,0.35,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),8.7
+Table A2,0.4,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCS (%),61.7
+Table A2,0.4,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,PCA (%),50.2
+Table A2,0.4,"b1 = 0.2, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),9.2
+Table A2,0.3,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCS (%),60.4
+Table A2,0.3,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCA (%),50.1
+Table A2,0.3,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),9.2
+Table A2,0.35,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCS (%),61.6
+Table A2,0.35,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCA (%),50.4
+Table A2,0.35,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),8.6
+Table A2,0.4,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCS (%),61.6
+Table A2,0.4,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,PCA (%),50.6
+Table A2,0.4,"b1 = 0.2, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),10.5
+Table A2,0.3,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCS (%),60.3
+Table A2,0.3,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCA (%),51.5
+Table A2,0.3,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),12.2
+Table A2,0.35,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCS (%),61.1
+Table A2,0.35,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCA (%),52.3
+Table A2,0.35,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),12.0
+Table A2,0.4,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCS (%),61.4
+Table A2,0.4,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,PCA (%),52.2
+Table A2,0.4,"b1 = 0.25, b2 = 0.6, b3 = 0.15",PoP,Risk of overdosing (%),12.0
+Table A2,0.3,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCS (%),59.8
+Table A2,0.3,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCA (%),51.2
+Table A2,0.3,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),12.9
+Table A2,0.35,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCS (%),61.0
+Table A2,0.35,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCA (%),52.0
+Table A2,0.35,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),11.9
+Table A2,0.4,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCS (%),61.1
+Table A2,0.4,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,PCA (%),52.1
+Table A2,0.4,"b1 = 0.25, b2 = 0.6, b3 = 1/6",PoP,Risk of overdosing (%),11.2
+Table A2,0.3,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCS (%),60.7
+Table A2,0.3,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCA (%),51.5
+Table A2,0.3,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),12.1
+Table A2,0.35,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCS (%),61.5
+Table A2,0.35,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCA (%),52.0
+Table A2,0.35,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),12.5
+Table A2,0.4,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCS (%),61.6
+Table A2,0.4,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,PCA (%),51.9
+Table A2,0.4,"b1 = 0.25, b2 = 2/3, b3 = 0.15",PoP,Risk of overdosing (%),11.2
+Table A2,0.3,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCS (%),60.2
+Table A2,0.3,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCA (%),51.2
+Table A2,0.3,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),12.1
+Table A2,0.35,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCS (%),61.4
+Table A2,0.35,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCA (%),51.9
+Table A2,0.35,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),11.4
+Table A2,0.4,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCS (%),61.5
+Table A2,0.4,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,PCA (%),51.9
+Table A2,0.4,"b1 = 0.25, b2 = 2/3, b3 = 1/6",PoP,Risk of overdosing (%),11.2

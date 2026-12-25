@@ -82,6 +82,12 @@
 #'   state of the random number generator is used. The state of the calling
 #'   session is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{c("gboin_trials", "boin_trials")}, which is a
 #'   list with components
@@ -203,7 +209,7 @@ gboin_simulate <- function(target, p_grade, score, n_cohort, cohort_size,
                            offset = 0.05,
                            elim_rule = c("posterior", "count"),
                            n_earlystop_rule = c("with_stay", "simple"),
-                           seed = 123) {
+                           seed = 123, paired = FALSE) {
 
   elim_rule <- match.arg(elim_rule)
   n_earlystop_rule <- match.arg(n_earlystop_rule)
@@ -267,7 +273,8 @@ gboin_simulate <- function(target, p_grade, score, n_cohort, cohort_size,
     offset = as.numeric(offset),
     elim_by_count = identical(elim_rule, "count"),
     b_elim = as.integer(b_elim),
-    max_total_pts = as.integer(max_total_pts)
+    max_total_pts = as.integer(max_total_pts),
+    paired_key = paired_key(paired)
   )
 
   reasons <- c("lowest_dose_eliminated", "lowest_dose_too_toxic",
@@ -315,7 +322,8 @@ gboin_simulate <- function(target, p_grade, score, n_cohort, cohort_size,
         offset = offset,
         elim_rule = elim_rule,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = c("gboin_trials", "boin_trials")

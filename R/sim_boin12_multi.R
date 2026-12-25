@@ -60,7 +60,7 @@ sim_boin12_multi <- function(target, target_resp, scenarios, n_cohort,
                              est_method = c("posterior_mean", "observed",
                                             "tail_probability"),
                              keep_trials = FALSE, verbose = FALSE,
-                             seed = 123) {
+                             seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   n_earlystop_rule <- match.arg(n_earlystop_rule)
@@ -96,7 +96,8 @@ sim_boin12_multi <- function(target, target_resp, scenarios, n_cohort,
       explore_from = explore_from,
       resp_cor = resp_cor, resp_cor_type = resp_cor_type,
       est_method = est_method, keep_trials = keep_trials, verbose = FALSE,
-      seed = seed
+      seed = seed,
+      paired = paired
     )
   }
 

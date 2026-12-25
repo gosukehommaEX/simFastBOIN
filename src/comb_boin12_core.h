@@ -195,7 +195,7 @@ inline int cb12_pick(const int* cand, int m, const Desir& desir,
     }
     order[p + 1] = c;
   }
-  int i = static_cast<int>(rng() * k);
+  int i = static_cast<int>(rng(DRAW_TIE) * k);
   if (i >= k) i = k - 1;
   return order[i];
 }
@@ -318,8 +318,8 @@ inline void cb12_simulate_one(const Cb12Design& des, Rng& rng, const Pb& pb,
   for (std::size_t i = 0; i < b12.cohort_size.size(); ++i) {
     ++cohorts_used;
     for (int p = 0; p < b12.cohort_size[i]; ++p) {
-      const double u = rng();
-      const double v = rng();
+      const double u = rng(DRAW_TOX);
+      const double v = rng(DRAW_RESP);
       bool dlt, resp;
       b12_patient(b12, cur, u, v, dlt, resp);
       nn[cur] += 1;

@@ -3,16 +3,12 @@
 // be compiled and verified outside of R as well.
 
 #include <Rcpp.h>
+#include "engine_rng.h"
 #include "pkboin12_core.h"
 
 using namespace Rcpp;
 
 namespace {
-
-// Draws one uniform variate from R's random number stream.
-struct RUnifPk12 {
-  double operator()() { return unif_rand(); }
-};
 
 // Upper tail Pr(Beta(a, b) > q), or with a fifth argument either tail.
 struct RPbetaPk12 {
@@ -75,7 +71,8 @@ simfastboin::Pk12Design make_pk12(const List& x) {
 // TITE-PKBOIN-12 trials.
 // [[Rcpp::export]]
 List pkboin12_simulate_cpp(int n_trials, List design, List pk_part,
-                           List timing) {
+                           List timing,
+                           double paired_key) {
   const simfastboin::Pk12Design pk = make_pk12(pk_part);
   simfastboin::Tb12Design des;
   des.b12 = make_pk12_b12(design);
@@ -115,10 +112,11 @@ List pkboin12_simulate_cpp(int n_trials, List design, List pk_part,
   std::vector<int> nn(n_doses), yy(n_doses), xx(n_doses), zz(n_doses);
   std::vector<simfastboin::Tb12Patient> pts;
   simfastboin::Pk12Result res;
-  RUnifPk12 rng;
+  simfastboin::EngineRng rng(paired_key);
   RPbetaPk12 pb;
 
   for (int t = 0; t < n_trials; ++t) {
+    rng.start_trial(t);
     if (tite) {
       simfastboin::pk12_simulate_tite_one(des, pk, tm, rng, pb, pts, nn, yy,
                                           xx, zz, res);

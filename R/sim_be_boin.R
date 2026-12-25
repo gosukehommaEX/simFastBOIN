@@ -72,7 +72,8 @@ sim_be_boin <- function(target, p_true, p_resp, n_cohort, cohort_size,
                         mtd_max_estimate = NULL, min_mtd_sample = 1,
                         overdose_cutoff = NULL,
                         n_earlystop_rule = c("with_stay", "simple"),
-                        keep_trials = FALSE, verbose = FALSE, seed = 123) {
+                        keep_trials = FALSE, verbose = FALSE, seed = 123,
+                        paired = FALSE) {
 
   call_expr <- match.call()
 
@@ -91,7 +92,8 @@ sim_be_boin <- function(target, p_true, p_resp, n_cohort, cohort_size,
     start_dose = start_dose, n_earlystop = n_earlystop, p_saf = p_saf,
     p_tox = p_tox, cutoff_eli = cutoff_eli, extrasafe = extrasafe,
     offset = offset, n_earlystop_rule = match.arg(n_earlystop_rule),
-    seed = seed
+    seed = seed,
+    paired = paired
   )
 
   if (verbose) message("Selecting the MTD ...")

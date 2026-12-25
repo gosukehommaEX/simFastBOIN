@@ -70,6 +70,12 @@
 #'   Integer scalar or \code{NULL}. Random seed. The state of the calling session
 #'   is restored on exit. Defaults to 123.
 #'
+#' @param paired
+#'   Logical scalar. Give each simulated patient the same latent outcomes
+#'   whatever the design, so that designs simulated with the same \code{seed}
+#'   can be compared with few trials, see \code{\link{oc_difference}}.
+#'   Defaults to \code{FALSE}.
+#'
 #' @return
 #'   An object of class \code{waterfall_trials}, which is a list with components
 #'   \item{n_pts}{Integer array with dimensions trial by level of drug A by level of drug B: number of patients treated at each combination.}
@@ -173,7 +179,8 @@ waterfall_simulate <- function(target, p_true, cohort_size, n_cohort = NULL,
                                p_saf = NULL, p_tox = NULL, cutoff_eli = 0.95,
                                extrasafe = FALSE, offset = 0.05,
                                titration = FALSE, bound_mtd = FALSE,
-                               boin_compatible = FALSE, seed = 123) {
+                               boin_compatible = FALSE, seed = 123,
+                               paired = FALSE) {
 
   check_p_true_matrix(p_true)
   n_rows <- nrow(p_true)
@@ -238,7 +245,8 @@ waterfall_simulate <- function(target, p_true, cohort_size, n_cohort = NULL,
     lambda_d = bound$lambda_d,
     b_esc = bound$b_esc,
     b_deesc = bound$b_deesc,
-    b_elim = as.integer(b_elim)
+    b_elim = as.integer(b_elim),
+    paired_key = paired_key(paired)
   )
 
   reasons <- c("completed", "first_subtrial_no_mtd", "later_subtrial_no_mtd",
@@ -275,7 +283,8 @@ waterfall_simulate <- function(target, p_true, cohort_size, n_cohort = NULL,
         bound_mtd = bound_mtd,
         boin_compatible = boin_compatible,
         max_total_pts = max_total_pts,
-        seed = seed
+        seed = seed,
+        paired = paired
       )
     ),
     class = "waterfall_trials"

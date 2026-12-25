@@ -72,7 +72,7 @@ sim_iboin_et_multi <- function(target, target_resp, scenarios, skeleton,
                                t_low = NULL, t_upp = NULL, e_low = NULL,
                                e_upp = NULL, psi00 = 40, psi11 = 60,
                                keep_trials = FALSE, verbose = FALSE,
-                               seed = 123) {
+                               seed = 123, paired = FALSE) {
 
   call_expr <- match.call()
   method <- match.arg(method)
@@ -107,7 +107,7 @@ sim_iboin_et_multi <- function(target, target_resp, scenarios, skeleton,
       obd_method = obd_method, min_obd_sample = min_obd_sample, w1 = w1,
       w2 = w2, t_low = t_low, t_upp = t_upp, e_low = e_low, e_upp = e_upp,
       psi00 = psi00, psi11 = psi11, keep_trials = keep_trials,
-      verbose = FALSE, seed = seed
+      verbose = FALSE, seed = seed, paired = paired
     )
   }
 
