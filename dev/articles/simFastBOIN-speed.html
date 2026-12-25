@@ -87,22 +87,22 @@ machine. The times are read from
 <div class="section level2">
 <h2 id="what-is-measured">What is measured<a class="anchor" aria-label="anchor" href="#what-is-measured"></a>
 </h2>
-<p>The 11 designs that were compared with a reference implementation, in
-another R package or in the code of the authors of the design, are run
-by both with the same settings and the same number of trials: those of
-the comparison of the design in <code>inst/validation/</code> or
-<code>inst/reproduce/</code>, or of the README for the BOIN design, with
-the number of trials used there for the reference. TITE-gBOIN-ET is
+<p>The time of 11 designs is compared with that of a reference
+implementation, in another R package or in the code of the authors of
+the design. Both run the same settings and the same number of trials:
+those of the comparison of the design in <code>inst/validation/</code>
+or <code>inst/reproduce/</code>, or of the README for the BOIN design,
+with the number of trials used there for the reference. TITE-gBOIN-ET is
 timed against two references, ‘boinet’ and the R program of the
 supporting information of Takeda et al. (2023), a script that runs all
 the settings of the article and that is run here as published for one of
 them, with its own rules, which differ from those of the package in the
-two points described in the article “How the package is checked”. The 10
+two points described in the article “How the package is checked”. The 18
 other designs are run by the package alone, with the settings of the
 example in their vignette and 10,000 trials. The settings are listed in
-the section “Settings” below. The designs added after version 2.3.0
-(BOIN-CS, BOIN-CE, iBOIN-ET, PKBOIN-12, TITE-PKBOIN-12, the two-stage
-design with backfill, BOIN-MC and BARD) are not timed yet.</p>
+the section “Settings” below. For the two-stage design with backfill,
+<code><a href="../reference/two_stage_boundary.html">two_stage_boundary()</a></code> finds the boundaries of the second
+stage beforehand, and its time is not included.</p>
 <p>The time is the elapsed time of one call. A fast call is repeated
 until the repetitions take at least one second, and the time per call is
 kept. Every time was measured 3 times, alternating between the two
@@ -114,12 +114,53 @@ without optimization.</p>
 <div class="section level2">
 <h2 id="the-machine">The machine<a class="anchor" aria-label="anchor" href="#the-machine"></a>
 </h2>
-<p>The times were measured on 2026-11-27 under Windows 11 x64 (build
-26200), on an Intel(R) Core(TM) Ultra 7 155H with 16 physical cores,
-with R 4.6.1. The simulations of the package run on one core. The code
-of the authors of BOIN-ETC (the GitHub repository
+<p>The designs that a new version of the package adds are timed then,
+and the earlier times of the other designs are kept. The times come from
+these runs, each on a number of designs:</p>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="10%">
+<col width="28%">
+<col width="30%">
+<col width="5%">
+<col width="5%">
+<col width="11%">
+<col width="7%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Date</th>
+<th align="left">System</th>
+<th align="left">Processor</th>
+<th align="right">Cores</th>
+<th align="left">R</th>
+<th align="left">simFastBOIN</th>
+<th align="right">Designs</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">2026-11-27</td>
+<td align="left">Windows 11 x64 (build 26200)</td>
+<td align="left">Intel(R) Core(TM) Ultra 7 155H</td>
+<td align="right">16</td>
+<td align="left">4.6.1</td>
+<td align="left">2.3.0</td>
+<td align="right">21</td>
+</tr>
+<tr class="even">
+<td align="left">2026-12-25</td>
+<td align="left">Windows 11 x64 (build 26300)</td>
+<td align="left">Intel(R) Core(TM) Ultra 7 155H</td>
+<td align="right">16</td>
+<td align="left">4.6.1</td>
+<td align="left">2.3.0.9000</td>
+<td align="right">8</td>
+</tr>
+</tbody>
+</table>
+<p>“Cores” are the physical cores; the simulations of the package run on
+one of them. The code of the authors of BOIN-ETC (the GitHub repository
 <code>kakizume/BOINETC</code>) and the program of Takeda et al. (2023)
-have no version; the versions of the packages were</p>
+have no version; the versions of the reference packages were</p>
 <table class="table">
 <thead><tr class="header">
 <th align="left">Package</th>
@@ -127,26 +168,22 @@ have no version; the versions of the packages were</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">simFastBOIN</td>
-<td align="left">2.3.0</td>
-</tr>
-<tr class="even">
 <td align="left">BOIN</td>
 <td align="left">2.7.2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">boinet</td>
 <td align="left">1.6.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">bfboinet</td>
 <td align="left">1.1.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">UnifiedDoseFinding</td>
 <td align="left">0.1.10</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">escalation</td>
 <td align="left">0.2.3</td>
 </tr>
@@ -303,6 +340,12 @@ implementation takes 280 seconds for 1,000 trials.</p>
 <h2 id="other-designs">Other designs<a class="anchor" aria-label="anchor" href="#other-designs"></a>
 </h2>
 <table class="table">
+<colgroup>
+<col width="34%">
+<col width="7%">
+<col width="48%">
+<col width="8%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Design</th>
 <th align="left">Trials</th>
@@ -370,18 +413,67 @@ implementation takes 280 seconds for 1,000 trials.</p>
 <td align="left">sim_tite_comb_boin12()</td>
 <td align="left">77</td>
 </tr>
+<tr class="odd">
+<td align="left">BOIN-CS</td>
+<td align="left">10,000</td>
+<td align="left">sim_comb_boin(dose_set)</td>
+<td align="left">0.7</td>
+</tr>
+<tr class="even">
+<td align="left">BOIN-CE</td>
+<td align="left">10,000</td>
+<td align="left">sim_comb_boin(explore_deescalation = TRUE)</td>
+<td align="left">0.64</td>
+</tr>
+<tr class="odd">
+<td align="left">iBOIN-ET</td>
+<td align="left">10,000</td>
+<td align="left">sim_iboin_et()</td>
+<td align="left">0.25</td>
+</tr>
+<tr class="even">
+<td align="left">PKBOIN-12</td>
+<td align="left">10,000</td>
+<td align="left">sim_pkboin12()</td>
+<td align="left">0.41</td>
+</tr>
+<tr class="odd">
+<td align="left">TITE-PKBOIN-12</td>
+<td align="left">10,000</td>
+<td align="left">sim_tite_pkboin12()</td>
+<td align="left">1.1</td>
+</tr>
+<tr class="even">
+<td align="left">Two-stage design with backfill</td>
+<td align="left">10,000</td>
+<td align="left">sim_two_stage_bf_boin_et()</td>
+<td align="left">0.46</td>
+</tr>
+<tr class="odd">
+<td align="left">BOIN-MC</td>
+<td align="left">10,000</td>
+<td align="left">sim_boin_mc()</td>
+<td align="left">0.77</td>
+</tr>
+<tr class="even">
+<td align="left">BARD</td>
+<td align="left">10,000</td>
+<td align="left">sim_bard()</td>
+<td align="left">0.22</td>
+</tr>
 </tbody>
 </table>
 <p>Other implementations exist for some of these designs, such as the
-‘TITEgBOIN’ package for TITE-BOIN, but they were not compared with the
-package and are not timed here. 8 of the 10 designs take less than one
-second for 10,000 trials. Comb-BOIN12 and TITE-Comb-BOIN12 take about 78
-and 77 seconds: by default (<code>est_method = "logistic"</code>) they
-estimate the response probabilities at the end of every trial by the
-posterior mean under the logistic model of Lu et al. (2025), computed by
-importance sampling with 4,000 points (<code>n_draws = 4000</code>).
-With <code>est_method = "observed"</code>, the observed response rates,
-the selection is much faster.</p>
+‘TITEgBOIN’ package for TITE-BOIN and the programs of the authors of
+BOIN-CS, PKBOIN-12 and BOIN-MC, but they are not timed here. 16 of the
+18 designs take at most about 1.1 seconds for 10,000 trials. The other
+two, Comb-BOIN12 and TITE-Comb-BOIN12, take about 78 and 77 seconds: by
+default (<code>est_method = "logistic"</code>) they estimate the
+response probabilities at the end of every trial by the posterior mean
+under the logistic model of Lu et al. (2025), computed by importance
+sampling with 4,000 points (<code>n_draws = 4000</code>). With
+<code>est_method = "observed"</code>, the observed response rates, the
+selection is much faster.</p>
 </div>
 <div class="section level2">
 <h2 id="settings">Settings<a class="anchor" aria-label="anchor" href="#settings"></a>
@@ -508,6 +600,51 @@ months, two patients a month (vignette)</td>
 BOIN-ETC1, eight cohorts of three, n_earlystop = 6, the rules of the
 code of the authors (compare-with-BOINETC.R)</td>
 </tr>
+<tr class="odd">
+<td align="left">BOIN-CS</td>
+<td align="left">Scenario 8 of Chen, Zhou et al. (2026), eight
+combinations of a 4 x 4 matrix, 15 cohorts of three, n_earlystop = 9
+(vignette)</td>
+</tr>
+<tr class="even">
+<td align="left">BOIN-CE</td>
+<td align="left">Scenario 8 of Chen, Zhou et al. (2026), the
+combinations of BOIN-CS, 15 cohorts of three, n_earlystop = 9
+(vignette)</td>
+</tr>
+<tr class="odd">
+<td align="left">iBOIN-ET</td>
+<td align="left">Five doses, prior_ess = 5, 10 cohorts of three
+(vignette)</td>
+</tr>
+<tr class="even">
+<td align="left">PKBOIN-12</td>
+<td align="left">Scenario 5 of Sun and Tu (2025), 15 cohorts of three
+(vignette)</td>
+</tr>
+<tr class="odd">
+<td align="left">TITE-PKBOIN-12</td>
+<td align="left">Scenario 5 of Sun and Tu (2025), windows of 30 and 60
+days, a patient every 10 days, 15 cohorts of three (vignette)</td>
+</tr>
+<tr class="even">
+<td align="left">Two-stage design with backfill</td>
+<td align="left">Scenario 4 of Takeda et al. (2026), window of one
+month, three patients a month, up to 48 patients at a dose, the
+boundaries of the second stage found beforehand by two_stage_boundary()
+(vignette)</td>
+</tr>
+<tr class="odd">
+<td align="left">BOIN-MC</td>
+<td align="left">Scenario 1 of Takeda and Kojima (2026) (5 x 2 and drug
+A alone), windows of one and two months, two patients a month, 10
+cohorts of three in a subtrial (vignette)</td>
+</tr>
+<tr class="even">
+<td align="left">BARD</td>
+<td align="left">Scenario 2 of Zhao et al. (2025), window of one month,
+three patients a month, three prognostic factors (vignette)</td>
+</tr>
 </tbody>
 </table>
 <p>The scripts named in the settings are in
@@ -529,7 +666,9 @@ and run</p>
 code of the authors of BOIN-ETC and of the supporting information of
 Takeda et al. (2023); a design whose reference is missing is recorded as
 such. The run writes <code>inst/benchmark/results/benchmark.csv</code>.
-Most of the time goes to the reference packages.</p>
+Most of the time goes to the reference packages.
+<code>run_benchmark(designs = c("BOIN-MC", "BARD"))</code> measures the
+named designs only and keeps the rows of the others.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
