@@ -223,6 +223,11 @@ to the admissible combination nearest to the current one;
   combinations tie and the design chooses at random, the function returns
   all of them in <code>next_dose</code>. The maximum number of cohorts is not
   checked.</p>
+<p>When neither the current combination nor one allowed for the next cohort
+  is admissible, <code>no_candidate = "nearest"</code> gives the nearest
+  admissible combination, which need not be a lower one even though the DLT
+  rate calls for a de-escalation; a remark then says so, and
+  <code>no_candidate = "stop"</code> ends the trial instead.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

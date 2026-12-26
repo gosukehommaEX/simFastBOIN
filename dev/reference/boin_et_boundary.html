@@ -146,6 +146,13 @@ does not enter the criterion.</p></dd>
   hypothesis, and with the default design parameters and a target of 0.30
   for the DLT and 0.60 for the response it gives the boundaries 0.14, 0.35
   and 0.48 reported by Takeda et al. (2018).</p>
+<p>The boundaries are rounded to ten decimals, <code>lambda2</code> down and the
+  others up, so that an observed rate equal to a boundary is treated as
+  equal. <code><a href="https://rdrr.io/pkg/boinet/man/gridoptim.html" class="external-link">boinet::gridoptim()</a></code> returns the grid values as computed,
+  which can lie a rounding error below or above: with target scores of
+  0.47 / 1.5 and 0.95 / 1.5, for example, its <code>eta1</code> is slightly below
+  0.5, and a mean score of 0.5 counts as above it. The simulations with
+  <code>boinet_compatible = TRUE</code> keep the values of 'boinet'.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

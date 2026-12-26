@@ -262,8 +262,8 @@ Defaults to <code>c(1, 1)</code>.</p></dd>
 
 <dt id="arg-n-cap">n_cap<a class="anchor" aria-label="anchor" href="#arg-n-cap"></a></dt>
 <dd><p>Integer scalar. A dose is no longer backfilled once this many patients
-have been treated at it. Not used when <code>backfill = FALSE</code>. Defaults
-to 12.</p></dd>
+have been treated at it; the article counts the patients who can be
+evaluated. Not used when <code>backfill = FALSE</code>. Defaults to 12.</p></dd>
 
 
 <dt id="arg-backfill-dose">backfill_dose<a class="anchor" aria-label="anchor" href="#arg-backfill-dose"></a></dt>
@@ -503,8 +503,13 @@ Defaults to <code>FALSE</code>.</p></dd>
   <code>n2 / 2</code>. The article does not state this rule, but its sample sizes
   agree with it. A trial without an MTD has no second stage. The trial ends
   when the last patient has been followed for the longer of <code>window</code> and
-  <code>resp_window</code>.</p>
-<p><strong>Selection.</strong> <code><a href="bard_select_obd.html">bard_select_obd</a></code> describes the two rules.</p>
+  <code>resp_window</code>. When the first stage has already treated <code>n2</code>
+  patients at the two doses, no new patients are enrolled and the trial ends
+  with the DLT assessment of the first stage.</p>
+<p><strong>Selection.</strong> <code><a href="bard_select_obd.html">bard_select_obd</a></code> describes the two rules.
+  The article does not state the priors of the DLT and the response
+  probabilities behind the criteria of admissibility; <code>prior_tox</code> and
+  <code>prior_resp</code> are uniform by default.</p>
 <p><strong>Prognostic factors.</strong> The factors are independent, and a patient
   responds with the probability given by a logistic model with an intercept
   for every dose. The function solves the intercepts so that the average
@@ -527,7 +532,7 @@ Defaults to <code>FALSE</code>.</p></dd>
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless Two-Stage
   Dose Optimization Design Integrating Backfill and Adaptive Randomization.
-  Clinical Trials. <a href="https://doi.org/10.1177/17407745251350596" class="external-link">doi:10.1177/17407745251350596</a></p>
+  Clinical Trials, 22(4), 393-404. <a href="https://doi.org/10.1177/17407745251350596" class="external-link">doi:10.1177/17407745251350596</a></p>
 <p>Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
   Patients in Phase I Dose-Escalation Trials Using Bayesian Optimal Interval
   Design (BOIN). Clinical Cancer Research, 30(4), 673-679.</p>
@@ -568,19 +573,19 @@ Defaults to <code>FALSE</code>.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                           DL1  DL2  DL3  DL4  DL5 Total / None</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> True DLT rate (%)         4.0 12.0 25.0 43.0 63.0             </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> True response rate (%)   15.2 18.1 34.9 43.9 51.9             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> MTD selected (%)          3.8 27.4 59.0  9.6  0.2          0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> OBD by response rate (%) 21.6 23.0 50.2  5.0  0.0          0.2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> OBD by utility (%)       20.2 26.0 48.6  4.8  0.2          0.2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Patients treated         10.0 18.2 15.1  4.7  0.3         48.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Patients in Stage 1       6.6 11.0 10.0  3.8  0.3         31.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Patients backfilled       2.4  3.7  2.0  0.2  0.0          8.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Patients in Stage 2       3.4  7.3  5.1  0.9  0.0         16.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Patients with DLT         0.4  2.2  3.7  2.0  0.2          8.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Patients with response    1.5  3.3  5.2  2.1  0.2         12.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> MTD selected (%)          3.2 28.6 59.6  8.4  0.2          0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> OBD by response rate (%) 21.4 24.0 49.8  4.8  0.0          0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> OBD by utility (%)       20.8 26.0 48.0  5.0  0.2          0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Patients treated         10.1 18.5 14.9  4.4  0.4         48.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Patients in Stage 1       6.7 10.9  9.8  3.7  0.4         31.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Patients backfilled       2.4  3.6  2.0  0.2  0.0          8.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Patients in Stage 2       3.4  7.6  5.1  0.8  0.0         16.8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Patients with DLT         0.4  2.3  3.6  1.9  0.2          8.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Patients with response    1.5  3.3  5.1  2.0  0.2         12.1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Trials that compare two doses         : 96.2%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Average duration (Stage 1 + Stage 2)  : 20.9 (14.3 + 6.5)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Imbalance of the factors (% points)   : X1* 4.3, X2* 4, X3 12.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Trials that compare two doses         : 96.8%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Average duration (Stage 1 + Stage 2)  : 20.9 (14.3 + 6.6)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Imbalance of the factors (% points)   : X1* 4.2, X2* 4.2, X3 12.1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Difference in the numbers of patients : 0.9</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

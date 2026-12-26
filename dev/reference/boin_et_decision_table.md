@@ -120,6 +120,8 @@ been tried, and the next cohort goes to the dose with the highest
 observed response rate among the current dose and its neighbors, with
 ties broken at random. An inadmissible dose is skipped by
 [`boin_et_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_simulate.md).
+The table holds for `boinet_compatible = FALSE`: with `TRUE` a rate that
+equals a boundary can be taken as the other side of it, as in 'boinet'.
 
 ## References
 

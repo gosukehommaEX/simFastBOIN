@@ -73,12 +73,12 @@
 <span>  offset <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  titration <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  bound_mtd <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  dose_set <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  explore_deescalation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  overdose_cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  keep_trials <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">123</span>,</span>
+<span>  dose_set <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  explore_deescalation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  paired <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -155,17 +155,6 @@ safety stopping rule. Defaults to 0.05.</p></dd>
 to be below the de-escalation boundary.</p></dd>
 
 
-<dt id="arg-dose-set">dose_set<a class="anchor" aria-label="anchor" href="#arg-dose-set"></a></dt>
-<dd><p>Logical matrix or <code>NULL</code>. The combinations that belong to the trial
-in every scenario; see <code><a href="sim_comb_boin.html">sim_comb_boin</a></code>. Defaults to
-<code>NULL</code>, the full matrix.</p></dd>
-
-
-<dt id="arg-explore-deescalation">explore_deescalation<a class="anchor" aria-label="anchor" href="#arg-explore-deescalation"></a></dt>
-<dd><p>Logical scalar. Prefer an untried combination for a de-escalation; see
-<code><a href="sim_comb_boin.html">sim_comb_boin</a></code>. Defaults to <code>FALSE</code>.</p></dd>
-
-
 <dt id="arg-overdose-cutoff">overdose_cutoff<a class="anchor" aria-label="anchor" href="#arg-overdose-cutoff"></a></dt>
 <dd><p>Numeric scalar or <code>NULL</code>. Combinations whose true DLT probability
 exceeds this value count as overdoses. Defaults to <code>NULL</code>, which uses
@@ -184,6 +173,17 @@ exceeds this value count as overdoses. Defaults to <code>NULL</code>, which uses
 <dd><p>Integer scalar or <code>NULL</code>. Random seed, applied to every scenario, so
 that a scenario simulated here matches the same scenario simulated on its own
 with <code><a href="sim_comb_boin.html">sim_comb_boin</a></code>.</p></dd>
+
+
+<dt id="arg-dose-set">dose_set<a class="anchor" aria-label="anchor" href="#arg-dose-set"></a></dt>
+<dd><p>Logical matrix or <code>NULL</code>. The combinations that belong to the trial
+in every scenario; see <code><a href="sim_comb_boin.html">sim_comb_boin</a></code>. Defaults to
+<code>NULL</code>, the full matrix.</p></dd>
+
+
+<dt id="arg-explore-deescalation">explore_deescalation<a class="anchor" aria-label="anchor" href="#arg-explore-deescalation"></a></dt>
+<dd><p>Logical scalar. Prefer an untried combination for a de-escalation; see
+<code><a href="sim_comb_boin.html">sim_comb_boin</a></code>. Defaults to <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg-paired">paired<a class="anchor" aria-label="anchor" href="#arg-paired"></a></dt>

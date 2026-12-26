@@ -150,7 +150,7 @@ Carlo error only. Defaults to 0.95.</p></dd>
 <dd><p>Relative efficiency
     <code>(se_independent / se)^2</code>, the factor by which independent
     simulations would need more trials for the same precision; <code>NA</code>
-    without pairing.</p></dd>
+    without pairing and when <code>se</code> is 0.</p></dd>
 
 </dl><p>with the attributes <code>overdose_cutoff</code> and <code>conf_level</code>.</p>
     </div>
@@ -166,6 +166,11 @@ Carlo error only. Defaults to 0.95.</p></dd>
   variables of their own, so that a design with backfilling can be paired
   with one without. In the same way the second stage of a design and every
   subtrial of a drug combination have their own patients.</p>
+<p>In the PKBOIN-12 and TITE-PKBOIN-12 designs the DLT and response
+  probabilities of a patient depend on the simulated pharmacokinetic value
+  unless <code>pk_effect = 0</code>. With the default <code>pk_effect = 1</code> their
+  patients are therefore not the same as those of the other designs, and
+  less is gained.</p>
 <p>The operating characteristics of one design are not affected: they have
   the same distribution, and the same precision, with and without pairing.
   What gains is the comparison, and the more so the more often the designs

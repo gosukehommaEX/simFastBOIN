@@ -178,6 +178,7 @@ gives the dose of the next cohort from the data of all doses.
 With the scores `c(0, 1)` for both outcomes the totals are the numbers
 of DLTs and of responses, and the table agrees with
 [`boin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_decision_table.md).
+Like that one, the table holds for `boinet_compatible = FALSE`.
 
 ## References
 
@@ -215,7 +216,7 @@ print(tab, cohort_size = 3)
 #> Low toxicity if total score <=  0.5 1.0 1.5  2.5
 #> High toxicity if total score >= 2.0 3.5 5.5  7.0
 #> Excluded for toxicity if >=     3.5 6.0 8.0 10.0
-#> High efficacy if total score >= 2.5 4.5 7.0  9.0
+#> High efficacy if total score >= 2.5 5.0 7.0  9.5
 #> Excluded for efficacy if <=      NA  NA 0.0  1.0
 #> 
 #> High toxicity: de-escalate. Toxicity not high, efficacy high: stay.

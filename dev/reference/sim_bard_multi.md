@@ -202,8 +202,8 @@ sim_bard_multi(
 - n_cap:
 
   Integer scalar. A dose is no longer backfilled once this many patients
-  have been treated at it. Not used when `backfill = FALSE`. Defaults to
-  12.
+  have been treated at it; the article counts the patients who can be
+  evaluated. Not used when `backfill = FALSE`. Defaults to 12.
 
 - backfill_dose:
 

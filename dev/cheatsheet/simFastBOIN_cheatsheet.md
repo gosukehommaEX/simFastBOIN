@@ -346,8 +346,9 @@ and design.](figures/compare.png)
 overdose selection and patients at overdoses.
 
 `oc_difference()` gives the differences from the first design with their
-Monte Carlo errors. They are far more precise when the designs treat the
-same simulated patients, with `paired = TRUE`.
+Monte Carlo errors. Between similar designs they are far more precise
+when the designs treat the same simulated patients, with
+`paired = TRUE`.
 
 ``` r
 same <- c(design, list(paired = TRUE, keep_trials = TRUE))

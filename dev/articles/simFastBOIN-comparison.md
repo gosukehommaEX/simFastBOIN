@@ -127,21 +127,21 @@ results
 #> BOIN      0.2  5.7 29.0 47.9 17.2
 #> iBOIN     0.1  4.6 28.0 54.5 12.8
 #> TITE-BOIN 0.6  6.4 35.3 44.3 13.4
-#> BF-BOIN   0.1  6.8 33.5 47.1 12.5
+#> BF-BOIN   0.1  6.2 34.9 45.8 12.9
 #> 3+3       9.1 25.7 31.6 23.7  7.2
 #> Patients by dose
 #>             1   2    3   4   5
 #> BOIN      3.7 5.6  8.6 7.9 3.8
 #> iBOIN     3.2 4.6  8.8 9.7 3.3
 #> TITE-BOIN 4.4 7.0  9.2 6.6 2.6
-#> BF-BOIN   5.0 8.9 11.9 9.4 3.4
+#> BF-BOIN   5.0 8.9 12.0 9.3 3.4
 #> 3+3       3.4 3.6  3.7 2.7 1.3
 #> Per trial (averages)
 #>           No selection (%) Patients DLTs Responses Duration
 #> BOIN                   0.0     29.6  6.6         -        -
 #> iBOIN                  0.0     29.6  6.9         -        -
 #> TITE-BOIN              0.0     29.8  6.0         -     16.3
-#> BF-BOIN                0.0     38.6  7.9      11.7     21.9
+#> BF-BOIN                0.1     38.6  7.9      11.7     21.8
 #> 3+3                    2.7     14.7  2.7         -        -
 #> 
 #> Scenario 2
@@ -150,21 +150,21 @@ results
 #> BOIN      18.2 62.4 17.4 1.6 0.1
 #> iBOIN     14.4 57.5 25.6 2.0 0.1
 #> TITE-BOIN 17.6 62.7 17.7 1.8 0.1
-#> BF-BOIN   18.0 66.1 14.3 1.4 0.1
+#> BF-BOIN   18.8 65.6 14.7 0.7 0.0
 #> 3+3       45.8 34.3  9.2 1.2 0.1
 #> Patients by dose
 #>              1    2   3   4   5
 #> BOIN       8.2 13.3 5.7 0.9 0.1
 #> iBOIN      6.7 12.4 7.7 1.4 0.1
 #> TITE-BOIN  9.7 12.9 5.0 0.9 0.1
-#> BF-BOIN   11.5 14.7 5.6 0.9 0.1
+#> BF-BOIN   11.5 14.6 5.7 0.9 0.1
 #> 3+3        3.7  3.9 1.9 0.4 0.0
 #> Per trial (averages)
 #>           No selection (%) Patients DLTs Responses Duration
 #> BOIN                   0.3     28.0  8.0         -        -
 #> iBOIN                  0.4     28.3  8.8         -        -
 #> TITE-BOIN              0.1     28.5  7.7         -     15.3
-#> BF-BOIN                0.1     32.8  8.6      10.2     19.5
+#> BF-BOIN                0.2     32.7  8.6      10.1     19.4
 #> 3+3                    9.4     10.0  2.7         -        -
 #> 
 #> Scenario 3
@@ -216,13 +216,13 @@ comparison
 #> BOIN (MTD)             47.9               26.7              17.2
 #> iBOIN (MTD)            54.5               32.7              12.8
 #> TITE-BOIN (MTD)        44.3               22.2              13.4
-#> BF-BOIN (MTD)          47.1               24.3              12.5
+#> BF-BOIN (MTD)          45.8               24.1              12.9
 #> 3+3 (MTD)              23.7               18.4               7.2
 #>                 Pts at overdose No selection (%) Patients Duration
 #> BOIN (MTD)                  3.8              0.0     29.6        -
 #> iBOIN (MTD)                 3.3              0.0     29.6        -
 #> TITE-BOIN (MTD)             2.6              0.0     29.8     16.3
-#> BF-BOIN (MTD)               3.4              0.0     38.6     21.9
+#> BF-BOIN (MTD)               3.4              0.1     38.6     21.8
 #> 3+3 (MTD)                   1.3              2.7     14.7        -
 #> 
 #> Scenario 2
@@ -230,13 +230,13 @@ comparison
 #> BOIN (MTD)             62.4               47.3              19.1
 #> iBOIN (MTD)            57.5               43.7              27.7
 #> TITE-BOIN (MTD)        62.7               45.1              19.6
-#> BF-BOIN (MTD)          66.1               44.9              15.8
+#> BF-BOIN (MTD)          65.6               44.6              15.4
 #> 3+3 (MTD)              34.3               39.1              10.5
 #>                 Pts at overdose No selection (%) Patients Duration
 #> BOIN (MTD)                  6.6              0.3     28.0        -
 #> iBOIN (MTD)                 9.2              0.4     28.3        -
 #> TITE-BOIN (MTD)             5.9              0.1     28.5     15.3
-#> BF-BOIN (MTD)               6.6              0.1     32.8     19.5
+#> BF-BOIN (MTD)               6.6              0.2     32.7     19.4
 #> 3+3 (MTD)                   2.4              9.4     10.0        -
 #> 
 #> Scenario 3
@@ -265,7 +265,7 @@ The skeleton puts the prior MTD at the true MTD of Scenario 1, which
 iBOIN selects in 54.5 percent of the trials and BOIN in 47.9 percent; in
 Scenarios 2 and 3 the prior MTD is not the true MTD, and the percentages
 are 57.5 and 65.7 for iBOIN against 62.4 and 70.8 for BOIN. In Scenario
-1, TITE-BOIN lasts 16.3 months on average and BF-BOIN 21.9 months;
+1, TITE-BOIN lasts 16.3 months on average and BF-BOIN 21.8 months;
 BF-BOIN treats 38.6 patients on average, the backfilled ones included,
 against 29.6 for BOIN. The designs without time have no duration.
 
@@ -336,7 +336,7 @@ print(difference[difference$scenario == "Scenario 1", ],
 #> 
 #> Scenario 1: BF-BOIN - BOIN (paired trials)
 #>                       Design Reference Difference    SE         95% CI
-#> Correct selection (%)  50.00     49.20       0.80 1.149  [-1.45, 3.05]
+#> Correct selection (%)  50.10     49.20       0.90 1.145  [-1.34, 3.14]
 #> Overdose selected (%)  13.50     17.80      -4.30 0.782 [-5.83, -2.77]
 #> Patients               38.12     29.61       8.51 0.168   [8.18, 8.84]
 #>                       Correlation Efficiency
@@ -736,21 +736,21 @@ print(results[results$scenario == "Scenario 2", ],
 #> BOIN      18.2 62.4 17.4 1.6 0.1
 #> iBOIN     14.4 57.5 25.6 2.0 0.1
 #> TITE-BOIN 17.6 62.7 17.7 1.8 0.1
-#> BF-BOIN   18.0 66.1 14.3 1.4 0.1
+#> BF-BOIN   18.8 65.6 14.7 0.7 0.0
 #> 3+3       45.8 34.3  9.2 1.2 0.1
 #> DLTs by dose
 #>             1   2   3   4   5
 #> BOIN      0.8 4.0 2.6 0.5 0.0
 #> iBOIN     0.6 3.8 3.5 0.8 0.1
 #> TITE-BOIN 1.0 3.9 2.2 0.5 0.1
-#> BF-BOIN   1.2 4.4 2.5 0.5 0.1
+#> BF-BOIN   1.1 4.4 2.5 0.5 0.0
 #> 3+3       0.4 1.2 0.9 0.2 0.0
 #> Per trial (averages)
 #>           No selection (%) Patients DLTs Responses Duration
 #> BOIN                   0.3     28.0  8.0         -        -
 #> iBOIN                  0.4     28.3  8.8         -        -
 #> TITE-BOIN              0.1     28.5  7.7         -     15.3
-#> BF-BOIN                0.1     32.8  8.6      10.2     19.5
+#> BF-BOIN                0.2     32.7  8.6      10.1     19.4
 #> 3+3                    9.4     10.0  2.7         -        -
 ```
 

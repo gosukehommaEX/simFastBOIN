@@ -162,8 +162,11 @@ be below the de-escalation boundary. Defaults to <code>FALSE</code>.</p></dd>
     <p>Within a subtrial the decision is that of
   <code><a href="boin_decision_table.html">boin_decision_table</a></code>. A subtrial ends when the next
   combination already has <code>n_earlystop</code> patients or when its maximum
-  number of cohorts is enrolled. The next one runs along the row below that
-  of its candidate MTD, starting one column to the right of the candidate.</p>
+  number of cohorts is enrolled. The first rule is that of the 'BOIN'
+  package; in the article a subtrial ends when the current combination has
+  that many patients, whatever the decision. The next subtrial runs along
+  the row below that of the candidate MTD of the one that has ended, starting
+  one column to the right of the candidate.</p>
 <p>The function finds the current subtrial from <code>current</code>: the first
   column and the last row belong to the first subtrial, and the rest of
   every other row is a subtrial of its own. With the option

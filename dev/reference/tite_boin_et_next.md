@@ -172,11 +172,16 @@ finished both assessments; until then the design waits.
 
 When the DLT rate lies between `lambda1` and `lambda2` and the response
 rate is at most `eta1`, the design goes to the dose with the highest
-response rate among the current dose and its neighbors, and a tie is
-broken at random: `next_dose` then holds all tied doses. The maximum
-number of cohorts is not checked.
+response rate among the current dose and its neighbors, an untried
+higher dose being preferred, and a tie is broken at random: `next_dose`
+then holds all tied doses. The maximum number of cohorts is not checked.
 [`tite_boin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_decision_table.md)
 gives the limits of the decision in advance for every number of events.
+
+When the design calls for an escalation and no higher dose is
+admissible, the next cohort stays at the current dose, even when its
+response data exclude it; when its DLT data exclude it, the next cohort
+goes to the highest admissible dose below it.
 
 ## References
 

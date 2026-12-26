@@ -250,9 +250,15 @@ Defaults to <code>FALSE</code>.</p></dd>
   dose, the escalation ends as soon as the dose of the next cohort has
   <code>n_earlystop</code> patients, and every backfilled patient is assigned from
   the rates at the time of arrival. A cohort is smaller than
-  <code>cohort_size</code> when fewer patients are missing to <code>n_earlystop</code>
-  at its dose or to <code>n_escalation</code>; a remark then tells how many can be
-  treated.</p>
+  <code>cohort_size</code> when fewer patients are left before <code>n_earlystop</code>
+  is reached at its dose or <code>n_escalation</code> in the trial; a remark then
+  tells how many can be treated.</p>
+<p>As in <code><a href="sim_two_stage_bf_boin_et.html">sim_two_stage_bf_boin_et</a></code>, one DLT in 3 patients at the
+  current dose always leads to a stay, even when 1 / 3 is above the
+  de-escalation boundary that is shown. The backfill doses follow from the
+  last decision, not from the dose that was given after it: when the last
+  cohort was treated at a lower dose than the design had called for, they can
+  include that dose and higher ones.</p>
 <p>With <code>backfill = "equal"</code> the dose of a backfilled patient is drawn
   with the random number generator of R when several doses are open: call
   <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></code> first to document an assignment. The function does
@@ -299,6 +305,7 @@ Defaults to <code>FALSE</code>.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Decision: wait before treating the next cohort</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   2 of the 3 patients of the last cohort at dose 3 are still under assessment</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   for DLTs.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Not counted: 1 patient who entered after 'time', 1 response after 'time'.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Backfill: a patient who arrives now is treated at dose 2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Of doses 1 and 2, which are open for backfilling, dose 2 has the highest</span>

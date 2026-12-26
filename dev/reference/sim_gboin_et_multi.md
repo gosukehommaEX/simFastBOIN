@@ -337,14 +337,14 @@ res
 #>    Scenario                    Item  DL1  DL2  DL3  DL4 Total / No OBD
 #>  Increasing True toxicity score (%)  7.7 22.3 31.7 50.3               
 #>             True efficacy score (%)  8.3 38.3 63.3 68.3               
-#>                    OBD selected (%)  2.7 32.0 57.3  4.3            3.7
-#>                    Patients treated  4.4 10.6 13.3  1.3           29.6
-#>                      Toxicity score  0.3  2.4  4.3  0.7            7.6
-#>                      Efficacy score  0.4  4.0  8.5  0.9           13.8
+#>                    OBD selected (%)  3.0 33.3 56.3  3.7            3.7
+#>                    Patients treated  4.4 10.2 13.5  1.4           29.6
+#>                      Toxicity score  0.3  2.3  4.4  0.8            7.8
+#>                      Efficacy score  0.4  3.8  8.6  1.0           13.8
 #>     Plateau True toxicity score (%)  7.7 22.3 31.7 50.3               
 #>             True efficacy score (%) 30.0 63.3 63.3 63.3               
-#>                    OBD selected (%)  2.0 82.3 15.0  0.7            0.0
-#>                    Patients treated  5.8 19.9  3.8  0.5           30.0
-#>                      Toxicity score  0.4  4.5  1.3  0.2            6.4
-#>                      Efficacy score  1.7 13.0  2.4  0.3           17.3
+#>                    OBD selected (%)  2.0 78.7 18.3  1.0            0.0
+#>                    Patients treated  5.6 19.4  4.4  0.6           30.0
+#>                      Toxicity score  0.4  4.4  1.5  0.3            6.5
+#>                      Efficacy score  1.6 12.6  2.8  0.3           17.4
 ```

@@ -75,9 +75,9 @@
 <span>  extrasafe <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  offset <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  titration <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">123</span>,</span>
 <span>  dose_set <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  explore_deescalation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">123</span>,</span>
 <span>  paired <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -155,6 +155,12 @@ either drug, until the first DLT, before switching to full cohorts. Ignored
 when the first cohort size is one. Defaults to <code>FALSE</code>.</p></dd>
 
 
+<dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
+<dd><p>Integer scalar or <code>NULL</code>. Random seed. When <code>NULL</code> the current
+state of the random number generator is used. The state of the calling
+session is restored on exit. Defaults to 123.</p></dd>
+
+
 <dt id="arg-dose-set">dose_set<a class="anchor" aria-label="anchor" href="#arg-dose-set"></a></dt>
 <dd><p>Logical matrix or <code>NULL</code>. The combinations that belong to the trial,
 <code>TRUE</code> for those that can be given, with the shape of <code>p_true</code>.
@@ -162,7 +168,9 @@ Defaults to <code>NULL</code>, the full matrix. A smaller set gives the BOIN-CS
 design of Chen, Zhou and colleagues (2026). The set must hold the lowest
 combination and the starting one, and every combination above the lowest
 must have one of the set one level lower of drug A or of drug B, to which
-the design can de-escalate.</p></dd>
+the design can de-escalate. The article asks only that the set is connected
+by steps of one level. Leave out the levels of a drug that the trial does
+not use, so that the lowest combination is level 1 of both drugs.</p></dd>
 
 
 <dt id="arg-explore-deescalation">explore_deescalation<a class="anchor" aria-label="anchor" href="#arg-explore-deescalation"></a></dt>
@@ -170,12 +178,6 @@ the design can de-escalate.</p></dd>
 treated patients and to one that has not, go to the latter, as in the
 BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
 <code>FALSE</code>.</p></dd>
-
-
-<dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
-<dd><p>Integer scalar or <code>NULL</code>. Random seed. When <code>NULL</code> the current
-state of the random number generator is used. The state of the calling
-session is restored on exit. Defaults to 123.</p></dd>
 
 
 <dt id="arg-paired">paired<a class="anchor" aria-label="anchor" href="#arg-paired"></a></dt>
@@ -244,6 +246,13 @@ Defaults to <code>FALSE</code>.</p></dd>
   (BOIN-CE) changes only the choice between two combinations when the design
   de-escalates. Chen, Zhou and colleagues (2026) also describe BOIN-CB, which
   breaks ties with a Bayesian logistic regression model; it is not provided.</p>
+<p>Two of the rules above differ from the wording of the article, and its
+  published results follow the rules used here. The article ends a trial at
+  <code>n_earlystop</code> patients when the DLT rate stays within the interval;
+  here, as in 'BOIN', a trial also ends when the rate calls for an escalation
+  that no combination allows, or for a de-escalation at the lowest
+  combination. And the article chooses at random between two combinations
+  with the same posterior probability, without the 0.0005 per patient.</p>
 <p>The program published with the article, the 'BOIN.CX' package, can escalate
   to an eliminated combination when that is the only one that the set or the
   matrix offers. This function applies the elimination rule of the article,

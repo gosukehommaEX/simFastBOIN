@@ -77,7 +77,7 @@ the patient, draw from them, for example with
 
 Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless
 Two-Stage Dose Optimization Design Integrating Backfill and Adaptive
-Randomization. Clinical Trials.
+Randomization. Clinical Trials, 22(4), 393-404.
 [doi:10.1177/17407745251350596](https://doi.org/10.1177/17407745251350596)
 
 Pocock, S. J. and Simon, R. (1975). Sequential Treatment Assignment with

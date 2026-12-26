@@ -158,7 +158,7 @@ subtrial, when some outcomes may be unknown.
 
 Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design
 for monotherapy and combination therapy. Statistical Methods in Medical
-Research.
+Research, 35(12), 2597-2614.
 [doi:10.1177/09622802261488216](https://doi.org/10.1177/09622802261488216)
 
 ## See also

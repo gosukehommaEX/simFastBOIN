@@ -11,7 +11,7 @@ design of Takeda, Taguri and Morita (2018) decides the next dose from
 both the DLT rate and the response rate at the current dose, and selects
 the OBD at the end of the trial.
 
-The package provides nine designs of this family:
+The package provides ten designs of this family:
 
 - **BOIN-ET** (Takeda et al., 2018), in which every cohort is assessed
   before the next one is dosed:
@@ -333,18 +333,23 @@ its data, and the trial stops early when no dose is admissible, or when
 the dose should be lowered and no admissible dose is found at or below
 the intended one. When the intended dose is not admissible, a stay or a
 de-escalation moves to the highest admissible dose below it, and an
-escalation to the lowest admissible dose above it, or stays when there
-is none.
+escalation to the lowest admissible dose above it. When there is none,
+the next cohort stays at the current dose, or goes to the highest
+admissible dose below it when the DLT data exclude the current dose.
 
-Two rules differ from those of ‘boinet’ 1.6.0. Takeda et al. (2018) do
+Three rules differ from those of ‘boinet’ 1.6.0. Takeda et al. (2018) do
 not allow dose skipping during escalation, so a dose excluded by its DLT
 data also excludes every higher dose, as in the later BF-BOIN-ET design
 and the ‘bfboinet’ package, and an escalation from the highest dose ends
 the trial when that dose is excluded. In ‘boinet’, an escalation can
 skip a dose excluded by its DLT data and reach an untried higher dose,
-and an escalation from the highest dose stays there even when it is
-excluded. `boinet_compatible = TRUE` applies these rules of ‘boinet’ in
-every BOIN-ET and TITE-BOIN-ET function.
+an escalation from the highest dose stays there even when it is
+excluded, and so does the next cohort at any other dose that the DLT
+data exclude when no higher dose is admissible.
+`boinet_compatible = TRUE` applies these rules of ‘boinet’ in every
+BOIN-ET and TITE-BOIN-ET function, and its boundaries, which carry the
+rounding errors of the grid that it searches; the default rounds them,
+so that an observed rate equal to a boundary counts as equal.
 
 ``` r
 
@@ -461,9 +466,14 @@ response only and with both. The dose escalation uses the DLT rate at
 the current dose with the boundaries of BOIN, and stays after 1 DLT in 3
 patients. A dose with `n_elimination` patients or more is excluded for
 good when its DLT or response data are poor, a dose excluded by its DLT
-data taking every higher dose with it. The OBD is the admissible dose up
-to the estimated MTD with the highest utility. The rules are those of
-[`bfboinet::get.oc.backboinet()`](https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet.html).
+data taking every higher dose with it. This is checked at each decision,
+and a patient whose assessment is pending then counts as one without the
+event. The OBD is the admissible dose up to the estimated MTD with the
+highest utility. The rules are those of
+[`bfboinet::get.oc.backboinet()`](https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet.html),
+except for a current dose that the DLT data exclude while the rule calls
+for an escalation and no higher dose is admissible: the next cohort then
+goes to the highest admissible dose below it, where ‘bfboinet’ stays.
 
 The example of ‘bfboinet’ has five doses, ten cohorts of three, windows
 of one month and three patients a month; the unit of time is the month.
@@ -552,8 +562,10 @@ the patient arrives: the current dose itself if the rate calls for an
 escalation, the dose below it for a stay and the dose two levels below
 it for a de-escalation. Patients can therefore be backfilled at the
 current dose, also in the first cohort, which BF-BOIN-ET does not do.
-Scenario 2 of the article has six doses, windows of 30 and 45 days and
-one patient every ten days.
+The trial stops when the rule calls for an escalation, no higher dose is
+admissible and the response data exclude the current dose, where
+BF-BOIN-ET goes on at that dose. Scenario 2 of the article has six
+doses, windows of 30 and 45 days and one patient every ten days.
 
 ``` r
 
@@ -623,8 +635,8 @@ on for 100 days after the last cohort, as in the ‘bfboinet’ package:
 `backfill_extension = 100`. The defaults follow the text of the article.
 The fourth algorithm of the article, Thompson sampling from a logistic
 model of the response rate, is not available, because neither the
-article nor its supporting information gives the prior distribution or
-the method of sampling.
+article nor its supporting information gives the parameters of the prior
+distribution or the method of sampling.
 [`mab_boin_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/mab_boin_next.md)
 returns the next dose and the backfill dose in a running trial, with the
 index of every dose;
@@ -998,12 +1010,12 @@ oc_g
 #>                         DL1  DL2  DL3  DL4  DL5  DL6 Total / No OBD
 #> True toxicity score (%) 7.7 12.7 22.3 31.7 50.3 70.0               
 #> True efficacy score (%) 8.3 23.3 38.3 63.3 68.3 73.3               
-#> OBD selected (%)        2.2  9.6 30.2 54.9  2.9  0.0            0.1
-#> Patients treated        3.4  5.4  9.3 10.6  1.3  0.1           30.0
-#> Toxicity score          0.2  0.7  2.1  3.3  0.7  0.0            7.0
-#> Efficacy score          0.3  1.3  3.5  6.7  0.9  0.1           12.7
+#> OBD selected (%)        1.8  8.7 29.3 56.3  3.6  0.0            0.2
+#> Patients treated        3.4  5.1  9.0 10.9  1.4  0.1           30.0
+#> Toxicity score          0.3  0.6  2.0  3.5  0.7  0.1            7.1
+#> Efficacy score          0.3  1.2  3.4  6.9  1.0  0.1           12.8
 #> 
-#> Trials stopped early: 0.1%
+#> Trials stopped early: 0.2%
 ```
 
 The boundaries for these targets, 0.14, 0.37 and 0.5, are those printed
@@ -1034,8 +1046,8 @@ round(rbind(
                           "No OBD" = oc_g_article$percent_no_obd)
 ), 1)
 #>                   DL1 DL2  DL3  DL4 DL5 DL6 No OBD
-#> default           2.2 9.6 30.2 54.9 2.9   0    0.1
-#> article selection 0.5 4.7 35.2 55.1 3.0   0    1.4
+#> default           1.8 8.7 29.3 56.3 3.6   0    0.2
+#> article selection 0.6 4.2 33.4 57.5 3.5   0    0.8
 ```
 
 The SAS program of the authors does not draw the categories from the
@@ -1109,7 +1121,7 @@ oc_tg
 #>                         DL1  DL2  DL3  DL4  DL5  DL6 Total / No OBD
 #> True toxicity score (%) 7.7 12.7 22.3 31.7 50.3 70.0               
 #> True efficacy score (%) 9.2 18.3 28.3 57.9 62.9 67.9               
-#> OBD selected (%)        4.3  7.2 22.3 60.8  5.0  0.2            0.2
+#> OBD selected (%)        4.2  7.3 22.3 60.8  5.0  0.2            0.2
 #> Patients treated        3.5  5.6  9.2 14.2  3.2  0.3           36.0
 #> Toxicity score          0.3  0.7  2.1  4.5  1.6  0.2            9.4
 #> Efficacy score          0.3  1.0  2.6  8.2  2.0  0.2           14.4
@@ -1125,7 +1137,7 @@ round(rbind(
                      weeks = oc_tg_wait$duration / 7)
 ), 1)
 #>               DL1 DL2  DL3  DL4 DL5 DL6 weeks
-#> wait for half 4.3 7.2 22.3 60.8 5.0 0.2  74.0
+#> wait for half 4.2 7.3 22.3 60.8 5.0 0.2  74.0
 #> wait for all  3.3 8.0 21.3 63.7 3.5 0.1 117.5
 ```
 
@@ -1376,8 +1388,8 @@ The article was written with the function `get.oc.backboinet_rp2()` of
 the ‘bfboinet’ package, which departs from the text of the article in a
 few rules, listed in the help of
 [`sim_two_stage_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md).
-The function follows the text, and `bfboinet_compatible = TRUE` follows
-the package.
+The function follows the text except for four rules, also listed there,
+and `bfboinet_compatible = TRUE` follows the package.
 
 [`two_stage_bf_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_bf_boin_et_next.md)
 returns the next dose and the backfill dose of a running trial in stage
@@ -1435,15 +1447,13 @@ the rounding of the published value.
   [`bfboinet::get.oc.backboinet()`](https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet.html)
   pass.
 - **Kojima and Takeda (2026).** With the rules of ‘bfboinet’ for the
-  backfill doses, 648 of the 648 cells of Tables S3 to S6 for the three
-  algorithms pass: the selection, the numbers of patients, their share
-  at the OBD and the durations in six scenarios and four settings. With
-  the rule of the text of the article, the default, 122 of the 648 cells
-  differ by more than the tolerance. The share of the patients above the
-  maximum tolerated dose is listed for information, because the
-  published values of two scenarios do not agree with the true rates of
-  the scenarios. The worked example of the supporting information is
-  part of the tests.
+  backfill doses, 720 of the 720 cells of Tables S3 to S6 for the three
+  algorithms pass: the selection, the numbers of patients, their shares
+  at the OBD and above the maximum tolerated dose, and the durations in
+  six scenarios and four settings. With the rule of the text of the
+  article, the default, 131 of the 720 cells differ by more than the
+  tolerance. The worked example of the supporting information is part of
+  the tests.
 - **Kakizume et al. (2024).** With `etc1_start = "below"` and
   `rule4 = "authors_code"` for BOIN-ETC1, 1168 of the 1176 values of the
   allocation (the mean numbers of patients at every combination of
@@ -1502,12 +1512,12 @@ the rounding of the published value.
 - **Zhao, Liu and Takeda (2023).** The 210 decisions of Table 2 for
   BOIN-ET, J-iBOIN-ET and M-iBOIN-ET with six patients are all
   reproduced. The published simulations of Table 3 do not agree with the
-  exclusion rules of the article, under which about 30 to 75 percent of
+  exclusion rules of the article, under which about 30 to 80 percent of
   the trials select no dose, against 0 to 3 percent in most of the
   table, so the cells are judged without exclusions: 528 of the 550
-  cells pass. 16 others agree with a rule that ends the trial only when
-  the lowest dose is too toxic, and 6, all of Scenario 3, agree with
-  neither.
+  cells pass and 0 fail. The 22 others agree with a rule that ends the
+  trial only when the lowest dose is too toxic. The article does not
+  describe this rule, which was inferred from the published values.
 - **Takeda et al. (2026).** 35 of the 36 boundaries of Tables 1 and S4
   are found by the exact search. The other one differs by one DLT,
   because the program of the authors searches by simulation. With
@@ -1566,9 +1576,9 @@ Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
 two-stage phase I/II trial design with backfill and joint monitoring for
 dose optimization. *Pharmaceutical Statistics*, 25, e70092.
 
-Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2025). BOP2-FE:
+Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2026). BOP2-FE:
 Bayesian optimal phase II design with futility and efficacy stopping
-boundaries. *Journal of Biopharmaceutical Statistics*.
+boundaries. *Journal of Biopharmaceutical Statistics*, 36(5), 1100-1117.
 
 Zhao, Y., Liu, R. and Takeda, K. (2023). Incorporating historical
 information to improve dose optimization design with toxicity and
@@ -1591,7 +1601,7 @@ Research*, 33(4), 716-727.
 
 Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design
 for monotherapy and combination therapy. *Statistical Methods in Medical
-Research*. <doi:10.1177/09622802261488216>.
+Research*, 35(12), 2597-2614. <doi:10.1177/09622802261488216>.
 
 Lin, R. and Yin, G. (2017). STEIN: A simple toxicity and efficacy
 interval design for seamless phase I/II clinical trials. *Statistics in

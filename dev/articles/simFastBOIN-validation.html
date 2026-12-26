@@ -132,7 +132,7 @@ plus the rounding of the printed value.</li>
 a reason that was found, such as a misprint in the article, or a rule of
 the program of the authors that the article does not describe. The
 reason is registered in <code>inst/validation/explained.csv</code>,
-which has 465 rows. Some reasons rest on transcriptions of the programs
+which has 469 rows. Some reasons rest on transcriptions of the programs
 of the authors into Python or C++, which, like the separate
 implementations, are development files and are not part of the
 package.</li>
@@ -238,8 +238,8 @@ compare with other packages need these packages.</p>
 <td align="left">BARD</td>
 <td align="left">reproduce_Zhao2025.R</td>
 <td align="left">Zhao et al. (2025)</td>
-<td align="right">456</td>
-<td align="right">8</td>
+<td align="right">458</td>
+<td align="right">6</td>
 <td align="right">0</td>
 <td align="right">42</td>
 </tr>
@@ -319,10 +319,10 @@ compare with other packages need these packages.</p>
 <td align="left">MAB-BOIN</td>
 <td align="left">reproduce_Kojima2026.R</td>
 <td align="left">Kojima and Takeda (2026)</td>
-<td align="right">648</td>
+<td align="right">720</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">792</td>
+<td align="right">720</td>
 </tr>
 <tr class="odd">
 <td align="left">BOIN-ETC</td>
@@ -392,8 +392,8 @@ compare with other packages need these packages.</p>
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="left">Zhao, Liu and Takeda (2023)</td>
 <td align="right">738</td>
-<td align="right">16</td>
-<td align="right">6</td>
+<td align="right">22</td>
+<td align="right">0</td>
 <td align="right">550</td>
 </tr>
 <tr class="odd">
@@ -470,8 +470,8 @@ compare with other packages need these packages.</p>
 </tr>
 </tbody>
 </table>
-<p>Of the 19,575 values judged by the 32 scripts, 19,005 pass, 465 are
-explained and 105 fail, and 6,871 more are listed for information. The
+<p>Of the 19,647 values judged by the 32 scripts, 19,079 pass, 469 are
+explained and 99 fail, and 6,799 more are listed for information. The
 sections below describe what each script compares.</p>
 </div>
 <div class="section level2">
@@ -862,8 +862,8 @@ are not part of the package.</p>
 </tr>
 <tr class="odd">
 <td align="left">Table 4, BARD-BOIN</td>
-<td align="right">63</td>
-<td align="right">1</td>
+<td align="right">64</td>
+<td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
@@ -939,8 +939,8 @@ are not part of the package.</p>
 </tr>
 <tr class="even">
 <td align="left">Table S8, BARD-BOIN</td>
-<td align="right">29</td>
-<td align="right">3</td>
+<td align="right">30</td>
+<td align="right">2</td>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
@@ -1417,11 +1417,12 @@ doses (<code>safe_range = "below"</code>,
 <code>backfill_extension = 100</code>), which the judged rows use. The
 rule that the article and its worked example state for the safe doses,
 the default of the package, gives other numbers of patients and other
-durations, and its rows are INFO. So is the percentage of patients above
-the maximum tolerated dose, whose published values in Scenarios 3 and 4
-do not agree with the true rates of the scenarios. The algorithm with a
-logistic model of the response rate is not part of the package, because
-the article does not give its prior distribution.</p>
+durations, and its rows are INFO. The percentage of patients above the
+maximum tolerated dose counts from the dose with the true DLT rate
+closest to the target, which is 0.35 in Scenarios 3 and 4. The algorithm
+with a logistic model of the response rate is not part of the package,
+because the article does not give the parameters of its prior
+distribution or the method of sampling.</p>
 <table class="table">
 <thead><tr class="header">
 <th align="left">Part</th>
@@ -1433,31 +1434,31 @@ the article does not give its prior distribution.</p>
 <tbody>
 <tr class="odd">
 <td align="left">Table S3, rules of ‘bfboinet’</td>
-<td align="right">162</td>
+<td align="right">180</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">18</td>
+<td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">Table S4, rules of ‘bfboinet’</td>
-<td align="right">162</td>
+<td align="right">180</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">18</td>
+<td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">Table S5, rules of ‘bfboinet’</td>
-<td align="right">162</td>
+<td align="right">180</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">18</td>
+<td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">Table S6, rules of ‘bfboinet’</td>
-<td align="right">162</td>
+<td align="right">180</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">18</td>
+<td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">Table S3, rules of the text</td>
@@ -1881,8 +1882,9 @@ within four standard errors plus the rounding. Under the exclusion rules
 of the article many more trials end without a dose than in Table 3, so
 the judged rows simulate without exclusions, and the rows with the rules
 of the article are INFO. The values that are explained follow a rule
-that ends the trial only when the lowest dose is too toxic. The EffTox
-design of Table 3 is not compared.</p>
+that ends the trial only when the lowest dose is too toxic, which the
+article does not describe and which was inferred from its values. The
+EffTox design of Table 3 is not compared.</p>
 <table class="table">
 <colgroup>
 <col width="67%">
@@ -1923,36 +1925,36 @@ design of Table 3 is not compared.</p>
 <tr class="even">
 <td align="left">Table 3, BOIN-ET</td>
 <td align="right">106</td>
-<td align="right">2</td>
-<td align="right">2</td>
+<td align="right">4</td>
+<td align="right">0</td>
 <td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">Table 3, J-iBOIN-ET</td>
 <td align="right">105</td>
-<td align="right">4</td>
-<td align="right">1</td>
+<td align="right">5</td>
+<td align="right">0</td>
 <td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">Table 3, M-iBOIN-ET</td>
 <td align="right">106</td>
-<td align="right">3</td>
-<td align="right">1</td>
+<td align="right">4</td>
+<td align="right">0</td>
 <td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">Table 3, J-iBOIN-ETR</td>
 <td align="right">105</td>
-<td align="right">4</td>
-<td align="right">1</td>
+<td align="right">5</td>
+<td align="right">0</td>
 <td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">Table 3, M-iBOIN-ETR</td>
 <td align="right">106</td>
-<td align="right">3</td>
-<td align="right">1</td>
+<td align="right">4</td>
+<td align="right">0</td>
 <td align="right">0</td>
 </tr>
 <tr class="odd">
@@ -2742,28 +2744,6 @@ published value</td>
 <tr class="odd">
 <td align="left">reproduce_Zhao2025.R</td>
 <td align="right">1</td>
-<td align="left">The article compares the difference between the
-response rates with the margin of 0.05 in double precision, in which
-some differences equal to 0.05, such as 8/20 - 7/20, count as larger and
-select the higher dose. simFastBOIN compares with a small tolerance, so
-that a difference equal to the margin selects the lower dose. Without
-the tolerance the same trials give 68.2, within the tolerance of the
-published value</td>
-</tr>
-<tr class="even">
-<td align="left">reproduce_Zhao2025.R</td>
-<td align="right">1</td>
-<td align="left">The article compares the difference between the
-response rates with the margin of 0.05 in double precision, in which
-some differences equal to 0.05, such as 8/20 - 7/20, count as larger and
-select the higher dose. simFastBOIN compares with a small tolerance, so
-that a difference equal to the margin selects the lower dose. Without
-the tolerance the same trials give 69.6, within the tolerance of the
-published value</td>
-</tr>
-<tr class="odd">
-<td align="left">reproduce_Zhao2025.R</td>
-<td align="right">1</td>
 <td align="left">The published utility is that of a DLT rate of 0.42,
 the third dose of Scenario 1 of Table 3. With the 0.40 of Table S6 the
 utility is 45.2, and the simulated values of Table S8 agree better with
@@ -3201,92 +3181,148 @@ points removed it gives the value of the package within simulation error
 <tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
-<td align="left">The published numbers follow another rule than the one
-of the article: a trial ends when Pr(DLT probability &lt; 0.30) &lt;
-0.10 at the lowest dose while it is the current dose, no other exclusion
-is applied, and the optimal dose is still selected. With that rule,
-written again in Python (20000 trials), the value is 19.3, against 0.1
-without any exclusion</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and the optimal dose is still selected after such an end, although
+BOIN-ET selects none. With that rule, written again in Python (20000
+trials), the value is 18.5, against 28.3 without any exclusion</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
-<td align="left">The published numbers follow another rule than the one
-of the article: a trial ends when Pr(DLT probability &lt; 0.30) &lt;
-0.10 at the lowest dose while it is the current dose, no other exclusion
-is applied, and the optimal dose is still selected. With that rule,
-written again in Python (20000 trials), the value is 19.4, against 0.1
-without any exclusion</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and the optimal dose is still selected after such an end, although
+BOIN-ET selects none. With that rule, written again in Python (20000
+trials), the value is 18.7, against 28.3 without any exclusion</td>
 </tr>
 <tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
-<td align="left">The published numbers follow another rule than the one
-of the article: a trial ends when Pr(DLT probability &lt; 0.30) &lt;
-0.10 at the lowest dose while it is the current dose, no other exclusion
-is applied, and the optimal dose is still selected. With that rule,
-written again in Python (20000 trials), the value is 2.8, against 0.3
-without any exclusion</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and the optimal dose is still selected after such an end, although
+BOIN-ET selects none. With that rule, written again in Python (20000
+trials), the value is 19.3, against 0.1 without any exclusion</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
-<td align="left">The published numbers follow another rule than the one
-of the article: a trial ends when Pr(DLT probability &lt; 0.30) &lt;
-0.10 at the lowest dose while it is the current dose, no other exclusion
-is applied, and the optimal dose is still selected. With that rule,
-written again in Python (20000 trials), the value is 6.5, against 0.2
-without any exclusion</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and the optimal dose is still selected after such an end, although
+BOIN-ET selects none. With that rule, written again in Python (20000
+trials), the value is 19.4, against 0.1 without any exclusion</td>
 </tr>
 <tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
-<td align="left">The published numbers follow another rule than the one
-of the article: a trial ends when Pr(DLT probability &lt; 0.30) &lt;
-0.10 at the lowest dose while it is the current dose, no other exclusion
-is applied, and the optimal dose is still selected. With that rule,
-written again in Python (20000 trials), the value is 6.5, against 0.4
-without any exclusion</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and the optimal dose is still selected after such an end, although
+BOIN-ET selects none. With that rule, written again in Python (20000
+trials), the value is 2.8, against 0.3 without any exclusion</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
-<td align="left">The published numbers follow another rule than the one
-of the article: a trial ends when Pr(DLT probability &lt; 0.30) &lt;
-0.10 at the lowest dose while it is the current dose, no other exclusion
-is applied, and the optimal dose is still selected. With that rule,
-written again in Python (20000 trials), the value is 75.1, against 94.7
-without any exclusion</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and the optimal dose is still selected after such an end, although
+BOIN-ET selects none. With that rule, written again in Python (20000
+trials), the value is 6.5, against 0.2 without any exclusion</td>
 </tr>
 <tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">2</td>
-<td align="left">The published numbers follow another rule than the one
-of the article: a trial ends when Pr(DLT probability &lt; 0.30) &lt;
-0.10 at the lowest dose while it is the current dose, no other exclusion
-is applied, and the optimal dose is still selected. With that rule,
-written again in Python (20000 trials), the value is 76.0, against 94.4
-without any exclusion</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and the optimal dose is still selected after such an end, although
+BOIN-ET selects none. With that rule, written again in Python (20000
+trials), the value is 6.5, against 0.4 without any exclusion</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_Zhao2023.R</td>
+<td align="right">2</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and the optimal dose is still selected after such an end, although
+BOIN-ET selects none. With that rule, written again in Python (20000
+trials), the value is 75.0, against 94.7 without any exclusion</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Zhao2023.R</td>
+<td align="right">2</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and the optimal dose is still selected after such an end, although
+BOIN-ET selects none. With that rule, written again in Python (20000
+trials), the value is 76.1, against 94.4 without any exclusion</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">1</td>
-<td align="left">The published numbers follow another rule than the one
-of the article: a trial ends when Pr(DLT probability &lt; 0.30) &lt;
-0.10 at the lowest dose while it is the current dose, no other exclusion
-is applied, and the optimal dose is still selected. With that rule,
-written again in Python (20000 trials), the value is 15.3, against 22.8
-without any exclusion</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and no optimal dose is selected after such an end by BOIN-ET, although
+the iBOIN-ET designs select one. With that rule, written again in Python
+(20000 trials), the value is 14.6, against 22.8 without any
+exclusion</td>
 </tr>
 <tr class="even">
 <td align="left">reproduce_Zhao2023.R</td>
 <td align="right">1</td>
-<td align="left">The published numbers follow another rule than the one
-of the article: a trial ends when Pr(DLT probability &lt; 0.30) &lt;
-0.10 at the lowest dose while it is the current dose, no other exclusion
-is applied, and the optimal dose is still selected. With that rule,
-written again in Python (20000 trials), the value is 7.1, against 0.9
-without any exclusion</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and no optimal dose is selected after such an end by BOIN-ET, although
+the iBOIN-ET designs select one. With that rule, written again in Python
+(20000 trials), the value is 41.0, against 0.9 without any
+exclusion</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_Zhao2023.R</td>
+<td align="right">1</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and no optimal dose is selected after such an end by BOIN-ET, although
+the iBOIN-ET designs select one. With that rule, written again in Python
+(20000 trials), the value is 41.5, against 80.7 without any
+exclusion</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Zhao2023.R</td>
+<td align="right">1</td>
+<td align="left">The published numbers follow a rule that the article
+does not describe and that was inferred from them: a trial ends when
+Pr(DLT probability &lt; 0.30) is below about 0.2, not 0.10, at the
+lowest dose while it is the current dose, no other exclusion is applied,
+and no optimal dose is selected after such an end by BOIN-ET, although
+the iBOIN-ET designs select one. With that rule, written again in Python
+(20000 trials), the value is 9.0, against 0.9 without any exclusion</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Takeda2026.R</td>
@@ -3346,18 +3382,11 @@ value is 85.4, against 88.9 in the package</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
-<td align="right">2</td>
-<td align="left">The program of the authors, run with its own seeds 1 to
-2000, gives 14.8 for PKBOIN-12 with the probabilities of Table 2, so
-that the published value does not follow from them</td>
-</tr>
-<tr class="even">
-<td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">Misprint: 4 (1 / 0.4189 - 1) = 5.55, the value printed
 for 4 DLTs with 12 and with 15 patients</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -3365,23 +3394,27 @@ after an exclusion it takes the nearest remaining doses as candidates
 for the next cohort. With its rules, written again in Python (20000
 trials), the value is 4.7, against 4.6 in the package</td>
 </tr>
-<tr class="even">
-<td align="left">reproduce_Sun2025.R</td>
-<td align="right">1</td>
-<td align="left">The program of the authors differs from the package:
-after an exclusion it takes the nearest remaining doses as candidates
-for the next cohort. With its rules, written again in Python (20000
-trials), the value is 4.9, against 4.8 in the package</td>
-</tr>
 <tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
 after an exclusion it takes the nearest remaining doses as candidates
 for the next cohort. With its rules, written again in Python (20000
-trials), the value is 8.0, against 8.1 in the package</td>
+trials), the value is 4.9, against 4.8 in the package. The rule accounts
+for a small part of the difference, and the rest lies within the
+simulation error</td>
 </tr>
 <tr class="even">
+<td align="left">reproduce_Sun2025.R</td>
+<td align="right">1</td>
+<td align="left">The program of the authors differs from the package:
+after an exclusion it takes the nearest remaining doses as candidates
+for the next cohort. With its rules, written again in Python (20000
+trials), the value is 8.0, against 8.1 in the package. The rule accounts
+for a small part of the difference, and the rest lies within the
+simulation error</td>
+</tr>
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -3390,7 +3423,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 4.3, against 3.9 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -3399,7 +3432,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 7.7, against 6.9 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -3408,7 +3441,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 85.3, against 89.0 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -3417,7 +3450,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 85.6, against 89.4 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -3426,7 +3459,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 85.7, against 89.4 in the package</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -3435,7 +3468,7 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 85.8, against 88.6 in the package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
@@ -3444,16 +3477,6 @@ that it has just excluded for its PK value, as candidates for the next
 cohort. With its rules, written again in Python (20000 trials), the
 value is 9.3, against 6.9 in the package</td>
 </tr>
-<tr class="odd">
-<td align="left">reproduce_Sun2025.R</td>
-<td align="right">1</td>
-<td align="left">The program of the authors differs from the package:
-among doses with the same isotonic DLT rate above the limit it takes the
-lowest one as the MTD, and with pending outcomes it compares the
-estimated number of DLTs with the whole-number limits of the exclusion
-rule. With its rules, written again in Python (20000 trials), the value
-is 0.7, against 2.0 in the package</td>
-</tr>
 <tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
@@ -3461,8 +3484,9 @@ is 0.7, against 2.0 in the package</td>
 among doses with the same isotonic DLT rate above the limit it takes the
 lowest one as the MTD, and with pending outcomes it compares the
 estimated number of DLTs with the whole-number limits of the exclusion
-rule. With its rules, written again in Python (20000 trials), the value
-is 23.7, against 22.7 in the package</td>
+rule. Other rules, such as the decision after the last cohort without
+waiting for every outcome, matter less. With its rules, written again in
+Python (20000 trials), the value is 0.7, against 2.0 in the package</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
@@ -3471,74 +3495,104 @@ is 23.7, against 22.7 in the package</td>
 among doses with the same isotonic DLT rate above the limit it takes the
 lowest one as the MTD, and with pending outcomes it compares the
 estimated number of DLTs with the whole-number limits of the exclusion
-rule. With its rules, written again in Python (20000 trials), the value
-is 3.1, against 8.2 in the package</td>
-</tr>
-<tr class="even">
-<td align="left">reproduce_Sun2025.R</td>
-<td align="right">1</td>
-<td align="left">The program of the authors differs from the package:
-among doses with the same isotonic DLT rate above the limit it takes the
-lowest one as the MTD, and with pending outcomes it compares the
-estimated number of DLTs with the whole-number limits of the exclusion
-rule. With its rules, written again in Python (20000 trials), the value
-is 3.7, against 8.8 in the package</td>
-</tr>
-<tr class="odd">
-<td align="left">reproduce_Sun2025.R</td>
-<td align="right">1</td>
-<td align="left">The program of the authors differs from the package:
-among doses with the same isotonic DLT rate above the limit it takes the
-lowest one as the MTD, and with pending outcomes it compares the
-estimated number of DLTs with the whole-number limits of the exclusion
-rule. With its rules, written again in Python (20000 trials), the value
-is 39.4, against 33.9 in the package</td>
-</tr>
-<tr class="even">
-<td align="left">reproduce_Sun2025.R</td>
-<td align="right">1</td>
-<td align="left">The program of the authors differs from the package:
-among doses with the same isotonic DLT rate above the limit it takes the
-lowest one as the MTD, and with pending outcomes it compares the
-estimated number of DLTs with the whole-number limits of the exclusion
-rule. With its rules, written again in Python (20000 trials), the value
-is 44.2, against 35.6 in the package</td>
-</tr>
-<tr class="odd">
-<td align="left">reproduce_Sun2025.R</td>
-<td align="right">1</td>
-<td align="left">The program of the authors differs from the package:
-with pending outcomes it compares the estimated number of DLTs with the
-whole-number limits of the exclusion rule. With its rules, written again
-in Python (20000 trials), the value is 23.8, against 22.1 in the
+rule. Other rules, such as the decision after the last cohort without
+waiting for every outcome, matter less. With its rules, written again in
+Python (20000 trials), the value is 23.7, against 22.7 in the
 package</td>
 </tr>
 <tr class="even">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
-with pending outcomes it compares the estimated number of DLTs with the
-whole-number limits of the exclusion rule. With its rules, written again
-in Python (20000 trials), the value is 43.2, against 37.9 in the
+among doses with the same isotonic DLT rate above the limit it takes the
+lowest one as the MTD, and with pending outcomes it compares the
+estimated number of DLTs with the whole-number limits of the exclusion
+rule. Other rules, such as the decision after the last cohort without
+waiting for every outcome, matter less. With its rules, written again in
+Python (20000 trials), the value is 3.7, against 8.8 in the package</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_Sun2025.R</td>
+<td align="right">1</td>
+<td align="left">The program of the authors differs from the package:
+among doses with the same isotonic DLT rate above the limit it takes the
+lowest one as the MTD, and with pending outcomes it compares the
+estimated number of DLTs with the whole-number limits of the exclusion
+rule. Other rules, such as the decision after the last cohort without
+waiting for every outcome, matter less. With its rules, written again in
+Python (20000 trials), the value is 44.2, against 35.6 in the
 package</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Sun2025.R</td>
+<td align="right">1</td>
+<td align="left">The program of the authors differs from the package:
+among doses with the same isotonic DLT rate above the limit it takes the
+lowest one as the MTD. With its rules, written again in Python (20000
+trials), the value is 3.1, against 8.2 in the package</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_Sun2025.R</td>
+<td align="right">1</td>
+<td align="left">The program of the authors differs from the package:
+among doses with the same isotonic DLT rate above the limit it takes the
+lowest one as the MTD. With its rules, written again in Python (20000
+trials), the value is 39.4, against 33.9 in the package</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Sun2025.R</td>
+<td align="right">1</td>
+<td align="left">The program of the authors differs from the package:
+with pending outcomes it compares the estimated number of DLTs with the
+whole-number limits of the exclusion rule. Other rules, such as the
+decision after the last cohort without waiting for every outcome, matter
+less. With its rules, written again in Python (20000 trials), the value
+is 23.8, against 22.1 in the package</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Sun2025.R</td>
 <td align="right">1</td>
 <td align="left">The program of the authors differs from the package:
 with pending outcomes it compares the estimated number of DLTs with the
-whole-number limits of the exclusion rule. With its rules, written again
-in Python (20000 trials), the value is 51.7, against 56.9 in the
-package</td>
+whole-number limits of the exclusion rule. Other rules, such as the
+decision after the last cohort without waiting for every outcome, matter
+less. With its rules, written again in Python (20000 trials), the value
+is 43.2, against 37.9 in the package</td>
 </tr>
 <tr class="even">
+<td align="left">reproduce_Sun2025.R</td>
+<td align="right">1</td>
+<td align="left">The program of the authors differs from the package:
+with pending outcomes it compares the estimated number of DLTs with the
+whole-number limits of the exclusion rule. Other rules, such as the
+decision after the last cohort without waiting for every outcome, matter
+less. With its rules, written again in Python (20000 trials), the value
+is 51.7, against 56.9 in the package</td>
+</tr>
+<tr class="odd">
+<td align="left">reproduce_Sun2025.R</td>
+<td align="right">1</td>
+<td align="left">The program of the authors, run with its own seeds 1 to
+2000, gives 14.8 for PKBOIN-12 with the probabilities of Table 2, so
+that the published value does not follow from them</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Sun2025.R</td>
+<td align="right">1</td>
+<td align="left">The program of the authors, run with its own seeds 1 to
+2000, gives 14.8 for PKBOIN-12 with the probabilities of Table 2, so
+that the published value does not follow from them. With the rules of
+the program for TITE-PKBOIN-12, written again in Python, the value is
+14.7</td>
+</tr>
+<tr class="odd">
 <td align="left">reproduce_Zhou2019.R</td>
 <td align="right">16</td>
 <td align="left">The supporting information gives s1 = 9 for Table S8,
 but its U-BOIN-CD rows agree with s1 = 12, which the rows of the design
 U-BOIN use.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhou2019.R</td>
 <td align="right">12</td>
 <td align="left">Tables S4 to S6 mark a dose without any response
@@ -3547,7 +3601,7 @@ U-BOIN, efficacy prior Beta(0.05, 0.05)). The simulations of the article
 agree with the default Beta(1, 1) prior, under which these counts are
 admissible.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Zhou2019.R</td>
 <td align="right">7</td>
 <td align="left">The results of Scenario 7 of Table 3 agree with the
@@ -3555,7 +3609,7 @@ rates of Scenario 7 of Table S8 (DLT 0.03, 0.08, 0.25, 0.40, 0.55;
 efficacy 0.05, 0.25, 0.35, 0.40, 0.45), not with the rates printed in
 Table 3; the rows of the design U-BOIN use the rates of Table S8.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Zhou2019.R</td>
 <td align="right">1</td>
 <td align="left">The article prints 0.358, the value common in the BOIN
@@ -3568,12 +3622,10 @@ literature; lambda_d for the target 0.30 is 0.35852, which rounds to
 <div class="section level2">
 <h2 id="values-that-fail">Values that fail<a class="anchor" aria-label="anchor" href="#values-that-fail"></a>
 </h2>
-<p>The 105 values that fail, by script. For Kojima et al. (2024), Mu et
+<p>The 99 values that fail, by script. For Kojima et al. (2024), Mu et
 al. (2019), Takeda et al. (2022) and Zhou et al. (2022) no reason was
 found; for Takeda et al. (2018) and (2020) and Lu et al. (2025) the
-sections above describe them. Those of Zhao, Liu and Takeda (2023)
-belong to one scenario of Table 3, whose exclusion rule the article does
-not give.</p>
+sections above describe them.</p>
 <table class="table">
 <colgroup>
 <col width="17%">
@@ -3883,48 +3935,6 @@ not give.</p>
 <td align="left">0.2</td>
 <td align="left">0.06</td>
 <td align="left">0.091</td>
-</tr>
-<tr class="odd">
-<td align="left">reproduce_Zhao2023.R</td>
-<td align="left">BOIN-ET, Table 3, Scenario 3, No OD (%)</td>
-<td align="left">42</td>
-<td align="left">0.9</td>
-<td align="left">6.86</td>
-</tr>
-<tr class="even">
-<td align="left">reproduce_Zhao2023.R</td>
-<td align="left">BOIN-ET, Table 3, Scenario 3, Selection (%) DL1</td>
-<td align="left">41</td>
-<td align="left">80.7</td>
-<td align="left">8.06</td>
-</tr>
-<tr class="odd">
-<td align="left">reproduce_Zhao2023.R</td>
-<td align="left">J-iBOIN-ET, Table 3, Scenario 3, Patients DL1</td>
-<td align="left">18</td>
-<td align="left">28.3</td>
-<td align="left">1.3</td>
-</tr>
-<tr class="even">
-<td align="left">reproduce_Zhao2023.R</td>
-<td align="left">M-iBOIN-ET, Table 3, Scenario 3, Patients DL1</td>
-<td align="left">19</td>
-<td align="left">28.28</td>
-<td align="left">1.29</td>
-</tr>
-<tr class="odd">
-<td align="left">reproduce_Zhao2023.R</td>
-<td align="left">J-iBOIN-ETR, Table 3, Scenario 3, Patients DL1</td>
-<td align="left">18</td>
-<td align="left">28.3</td>
-<td align="left">1.3</td>
-</tr>
-<tr class="even">
-<td align="left">reproduce_Zhao2023.R</td>
-<td align="left">M-iBOIN-ETR, Table 3, Scenario 3, Patients DL1</td>
-<td align="left">19</td>
-<td align="left">28.28</td>
-<td align="left">1.29</td>
 </tr>
 <tr class="odd">
 <td align="left">reproduce_Zhou2022.R</td>
@@ -4421,7 +4431,7 @@ grades, and binary or continuous end points. <em>Journal of the Royal
 Statistical Society: Series C</em>, 68, 289-308.</p>
 <p>Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval
 phase I/II design incorporating pharmacokinetics outcomes to find the
-optimal biological dose. <em>Pharmaceutical Statistics</em>, 24(1),
+optimal biological dose. <em>Pharmaceutical Statistics</em>, 24(2),
 e2444.</p>
 <p>Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
 outcome simulation for efficient head-to-head comparison of adaptive
@@ -4451,7 +4461,7 @@ two-stage phase I/II trial design with backfill and joint monitoring for
 dose optimization. <em>Pharmaceutical Statistics</em>, 25, e70092.</p>
 <p>Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design
 for monotherapy and combination therapy. <em>Statistical Methods in
-Medical Research</em>. <a href="doi:10.1177/09622802261488216" class="uri">doi:10.1177/09622802261488216</a>.</p>
+Medical Research</em>, 35(12), 2597-2614. <a href="doi:10.1177/09622802261488216" class="uri">doi:10.1177/09622802261488216</a>.</p>
 <p>Zhang, L. and Yuan, Y. (2016). A Practical Bayesian Design to
 Identify the Maximum Tolerated Dose Contour for Drug Combination Trials.
 <em>Statistics in Medicine</em>, 35(27), 4924-4936.</p>
@@ -4461,7 +4471,7 @@ efficacy endpoints: iBOIN-ET. <em>Pharmaceutical Statistics</em>, 22(3),
 440-460.</p>
 <p>Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A seamless
 two-stage dose optimization design integrating backfill and adaptive
-randomization. <em>Clinical Trials</em>. <a href="doi:10.1177/17407745251350596" class="uri">doi:10.1177/17407745251350596</a>.</p>
+randomization. <em>Clinical Trials</em>, 22(4), 393-404. <a href="doi:10.1177/17407745251350596" class="uri">doi:10.1177/17407745251350596</a>.</p>
 <p>Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 patients in phase I dose-escalation trials using Bayesian optimal
 interval design (BOIN). <em>Clinical Cancer Research</em>, 30(4),

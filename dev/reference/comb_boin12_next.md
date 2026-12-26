@@ -170,6 +170,12 @@ When combinations tie and the design chooses at random, the function
 returns all of them in `next_dose`. The maximum number of cohorts is not
 checked.
 
+When neither the current combination nor one allowed for the next cohort
+is admissible, `no_candidate = "nearest"` gives the nearest admissible
+combination, which need not be a lower one even though the DLT rate
+calls for a de-escalation; a remark then says so, and
+`no_candidate = "stop"` ends the trial instead.
+
 ## References
 
 Lu, M., Zhang, J., Yuan, Y. and Lin, R. (2025). Comb-BOIN12: A

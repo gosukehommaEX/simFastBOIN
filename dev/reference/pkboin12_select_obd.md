@@ -157,16 +157,18 @@ Only the doses with at least one patient are considered. The DLT rates
 are made monotone by isotonic regression with equal weights, and the MTD
 is the dose whose estimate is closest to `target`. Among doses with the
 same estimate it is the highest one when the estimate is not above
-`target` and the lowest one otherwise, as in BOIN and in the program of
-the authors, while
+`target` and the lowest one otherwise, as in BOIN, while
 [`boin12_select_obd`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin12_select_obd.md)
-always takes the highest one. The mean PK values are made monotone by
-isotonic regression with the numbers of patients as weights, and the
-lowest dose of the selection follows from `pk_min_rule`, ties to the
-lower dose. When it is above the MTD, the MTD becomes the only
-candidate. The OBD is the admissible dose between the two, not excluded
-for its PK values, with the highest estimate of the utility, ties to the
-lower dose. When there is none, no OBD is selected.
+always takes the highest one. The program of the authors breaks ties in
+the same way, but it gives the doses without patients the rate `target`
+in the isotonic regression, which can change the MTD, and it always
+selects a dose. The mean PK values are made monotone by isotonic
+regression with the numbers of patients as weights, and the lowest dose
+of the selection follows from `pk_min_rule`, ties to the lower dose.
+When it is above the MTD, the MTD becomes the only candidate. The OBD is
+the admissible dose between the two, not excluded for its PK values,
+with the highest estimate of the utility, ties to the lower dose. When
+there is none, no OBD is selected.
 
 The results of Sun and Tu (2025) follow `"closest_below"`. With
 `"closest"` a dose just below the target exposure is often passed over
@@ -176,7 +178,7 @@ for the next higher one, even when its utility is higher.
 
 Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
 I/II design incorporating pharmacokinetics outcomes to find the optimal
-biological dose. Pharmaceutical Statistics, 24(1), e2444.
+biological dose. Pharmaceutical Statistics, 24(2), e2444.
 [doi:10.1002/pst.2444](https://doi.org/10.1002/pst.2444)
 
 ## See also

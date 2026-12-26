@@ -268,12 +268,18 @@ which the PK exclusion rule applies. Defaults to 6.</p></dd>
   decisions again, at the entry of the first patient of every cohort. With
   <code>tie_break = "random"</code> the function returns all tied doses in
   <code>next_dose</code>. The maximum number of cohorts is not checked.</p>
+<p>The exclusion for the DLTs follows the formula of the article for the
+  estimated number of DLTs. While patients are under assessment it can
+  exclude a dose, and stop the trial at the lowest one, earlier than Table 1
+  of the article, which counts the observed DLTs; see
+  <code><a href="tite_pkboin12_simulate.html">tite_pkboin12_simulate</a></code>. The dose is admissible again when the
+  patients complete the assessment without a DLT.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
   I/II design incorporating pharmacokinetics outcomes to find the optimal
-  biological dose. Pharmaceutical Statistics, 24(1), e2444.
+  biological dose. Pharmaceutical Statistics, 24(2), e2444.
   <a href="https://doi.org/10.1002/pst.2444" class="external-link">doi:10.1002/pst.2444</a></p>
     </div>
     <div class="section level2">

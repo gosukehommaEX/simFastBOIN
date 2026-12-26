@@ -159,11 +159,17 @@ given, `tox_score` and `resp_score`, and the mean normalized scores,
 When the mean toxicity score lies between `lambda1` and `lambda2` and
 the mean efficacy score is at most `eta1`, the design goes to the dose
 with the highest mean efficacy score among the current dose and its
-neighbors, and a tie is broken at random: `next_dose` then holds all
-tied doses. The maximum number of cohorts is not checked.
+neighbors, an untried higher dose being preferred, and a tie is broken
+at random: `next_dose` then holds all tied doses. The maximum number of
+cohorts is not checked.
 [`gboin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_decision_table.md)
 gives the limits of the decision in advance for every number of
 patients.
+
+When the design calls for an escalation and no higher dose is
+admissible, the next cohort stays at the current dose, even when its
+response data exclude it; when its DLT data exclude it, the next cohort
+goes to the highest admissible dose below it.
 
 ## References
 

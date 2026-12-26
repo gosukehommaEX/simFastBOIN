@@ -200,8 +200,9 @@ method, which is a list with components
 
 - note:
 
-  Further remarks, for example when the dose of the rule is excluded; a
-  character vector that can be empty.
+  Further remarks: when the dose of the rule is excluded, which data
+  exclude a dose, and the events and patients in the data that are not
+  counted; a character vector that can be empty.
 
 - backfill:
 
@@ -217,7 +218,11 @@ method, which is a list with components
 
   Data frame with one row per dose: patients, patients with a pending
   assessment, events observed, the estimates behind the decision,
-  whether the dose is excluded and its status.
+  whether the dose is excluded and, in `status`, one or more of
+  `"current"`, `"excluded"`, `"backfill"` (the dose for a patient who
+  arrives now) and `"next"` (the dose of the next cohort), or
+  `"not treated"`. A dose without patients is excluded as well when a
+  lower dose is excluded for its DLT data.
 
 - rules, dims, settings:
 
@@ -247,6 +252,24 @@ the rates at their arrival. The function does not know the number of
 cohorts of the design: it does not end the trial at the last cohort, and
 it does not choose the backfill dose for the `backfill_extension` of the
 simulations.
+
+As in
+[`sim_bf_boin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et.md),
+one DLT in 3 patients at the current dose always leads to a stay, even
+when 1 / 3 is above the de-escalation boundary that is shown. The
+probabilities of the exclusion rules count the patients still under
+assessment as patients without the event, so that a dose can be excluded
+early for its response data. When no higher dose is admissible the next
+cohort stays at the current dose, even if the response data exclude it;
+if the DLT data exclude it, the next cohort goes to the highest
+admissible dose below it. Doses are excluded at the decisions only:
+while the design waits, a remark tells when the data observed so far
+would exclude a dose for its DLTs.
+
+The backfill doses follow from the last decision, not from the dose that
+was given after it. When the last cohort was treated at a lower dose
+than the design had called for, they can include that dose and higher
+ones.
 
 ## References
 

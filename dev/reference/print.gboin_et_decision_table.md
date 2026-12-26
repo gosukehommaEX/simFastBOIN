@@ -54,7 +54,7 @@ print(tab, cohort_size = 3)
 #> Low toxicity if total score <=  0.5 1.0 1.5  2.5  3.0  3.5
 #> High toxicity if total score >= 2.0 3.5 5.5  7.0  8.5 10.5
 #> Excluded for toxicity if >=     3.5 6.0 8.0 10.0 11.5 13.5
-#> High efficacy if total score >= 2.5 4.5 7.0  9.0 11.5 13.5
+#> High efficacy if total score >= 2.5 5.0 7.0  9.5 11.5 14.0
 #> Excluded for efficacy if <=      NA  NA 0.0  1.0  2.0  3.0
 #> 
 #> High toxicity: de-escalate. Toxicity not high, efficacy high: stay.

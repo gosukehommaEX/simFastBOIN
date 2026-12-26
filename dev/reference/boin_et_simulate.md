@@ -214,22 +214,28 @@ dose. The trial stops early when no dose is admissible, or when the dose
 should be lowered and no admissible dose is found at or below the
 intended one. When the intended dose is not admissible, an escalation
 moves to the lowest admissible dose above it, which can only skip a dose
-excluded by its response data (the next cohort stays when there is
-none), and a stay or a de-escalation moves to the highest admissible
-dose below it. An escalation from the highest dose stays there, or ends
-the trial when that dose is not admissible. The trial also ends once a
-dose has `n_earlystop` patients. These two ends are not early stops: the
-OBD is still selected.
+excluded by its response data, and a stay or a de-escalation moves to
+the highest admissible dose below it. When there is no admissible dose
+for an escalation, the next cohort stays at the current dose, even when
+its response data exclude it; when its DLT data exclude it, the next
+cohort goes to the highest admissible dose below it. An escalation from
+the highest dose stays there, or ends the trial when that dose is not
+admissible. The trial also ends once a dose has `n_earlystop` patients.
+These two ends are not early stops: the OBD is still selected.
 
 These are the rules of
 [`boinet::boinet()`](https://rdrr.io/pkg/boinet/man/boinet.html) with
-two changes, which follow Takeda et al. (2018), who do not allow dose
-skipping during escalation, and the later rules of the same group
-(Takeda et al., 2025, and the 'bfboinet' package). In 'boinet', a dose
-excluded by its DLT data does not exclude the doses above it, so that an
-escalation can skip it and reach an untried dose, and an escalation from
-the highest dose stays there even when it is excluded.
-`boinet_compatible = TRUE` applies these rules of 'boinet'.
+three changes. The first two follow Takeda et al. (2018), who do not
+allow dose skipping during escalation, and the later rules of the same
+group (Takeda et al., 2025, and the 'bfboinet' package). In 'boinet', a
+dose excluded by its DLT data does not exclude the doses above it, so
+that an escalation can skip it and reach an untried dose, and an
+escalation from the highest dose stays there even when it is excluded.
+The third one keeps the next cohort away from a dose that the DLT data
+exclude; 'boinet' stays there. `boinet_compatible = TRUE` applies the
+rules of 'boinet', also for the boundaries, which that package takes
+from a grid with the rounding errors of the computer, see
+[`boin_et_boundary`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_boundary.md).
 
 Each patient draws two uniform variates in enrollment order, the first
 for the DLT and the second for the response, and a tie under the rule

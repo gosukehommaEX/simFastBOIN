@@ -404,12 +404,12 @@ oc
 #>                         DL1  DL2  DL3  DL4 Total / No OBD
 #> True toxicity score (%) 7.7 22.3 31.7 50.3               
 #> True efficacy score (%) 8.3 38.3 63.3 68.3               
-#> OBD selected (%)        2.0 31.4 59.3  2.8            4.5
-#> Patients treated        4.4 10.6 13.3  1.3           29.5
-#> Toxicity score          0.3  2.3  4.3  0.7            7.6
-#> Efficacy score          0.4  4.1  8.4  0.9           13.8
+#> OBD selected (%)        1.9 32.0 58.6  3.2            4.3
+#> Patients treated        4.4 10.3 13.1  1.7           29.6
+#> Toxicity score          0.3  2.3  4.2  0.9            7.7
+#> Efficacy score          0.4  3.9  8.3  1.2           13.8
 #> 
-#> Trials stopped early: 4.5%
+#> Trials stopped early: 4.3%
 
 # The same trials with the OBD selection of the article
 sim_gboin_et(
@@ -420,5 +420,5 @@ sim_gboin_et(
   est_method = "fp_linear", min_obd_sample = 6, seed = 123
 )$sel_percent
 #>  DL1  DL2  DL3  DL4 
-#>  0.7 31.3 60.6  2.1 
+#>  0.6 30.7 61.4  2.7 
 ```

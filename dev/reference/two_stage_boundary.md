@@ -119,9 +119,10 @@ two-stage phase I/II trial design with backfill and joint monitoring for
 dose optimization. Pharmaceutical Statistics, 25, e70092.
 [doi:10.1002/pst.70092](https://doi.org/10.1002/pst.70092)
 
-Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2025). BOP2-FE:
+Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2026). BOP2-FE:
 Bayesian optimal phase II design with futility and efficacy-stopping
-boundaries. Journal of Biopharmaceutical Statistics, 1-18.
+boundaries. Journal of Biopharmaceutical Statistics, 36(5), 1100-1117.
+[doi:10.1080/10543406.2025.2558142](https://doi.org/10.1080/10543406.2025.2558142)
 
 ## See also
 

@@ -167,7 +167,8 @@ Defaults to <code>c(1, 1)</code>.</p></dd>
   the lower dose has a higher posterior probability of excessive toxicity
   than the higher dose, the two probabilities are made monotone by isotonic
   regression first, that is, both are replaced by their mean weighted by the
-  numbers of patients. The article does not state the weights.</p>
+  numbers of patients. The article states neither the weights nor the priors
+  <code>prior_tox</code> and <code>prior_resp</code>.</p>
 <p>When both doses are admissible, the first rule selects the lower dose if
   the response rate of the higher dose exceeds that of the lower dose by no
   more than <code>margin</code>, and the higher dose otherwise. The formula in the
@@ -183,7 +184,7 @@ Defaults to <code>c(1, 1)</code>.</p></dd>
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless Two-Stage
   Dose Optimization Design Integrating Backfill and Adaptive Randomization.
-  Clinical Trials. <a href="https://doi.org/10.1177/17407745251350596" class="external-link">doi:10.1177/17407745251350596</a></p>
+  Clinical Trials, 22(4), 393-404. <a href="https://doi.org/10.1177/17407745251350596" class="external-link">doi:10.1177/17407745251350596</a></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

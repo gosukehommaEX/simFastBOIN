@@ -226,7 +226,10 @@ subtherapeutic. Defaults to <code>0.6 * target_resp</code>.</p></dd>
   and <code>b_resp</code>, not the rates with these values. The probability of
   an incorrect decision is the formula of Appendix A.1, which takes
   <code>Bin(n * lambda2 - 1)</code> for the probability of a DLT rate below
-  <code>lambda2</code>, as for the BOIN-ET design.</p>
+  <code>lambda2</code>, as for the BOIN-ET design. When <code>n * lambda2</code> is not
+  a whole number this is slightly less than the probability of the decision
+  rule itself; the formula is kept, because Table 2 of the article follows
+  it.</p>
 <p>For the M-iBOIN-ET design the boundaries are the closed forms of the
   article. They are not restricted to the ranges above, and where they are
   negative an observed rate of zero still counts as at most the boundary;

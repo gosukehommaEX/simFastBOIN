@@ -233,17 +233,23 @@ relaxed for the safety stopping rule. Defaults to 0.05.</p></dd>
   as soon as the rules of TITE-BOIN allow a decision. Until then a patient
   who arrives is backfilled. Doses once eliminated stay eliminated, so the
   function applies the elimination rule at the entry of every earlier
-  patient, as the simulations do. The maximum numbers of cohorts and of
+  patient, as the simulations do. A patient who arrived and was not enrolled
+  is not in the data, so a dose that was eliminated at such an arrival only
+  is not taken as eliminated later. The maximum numbers of cohorts and of
   patients are not checked.</p>
 <p>Without a backfilled patient at a lower dose the decision is that of
   <code><a href="tite_boin_decision_table.html">tite_boin_decision_table</a></code> with
   <code>method = "imputation"</code>.</p>
+<p>Chen et al. (2026) allow a patient to be backfilled at a dose with at most
+  \(n_{cap}\) patients. The function asks for fewer than <code>n_cap</code>
+  patients, the rule of Zhao et al. (2024), so that a dose does not take more
+  than <code>n_cap</code> patients by backfilling.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
   Optimization Design Accommodating Backfill and Late-Onset Toxicity.
-  Therapeutic Innovation and Regulatory Science.
+  Therapeutic Innovation and Regulatory Science, 60(6), 1848-1860.
   <a href="https://doi.org/10.1007/s43441-026-00994-0" class="external-link">doi:10.1007/s43441-026-00994-0</a></p>
     </div>
     <div class="section level2">
@@ -274,6 +280,7 @@ relaxed for the safety stopping rule. Defaults to 0.05.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   3 of the 3 patients at dose 2 are still under assessment, and the rules of</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   'max_pending_ratio', 'min_completed' and 'min_follow_up' ask for more</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   follow-up before the next cohort.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Not counted: 1 DLT after 'time', 2 responses after 'time'.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Backfill: a patient who arrives now is treated at dose 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Dose 1 is the highest dose below the current one that is open: a response</span>

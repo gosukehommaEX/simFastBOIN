@@ -56,10 +56,14 @@ and
 have a [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method.
 The functions take the arguments of the simulation function of the
 design, apply the same rules and were compared with the simulated trials
-decision by decision (see the last section). None of them knows the
-planned number of cohorts, so the trial ends after the last one whatever
-the function returns; the selection of the dose is then left to the
-`*_select_*()` functions.
+decision by decision (see the last section). Two of them know the
+planned size of the trial,
+[`waterfall_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/waterfall_next.md)
+from `n_cohort` and
+[`two_stage_bf_boin_et_next()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_bf_boin_et_next.md)
+from `n_escalation`. The others do not, so the trial ends after the last
+cohort whatever the function returns; the selection of the dose is then
+left to the `*_select_*()` functions.
 
 ## A table with total scores
 
@@ -85,7 +89,7 @@ print(get_table, cohort_size = 3)
 #> Low toxicity if total score <=  0.5 1.0 1.5  2.5  3.0  3.5
 #> High toxicity if total score >= 2.0 3.5 5.5  7.0  8.5 10.5
 #> Excluded for toxicity if >=     3.5 6.0 8.0 10.0 11.5 13.5
-#> High efficacy if total score >= 2.5 4.5 7.0  9.0 11.5 13.5
+#> High efficacy if total score >= 2.5 5.0 7.0  9.5 11.5 14.0
 #> Excluded for efficacy if <=      NA  NA 0.0  1.0  2.0  3.0
 #> 
 #> High toxicity: de-escalate. Toxicity not high, efficacy high: stay.
@@ -346,10 +350,11 @@ The functions run the C++ code of the simulation engines. To check the
 way from the data of a trial to that code, a copy of the engines
 recorded the patients of simulated trials, and the functions were asked
 for every decision and for the dose of every backfilled patient of these
-trials, in several settings per design: no answer differed. With another
-target DLT rate the comparison found differences, so it does notice
-wrong decisions. The tests of the package repeat it for three trials of
-every design.
+trials, in several settings per design. One answer differed: a dose had
+been eliminated when a patient arrived who was not enrolled, which the
+data of the patients do not show. With another target DLT rate the
+comparison found many differences, so it does notice wrong decisions.
+The tests of the package repeat it for three trials of every design.
 [`gboin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_decision_table.md)
 and
 [`tite_boin_et_decision_table()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_decision_table.md)

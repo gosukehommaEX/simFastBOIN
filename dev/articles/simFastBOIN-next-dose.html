@@ -270,9 +270,12 @@ for the doses of the second</td>
 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method. The functions take the arguments of the
 simulation function of the design, apply the same rules and were
 compared with the simulated trials decision by decision (see the last
-section). None of them knows the planned number of cohorts, so the trial
-ends after the last one whatever the function returns; the selection of
-the dose is then left to the <code>*_select_*()</code> functions.</p>
+section). Two of them know the planned size of the trial,
+<code><a href="../reference/waterfall_next.html">waterfall_next()</a></code> from <code>n_cohort</code> and
+<code><a href="../reference/two_stage_bf_boin_et_next.html">two_stage_bf_boin_et_next()</a></code> from <code>n_escalation</code>.
+The others do not, so the trial ends after the last cohort whatever the
+function returns; the selection of the dose is then left to the
+<code>*_select_*()</code> functions.</p>
 </div>
 <div class="section level2">
 <h2 id="a-table-with-total-scores">A table with total scores<a class="anchor" aria-label="anchor" href="#a-table-with-total-scores"></a>
@@ -297,7 +300,7 @@ scores for every number of patients.</p>
 <span><span class="co">#&gt; Low toxicity if total score &lt;=  0.5 1.0 1.5  2.5  3.0  3.5</span></span>
 <span><span class="co">#&gt; High toxicity if total score &gt;= 2.0 3.5 5.5  7.0  8.5 10.5</span></span>
 <span><span class="co">#&gt; Excluded for toxicity if &gt;=     3.5 6.0 8.0 10.0 11.5 13.5</span></span>
-<span><span class="co">#&gt; High efficacy if total score &gt;= 2.5 4.5 7.0  9.0 11.5 13.5</span></span>
+<span><span class="co">#&gt; High efficacy if total score &gt;= 2.5 5.0 7.0  9.5 11.5 14.0</span></span>
 <span><span class="co">#&gt; Excluded for efficacy if &lt;=      NA  NA 0.0  1.0  2.0  3.0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; High toxicity: de-escalate. Toxicity not high, efficacy high: stay.</span></span>
@@ -523,10 +526,12 @@ sampling of <code><a href="../reference/mab_boin_next.html">mab_boin_next()</a><
 the way from the data of a trial to that code, a copy of the engines
 recorded the patients of simulated trials, and the functions were asked
 for every decision and for the dose of every backfilled patient of these
-trials, in several settings per design: no answer differed. With another
-target DLT rate the comparison found differences, so it does notice
-wrong decisions. The tests of the package repeat it for three trials of
-every design. <code><a href="../reference/gboin_et_decision_table.html">gboin_et_decision_table()</a></code> and
+trials, in several settings per design. One answer differed: a dose had
+been eliminated when a patient arrived who was not enrolled, which the
+data of the patients do not show. With another target DLT rate the
+comparison found many differences, so it does notice wrong decisions.
+The tests of the package repeat it for three trials of every design.
+<code><a href="../reference/gboin_et_decision_table.html">gboin_et_decision_table()</a></code> and
 <code><a href="../reference/tite_boin_et_decision_table.html">tite_boin_et_decision_table()</a></code> were compared with the
 functions in the same way, and the first with a separate calculation in
 Python.</p>

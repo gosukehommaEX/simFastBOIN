@@ -21,6 +21,7 @@ print(x, digits = 3, ...)
   [`be_boin_next`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/be_boin_next.md),
   [`bf_boin_et_next`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bf_boin_et_next.md),
   [`mab_boin_next`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/mab_boin_next.md),
+  [`two_stage_bf_boin_et_next`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/two_stage_bf_boin_et_next.md),
   [`tite_boin_et_next`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_et_next.md),
   [`gboin_et_next`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/gboin_et_next.md),
   [`tite_gboin_et_next`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_gboin_et_next.md),

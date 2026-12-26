@@ -199,8 +199,8 @@ same seed and the same exclusion rules, a prior effective sample size of
 [`boin_et_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_simulate.md)
 one by one.
 
-The defaults of the exclusion rules are those of Section 2.4 of Zhao et
-al. (2023), which differ from the defaults of
+The defaults of the exclusion rules are those of Section 2.2.4 of Zhao
+et al. (2023), which differ from the defaults of
 [`boin_et_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_simulate.md):
 a dose is excluded when the posterior probability of a DLT probability
 below `target`, or that of a response probability above `target_resp`,
@@ -209,9 +209,13 @@ without response among its first 3 patients is excluded for its response
 data, because the posterior probability is \\0.5^4 = 0.0625\\. In the
 ten scenarios of the article, about 30 to 70 percent of the trials of
 the joint design then end without an optimal dose. The operating
-characteristics in Table 3 of the article do not show this; apart from
-Scenarios 2 and 3 they agree with simulations without exclusion rules.
-`cutoff_eli_resp = 0.99`, the default of
+characteristics in Table 3 of the article do not show this. They agree
+with simulations without exclusion rules, apart from Scenarios 2 and 3
+and from the trials without an optimal dose of the joint design in
+Scenario 7. All of them agree with a rule that the article does not
+describe: a trial ends when the posterior probability of a DLT
+probability below 0.30 at the lowest dose is below about 0.2 while this
+is the current dose. `cutoff_eli_resp = 0.99`, the default of
 [`boin_et_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_et_simulate.md),
 makes the rule for the response data less strict.
 `inst/reproduce/reproduce_Zhao2023.R` compares the two settings with the

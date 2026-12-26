@@ -54,6 +54,9 @@ The labels give the boundaries, so the figure does not rely on color
 alone. They become smaller with the number of looks; enlarge the figure
 when they are hard to read.
 
+A region too low for its label is drawn without it; the print method
+gives every limit.
+
 Requires the ggplot2 package, which is only suggested by simFastBOIN
 rather than required.
 

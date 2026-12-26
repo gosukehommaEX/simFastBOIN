@@ -30,7 +30,8 @@ The trial has two parts that run side by side.
   of the current cohort has completed the assessment, the next dose
   follows the BOIN decision table applied to the completed patients at
   the current dose, backfilled ones included. Elimination is checked at
-  the same moments, at every dose.
+  the same moments, at every dose, and at the doses below the current
+  one also whenever a patient arrives while the escalation waits.
 - **Backfilling.** A patient who arrives while the escalation waits is
   treated at the highest dose below the current one that has not been
   eliminated, has fewer than `n_cap` patients (12 by default) and has a
@@ -40,12 +41,12 @@ The trial has two parts that run side by side.
 - **Conflicts.** When the data of a backfilled dose call for a more
   cautious decision than those of the current dose (Table 2 of Zhao et
   al., 2024), the decision is taken from the data pooled from that dose
-  up to the current one.
+  up to the current one, also when the current dose is eliminated.
 
 The trial ends when the escalation has treated `n_cohort` cohorts, when
 `n_earlystop` patients, backfilled ones included, have been treated at
 the current dose and the decision is to stay, or when the lowest dose is
-eliminated.
+eliminated, also while the escalation waits.
 
 ## Operating characteristics of BF-BOIN
 
@@ -80,22 +81,22 @@ oc_bf
 #>                         DL1  DL2  DL3  DL4  DL5 Total / No MTD
 #> True DLT rate (%)       4.0 12.0 25.0 43.0 63.0               
 #> True response rate (%) 10.0 20.0 30.0 45.0 58.0               
-#> MTD selected (%)        2.3 30.3 57.8  9.6  0.0            0.0
-#> Patients treated        6.0 10.8  9.8  3.7  0.5           30.8
-#>   of which backfilled   1.8  3.4  1.9  0.3  0.0            7.4
-#> Patients with DLT       0.2  1.3  2.4  1.6  0.3            5.9
+#> MTD selected (%)        2.5 30.4 57.1  9.8  0.1            0.0
+#> Patients treated        6.1 10.9  9.9  3.8  0.5           31.1
+#>   of which backfilled   1.9  3.5  2.0  0.3  0.0            7.6
+#> Patients with DLT       0.2  1.3  2.5  1.6  0.3            6.0
 #> 
 #> Doses above a true DLT rate of 0.25: DL4, DL5
-#>   Patients treated there              : 13.6%
-#>   Trials treating any patient there   : 49.5%
-#>   Trials selecting an MTD there       : 9.6%
+#>   Patients treated there              : 13.7%
+#>   Trials treating any patient there   : 50.4%
+#>   Trials selecting an MTD there       : 10%
 #> 
 #> Backfilling and timing
-#>   Trials with backfilled patients     : 85.2%
-#>   Average trial duration              : 14.2
+#>   Trials with backfilled patients     : 86.3%
+#>   Average trial duration              : 14.3
 #>   Trials in which the escalation waited: 100%
 #>   Average time the escalation waited  : 6.2
-#>   Average patients turned away        : 11.2
+#>   Average patients turned away        : 11.1
 ```
 
 Without any response no dose is opened for backfilling and the design is
@@ -126,7 +127,7 @@ colnames(comparison) <- c("MTD (%)", "Above (%)", "n below", "n at",
 round(comparison, 1)
 #>                    MTD (%) Above (%) n below n at n above n total Months
 #> BF-BOIN, Table 4      57.6       9.7    16.9  9.8     4.2    30.9   14.3
-#> BF-BOIN, simulated    57.8       9.6    16.8  9.8     4.2    30.8   14.2
+#> BF-BOIN, simulated    57.1      10.0    17.0  9.9     4.3    31.1   14.3
 #> BOIN, Table 4         56.7      12.3    11.4  8.0     4.6    23.9   14.3
 #> BOIN, simulated       57.1      11.7    11.5  8.1     4.6    24.2   14.5
 ```
@@ -164,18 +165,18 @@ do.call(sim_bf_boin_multi,
 #>    Scenario                   Item  DL1  DL2  DL3  DL4  DL5 Total / No MTD
 #>  Scenario 2      True DLT rate (%) 12.0 25.0 42.0 49.0 55.0               
 #>             True response rate (%) 20.0 30.0 40.0 50.0 60.0               
-#>                   MTD selected (%) 32.4 57.5  9.2  0.6  0.0            0.3
-#>                   Patients treated 10.4 10.0  3.9  0.6  0.0           24.8
-#>                Backfilled patients  3.0  1.8  0.3  0.0  0.0            5.2
-#>                  Patients with DLT  1.2  2.5  1.6  0.3  0.0            5.7
-#>              Trial duration (mean)                                    11.8
+#>                   MTD selected (%) 32.5 56.6  9.8  0.6  0.1            0.4
+#>                   Patients treated 10.4 10.3  3.9  0.6  0.1           25.3
+#>                Backfilled patients  2.8  1.8  0.4  0.0  0.0            5.1
+#>                  Patients with DLT  1.2  2.6  1.6  0.3  0.0            5.9
+#>              Trial duration (mean)                                    12.1
 #>  Scenario 6      True DLT rate (%) 12.0 25.0 42.0 49.0 55.0               
 #>             True response rate (%) 30.0 35.0 36.0 36.0 36.0               
-#>                   MTD selected (%) 31.5 57.3 10.4  0.5  0.0            0.3
-#>                   Patients treated 11.3 10.2  3.7  0.6  0.0           25.8
-#>                Backfilled patients  3.6  1.8  0.4  0.0  0.0            5.9
-#>                  Patients with DLT  1.4  2.6  1.5  0.3  0.0            5.8
-#>              Trial duration (mean)                                    12.0
+#>                   MTD selected (%) 31.6 58.6  8.9  0.6  0.0            0.3
+#>                   Patients treated 11.5 10.3  3.7  0.6  0.1           26.2
+#>                Backfilled patients  3.9  1.9  0.3  0.0  0.0            6.2
+#>                  Patients with DLT  1.4  2.6  1.6  0.3  0.0            6.0
+#>              Trial duration (mean)                                    12.1
 ```
 
 In a running trial,
@@ -307,18 +308,18 @@ oc_be
 #>                         DL1  DL2  DL3  DL4  DL5 Total / No MTD
 #> True DLT rate (%)       4.0 12.0 25.0 43.0 63.0               
 #> True response rate (%) 10.0 20.0 30.0 45.0 58.0               
-#> MTD selected (%)        3.5 31.6 54.1 10.4  0.4            0.0
-#> Patients treated        7.0 10.6  8.5  3.2  0.4           29.8
-#>   of which backfilled   1.9  2.8  1.2  0.2  0.0            6.1
+#> MTD selected (%)        3.4 31.7 54.1 10.4  0.4            0.0
+#> Patients treated        7.0 10.7  8.6  3.3  0.4           29.9
+#>   of which backfilled   1.9  2.8  1.2  0.2  0.0            6.2
 #> Patients with DLT       0.3  1.3  2.1  1.4  0.2            5.4
 #> 
 #> Doses above a true DLT rate of 0.25: DL4, DL5
 #>   Patients treated there              : 12.2%
-#>   Trials treating any patient there   : 49.3%
+#>   Trials treating any patient there   : 49.5%
 #>   Trials selecting an MTD there       : 10.8%
 #> 
 #> Backfilling and timing
-#>   Trials with backfilled patients     : 70.7%
+#>   Trials with backfilled patients     : 70.9%
 #>   Average trial duration              : 22.3
 #>   Trials in which the escalation waited: 99.7%
 #>   Average time the escalation waited  : 8.1
@@ -335,8 +336,8 @@ round(rbind(
                 months = oc_be$duration_mean)
 ), 1)
 #>          MTD patients backfilled months
-#> BF-BOIN 54.1     33.2        9.7   31.4
-#> BE-BOIN 54.1     29.8        6.1   22.3
+#> BF-BOIN 55.5     33.5       10.0   31.5
+#> BE-BOIN 54.1     29.9        6.2   22.3
 ```
 
 ## BARD: two doses in a second stage
@@ -392,19 +393,19 @@ oc_bard
 #>                           DL1  DL2  DL3  DL4  DL5 Total / None
 #> True DLT rate (%)         4.0 12.0 25.0 43.0 63.0             
 #> True response rate (%)   15.2 18.1 34.9 43.9 51.9             
-#> MTD selected (%)          2.7 30.6 58.2  8.3  0.1          0.0
-#> OBD by response rate (%) 22.1 23.2 50.6  3.9  0.0          0.1
-#> OBD by utility (%)       21.6 25.8 48.9  3.5  0.0          0.1
-#> Patients treated         10.4 18.6 14.8  4.4  0.4         48.6
-#> Patients in Stage 1       6.8 11.1  9.9  3.6  0.4         31.8
-#> Patients backfilled       2.5  3.6  1.9  0.2  0.0          8.3
-#> Patients in Stage 2       3.6  7.5  4.9  0.8  0.0         16.8
-#> Patients with DLT         0.4  2.3  3.7  1.9  0.3          8.6
-#> Patients with response    1.6  3.3  5.2  1.9  0.2         12.2
+#> MTD selected (%)          2.7 31.4 57.0  8.8  0.0          0.0
+#> OBD by response rate (%) 23.0 24.4 47.6  4.8  0.0          0.1
+#> OBD by utility (%)       22.5 26.5 46.5  4.3  0.0          0.1
+#> Patients treated         10.5 18.6 14.6  4.4  0.5         48.4
+#> Patients in Stage 1       6.8 11.0  9.7  3.6  0.5         31.5
+#> Patients backfilled       2.5  3.6  1.9  0.3  0.0          8.2
+#> Patients in Stage 2       3.7  7.5  4.9  0.8  0.0         16.9
+#> Patients with DLT         0.4  2.3  3.6  1.9  0.3          8.5
+#> Patients with response    1.6  3.3  5.0  1.9  0.2         12.1
 #> 
 #> Trials that compare two doses         : 97.3%
-#> Average duration (Stage 1 + Stage 2)  : 20.9 (14.3 + 6.6)
-#> Imbalance of the factors (% points)   : X1* 4.3, X2* 4.1, X3 12.4
+#> Average duration (Stage 1 + Stage 2)  : 20.8 (14.2 + 6.6)
+#> Imbalance of the factors (% points)   : X1* 4.3, X2* 4.1, X3 12.8
 #> Difference in the numbers of patients : 0.9
 ```
 
@@ -428,10 +429,10 @@ bard_metrics <- function(oc) {
 }
 round(rbind("BARD" = bard_metrics(oc_bard), "BOIN-SR" = bard_metrics(oc_sr)), 1)
 #>         Patients Months OBD by response, DL3 (%) OBD by utility, DL3 (%)
-#> BARD        48.6   20.9                     50.6                    48.9
+#> BARD        48.4   20.8                     47.6                    46.5
 #> BOIN-SR     63.7   28.7                     50.2                    50.1
 #>         Imbalance X1 Imbalance X3
-#> BARD             4.3         12.4
+#> BARD             4.3         12.8
 #> BOIN-SR         12.3         12.4
 ```
 
@@ -525,8 +526,8 @@ all.equal(no_backfill$n_pts_dose, plain_boin$n_pts_dose)
   TITE-BOIN engines, as shown above.
 - `inst/reproduce/reproduce_Zhao2025.R` sets BARD, BOIN-SR and the full
   Pocock-Simon randomization beside Tables 3, 4, S1 to S3 and S6 to S8
-  of Zhao, Liu, Lin and Yuan (2025): 456 of the 464 values lie within
-  simulation error and the 8 others are explained, by differences equal
+  of Zhao, Liu, Lin and Yuan (2025): 458 of the 464 values lie within
+  simulation error and the 6 others are explained, by differences equal
   to the margin of 0.05, which the article compares in double precision,
   and by misprints in the supporting information. The version of BARD
   with a Bayesian logistic regression model in stage 1 is not part of
@@ -547,11 +548,12 @@ Interval Design (BOIN). *Clinical Cancer Research*, 30(4), 673-679.
 
 Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 Optimization Design Accommodating Backfill and Late-Onset Toxicity.
-*Therapeutic Innovation and Regulatory Science*.
+*Therapeutic Innovation and Regulatory Science*, 60(6), 1848-1860.
 
 Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless
 Two-Stage Dose Optimization Design Integrating Backfill and Adaptive
-Randomization. *Clinical Trials*. <doi:10.1177/17407745251350596>.
+Randomization. *Clinical Trials*, 22(4), 393-404.
+<doi:10.1177/17407745251350596>.
 
 Pocock, S. J. and Simon, R. (1975). Sequential Treatment Assignment with
 Balancing for Prognostic Factors in the Controlled Clinical Trial.

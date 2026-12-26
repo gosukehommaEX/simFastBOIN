@@ -350,7 +350,8 @@ least `eta1` up to the current dose (escalation), the dose below it
 (stay) or two doses below it (de-escalation). A dose with
 `n_elimination` patients is excluded for good, together with every
 higher dose, when the posterior probability of a DLT rate above `target`
-exceeds `cutoff_eli`.
+exceeds `cutoff_eli`, where the patients still under assessment count as
+patients without a DLT.
 
 The escalation ends for one of these reasons (`stop_reason`):
 `"no_admissible_dose"` when every dose is excluded, which also ends the
@@ -373,13 +374,38 @@ for futility earlier, and `claim_percent` tells how often its efficacy
 was claimed. The outcomes of Stage 2 are `"no_stage2"`, `"futility"`,
 `"efficacy"` and `"completed"`.
 
-**Differences from the 'bfboinet' package.** The rules above follow the
-article. With `bfboinet_compatible = TRUE` the trials follow
+**Differences from the article.** The rules above follow Section 2.1.3
+of the article, except for these four, which are those of version 1.1.0
+of the 'bfboinet' package:
+
+- One DLT in 3 patients never leads to a de-escalation. In the article
+  every DLT rate above `lambda2` does. The two rules differ for a
+  `target` of about 0.28 and below, where 1 / 3 is above `lambda2`.
+
+- When the dose with the highest utility has `n_earlystop` patients, the
+  patients are backfilled to the open dose with the next highest
+  utility. In the article the backfilling stops.
+
+- The escalation ends as soon as the dose of the next cohort has
+  `n_earlystop` patients. In the article it ends when the current dose
+  has them and is recommended again, and nothing is said about a return
+  to another dose with that many patients.
+
+- The article does not say how the patients still under assessment count
+  when a dose is excluded.
+
+**Differences from the 'bfboinet' package.** With
+`bfboinet_compatible = TRUE` the trials follow
 [`bfboinet::get.oc.backboinet_rp2()`](https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet_rp2.html)
-instead:
+in these points as well:
 
 - The candidate doses are chosen with the outcomes known at the last
   decision of Stage 1, although the trial waits for the others.
+
+- For the second candidate, the DLT rates behind the utilities are made
+  monotone over the doses below the MTD only, without the rate of the
+  MTD, and a dose with fewer than `n_elimination` patients is left out
+  as well when its DLT data meet the exclusion rule.
 
 - With `backfill = "equal"` and only one dose \\j\\ left to choose, the
   dose is drawn from 1, ..., \\j\\, because of the behavior of

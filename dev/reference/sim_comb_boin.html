@@ -79,12 +79,12 @@
 <span>  offset <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  titration <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  bound_mtd <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  dose_set <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  explore_deescalation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  overdose_cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  keep_trials <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">123</span>,</span>
+<span>  dose_set <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  explore_deescalation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  paired <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -166,23 +166,6 @@ Defaults to <code>FALSE</code>.</p></dd>
 to be below the de-escalation boundary. Defaults to <code>FALSE</code>.</p></dd>
 
 
-<dt id="arg-dose-set">dose_set<a class="anchor" aria-label="anchor" href="#arg-dose-set"></a></dt>
-<dd><p>Logical matrix or <code>NULL</code>. The combinations that belong to the trial,
-<code>TRUE</code> for those that can be given, with the shape of <code>p_true</code>.
-Defaults to <code>NULL</code>, the full matrix. A smaller set gives the BOIN-CS
-design of Chen, Zhou and colleagues (2026). The set must hold the lowest
-combination and the starting one, and every combination above the lowest
-must have one of the set one level lower of drug A or of drug B, to which
-the design can de-escalate.</p></dd>
-
-
-<dt id="arg-explore-deescalation">explore_deescalation<a class="anchor" aria-label="anchor" href="#arg-explore-deescalation"></a></dt>
-<dd><p>Logical scalar. When a de-escalation can go to a combination that has
-treated patients and to one that has not, go to the latter, as in the
-BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
-<code>FALSE</code>.</p></dd>
-
-
 <dt id="arg-overdose-cutoff">overdose_cutoff<a class="anchor" aria-label="anchor" href="#arg-overdose-cutoff"></a></dt>
 <dd><p>Numeric scalar or <code>NULL</code>. Combinations whose true DLT probability
 exceeds this value count as overdoses in the <code>overdose</code> component of
@@ -202,6 +185,25 @@ Defaults to <code>FALSE</code>.</p></dd>
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
 <dd><p>Integer scalar or <code>NULL</code>. Random seed. The state of the calling session
 is restored on exit. Defaults to 123.</p></dd>
+
+
+<dt id="arg-dose-set">dose_set<a class="anchor" aria-label="anchor" href="#arg-dose-set"></a></dt>
+<dd><p>Logical matrix or <code>NULL</code>. The combinations that belong to the trial,
+<code>TRUE</code> for those that can be given, with the shape of <code>p_true</code>.
+Defaults to <code>NULL</code>, the full matrix. A smaller set gives the BOIN-CS
+design of Chen, Zhou and colleagues (2026). The set must hold the lowest
+combination and the starting one, and every combination above the lowest
+must have one of the set one level lower of drug A or of drug B, to which
+the design can de-escalate. The article asks only that the set is connected
+by steps of one level. Leave out the levels of a drug that the trial does
+not use, so that the lowest combination is level 1 of both drugs.</p></dd>
+
+
+<dt id="arg-explore-deescalation">explore_deescalation<a class="anchor" aria-label="anchor" href="#arg-explore-deescalation"></a></dt>
+<dd><p>Logical scalar. When a de-escalation can go to a combination that has
+treated patients and to one that has not, go to the latter, as in the
+BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
+<code>FALSE</code>.</p></dd>
 
 
 <dt id="arg-paired">paired<a class="anchor" aria-label="anchor" href="#arg-paired"></a></dt>
@@ -273,11 +275,13 @@ Defaults to <code>FALSE</code>.</p></dd>
 <p><code>dose_set</code> restricts the trial to a selected set of combinations, the
   BOIN-CS design of Chen, Zhou and colleagues (2026), and
   <code>explore_deescalation</code> adds the de-escalation rule of their BOIN-CE
-  design; see <code><a href="comb_boin_simulate.html">comb_boin_simulate</a></code>. When <code>p_true</code> gives the
-  DLT probability of a combination outside the set and that one is closest
-  to the target, <code>true_mtd</code> holds it, and no trial can select it, as in
-  the article. Set the combinations outside the set to <code>NA</code> to measure
-  the trials against the best combination of the set instead.</p>
+  design; see <code><a href="comb_boin_simulate.html">comb_boin_simulate</a></code>, also for the two points in
+  which the rules differ from the wording of the article. When
+  <code>p_true</code> gives the DLT probability of a combination outside the set
+  and that one is closest to the target, <code>true_mtd</code> holds it, and no
+  trial can select it, as in the article. Set the combinations outside the
+  set to <code>NA</code> to measure the trials against the best combination of the
+  set instead.</p>
 <p>This design searches for a single MTD combination; the waterfall design of
   Zhang and Yuan (2016), which searches for the MTD contour, is provided by
   <code><a href="sim_waterfall.html">sim_waterfall</a></code>.</p>

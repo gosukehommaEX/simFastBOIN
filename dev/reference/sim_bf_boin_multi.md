@@ -318,16 +318,16 @@ oc
 #>    Scenario                   Item  DL1  DL2  DL3  DL4  DL5 Total / No MTD
 #>  Scenario 2      True DLT rate (%) 12.0 25.0 42.0 49.0 55.0               
 #>             True response rate (%) 20.0 30.0 40.0 50.0 60.0               
-#>                   MTD selected (%) 30.0 59.5  9.0  0.5  0.0            1.0
-#>                   Patients treated 10.8 10.9  3.9  0.6  0.0           26.2
-#>                Backfilled patients  3.2  2.2  0.3  0.0  0.0            5.7
-#>                  Patients with DLT  1.3  2.7  1.6  0.3  0.0            5.9
-#>              Trial duration (mean)                                    11.9
+#>                   MTD selected (%) 32.0 56.5 11.0  0.0  0.0            0.5
+#>                   Patients treated 10.8 10.2  3.7  0.5  0.0           25.2
+#>                Backfilled patients  2.9  1.8  0.3  0.0  0.0            5.0
+#>                  Patients with DLT  1.4  2.6  1.4  0.3  0.0            5.7
+#>              Trial duration (mean)                                    11.7
 #>  Scenario 6      True DLT rate (%) 12.0 25.0 42.0 49.0 55.0               
 #>             True response rate (%) 30.0 35.0 36.0 36.0 36.0               
-#>                   MTD selected (%) 29.5 59.0 11.0  0.0  0.0            0.5
-#>                   Patients treated 11.6 10.8  3.7  0.4  0.0           26.5
-#>                Backfilled patients  3.7  2.2  0.3  0.0  0.0            6.2
-#>                  Patients with DLT  1.4  2.8  1.5  0.3  0.0            5.9
-#>              Trial duration (mean)                                    11.9
+#>                   MTD selected (%) 28.0 64.0  7.5  0.5  0.0            0.0
+#>                   Patients treated 12.1 11.3  3.8  0.5  0.0           27.7
+#>                Backfilled patients  4.3  2.2  0.4  0.0  0.0            6.9
+#>                  Patients with DLT  1.3  2.9  1.6  0.3  0.0            6.2
+#>              Trial duration (mean)                                    12.2
 ```

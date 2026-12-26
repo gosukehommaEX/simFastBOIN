@@ -192,8 +192,16 @@ in three points: only DLT data exclude a dose, the escalation ends as
 soon as the dose of the next cohort has `n_earlystop` patients, and
 every backfilled patient is assigned from the rates at the time of
 arrival. A cohort is smaller than `cohort_size` when fewer patients are
-missing to `n_earlystop` at its dose or to `n_escalation`; a remark then
-tells how many can be treated.
+left before `n_earlystop` is reached at its dose or `n_escalation` in
+the trial; a remark then tells how many can be treated.
+
+As in
+[`sim_two_stage_bf_boin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_two_stage_bf_boin_et.md),
+one DLT in 3 patients at the current dose always leads to a stay, even
+when 1 / 3 is above the de-escalation boundary that is shown. The
+backfill doses follow from the last decision, not from the dose that was
+given after it: when the last cohort was treated at a lower dose than
+the design had called for, they can include that dose and higher ones.
 
 With `backfill = "equal"` the dose of a backfilled patient is drawn with
 the random number generator of R when several doses are open: call
@@ -246,6 +254,7 @@ two_stage_bf_boin_et_next(target = 0.30, target_resp = 0.25,
 #> Decision: wait before treating the next cohort
 #>   2 of the 3 patients of the last cohort at dose 3 are still under assessment
 #>   for DLTs.
+#>   Not counted: 1 patient who entered after 'time', 1 response after 'time'.
 #> 
 #> Backfill: a patient who arrives now is treated at dose 2
 #>   Of doses 1 and 2, which are open for backfilling, dose 2 has the highest

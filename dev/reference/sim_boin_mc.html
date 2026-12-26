@@ -273,9 +273,9 @@ package calls them <code>ppsi10</code> and <code>ppsi01</code>.</p></dd>
 
 <dt id="arg-backfill-extension">backfill_extension<a class="anchor" aria-label="anchor" href="#arg-backfill-extension"></a></dt>
 <dd><p>Numeric scalar. Time, in the unit of <code>window</code>, during which
-backfilling continues in a subtrial after its last cohort has been
-enrolled. Defaults to four times <code>window</code>, as in the program of the
-authors.</p></dd>
+backfilling continues in a subtrial once the DLT outcomes of its last
+cohort are known. Defaults to four times <code>window</code>, as in the program
+of the authors.</p></dd>
 
 
 <dt id="arg-boinmc-compatible">boinmc_compatible<a class="anchor" aria-label="anchor" href="#arg-boinmc-compatible"></a></dt>
@@ -403,7 +403,9 @@ Defaults to <code>FALSE</code>.</p></dd>
       level B(M-1), ..., B1 of drug B with a DLT rate of at most
       <code>lambda1</code> at A*, the levels of drug A above A* up to the MTD.
       Otherwise B1 to BM at the level of drug A below A*, and at still lower
-      levels as long as the DLT rate with B1 is above <code>lambda1</code>.</p></li>
+      levels as long as the DLT rate with B1 is above <code>lambda1</code>. A
+      level of drug B without patients at A*, which can happen when the
+      second subtrial ends early, has no DLT rate and is passed over.</p></li>
 </ol><p><code><a href="boin_mc_next_subtrial.html">boin_mc_next_subtrial</a></code> gives the next subtrial of a trial. At
   the end <code><a href="boin_mc_select_obd.html">boin_mc_select_obd</a></code> selects the OBD, a combination or
   a dose of drug A alone, from the data of all subtrials.</p>
@@ -411,6 +413,19 @@ Defaults to <code>FALSE</code>.</p></dd>
   combination takes no more backfilled patients once it has
   <code>n_earlystop</code> patients. The outcomes used after a subtrial are the
   final ones of all its patients.</p>
+<p>Within a subtrial, patients still under assessment count as patients
+  without the event when a dose is excluded, see
+  <code><a href="sim_bf_boin_et.html">sim_bf_boin_et</a></code>. A subtrial ends when the decision is to
+  escalate, no higher dose of its path is admissible and the response data
+  exclude the current one, and it goes to the highest admissible lower dose
+  when the DLT data exclude the current one. The article does not describe
+  these cases; with <code>boinmc_compatible = TRUE</code> the next cohort stays at
+  the dose, as in the program of the authors.</p>
+<p>The isotonic regression behind the final selection gives every
+  combination the same weight, as
+  <code><a href="boin_mc_select_obd.html">boin_mc_select_obd</a></code> describes; the functions for the BOIN
+  design of combinations, such as <code><a href="comb_boin_select_mtd.html">comb_boin_select_mtd</a></code>, weight
+  the combinations by their numbers of patients.</p>
 <p><strong>End of a trial.</strong> The reasons are <code>"no_monotherapy_obd"</code>, when
   the first subtrial gives no OBD, which also selects none at the end,
   <code>"combinations_excluded"</code>, when every combination of the second
@@ -446,7 +461,11 @@ Defaults to <code>FALSE</code>.</p></dd>
       above it, before the isotonic regression. The MTDC is chosen among the
       combinations with patients, the response data exclude no combination,
       and ties go to the highest levels.</p></li>
-</ul><p>The published tables were moreover made with settings that differ from
+</ul><p>One point of that program is not followed: it selects the MTD and the OBD
+  of drug A alone by separate regressions, so that the OBD can be above the
+  MTD in a few trials. The OBD is kept at or below the MTD here, as in the
+  article.</p>
+<p>The published tables were moreover made with settings that differ from
   those stated in the article: <code>target_resp_comb = 0.60</code>,
   <code>cutoff_eli_resp = 0.90</code> and 14 patients per 28 days, not one per 14
   days, and the duration without backfilling is not simulated. See
@@ -456,7 +475,7 @@ Defaults to <code>FALSE</code>.</p></dd>
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
   monotherapy and combination therapy. Statistical Methods in Medical
-  Research. <a href="https://doi.org/10.1177/09622802261488216" class="external-link">doi:10.1177/09622802261488216</a></p>
+  Research, 35(12), 2597-2614. <a href="https://doi.org/10.1177/09622802261488216" class="external-link">doi:10.1177/09622802261488216</a></p>
 <p>Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A Backfill
   Bayesian Optimal Interval Design Using Efficacy and Toxicity Outcomes for
   Dose Optimization. Pharmaceutical Statistics, 24(2), e2470.

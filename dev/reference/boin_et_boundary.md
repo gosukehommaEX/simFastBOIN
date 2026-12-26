@@ -92,6 +92,16 @@ design parameters and a target of 0.30 for the DLT and 0.60 for the
 response it gives the boundaries 0.14, 0.35 and 0.48 reported by Takeda
 et al. (2018).
 
+The boundaries are rounded to ten decimals, `lambda2` down and the
+others up, so that an observed rate equal to a boundary is treated as
+equal.
+[`boinet::gridoptim()`](https://rdrr.io/pkg/boinet/man/gridoptim.html)
+returns the grid values as computed, which can lie a rounding error
+below or above: with target scores of 0.47 / 1.5 and 0.95 / 1.5, for
+example, its `eta1` is slightly below 0.5, and a mean score of 0.5
+counts as above it. The simulations with `boinet_compatible = TRUE` keep
+the values of 'boinet'.
+
 ## References
 
 Takeda, K., Taguri, M. and Morita, S. (2018). BOIN-ET: Bayesian optimal

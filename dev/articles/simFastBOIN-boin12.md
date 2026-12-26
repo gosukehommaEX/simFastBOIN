@@ -801,7 +801,7 @@ for information are not judged.
 
 Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
 I/II design incorporating pharmacokinetics outcomes to find the optimal
-biological dose. *Pharmaceutical Statistics*, 24(1), e2444.
+biological dose. *Pharmaceutical Statistics*, 24(2), e2444.
 
 Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12: Bayesian
 optimal interval phase I/II trial design for utility-based dose finding

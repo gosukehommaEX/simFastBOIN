@@ -51,6 +51,9 @@ The regions meet at the limits of the total scores, the attribute
 give, the columns of `x`. The legend reads from the toxicity to the
 efficacy: the decision takes one region of each panel.
 
+A region too low for its label is drawn without it; the print method
+gives every limit.
+
 Requires the ggplot2 package, which is only suggested by simFastBOIN
 rather than required.
 

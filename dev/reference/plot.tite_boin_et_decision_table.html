@@ -59,7 +59,7 @@
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'tite_boin_et_decision_table'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, text_size <span class="op">=</span> <span class="fl">1</span>, colors <span class="op">=</span> <span class="cn">NULL</span>, digits <span class="op">=</span> <span class="fl">1</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, text_size <span class="op">=</span> <span class="fl">1</span>, colors <span class="op">=</span> <span class="cn">NULL</span>, digits <span class="op">=</span> <span class="fl">2</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -82,7 +82,9 @@ of the marks of the exclusion rules.</p></dd>
 
 
 <dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a></dt>
-<dd><p>Integer scalar. Number of decimals of the limits. Defaults to 1.</p></dd>
+<dd><p>Integer scalar. Number of decimals of the limits. Lower limits are rounded
+up and upper limits down, so that a value within a rounded limit is within
+the limit. Defaults to 2.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -101,6 +103,8 @@ of the marks of the exclusion rules.</p></dd>
   ends at <code>max_n</code>. The exclusion rules refer to the number of patients
   treated and not to the effective sample size; they are not drawn, and
   <code><a href="print.tite_boin_et_decision_table.html">print.tite_boin_et_decision_table</a></code> shows them.</p>
+<p>A region too low for its label is drawn without it; the print method gives
+  every limit.</p>
 <p>Requires the <span class="pkg">ggplot2</span> package, which is only suggested by
   <span class="pkg">simFastBOIN</span> rather than required.</p>
     </div>

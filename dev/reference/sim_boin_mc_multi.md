@@ -211,9 +211,9 @@ sim_boin_mc_multi(
 - backfill_extension:
 
   Numeric scalar. Time, in the unit of `window`, during which
-  backfilling continues in a subtrial after its last cohort has been
-  enrolled. Defaults to four times `window`, as in the program of the
-  authors.
+  backfilling continues in a subtrial once the DLT outcomes of its last
+  cohort are known. Defaults to four times `window`, as in the program
+  of the authors.
 
 - boinmc_compatible:
 
@@ -279,7 +279,7 @@ simulated here matches the same scenario simulated on its own with
 
 Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design
 for monotherapy and combination therapy. Statistical Methods in Medical
-Research.
+Research, 35(12), 2597-2614.
 [doi:10.1177/09622802261488216](https://doi.org/10.1177/09622802261488216)
 
 ## See also

@@ -207,15 +207,17 @@ which select no OBD. Defaults to <code>NULL</code>, no early stop.</p></dd>
   are made monotone by isotonic regression with equal weights, and the MTD
   is the dose whose estimate is closest to <code>target</code>. Among doses with
   the same estimate it is the highest one when the estimate is not above
-  <code>target</code> and the lowest one otherwise, as in BOIN and in the program
-  of the authors, while <code><a href="boin12_select_obd.html">boin12_select_obd</a></code> always takes the
-  highest one. The mean PK values are made monotone by isotonic regression
-  with the numbers of patients as weights, and the lowest dose of the
-  selection follows from <code>pk_min_rule</code>, ties to the lower dose. When it
-  is above the MTD, the MTD becomes the only candidate. The OBD is the
-  admissible dose between the two, not excluded for its PK values, with the
-  highest estimate of the utility, ties to the lower dose. When there is
-  none, no OBD is selected.</p>
+  <code>target</code> and the lowest one otherwise, as in BOIN, while
+  <code><a href="boin12_select_obd.html">boin12_select_obd</a></code> always takes the highest one. The program
+  of the authors breaks ties in the same way, but it gives the doses without
+  patients the rate <code>target</code> in the isotonic regression, which can
+  change the MTD, and it always selects a dose. The mean PK values are made
+  monotone by isotonic regression with the numbers of patients as weights,
+  and the lowest dose of the selection follows from <code>pk_min_rule</code>, ties
+  to the lower dose. When it is above the MTD, the MTD becomes the only
+  candidate. The OBD is the admissible dose between the two, not excluded for
+  its PK values, with the highest estimate of the utility, ties to the lower
+  dose. When there is none, no OBD is selected.</p>
 <p>The results of Sun and Tu (2025) follow <code>"closest_below"</code>. With
   <code>"closest"</code> a dose just below the target exposure is often passed
   over for the next higher one, even when its utility is higher.</p>
@@ -224,7 +226,7 @@ which select no OBD. Defaults to <code>NULL</code>, no early stop.</p></dd>
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
   I/II design incorporating pharmacokinetics outcomes to find the optimal
-  biological dose. Pharmaceutical Statistics, 24(1), e2444.
+  biological dose. Pharmaceutical Statistics, 24(2), e2444.
   <a href="https://doi.org/10.1002/pst.2444" class="external-link">doi:10.1002/pst.2444</a></p>
     </div>
     <div class="section level2">

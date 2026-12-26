@@ -416,7 +416,7 @@ plot(comparison)</code></pre>
     <img src="figures/compare.png" alt="Panels of the percentage of trials selecting the true MTD, the percentage of patients treated there, the percentage of trials selecting an overdose and the number of patients treated at overdoses, by scenario and design." loading="lazy">
     <figcaption><code>plot(comparison)</code>: correct selection, patients at the true MTD, overdose selection and patients at overdoses.</figcaption>
   </figure>
-  <p><code>oc_difference()</code> gives the differences from the first design with their Monte Carlo errors. They are far more precise when the designs treat the same simulated patients, with <code>paired = TRUE</code>.</p>
+  <p><code>oc_difference()</code> gives the differences from the first design with their Monte Carlo errors. Between similar designs they are far more precise when the designs treat the same simulated patients, with <code>paired = TRUE</code>.</p>
 <pre><code class="language-r">same &lt;- c(design, list(paired = TRUE, keep_trials = TRUE))
 difference &lt;- oc_difference(BOIN = do.call(sim_boin_multi, same),
                             PoP = do.call(sim_pop_multi, same),

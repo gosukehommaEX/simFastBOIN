@@ -54,6 +54,9 @@ largest elimination boundary, because every higher total also eliminates
 the dose; a line below the figure says so. The safety stopping boundary
 of `extrasafe = TRUE` is not drawn.
 
+A region too low for its label is drawn without it; the print method
+gives every limit.
+
 Requires the ggplot2 package, which is only suggested by simFastBOIN
 rather than required.
 

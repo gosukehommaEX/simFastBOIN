@@ -372,9 +372,9 @@ trials
 #> 
 #> Average per trial:
 #>                   DL1   DL2   DL3  DL4
-#> Patients treated 4.41 10.66 13.24 1.35
-#> Toxicity score   0.37  2.33  4.22 0.74
-#> Efficacy score   0.43  3.99  8.38 0.94
+#> Patients treated 4.41 10.35 13.59 1.32
+#> Toxicity score   0.37  2.22  4.42 0.75
+#> Efficacy score   0.41  3.85  8.62 0.92
 #> 
 #> Stopping reason (%):
 #> 

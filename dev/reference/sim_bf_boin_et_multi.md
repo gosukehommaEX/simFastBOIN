@@ -193,8 +193,8 @@ sim_bf_boin_et_multi(
 - backfill_extension:
 
   Numeric scalar. Time, in the unit of `window`, during which
-  backfilling continues after the last cohort has been enrolled.
-  Defaults to 100, the value fixed in the 'bfboinet' package.
+  backfilling continues once the DLT outcomes of the last cohort are
+  known. Defaults to 100, the value fixed in the 'bfboinet' package.
 
 - keep_trials:
 

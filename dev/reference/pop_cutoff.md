@@ -49,9 +49,12 @@ have the same prior probability. The losses must satisfy \\0 \< b_2 \<
 1\\, \\0 \< b_3 \< b_2 / 2\\ and \\0 \< b_1 \< b_2 (1 - b_3)\\, as in
 the article.
 
-The predictive Bayes factor is at most about \\e = 2.718\\, so a
-transition cutoff above \\e\\ leaves no room for a stay. A warning is
-given in that case.
+The largest possible value of the predictive Bayes factor approaches \\e
+= 2.718\\ as the number of patients grows, so a transition cutoff above
+\\e\\ leaves no room for a stay at a dose with many patients. A warning
+is given in that case. With few patients the largest value is higher,
+the more so the lower the target: among the numbers of patients up to 60
+it is 4.59 for a target of 0.05, 3.26 for 0.20 and 2.85 for 0.30.
 
 ## References
 

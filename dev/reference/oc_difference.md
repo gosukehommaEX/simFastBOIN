@@ -103,7 +103,7 @@ per scenario, design and quantity, and the columns
 
   Relative efficiency `(se_independent / se)^2`, the factor by which
   independent simulations would need more trials for the same precision;
-  `NA` without pairing.
+  `NA` without pairing and when `se` is 0.
 
 with the attributes `overdose_cutoff` and `conf_level`.
 
@@ -119,6 +119,12 @@ simulation of Sweeting et al. (2025). Backfilled patients have latent
 variables of their own, so that a design with backfilling can be paired
 with one without. In the same way the second stage of a design and every
 subtrial of a drug combination have their own patients.
+
+In the PKBOIN-12 and TITE-PKBOIN-12 designs the DLT and response
+probabilities of a patient depend on the simulated pharmacokinetic value
+unless `pk_effect = 0`. With the default `pk_effect = 1` their patients
+are therefore not the same as those of the other designs, and less is
+gained.
 
 The operating characteristics of one design are not affected: they have
 the same distribution, and the same precision, with and without pairing.

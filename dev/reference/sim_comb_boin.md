@@ -24,12 +24,12 @@ sim_comb_boin(
   offset = 0.05,
   titration = FALSE,
   bound_mtd = FALSE,
-  dose_set = NULL,
-  explore_deescalation = FALSE,
   overdose_cutoff = NULL,
   keep_trials = FALSE,
   verbose = FALSE,
   seed = 123,
+  dose_set = NULL,
+  explore_deescalation = FALSE,
   paired = FALSE
 )
 ```
@@ -110,23 +110,6 @@ sim_comb_boin(
   combination to be below the de-escalation boundary. Defaults to
   `FALSE`.
 
-- dose_set:
-
-  Logical matrix or `NULL`. The combinations that belong to the trial,
-  `TRUE` for those that can be given, with the shape of `p_true`.
-  Defaults to `NULL`, the full matrix. A smaller set gives the BOIN-CS
-  design of Chen, Zhou and colleagues (2026). The set must hold the
-  lowest combination and the starting one, and every combination above
-  the lowest must have one of the set one level lower of drug A or of
-  drug B, to which the design can de-escalate.
-
-- explore_deescalation:
-
-  Logical scalar. When a de-escalation can go to a combination that has
-  treated patients and to one that has not, go to the latter, as in the
-  BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
-  `FALSE`.
-
 - overdose_cutoff:
 
   Numeric scalar or `NULL`. Combinations whose true DLT probability
@@ -147,6 +130,26 @@ sim_comb_boin(
 
   Integer scalar or `NULL`. Random seed. The state of the calling
   session is restored on exit. Defaults to 123.
+
+- dose_set:
+
+  Logical matrix or `NULL`. The combinations that belong to the trial,
+  `TRUE` for those that can be given, with the shape of `p_true`.
+  Defaults to `NULL`, the full matrix. A smaller set gives the BOIN-CS
+  design of Chen, Zhou and colleagues (2026). The set must hold the
+  lowest combination and the starting one, and every combination above
+  the lowest must have one of the set one level lower of drug A or of
+  drug B, to which the design can de-escalate. The article asks only
+  that the set is connected by steps of one level. Leave out the levels
+  of a drug that the trial does not use, so that the lowest combination
+  is level 1 of both drugs.
+
+- explore_deescalation:
+
+  Logical scalar. When a de-escalation can go to a combination that has
+  treated patients and to one that has not, go to the latter, as in the
+  BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
+  `FALSE`.
 
 - paired:
 
@@ -239,12 +242,13 @@ implementation defaults to 100, which in practice switches the rule off.
 BOIN-CS design of Chen, Zhou and colleagues (2026), and
 `explore_deescalation` adds the de-escalation rule of their BOIN-CE
 design; see
-[`comb_boin_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_simulate.md).
-When `p_true` gives the DLT probability of a combination outside the set
-and that one is closest to the target, `true_mtd` holds it, and no trial
-can select it, as in the article. Set the combinations outside the set
-to `NA` to measure the trials against the best combination of the set
-instead.
+[`comb_boin_simulate`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_simulate.md),
+also for the two points in which the rules differ from the wording of
+the article. When `p_true` gives the DLT probability of a combination
+outside the set and that one is closest to the target, `true_mtd` holds
+it, and no trial can select it, as in the article. Set the combinations
+outside the set to `NA` to measure the trials against the best
+combination of the set instead.
 
 This design searches for a single MTD combination; the waterfall design
 of Zhang and Yuan (2016), which searches for the MTD contour, is

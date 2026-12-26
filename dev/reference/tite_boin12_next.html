@@ -277,6 +277,11 @@ Details.</p></dd>
   finished both assessments; until then the design waits. With
   <code>tie_break = "random"</code> the function returns all tied doses in
   <code>next_dose</code>. The maximum number of cohorts is not checked.</p>
+<p>When neither the current dose nor a dose allowed for the next cohort is
+  admissible, <code>no_candidate = "nearest"</code> gives the nearest admissible
+  dose, which can be a higher one even though the DLT rate calls for a
+  de-escalation; a remark then says so, and <code>no_candidate = "stop"</code>
+  ends the trial instead.</p>
 <p>With every assessment completed the desirabilities are those of
   <code><a href="boin12_decision_table.html">boin12_decision_table</a></code>.</p>
     </div>

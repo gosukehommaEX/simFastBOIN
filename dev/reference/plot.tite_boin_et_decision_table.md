@@ -10,7 +10,7 @@ efficacy high.
 
 ``` r
 # S3 method for class 'tite_boin_et_decision_table'
-plot(x, text_size = 1, colors = NULL, digits = 1, ...)
+plot(x, text_size = 1, colors = NULL, digits = 2, ...)
 ```
 
 ## Arguments
@@ -32,7 +32,9 @@ plot(x, text_size = 1, colors = NULL, digits = 1, ...)
 
 - digits:
 
-  Integer scalar. Number of decimals of the limits. Defaults to 1.
+  Integer scalar. Number of decimals of the limits. Lower limits are
+  rounded up and upper limits down, so that a value within a rounded
+  limit is within the limit. Defaults to 2.
 
 - ...:
 
@@ -52,6 +54,9 @@ ends at `max_n`. The exclusion rules refer to the number of patients
 treated and not to the effective sample size; they are not drawn, and
 [`print.tite_boin_et_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.tite_boin_et_decision_table.md)
 shows them.
+
+A region too low for its label is drawn without it; the print method
+gives every limit.
 
 Requires the ggplot2 package, which is only suggested by simFastBOIN
 rather than required.

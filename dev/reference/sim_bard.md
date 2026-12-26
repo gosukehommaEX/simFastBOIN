@@ -208,8 +208,8 @@ sim_bard(
 - n_cap:
 
   Integer scalar. A dose is no longer backfilled once this many patients
-  have been treated at it. Not used when `backfill = FALSE`. Defaults to
-  12.
+  have been treated at it; the article counts the patients who can be
+  evaluated. Not used when `backfill = FALSE`. Defaults to 12.
 
 - backfill_dose:
 
@@ -463,11 +463,16 @@ When the MTD is the lowest dose there is no lower dose, and the second
 stage treats patients at the MTD alone, up to `n2 / 2`. The article does
 not state this rule, but its sample sizes agree with it. A trial without
 an MTD has no second stage. The trial ends when the last patient has
-been followed for the longer of `window` and `resp_window`.
+been followed for the longer of `window` and `resp_window`. When the
+first stage has already treated `n2` patients at the two doses, no new
+patients are enrolled and the trial ends with the DLT assessment of the
+first stage.
 
 **Selection.**
 [`bard_select_obd`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.md)
-describes the two rules.
+describes the two rules. The article does not state the priors of the
+DLT and the response probabilities behind the criteria of admissibility;
+`prior_tox` and `prior_resp` are uniform by default.
 
 **Prognostic factors.** The factors are independent, and a patient
 responds with the probability given by a logistic model with an
@@ -492,7 +497,7 @@ To reproduce Table 4 of the article, use `target = 0.25`,
 
 Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless
 Two-Stage Dose Optimization Design Integrating Backfill and Adaptive
-Randomization. Clinical Trials.
+Randomization. Clinical Trials, 22(4), 393-404.
 [doi:10.1177/17407745251350596](https://doi.org/10.1177/17407745251350596)
 
 Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
@@ -537,18 +542,18 @@ oc
 #>                           DL1  DL2  DL3  DL4  DL5 Total / None
 #> True DLT rate (%)         4.0 12.0 25.0 43.0 63.0             
 #> True response rate (%)   15.2 18.1 34.9 43.9 51.9             
-#> MTD selected (%)          3.8 27.4 59.0  9.6  0.2          0.0
-#> OBD by response rate (%) 21.6 23.0 50.2  5.0  0.0          0.2
-#> OBD by utility (%)       20.2 26.0 48.6  4.8  0.2          0.2
-#> Patients treated         10.0 18.2 15.1  4.7  0.3         48.4
-#> Patients in Stage 1       6.6 11.0 10.0  3.8  0.3         31.7
-#> Patients backfilled       2.4  3.7  2.0  0.2  0.0          8.3
-#> Patients in Stage 2       3.4  7.3  5.1  0.9  0.0         16.7
-#> Patients with DLT         0.4  2.2  3.7  2.0  0.2          8.4
-#> Patients with response    1.5  3.3  5.2  2.1  0.2         12.2
+#> MTD selected (%)          3.2 28.6 59.6  8.4  0.2          0.0
+#> OBD by response rate (%) 21.4 24.0 49.8  4.8  0.0          0.0
+#> OBD by utility (%)       20.8 26.0 48.0  5.0  0.2          0.0
+#> Patients treated         10.1 18.5 14.9  4.4  0.4         48.3
+#> Patients in Stage 1       6.7 10.9  9.8  3.7  0.4         31.5
+#> Patients backfilled       2.4  3.6  2.0  0.2  0.0          8.2
+#> Patients in Stage 2       3.4  7.6  5.1  0.8  0.0         16.8
+#> Patients with DLT         0.4  2.3  3.6  1.9  0.2          8.4
+#> Patients with response    1.5  3.3  5.1  2.0  0.2         12.1
 #> 
-#> Trials that compare two doses         : 96.2%
-#> Average duration (Stage 1 + Stage 2)  : 20.9 (14.3 + 6.5)
-#> Imbalance of the factors (% points)   : X1* 4.3, X2* 4, X3 12.2
+#> Trials that compare two doses         : 96.8%
+#> Average duration (Stage 1 + Stage 2)  : 20.9 (14.3 + 6.6)
+#> Imbalance of the factors (% points)   : X1* 4.2, X2* 4.2, X3 12.1
 #> Difference in the numbers of patients : 0.9
 ```

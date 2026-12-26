@@ -185,18 +185,25 @@ one that the design had called for. The dose of the next cohort is given
 as soon as the rules of TITE-BOIN allow a decision. Until then a patient
 who arrives is backfilled. Doses once eliminated stay eliminated, so the
 function applies the elimination rule at the entry of every earlier
-patient, as the simulations do. The maximum numbers of cohorts and of
-patients are not checked.
+patient, as the simulations do. A patient who arrived and was not
+enrolled is not in the data, so a dose that was eliminated at such an
+arrival only is not taken as eliminated later. The maximum numbers of
+cohorts and of patients are not checked.
 
 Without a backfilled patient at a lower dose the decision is that of
 [`tite_boin_decision_table`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/tite_boin_decision_table.md)
 with `method = "imputation"`.
 
+Chen et al. (2026) allow a patient to be backfilled at a dose with at
+most \\n\_{cap}\\ patients. The function asks for fewer than `n_cap`
+patients, the rule of Zhao et al. (2024), so that a dose does not take
+more than `n_cap` patients by backfilling.
+
 ## References
 
 Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 Optimization Design Accommodating Backfill and Late-Onset Toxicity.
-Therapeutic Innovation and Regulatory Science.
+Therapeutic Innovation and Regulatory Science, 60(6), 1848-1860.
 [doi:10.1007/s43441-026-00994-0](https://doi.org/10.1007/s43441-026-00994-0)
 
 ## See also
@@ -228,6 +235,7 @@ be_boin_next(target = 0.25, patients = patients, time = 130, n_doses = 5,
 #>   3 of the 3 patients at dose 2 are still under assessment, and the rules of
 #>   'max_pending_ratio', 'min_completed' and 'min_follow_up' ask for more
 #>   follow-up before the next cohort.
+#>   Not counted: 1 DLT after 'time', 2 responses after 'time'.
 #> 
 #> Backfill: a patient who arrives now is treated at dose 1
 #>   Dose 1 is the highest dose below the current one that is open: a response

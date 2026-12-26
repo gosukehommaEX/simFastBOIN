@@ -337,7 +337,8 @@ Defaults to <code>FALSE</code>.</p></dd>
 <li><p><code>"ucb"</code>: the posterior mean plus
       \(\sqrt{\log(N) / (2 n_j)}\), where \(N\) is the sum of the
       \(n_j\) over the candidates (\(\log(N)\) counts as 0 when
-      \(N &lt; 1\));</p></li>
+      \(N &lt; 1\)), as in the worked example of the article, whose text
+      defines \(N\) as the total number of patients treated;</p></li>
 <li><p><code>"thompson"</code>: a draw from
       \(Beta(x_j + 1, n_j - x_j + 1)\).</p></li>
 </ul><p>Ties go to the higher dose, the values being compared after rounding to
@@ -346,12 +347,24 @@ Defaults to <code>FALSE</code>.</p></dd>
   dose is a candidate the patient is not enrolled.</p>
 <p>Once a dose has <code>n_elimination</code> patients it is excluded, with every
   higher dose, by its DLT data, or alone by its response data, for the rest
-  of the trial. The exclusions, the moves of the dose escalation past an
-  excluded dose, the end of the trial and the selection of the OBD (the
-  admissible dose up to the estimated MTD with the highest utility) follow
-  <code><a href="sim_bf_boin_et.html">sim_bf_boin_et</a></code>, whose engine the function uses; the
-  article does not describe them in full.</p>
-<p>The article states the rule of <code>safe_range = "interim"</code> and applies
+  of the trial. The patients still under assessment count for this as
+  patients without the event, so that a dose can be excluded early when the
+  responses are assessed for a long time. The exclusions, the moves of the
+  dose escalation past an excluded dose, the end of the trial and the
+  selection of the OBD (the admissible dose up to the estimated MTD with the
+  highest utility) follow <code><a href="sim_bf_boin_et.html">sim_bf_boin_et</a></code>, whose engine the
+  function uses; the article does not describe them in full. There are two
+  points to note:</p><ul><li><p>When the decision is to escalate, no higher dose is admissible and
+      the response data exclude the current dose, the trial stops, because
+      the exclusion is meant to keep patients away from such a dose. This
+      gives one more <code>stop_reason</code>,
+      <code>"no_higher_admissible_dose"</code>. <code><a href="sim_bf_boin_et.html">sim_bf_boin_et</a></code>
+      stays at the dose, as the 'bfboinet' package does.</p></li>
+<li><p>The OBD is selected from the outcomes known at the last decision,
+      as in 'bfboinet'. The article selects it at the end of the trial. The
+      DLTs and responses that come after the last decision do not count here,
+      which matters most when the responses are assessed for a long time.</p></li>
+</ul><p>The article states the rule of <code>safe_range = "interim"</code> and applies
   it in its worked example, where patients are backfilled at the current
   dose and before any response has been observed. Its tables of operating
   characteristics, however, are reproduced with <code>safe_range =
@@ -361,9 +374,10 @@ Defaults to <code>FALSE</code>.</p></dd>
   comparison.</p>
 <p>The article has a fourth algorithm, Thompson sampling from a logistic
   model of the response rate with a quadratic term. It is not available
-  here, because neither the article nor its supplement gives the prior
-  distribution of the model or the method of sampling. The article found no
-  clear gain from it.</p>
+  here, because the article and its supplement give the form of the prior
+  distribution of the model, a multivariate normal one, but neither its
+  parameters nor the method of sampling. The article found no clear gain
+  from it.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

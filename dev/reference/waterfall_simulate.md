@@ -189,8 +189,13 @@ with `mtd.contour = TRUE` in version 2.7.2 of the 'BOIN' package, the
 implementation by the authors of the article. Random variates are drawn
 one per patient in enrollment order, as that function draws them, so
 with `boin_compatible = TRUE`, the same seed and matching arguments the
-two give the same trials. Four rules of that function are not in the
+two give the same trials. Five rules of that function are not in the
 article:
+
+- A subtrial ends when the dose chosen for the next cohort has
+  `n_earlystop` patients. In the article (Section 2.3) it ends when the
+  current dose has them, so that a subtrial can go on here where it
+  would end there.
 
 - When the candidate MTD of the first subtrial lies in the first column
   below the highest level of drug A, the rows above it are excluded, and

@@ -289,7 +289,12 @@ assessment. The decision then follows the BOIN decision table applied to
 the patients at the current dose who have completed the assessment,
 backfilled ones included; pending backfill patients are left out, as in
 Zhao et al. (2024). Dose elimination is checked at the same moments,
-with the same completed patients, at every dose.
+with the same completed patients, at every dose. While the escalation
+waits, it is also checked at the doses below the current one, which take
+the backfill patients, whenever a patient arrives. The current dose is
+then left out, because the DLTs of its cohort are known before the
+patients without a DLT have completed the assessment. An eliminated dose
+stays closed for the rest of the trial.
 
 **Backfilling.** A patient who arrives while the escalation waits is
 backfilled to the highest dose b (or the lowest, with
@@ -308,14 +313,17 @@ the data pooled from dose b\* to the current dose, where b\* is the
 highest conflicting dose by default. A de-escalation then goes to the
 highest dose k at or above b\* whose data pooled from b\* stay at or
 below the de-escalation boundary, or to b\* - 1 if there is none, and to
-the lowest dose if b\* is the lowest.
+the lowest dose if b\* is the lowest. The elimination of the current
+dose counts as a de-escalation here, as in Table 2 of the article
+(“De-escalate or Eliminate”), so that the next dose can be lower than
+the dose below the eliminated one.
 
 **End of the trial.** The trial stops when the escalation has treated
 `n_cohort` cohorts, when `n_earlystop` is reached with a decision to
-stay, or when the lowest dose is eliminated. Backfilling stops with the
-escalation. Every enrolled patient is followed to the end of the
-assessment, and the data of all patients, backfilled ones included, are
-those from which the MTD is selected.
+stay, or when the lowest dose is eliminated, also while the escalation
+waits. Backfilling stops with the escalation. Every enrolled patient is
+followed to the end of the assessment, and the data of all patients,
+backfilled ones included, are those from which the MTD is selected.
 
 **Arrivals and outcomes.** Patients arrive one at a time. The DLT of a
 patient and its time follow `p_true` and `dlt_time` as in
@@ -354,7 +362,7 @@ Interval Design (BOIN). Clinical Cancer Research, 30(4), 673-679.
 
 Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 Optimization Design Accommodating Backfill and Late-Onset Toxicity.
-Therapeutic Innovation and Regulatory Science.
+Therapeutic Innovation and Regulatory Science, 60(6), 1848-1860.
 [doi:10.1007/s43441-026-00994-0](https://doi.org/10.1007/s43441-026-00994-0)
 
 Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A Backfill

@@ -215,9 +215,9 @@ sim_boin_mc(
 - backfill_extension:
 
   Numeric scalar. Time, in the unit of `window`, during which
-  backfilling continues in a subtrial after its last cohort has been
-  enrolled. Defaults to four times `window`, as in the program of the
-  authors.
+  backfilling continues in a subtrial once the DLT outcomes of its last
+  cohort are known. Defaults to four times `window`, as in the program
+  of the authors.
 
 - boinmc_compatible:
 
@@ -361,7 +361,9 @@ its own cohorts and no data of the other subtrials.
     B(M-1), ..., B1 of drug B with a DLT rate of at most `lambda1` at
     A\*, the levels of drug A above A\* up to the MTD. Otherwise B1 to
     BM at the level of drug A below A\*, and at still lower levels as
-    long as the DLT rate with B1 is above `lambda1`.
+    long as the DLT rate with B1 is above `lambda1`. A level of drug B
+    without patients at A\*, which can happen when the second subtrial
+    ends early, has no DLT rate and is passed over.
 
 [`boin_mc_next_subtrial`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_next_subtrial.md)
 gives the next subtrial of a trial. At the end
@@ -373,6 +375,23 @@ A subtrial takes at most `n_cohort` cohorts, and a dose or combination
 takes no more backfilled patients once it has `n_earlystop` patients.
 The outcomes used after a subtrial are the final ones of all its
 patients.
+
+Within a subtrial, patients still under assessment count as patients
+without the event when a dose is excluded, see
+[`sim_bf_boin_et`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et.md).
+A subtrial ends when the decision is to escalate, no higher dose of its
+path is admissible and the response data exclude the current one, and it
+goes to the highest admissible lower dose when the DLT data exclude the
+current one. The article does not describe these cases; with
+`boinmc_compatible = TRUE` the next cohort stays at the dose, as in the
+program of the authors.
+
+The isotonic regression behind the final selection gives every
+combination the same weight, as
+[`boin_mc_select_obd`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/boin_mc_select_obd.md)
+describes; the functions for the BOIN design of combinations, such as
+[`comb_boin_select_mtd`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/comb_boin_select_mtd.md),
+weight the combinations by their numbers of patients.
 
 **End of a trial.** The reasons are `"no_monotherapy_obd"`, when the
 first subtrial gives no OBD, which also selects none at the end,
@@ -419,6 +438,11 @@ program published by Takeda and Kojima
   combinations with patients, the response data exclude no combination,
   and ties go to the highest levels.
 
+One point of that program is not followed: it selects the MTD and the
+OBD of drug A alone by separate regressions, so that the OBD can be
+above the MTD in a few trials. The OBD is kept at or below the MTD here,
+as in the article.
+
 The published tables were moreover made with settings that differ from
 those stated in the article: `target_resp_comb = 0.60`,
 `cutoff_eli_resp = 0.90` and 14 patients per 28 days, not one per 14
@@ -429,7 +453,7 @@ days, and the duration without backfilling is not simulated. See
 
 Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design
 for monotherapy and combination therapy. Statistical Methods in Medical
-Research.
+Research, 35(12), 2597-2614.
 [doi:10.1177/09622802261488216](https://doi.org/10.1177/09622802261488216)
 
 Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A Backfill

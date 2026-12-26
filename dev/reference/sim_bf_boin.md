@@ -388,19 +388,19 @@ oc
 #>                         DL1  DL2  DL3  DL4  DL5 Total / No MTD
 #> True DLT rate (%)       4.0 12.0 25.0 43.0 63.0               
 #> True response rate (%) 10.0 20.0 30.0 45.0 58.0               
-#> MTD selected (%)        2.6 30.0 57.8  9.6  0.0            0.0
-#> Patients treated        6.0 10.8  9.8  3.7  0.4           30.7
-#>   of which backfilled   1.8  3.3  1.9  0.2  0.0            7.2
-#> Patients with DLT       0.3  1.3  2.4  1.6  0.3            5.9
+#> MTD selected (%)        2.2 30.8 57.4  9.6  0.0            0.0
+#> Patients treated        6.1 10.9  9.9  3.8  0.4           31.1
+#>   of which backfilled   1.8  3.5  2.0  0.2  0.0            7.5
+#> Patients with DLT       0.2  1.3  2.5  1.7  0.3            5.9
 #> 
 #> Doses above a true DLT rate of 0.25: DL4, DL5
-#>   Patients treated there              : 13.3%
-#>   Trials treating any patient there   : 49.2%
+#>   Patients treated there              : 13.4%
+#>   Trials treating any patient there   : 48.6%
 #>   Trials selecting an MTD there       : 9.6%
 #> 
 #> Backfilling and timing
-#>   Trials with backfilled patients     : 86.4%
-#>   Average trial duration              : 14.3
+#>   Trials with backfilled patients     : 86.8%
+#>   Average trial duration              : 14.4
 #>   Trials in which the escalation waited: 100%
 #>   Average time the escalation waited  : 6.2
 #>   Average patients turned away        : 11.1
