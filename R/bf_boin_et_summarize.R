@@ -8,20 +8,23 @@
 #' @param res List returned by \code{bf_boin_et_simulate_cpp()} or
 #'   \code{mab_boin_simulate_cpp()}.
 #'
+#' @param mab Logical scalar. Whether the design is MAB-BOIN, which has one
+#'   more reason for the end of a trial.
+#'
 #' @return
 #'   A list with \code{summary}, a list with the components of the two
 #'   functions from \code{sel_percent} to \code{stop_reason_percent}, and
 #'   \code{trials}, their component \code{trials}.
 #'
 #' @noRd
-bf_boin_et_summarize <- function(res) {
+bf_boin_et_summarize <- function(res, mab = FALSE) {
   n_doses <- ncol(res$n_pts)
   n_trials <- nrow(res$n_pts)
   dose_names <- paste0("DL", seq_len(n_doses))
   for (nm in c("n_pts", "n_bf", "n_tox", "n_resp", "n_tox_bf", "n_resp_bf")) {
     colnames(res[[nm]]) <- dose_names
   }
-  reasons <- bf_boin_et_stop_reasons()
+  reasons <- bf_boin_et_stop_reasons(mab)
   stop_reason <- reasons[res$stop_code + 1L]
   obd <- res$obd
   obd[obd == 0L] <- NA_integer_

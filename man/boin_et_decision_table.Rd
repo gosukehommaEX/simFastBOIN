@@ -85,7 +85,9 @@ When the observed DLT rate is at most \code{lambda1} and the observed
   been tried, and the next cohort goes to the dose with the highest observed
   response rate among the current dose and its neighbors, with ties broken
   at random. An inadmissible dose is skipped by
-  \code{\link{boin_et_simulate}}.
+  \code{\link{boin_et_simulate}}. The table holds for
+  \code{boinet_compatible = FALSE}: with \code{TRUE} a rate that equals a
+  boundary can be taken as the other side of it, as in 'boinet'.
 }
 \examples{
 # Table 2 of Takeda et al. (2018)

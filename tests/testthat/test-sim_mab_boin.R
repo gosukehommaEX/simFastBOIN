@@ -98,3 +98,22 @@ test_that("invalid input is rejected", {
   expect_error(run(window = 0), "window")
   expect_error(run(n_earlystop = 0), "n_earlystop")
 })
+
+test_that("the trial ends at a dose that only the responses exclude", {
+  # Expected values from the independent program. The rule calls for an
+  # escalation, no higher dose is admissible and the response data exclude the
+  # current dose in 58 of the 300 trials.
+  oc <- sim_mab_boin(
+    target = 0.30, target_resp = 0.30, p_true = c(0.05, 0.10, 0.55, 0.65),
+    p_resp = c(0.35, 0.12, 0.15, 0.20), n_cohort = 10, cohort_size = 3,
+    window = 1, accrual_rate = 3, algorithm = "ucb", n_earlystop = 12,
+    n_elimination = 3, cutoff_eli = 0.85, cutoff_eli_resp = 0.85,
+    n_trials = 300, keep_trials = TRUE, seed = 1
+  )
+  expect_equal(unname(colSums(oc$trials$n_pts)), c(3406, 2694, 1364, 99))
+  expect_equal(unname(colSums(oc$trials$n_bf)), c(2059, 747, 146, 6))
+  ends <- table(oc$trials$stop_reason)
+  expect_equal(ends[["no_higher_admissible_dose"]], 58)
+  expect_equal(ends[["no_admissible_dose"]], 30)
+  expect_equal(ends[["no_lower_admissible_dose"]], 9)
+})

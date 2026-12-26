@@ -31,7 +31,8 @@
 #'   A list with one vector per patient: \code{dose} (0-based, by column for
 #'   two drugs), \code{cohort} (0 for a backfilled patient), \code{enter},
 #'   \code{end_tox}, \code{end_resp}, \code{dlt}, \code{resp} and the
-#'   further columns.
+#'   further columns; and \code{note}, a sentence with the numbers of patients
+#'   and events that do not count, or \code{NA}.
 #'
 #' @keywords internal
 #' @noRd
@@ -54,6 +55,11 @@ next_dose_patients <- function(patients, time, window, resp_window, dims,
     if (!arg %in% names(patients)) {
       stop("'patients' must have a column '", arg, "'", call. = FALSE)
     }
+    event <- patients[[arg]]
+    if (!is.numeric(event) && !all(is.na(event))) {
+      stop("the column '", arg, "' of 'patients' must hold numbers, or NA ",
+           "without an event", call. = FALSE)
+    }
   }
   # An event counts when it falls in the window and has occurred by 'time'.
   ends <- function(event, length_window) {
@@ -68,7 +74,9 @@ next_dose_patients <- function(patients, time, window, resp_window, dims,
     end <- ifelse(seen, pmin(event, close), close)
     # An assessment that ends at 'time' up to rounding has ended.
     end[abs(end - time) <= tol] <- time
-    list(end = end, seen = seen)
+    late <- !is.na(event) & event > close + tol
+    list(end = end, seen = seen, after_window = sum(late),
+         after_time = sum(!is.na(event) & !seen & !late))
   }
   tox <- ends(patients$tox_time, window)
   resp <- ends(patients$resp_time, resp_window)
@@ -76,5 +84,23 @@ next_dose_patients <- function(patients, time, window, resp_window, dims,
   out$end_resp <- resp$end
   out$dlt <- as.integer(tox$seen)
   out$resp <- as.integer(resp$seen)
+
+  # What the user gave without an effect on the decision.
+  some <- function(k, what, where) {
+    if (k > 0L) paste0(k, " ", what, if (k > 1L) "s", " ", where)
+  }
+  left_out <- c(
+    some(nrow(patients) - length(out$row), "patient",
+         "who entered after 'time'"),
+    some(tox$after_window, "DLT", "after the end of the DLT window"),
+    some(resp$after_window, "response", "after the end of the response window"),
+    some(tox$after_time, "DLT", "after 'time'"),
+    some(resp$after_time, "response", "after 'time'")
+  )
+  out$note <- if (is.null(left_out)) {
+    NA_character_
+  } else {
+    paste0("Not counted: ", paste(left_out, collapse = ", "), ".")
+  }
   out
 }

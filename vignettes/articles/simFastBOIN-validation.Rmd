@@ -468,10 +468,11 @@ the backfill doses (`safe_range = "below"`, `require_response = TRUE`,
 `backfill_extension = 100`), which the judged rows use. The rule that the
 article and its worked example state for the safe doses, the default of the
 package, gives other numbers of patients and other durations, and its rows are
-INFO. So is the percentage of patients above the maximum tolerated dose, whose
-published values in Scenarios 3 and 4 do not agree with the true rates of the
-scenarios. The algorithm with a logistic model of the response rate is not
-part of the package, because the article does not give its prior distribution.
+INFO. The percentage of patients above the maximum tolerated dose counts from
+the dose with the true DLT rate closest to the target, which is 0.35 in
+Scenarios 3 and 4. The algorithm with a logistic model of the response rate is
+not part of the package, because the article does not give the parameters of
+its prior distribution or the method of sampling.
 
 ```{r}
 by_part("reproduce_Kojima2026.R")
@@ -540,7 +541,8 @@ Under the exclusion rules of the article many more trials end without a dose
 than in Table 3, so the judged rows simulate without exclusions, and the
 rows with the rules of the article are INFO. The
 values that are explained follow a rule that ends the trial only when the
-lowest dose is too toxic. The EffTox design of Table 3 is not compared.
+lowest dose is too toxic, which the article does not describe and which was
+inferred from its values. The EffTox design of Table 3 is not compared.
 
 ```{r}
 by_part("reproduce_Zhao2023.R")
@@ -692,8 +694,7 @@ fail_table <- do.call(rbind, lapply(scripts$script, fails))
 The `r nrow(fail_table)` values that fail, by script. For Kojima et al.
 (2024), Mu et al. (2019), Takeda et al. (2022) and Zhou et al. (2022) no
 reason was found; for Takeda et al. (2018) and (2020) and Lu et al. (2025)
-the sections above describe them. Those of Zhao, Liu and Takeda (2023) belong
-to one scenario of Table 3, whose exclusion rule the article does not give.
+the sections above describe them.
 
 ```{r}
 show(fail_table)
@@ -742,7 +743,7 @@ Society: Series C*, 68, 289-308.
 
 Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase I/II
 design incorporating pharmacokinetics outcomes to find the optimal biological
-dose. *Pharmaceutical Statistics*, 24(1), e2444.
+dose. *Pharmaceutical Statistics*, 24(2), e2444.
 
 Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential outcome
 simulation for efficient head-to-head comparison of adaptive dose-finding
@@ -776,7 +777,7 @@ optimization. *Pharmaceutical Statistics*, 25, e70092.
 
 Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
 monotherapy and combination therapy. *Statistical Methods in Medical
-Research*. doi:10.1177/09622802261488216.
+Research*, 35(12), 2597-2614. doi:10.1177/09622802261488216.
 
 Zhang, L. and Yuan, Y. (2016). A Practical Bayesian Design to Identify the
 Maximum Tolerated Dose Contour for Drug Combination Trials. *Statistics in
@@ -788,7 +789,7 @@ iBOIN-ET. *Pharmaceutical Statistics*, 22(3), 440-460.
 
 Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A seamless two-stage
 dose optimization design integrating backfill and adaptive randomization.
-*Clinical Trials*. doi:10.1177/17407745251350596.
+*Clinical Trials*, 22(4), 393-404. doi:10.1177/17407745251350596.
 
 Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 patients in phase I dose-escalation trials using Bayesian optimal interval

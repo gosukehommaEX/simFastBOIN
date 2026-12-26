@@ -161,6 +161,13 @@ The current dose is the dose of the last cohort, also when it is not the
   decisions again, at the entry of the first patient of every cohort. With
   \code{tie_break = "random"} the function returns all tied doses in
   \code{next_dose}. The maximum number of cohorts is not checked.
+
+  The exclusion for the DLTs follows the formula of the article for the
+  estimated number of DLTs. While patients are under assessment it can
+  exclude a dose, and stop the trial at the lowest one, earlier than Table 1
+  of the article, which counts the observed DLTs; see
+  \code{\link{tite_pkboin12_simulate}}. The dose is admissible again when the
+  patients complete the assessment without a DLT.
 }
 \examples{
 patients <- data.frame(
@@ -179,7 +186,7 @@ tite_pkboin12_next(target = 0.35, target_resp = 0.25, patients = patients,
 \references{
 Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
   I/II design incorporating pharmacokinetics outcomes to find the optimal
-  biological dose. Pharmaceutical Statistics, 24(1), e2444.
+  biological dose. Pharmaceutical Statistics, 24(2), e2444.
   \doi{10.1002/pst.2444}
 }
 \seealso{

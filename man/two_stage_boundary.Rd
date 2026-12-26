@@ -100,9 +100,10 @@ Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A seamless
   dose optimization. Pharmaceutical Statistics, 25, e70092.
   \doi{10.1002/pst.70092}
 
-  Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2025). BOP2-FE:
+  Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2026). BOP2-FE:
   Bayesian optimal phase II design with futility and efficacy-stopping
-  boundaries. Journal of Biopharmaceutical Statistics, 1-18.
+  boundaries. Journal of Biopharmaceutical Statistics, 36(5),
+  1100-1117. \doi{10.1080/10543406.2025.2558142}
 }
 \seealso{
 \code{\link{plot.two_stage_boundary}},

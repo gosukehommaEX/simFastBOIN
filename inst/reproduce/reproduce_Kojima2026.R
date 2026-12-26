@@ -17,14 +17,17 @@
 #
 # Compared are the designs with the epsilon-greedy, the upper confidence bound
 # and the Thompson sampling algorithm: the selection of every dose as the OBD,
-# the percentage of the patients who are treated at the correct OBD (PPO), the
-# patients (TP) and the duration in months of 30 days (TD).
+# the percentage of the patients who are treated at the correct OBD (PPO) and
+# above the MTD (PPT), the patients (TP) and the duration in months of 30 days
+# (TD).
 #
 # Not compared are
 #
 #   * the fourth algorithm, Thompson sampling from a model of the response
-#     rates. Neither the article nor the supplement gives the prior and the
-#     sampling method. Its rows of Table S4 are those of Table S6;
+#     rates. The article gives the coefficients of the model a multivariate
+#     normal prior, but neither the article nor the supplement gives its
+#     parameters or the sampling method. Its rows of Table S4 are those of
+#     Table S6;
 #   * the BF-BOIN design with the OBD selected by the utility, which the
 #     article made up for the comparison.
 #
@@ -38,9 +41,14 @@
 #   safe_range = "below", require_response = TRUE, backfill_extension = 100
 #
 # The judged rows use these settings. The rows with the rules of the text are
-# INFO, and so is the percentage of the patients at toxic doses (PPT), whose
-# definition does not follow from the article (Scenarios 3 and 4 do not agree
-# with a limit of 0.30).
+# INFO.
+#
+# The article calls PPT the percentage of the patients at toxic doses. The
+# published values are the percentages of the patients above the MTD, the dose
+# with the true DLT rate closest to 0.30, or the higher one of two equally close
+# doses. In Scenarios 3 and 4 the MTD has a DLT rate of 0.35 and counts as not
+# toxic. The package 'bfboinet', which has an author in common, reports the same
+# quantity.
 #
 # A cell is judged PASS when it lies within
 #
@@ -102,7 +110,9 @@ kojima2026_rows <- function(z, algorithm, sc, compatible, n_trials, seed,
   tr <- oc$trials
   obd <- if (low) sc$obd_low[s] else sc$obd[s]
   total <- rowSums(tr$n_pts)
-  toxic <- rowSums(tr$n_pts[, p_true > 0.30 + 1e-9, drop = FALSE])
+  distance <- abs(p_true - 0.30)
+  mtd <- max(which(distance <= min(distance) + 1e-9))
+  toxic <- rowSums(tr$n_pts[, seq_along(p_true) > mtd, drop = FALSE])
   share <- function(x) 100 * mean(x) / mean(total)
   published <- as.numeric(z[c(paste0("sel", 1:6), "ppo", "total_pts",
                               "duration", "ppt")])
@@ -118,7 +128,6 @@ kojima2026_rows <- function(z, algorithm, sc, compatible, n_trials, seed,
                 sd_share(toxic))
   tolerance <- 4 * sd_trial * sqrt(1 / n_pub + 1 / n_trials) + 0.05
   within <- abs(published - reproduced) <= tolerance + 1e-12
-  judged <- compatible & seq_along(published) <= 9L
   data.frame(
     item = paste0(z$table, ", Scenario ", s),
     design = paste0(z$design, if (!compatible) " (text)"),
@@ -126,7 +135,7 @@ kojima2026_rows <- function(z, algorithm, sc, compatible, n_trials, seed,
                  "Duration (months)", "PPT (%)"),
     published = published, reproduced = round(reproduced, 2),
     tolerance = round(tolerance, 2),
-    judgement = ifelse(judged, ifelse(within, "PASS", "FAIL"), "INFO"),
+    judgement = if (compatible) ifelse(within, "PASS", "FAIL") else "INFO",
     stringsAsFactors = FALSE
   )
 }

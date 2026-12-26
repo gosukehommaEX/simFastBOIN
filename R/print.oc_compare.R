@@ -27,11 +27,14 @@
 #'
 #' @export
 print.oc_compare <- function(x, digits = 1, ...) {
-  if (!inherits(x, "oc_compare") ||
-      !all(c("design", "target_type", "scenario", "pct_correct") %in%
-             names(x))) {
+  if (!inherits(x, "oc_compare")) {
     stop("'x' must be the result of oc_compare()", call. = FALSE)
   }
+  required <- c("design", "target_type", "scenario", "pct_correct",
+                "pct_patients_correct", "pct_overdose_selected",
+                "n_pts_overdose", "pct_no_selection", "total_n_pts",
+                "duration")
+  if (!all(required %in% names(x))) return(NextMethod())
   x_in <- x
   x$design <- droplevels(x$design)
   x$scenario <- droplevels(x$scenario)

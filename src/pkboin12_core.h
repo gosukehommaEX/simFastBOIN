@@ -308,8 +308,9 @@ inline Tb12Patient pk12_new_patient(const B12Design& des,
 template <class Pb>
 inline void pk12_admissible_tite(const std::vector<Tb12Interim>& est,
                                  const Tb12Design& des, const Pb& pb,
-                                 std::vector<char>& adm) {
+                                 std::vector<char>& adm, int* toxic = NULL) {
   bool tox_out = false;
+  if (toxic != NULL) *toxic = static_cast<int>(est.size()) + 1;
   for (std::size_t j = 0; j < est.size(); ++j) {
     const Tb12Interim& e = est[j];
     // Without a pending outcome n pi is the number of events, and is taken as
@@ -317,6 +318,7 @@ inline void pk12_admissible_tite(const std::vector<Tb12Interim>& est,
     const double y = e.s_t > 0.0 ? e.n * e.pi_t : e.ev_t;
     const double x = e.s_e > 0.0 ? e.n * e.pi_e : e.ev_e;
     if (!(pb(des.target, 1.0 + y, 1.0 + e.n - y, false) < des.cutoff_eli)) {
+      if (!tox_out && toxic != NULL) *toxic = static_cast<int>(j) + 1;
       tox_out = true;
     }
     const bool r_ok = pb(des.target_resp, 1.0 + x, 1.0 + e.n - x, true) <

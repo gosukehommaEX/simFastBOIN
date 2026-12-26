@@ -154,10 +154,21 @@ boin12_next_dose <- function(design, target, target_resp, patients, time,
       cells <- cells[cells >= 1L & cells <= n_doses]
     }
     allowed <- cells[data$admissible[cells]]
+    below <- if (comb) {
+      grid <- seq_len(n_doses) - 1L
+      which(grid %% dims[1L] <= (current - 1L) %% dims[1L] &
+              grid %/% dims[1L] <= (current - 1L) %/% dims[1L] &
+              grid != current - 1L)
+    } else {
+      seq_len(current - 1L)
+    }
     if (explore) {
       reason <- paste0(text, ", at least 'n_explore' = ", rules$n_explore,
                        " patients have been treated there and the next ",
                        "higher dose has not been tried: it is explored.")
+    } else if (lower && is.null(pk) && !any(data$admissible[below])) {
+      reason <- paste0(text, ": the rule calls for a lower ",
+                       if (comb) "combination." else "dose.")
     } else if (lower && comb) {
       reason <- paste0(text, ": the highest admissible combination with both ",
                        "levels at most those of ", here, " is next.")
@@ -186,6 +197,18 @@ boin12_next_dose <- function(design, target, target_resp, patients, time,
       note <- paste("No lower dose is admissible, so the current dose is",
                     "given again.")
     }
+    # The nearest admissible dose can lie above a dose with a high DLT rate.
+    if (lower && !stopped && !all(next_dose %in% c(below, current))) {
+      note <- paste0(
+        if (comb) "No such combination" else "No lower dose",
+        " is admissible, nor is the current one, so the nearest admissible ",
+        if (comb) "combination" else "dose", " is next, although the DLT ",
+        "rate at ", here, " is high.",
+        if (is.null(pk)) {
+          " With no_candidate = \"stop\" the trial stops instead."
+        }
+      )
+    }
     if (!stopped && res$stop_code >= 0L) {
       note <- c(note, paste0(
         "The current dose ties with these doses: if the random choice falls ",
@@ -208,8 +231,23 @@ boin12_next_dose <- function(design, target, target_resp, patients, time,
     doses$prob_low <- res$pk_prob_low
   }
   doses$desirability <- data$desirability
-  doses$excluded <- !data$admissible & tried
+  # A dose without patients is not admissible when a lower dose is too toxic.
+  doses$excluded <- !data$admissible
   if (!is.null(pk)) doses$excluded <- doses$excluded | res$pk_excluded
+  if (!comb) {
+    by_pk <- if (is.null(pk)) logical(n_doses) else res$pk_excluded
+    toxic <- which(seq_len(n_doses) == res$toxic)
+    futile <- which(!data$admissible & !by_pk & seq_len(n_doses) < res$toxic)
+    note <- c(note, dose_next_exclusions(toxic, futile, data$n, data$y,
+                                         data$x))
+    for (dose in which(by_pk)) {
+      note <- c(note, paste0(
+        "Dose ", dose, " is excluded for its PK values (mean ",
+        format(signif(res$pk_mean[dose], 4)), " in ", data$n[dose],
+        " patients)."
+      ))
+    }
+  }
   dose_next_object(
     design = design,
     rules = c(
@@ -225,7 +263,7 @@ boin12_next_dose <- function(design, target, target_resp, patients, time,
     next_dose = next_dose,
     doses = doses,
     reason = reason,
-    note = note,
+    note = c(note, patients$note),
     waiting = res$waiting,
     stop_reason = if (stopped) {
       pkboin12_stop_reasons()[res$stop_code + 1L]

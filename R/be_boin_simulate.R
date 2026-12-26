@@ -59,7 +59,9 @@
 #'   backfill doses and the resolution of conflicts, which otherwise follow
 #'   \code{\link{bf_boin_simulate}}. The categories of a backfilled dose for
 #'   the conflicts compare its estimate with the escalation and de-escalation
-#'   boundaries directly.
+#'   boundaries directly. A dose takes backfill patients while it has fewer than
+#'   \code{n_cap} patients, as in Zhao et al. (2024); Chen et al. (2026) write
+#'   at most \eqn{n_{cap}}, which allows one more.
 #'
 #'   \strong{End of the trial, arrivals and random numbers} are as in
 #'   \code{\link{bf_boin_simulate}}. When no dose is ever opened for
@@ -77,7 +79,7 @@
 #' @references
 #'   Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 #'   Optimization Design Accommodating Backfill and Late-Onset Toxicity.
-#'   Therapeutic Innovation and Regulatory Science.
+#'   Therapeutic Innovation and Regulatory Science, 60(6), 1848-1860.
 #'   \doi{10.1007/s43441-026-00994-0}
 #'
 #'   Chen, K., Chen, T.-Y., Zhang, Y., Lin, R. and Yuan, Y. (2025). Practical

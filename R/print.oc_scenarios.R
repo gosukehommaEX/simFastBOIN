@@ -32,9 +32,12 @@
 #'
 #' @export
 print.oc_scenarios <- function(x, digits = 2, ...) {
-  if (!inherits(x, "oc_scenarios") ||
-      !all(c("scenario", "p_true", "true_mtd") %in% names(x))) {
+  if (!inherits(x, "oc_scenarios")) {
     stop("'x' must be the result of oc_scenarios()", call. = FALSE)
+  }
+  if (!all(c("scenario", "p_true", "true_mtd") %in% names(x)) ||
+      !("dose" %in% names(x) || all(c("dose_a", "dose_b") %in% names(x)))) {
+    return(NextMethod())
   }
   x_in <- x
   check_count(digits, "digits", min_value = 0L)

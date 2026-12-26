@@ -243,6 +243,7 @@ tite_gboin_et_simulate <- function(target, target_resp, p_grade,
 
   bd <- gboin_et_boundary_arg(target, target_resp, p_saf, p_tox, p_saf_resp,
                               prior, lambda1, lambda2, eta1)
+  if (boinet_compatible) bd <- boin_et_grid_boundary(bd)
   eli <- boin_et_check_eli(p_eli, p_eli_resp, bd)
 
   if (!is.null(seed)) {

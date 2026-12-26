@@ -5,7 +5,8 @@
 #'   decisions, for \code{\link{plot.two_stage_boundary}},
 #'   \code{\link{plot.gboin_boundary}},
 #'   \code{\link{plot.gboin_et_decision_table}} and
-#'   \code{\link{plot.tite_boin_et_decision_table}}.
+#'   \code{\link{plot.tite_boin_et_decision_table}}. A region that is lower than
+#'   9 percent of the axis goes without its label.
 #'
 #' @param bars
 #'   Data frame with one row per region and the columns \code{n} (number of
@@ -38,9 +39,14 @@ plot_region_bars <- function(bars, text_size, colors, legend_labels, xlab,
                              ylab, caption = NULL) {
   looks <- sort(unique(bars$n))
   bars$position <- match(bars$n, looks)
+  # A label is higher than a thin region, and would be cut off at the end of
+  # the axis or run into the next region.
+  height <- bars$ymax - bars$ymin
+  bars$label[height < 0.09 * diff(range(bars$ymin, bars$ymax))] <- ""
   # Labels wider than their bars are drawn smaller.
-  n_bars <- max(1, length(unique(bars$panel))) * length(looks)
-  shrink <- min(1, 100 / (n_bars * max(nchar(bars$label))))
+  n_panels <- max(1, length(unique(bars$panel)))
+  shrink <- min(1, 100 / (n_panels * length(looks) * max(nchar(bars$label))))
+  ticks <- plot_thin_breaks(looks, n_panels, text_size)
   ggplot2::ggplot(bars) +
     ggplot2::geom_rect(
       ggplot2::aes(xmin = position - 0.46, xmax = position + 0.46,
@@ -55,7 +61,7 @@ plot_region_bars <- function(bars, text_size, colors, legend_labels, xlab,
     ggplot2::scale_fill_manual(
       values = colors, labels = legend_labels, drop = FALSE, name = NULL
     ) +
-    ggplot2::scale_x_continuous(breaks = seq_along(looks), labels = looks,
+    ggplot2::scale_x_continuous(breaks = ticks, labels = looks[ticks],
                                 expand = c(0.02, 0)) +
     ggplot2::scale_y_continuous(breaks = plot_whole_breaks,
                                 expand = c(0.01, 0)) +

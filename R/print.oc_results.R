@@ -34,9 +34,12 @@
 #' @export
 print.oc_results <- function(x, metric = c("sel_percent", "n_pts"),
                              digits = 1, ...) {
-  if (!inherits(x, "oc_results") ||
-      !all(c("design", "scenario", "metric", "value") %in% names(x))) {
+  if (!inherits(x, "oc_results")) {
     stop("'x' must be the result of oc_results()", call. = FALSE)
+  }
+  if (!all(c("design", "scenario", "metric", "value") %in% names(x)) ||
+      !("dose" %in% names(x) || all(c("dose_a", "dose_b") %in% names(x)))) {
+    return(NextMethod())
   }
   dose_metrics <- c("sel_percent", "n_pts", "n_tox", "n_resp")
   if (!is.character(metric) || length(metric) == 0L ||

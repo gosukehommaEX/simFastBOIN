@@ -50,6 +50,10 @@ next_dose_cohorts <- function(patients, dims, columns = character(0),
              ", or NA for a backfilled patient"
            }, call. = FALSE)
     }
+    if (nm == "pk" && any(value <= 0)) {
+      stop("the column 'pk' of 'patients' must hold positive numbers",
+           call. = FALSE)
+    }
   }
   dose <- 0
   for (k in seq_along(dims)) {

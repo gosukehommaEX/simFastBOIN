@@ -1,8 +1,9 @@
 # Reproduction of Takeda and Kojima (2026) with simFastBOIN
 #
 # Takeda K, Kojima M. A seamless dose-optimization design for monotherapy and
-# combination therapy. Statistical Methods in Medical Research 2026.
-# doi:10.1177/09622802261488216. Supplemental tables: arXiv:2608.18435v1.
+# combination therapy. Statistical Methods in Medical Research 2026; 35(12):
+# 2597-2614. doi:10.1177/09622802261488216. Supplemental tables:
+# arXiv:2608.18435v1.
 #
 # The article compares two versions of its design, BOIN-MC-1 (with backfill)
 # and BOIN-MC-2 (without), with six other designs in 12 scenarios of five

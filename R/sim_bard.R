@@ -17,8 +17,8 @@
 #'
 #' @param n_cap
 #'   Integer scalar. A dose is no longer backfilled once this many patients
-#'   have been treated at it. Not used when \code{backfill = FALSE}. Defaults
-#'   to 12.
+#'   have been treated at it; the article counts the patients who can be
+#'   evaluated. Not used when \code{backfill = FALSE}. Defaults to 12.
 #'
 #' @param n2
 #'   Even integer scalar. Number of patients at the two doses at the end of the
@@ -132,9 +132,14 @@
 #'   \code{n2 / 2}. The article does not state this rule, but its sample sizes
 #'   agree with it. A trial without an MTD has no second stage. The trial ends
 #'   when the last patient has been followed for the longer of \code{window} and
-#'   \code{resp_window}.
+#'   \code{resp_window}. When the first stage has already treated \code{n2}
+#'   patients at the two doses, no new patients are enrolled and the trial ends
+#'   with the DLT assessment of the first stage.
 #'
 #'   \strong{Selection.} \code{\link{bard_select_obd}} describes the two rules.
+#'   The article does not state the priors of the DLT and the response
+#'   probabilities behind the criteria of admissibility; \code{prior_tox} and
+#'   \code{prior_resp} are uniform by default.
 #'
 #'   \strong{Prognostic factors.} The factors are independent, and a patient
 #'   responds with the probability given by a logistic model with an intercept
@@ -159,7 +164,7 @@
 #' @references
 #'   Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless Two-Stage
 #'   Dose Optimization Design Integrating Backfill and Adaptive Randomization.
-#'   Clinical Trials. \doi{10.1177/17407745251350596}
+#'   Clinical Trials, 22(4), 393-404. \doi{10.1177/17407745251350596}
 #'
 #'   Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 #'   Patients in Phase I Dose-Escalation Trials Using Bayesian Optimal Interval

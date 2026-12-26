@@ -138,8 +138,8 @@ patient with a DLT and no response. Default to 100 and 0. The 'bfboinet'
 package calls them \code{ppsi10} and \code{ppsi01}.}
 
 \item{backfill_extension}{Numeric scalar. Time, in the unit of \code{window}, during which
-backfilling continues after the last cohort has been enrolled. Defaults
-to 100, the value fixed in the 'bfboinet' package.}
+backfilling continues once the DLT outcomes of the last cohort are known.
+Defaults to 100, the value fixed in the 'bfboinet' package.}
 
 \item{keep_trials}{Logical scalar. Keep the simulated trials and the selected OBDs in the
 result. Defaults to \code{FALSE}.}

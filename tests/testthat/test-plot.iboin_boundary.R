@@ -77,3 +77,18 @@ test_that("invalid arguments are rejected and the figure can be drawn", {
   expect_true(isTRUE(p$layers[[1]]$show.legend))
   expect_s3_class(ggplot2::ggplot_build(p), "ggplot_built")
 })
+
+test_that("the labels of the numbers of patients are thinned out", {
+  skip_if_not_installed("ggplot2")
+
+  shown <- function(...) {
+    p <- plot(iboin_figure_boundary(), ...)
+    as.integer(p$scales$get_scales("x")$breaks)
+  }
+  # Five panels stand in three columns: 30 labels for 3 panels do not fit.
+  expect_lt(length(shown()), 30L)
+  expect_equal(shown(cohort_size = 3), seq(3, 30, by = 3))
+  expect_lt(length(shown(text_size = 2)), length(shown()))
+  # The labels kept are equally spaced.
+  expect_length(unique(diff(shown())), 1L)
+})

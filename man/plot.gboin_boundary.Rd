@@ -38,6 +38,9 @@ The regions meet at the limits of the total score, the component
   total also eliminates the dose; a line below the figure says so. The
   safety stopping boundary of \code{extrasafe = TRUE} is not drawn.
 
+  A region too low for its label is drawn without it; the print method gives
+  every limit.
+
   Requires the \pkg{ggplot2} package, which is only suggested by
   \pkg{simFastBOIN} rather than required.
 }

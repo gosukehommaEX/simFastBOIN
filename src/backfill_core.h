@@ -415,9 +415,26 @@ class BackfillTrial {
     return (b_star > 0) ? b_star - 1 : 0;
   }
 
+  // Eliminates the lowest of the first n_check doses that reaches the
+  // elimination boundary, with every higher dose.
+  void eliminate(int n_check, char* elim) const {
+    for (int j = 0; j < n_check; ++j) {
+      const int nj = n_for_elimination(j);
+      if (nj == 0) continue;
+      const int b_el = boundary_at(des_.b_elim, nj);
+      if (b_el > 0 && data_.y[j] >= b_el) {
+        for (int k = j; k < n_doses_; ++k) elim[k] = 1;
+        break;
+      }
+    }
+  }
+
   // Decision at time t for the dose escalation cohort after one at dose d
   // (0-based), from the data gathered by collect(t); waiting tells that the
-  // last cohort is still assessed under BF-BOIN. eliminated is updated.
+  // last cohort is still assessed under BF-BOIN. eliminated is updated. While
+  // BF-BOIN waits, the elimination rule is applied to the doses below d,
+  // which take the backfill patients; the data of d are incomplete until the
+  // whole cohort has been assessed, the DLTs being known first.
   // decision receives the decision, TITE_SUSPEND when it has to wait, and
   // next the dose of the next cohort. Returns false, with stop_code set, when
   // the trial stops.
@@ -425,11 +442,16 @@ class BackfillTrial {
               int& decision, int& next, int& stop_code) const {
     decision = -1;
     next = d;
+    char* elim = &eliminated[0];
     if (waiting) {
+      eliminate(d, elim);
+      if (elim[0] == 1) {
+        stop_code = STOP_LOWEST_ELIMINATED;
+        return false;
+      }
       decision = TITE_SUSPEND;
       return true;
     }
-    char* elim = &eliminated[0];
     const int m = static_cast<int>(pt_dose_.size());
     int target = -1;
 
@@ -457,15 +479,7 @@ class BackfillTrial {
     }
 
     // Elimination at any dose.
-    for (int j = 0; j < n_doses_; ++j) {
-      const int nj = n_for_elimination(j);
-      if (nj == 0) continue;
-      const int b_el = boundary_at(des_.b_elim, nj);
-      if (b_el > 0 && data_.y[j] >= b_el) {
-        for (int k = j; k < n_doses_; ++k) elim[k] = 1;
-        break;
-      }
-    }
+    eliminate(n_doses_, elim);
     if (elim[0] == 1) {
       stop_code = STOP_LOWEST_ELIMINATED;
       return false;
@@ -493,6 +507,12 @@ class BackfillTrial {
           (cat == CAT_STAY) ? TITE_STAY : TITE_DEESCALATE;
       }
       if (decision != TITE_SUSPEND) target = reconcile(d, decision);
+    } else {
+      // An elimination counts as a de-escalation in Table 2 of Zhao et al.
+      // (2024) and Table 1 of Chen et al. (2026), so a backfilled dose can
+      // conflict with it as well.
+      int pooled = TITE_DEESCALATE;
+      target = reconcile(d, pooled);
     }
 
     // Early stopping on the patients at the current dose, backfilled
@@ -516,11 +536,14 @@ class BackfillTrial {
     }
     if (decision == TITE_SUSPEND) return true;
 
-    // Dose transition.
+    // Dose transition. From an eliminated dose, the next dose is the highest
+    // one that is not eliminated, or a lower one if the pooled data call for
+    // it.
     if (elim[d] == 1) {
       int first = 0;
       while (elim[first] == 0) ++first;
       next = first - 1;
+      if (target >= 0 && target < next) next = target;
     } else if (decision == TITE_ESCALATE) {
       if (d != n_doses_ - 1 && elim[d + 1] == 0) next = d + 1;
     } else if (decision == TITE_DEESCALATE) {

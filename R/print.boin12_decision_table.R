@@ -30,6 +30,10 @@ print.boin12_decision_table <- function(x, desirability = FALSE, ...) {
 
   check_flag(desirability, "desirability")
   des <- attr(x, "design")
+  required <- c("n", "n_tox", "n_resp", "score", "desirability", "admissible")
+  if (is.null(des) || !all(required %in% names(x))) {
+    return(NextMethod())
+  }
 
   out <- data.frame(n = x$n, n_tox = x$n_tox, n_resp = x$n_resp)
   if (!is.null(x$n_tox_resp)) out$n_tox_resp <- x$n_tox_resp

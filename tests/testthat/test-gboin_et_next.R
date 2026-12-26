@@ -58,3 +58,22 @@ test_that("gboin_et_next rejects invalid counts", {
   expect_error(run(current = 2), "no patient")
   expect_error(run(current = 3), "dose level")
 })
+
+test_that("a dose excluded with a lower one is left for a lower dose", {
+  # The data of the same test of tite_boin_et_next(), as counts.
+  run <- function(...) {
+    gboin_et_next(
+      target = 0.30, target_resp = 0.60, current = 4, score = 0:1,
+      score_resp = 0:1, n_grade = rbind(c(4, 5, 5, 9, 0), c(2, 1, 7, 3, 0)),
+      n_resp_grade = rbind(c(6, 4, 12, 10, 0), c(0, 2, 0, 2, 0)), ...
+    )
+  }
+  x <- run()
+  expect_identical(which(x$doses$excluded), 3:5)
+  expect_identical(x$next_dose, 2L)
+  expect_match(x$note, "a mean toxicity score of 0.583 in 12 patients",
+               all = FALSE)
+  x <- run(boinet_compatible = TRUE)
+  expect_identical(which(x$doses$excluded), 3L)
+  expect_identical(x$next_dose, 5L)
+})

@@ -234,7 +234,8 @@ Simulate trials of the seamless two-stage phase I/II design with backfill
   dose (escalation), the dose below it (stay) or two doses below it
   (de-escalation). A dose with \code{n_elimination} patients is excluded
   for good, together with every higher dose, when the posterior probability
-  of a DLT rate above \code{target} exceeds \code{cutoff_eli}.
+  of a DLT rate above \code{target} exceeds \code{cutoff_eli}, where the
+  patients still under assessment count as patients without a DLT.
 
   The escalation ends for one of these reasons (\code{stop_reason}):
   \code{"no_admissible_dose"} when every dose is excluded, which also ends
@@ -257,12 +258,35 @@ Simulate trials of the seamless two-stage phase I/II design with backfill
   efficacy was claimed. The outcomes of Stage 2 are \code{"no_stage2"},
   \code{"futility"}, \code{"efficacy"} and \code{"completed"}.
 
-  \strong{Differences from the 'bfboinet' package.} The rules above follow
-  the article. With \code{bfboinet_compatible = TRUE} the trials follow
-  \code{bfboinet::get.oc.backboinet_rp2()} instead:
+  \strong{Differences from the article.} The rules above follow Section 2.1.3
+  of the article, except for these four, which are those of version 1.1.0 of
+  the 'bfboinet' package:
+  \itemize{
+    \item One DLT in 3 patients never leads to a de-escalation. In the
+      article every DLT rate above \code{lambda2} does. The two rules differ
+      for a \code{target} of about 0.28 and below, where 1 / 3 is above
+      \code{lambda2}.
+    \item When the dose with the highest utility has \code{n_earlystop}
+      patients, the patients are backfilled to the open dose with the next
+      highest utility. In the article the backfilling stops.
+    \item The escalation ends as soon as the dose of the next cohort has
+      \code{n_earlystop} patients. In the article it ends when the current
+      dose has them and is recommended again, and nothing is said about a
+      return to another dose with that many patients.
+    \item The article does not say how the patients still under assessment
+      count when a dose is excluded.
+  }
+
+  \strong{Differences from the 'bfboinet' package.} With
+  \code{bfboinet_compatible = TRUE} the trials follow
+  \code{bfboinet::get.oc.backboinet_rp2()} in these points as well:
   \itemize{
     \item The candidate doses are chosen with the outcomes known at the last
       decision of Stage 1, although the trial waits for the others.
+    \item For the second candidate, the DLT rates behind the utilities are
+      made monotone over the doses below the MTD only, without the rate of
+      the MTD, and a dose with fewer than \code{n_elimination} patients is
+      left out as well when its DLT data meet the exclusion rule.
     \item With \code{backfill = "equal"} and only one dose \eqn{j} left to
       choose, the dose is drawn from 1, ..., \eqn{j}, because of the
       behavior of \code{\link{sample}} with a single number.

@@ -48,3 +48,21 @@ test_that("tite_boin12_next stops at n_earlystop and explores", {
   expect_identical(x$stop_reason, "n_earlystop")
   expect_error(run(n_star = 0), "n_star")
 })
+
+test_that("the current dose is given again when no lower one is admissible", {
+  # No response in 12 patients excludes dose 1, and dose 2 has 3 DLTs in 6.
+  patients <- data.frame(dose = rep(1:2, c(12, 6)),
+                         cohort = rep(1:6, each = 3), enter = 100 * (1:18),
+                         tox_time = NA_real_, resp_time = NA_real_)
+  row <- c(13, 14, 16)
+  patients$tox_time[row] <- patients$enter[row] + 1
+  x <- tite_boin12_next(target = 0.35, target_resp = 0.25,
+                        patients = patients, time = 3000, n_doses = 4,
+                        window = 30)
+  expect_identical(x$decision, "stay")
+  expect_identical(which(x$doses$excluded), 1L)
+  expect_match(x$reason, "calls for a lower dose")
+  expect_match(x$note, "No lower dose is admissible", all = FALSE)
+  expect_match(x$note, "excluded for its response data (0 responses in 12",
+               all = FALSE, fixed = TRUE)
+})

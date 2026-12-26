@@ -45,10 +45,13 @@ print.oc_difference <- function(x,
                                             "pct_no_selection",
                                             "total_n_pts", "duration"),
                                 digits = 2, ...) {
-  if (!inherits(x, "oc_difference") ||
-      !all(c("scenario", "design", "metric", "difference") %in% names(x))) {
+  if (!inherits(x, "oc_difference")) {
     stop("'x' must be the result of oc_difference()", call. = FALSE)
   }
+  required <- c("scenario", "design", "reference", "metric", "value",
+                "value_reference", "difference", "se", "lower", "upper",
+                "paired", "correlation", "efficiency")
+  if (!all(required %in% names(x))) return(NextMethod())
   oc_check_metrics(metrics)
   check_count(digits, "digits", min_value = 0L)
   labels <- oc_metric_labels()

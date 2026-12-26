@@ -2,7 +2,7 @@
 #
 # Sun H, Tu J. PKBOIN-12: A Bayesian optimal interval phase I/II design
 # incorporating pharmacokinetics outcomes to find the optimal biological dose.
-# Pharmaceutical Statistics 2025; 24(1): e2444. doi:10.1002/pst.2444
+# Pharmaceutical Statistics 2025; 24(2): e2444. doi:10.1002/pst.2444
 #
 # Table 1 gives, for a DLT limit of 0.35, the largest value of the effective
 # number of patients without DLT at which TITE-PKBOIN-12 still de-escalates.
@@ -31,8 +31,11 @@
 # The article does not define the duration, which the program measures from
 # the ends of both windows of the last cohort with one more day for each
 # cohort; the durations here end with the last assessment and are INFO. The
-# durations of BOIN12 and PKBOIN-12 come from their TITE versions waiting for
-# every outcome (min_completed_share = 1).
+# program also waits longer before a decision of the TITE versions: until more
+# than half of the DLT assessments and of the response assessments at the
+# current dose are completed, where the article and the package ask for half of
+# them. The durations of BOIN12 and PKBOIN-12 come from their TITE versions
+# waiting for every outcome (min_completed_share = 1).
 #
 # A cell of Tables 3 and 4 is judged PASS when it lies within
 #

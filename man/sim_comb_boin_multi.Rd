@@ -19,12 +19,12 @@ sim_comb_boin_multi(
   offset = 0.05,
   titration = FALSE,
   bound_mtd = FALSE,
-  dose_set = NULL,
-  explore_deescalation = FALSE,
   overdose_cutoff = NULL,
   keep_trials = FALSE,
   verbose = FALSE,
   seed = 123,
+  dose_set = NULL,
+  explore_deescalation = FALSE,
   paired = FALSE
 )
 }
@@ -69,13 +69,6 @@ safety stopping rule. Defaults to 0.05.}
 \item{bound_mtd}{Logical scalar. Require the isotonic estimate at the selected combination
 to be below the de-escalation boundary.}
 
-\item{dose_set}{Logical matrix or \code{NULL}. The combinations that belong to the trial
-in every scenario; see \code{\link{sim_comb_boin}}. Defaults to
-\code{NULL}, the full matrix.}
-
-\item{explore_deescalation}{Logical scalar. Prefer an untried combination for a de-escalation; see
-\code{\link{sim_comb_boin}}. Defaults to \code{FALSE}.}
-
 \item{overdose_cutoff}{Numeric scalar or \code{NULL}. Combinations whose true DLT probability
 exceeds this value count as overdoses. Defaults to \code{NULL}, which uses
 \code{target}.}
@@ -87,6 +80,13 @@ exceeds this value count as overdoses. Defaults to \code{NULL}, which uses
 \item{seed}{Integer scalar or \code{NULL}. Random seed, applied to every scenario, so
 that a scenario simulated here matches the same scenario simulated on its own
 with \code{\link{sim_comb_boin}}.}
+
+\item{dose_set}{Logical matrix or \code{NULL}. The combinations that belong to the trial
+in every scenario; see \code{\link{sim_comb_boin}}. Defaults to
+\code{NULL}, the full matrix.}
+
+\item{explore_deescalation}{Logical scalar. Prefer an untried combination for a de-escalation; see
+\code{\link{sim_comb_boin}}. Defaults to \code{FALSE}.}
 
 \item{paired}{Logical scalar. Give each simulated patient the same latent outcomes
 whatever the design, so that designs simulated with the same \code{seed}

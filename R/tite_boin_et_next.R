@@ -44,11 +44,17 @@
 #'
 #'   When the DLT rate lies between \code{lambda1} and \code{lambda2} and the
 #'   response rate is at most \code{eta1}, the design goes to the dose with the
-#'   highest response rate among the current dose and its neighbors, and a tie
-#'   is broken at random: \code{next_dose} then holds all tied doses. The
-#'   maximum number of cohorts is not checked.
+#'   highest response rate among the current dose and its neighbors, an untried
+#'   higher dose being preferred, and a tie is broken at random:
+#'   \code{next_dose} then holds all tied doses. The maximum number of cohorts
+#'   is not checked.
 #'   \code{\link{tite_boin_et_decision_table}} gives the limits of the
 #'   decision in advance for every number of events.
+#'
+#'   When the design calls for an escalation and no higher dose is admissible,
+#'   the next cohort stays at the current dose, even when its response data
+#'   exclude it; when its DLT data exclude it, the next cohort goes to the
+#'   highest admissible dose below it.
 #'
 #' @references
 #'   Takeda, K., Morita, S. and Taguri, M. (2020). TITE-BOIN-ET: Time-to-event

@@ -113,3 +113,20 @@ test_that("the trials agree with a separate implementation", {
   expect_equal(trials$duration[1:3], c(19.4695415595, 26.6459065112, 18.8831738103),
                tolerance = 1e-9)
 })
+
+test_that("the pooled data also decide when the current dose is eliminated", {
+  # Expected values from the separate implementation. One cohort is sent below
+  # the highest dose that is not eliminated; without this rule 3202 patients
+  # are treated at dose 1.
+  trials <- be_boin_simulate(
+    target = 0.25, p_true = c(0.15, 0.35, 0.60), p_resp = rep(0.6, 3),
+    n_cohort = 12, cohort_size = 2, window = 3, accrual_rate = 6,
+    resp_window = 1, min_follow_up = 0, start_dose = 2, n_earlystop = 30,
+    cutoff_eli = 0.80, n_trials = 200, seed = 1
+  )
+
+  expect_identical(unname(colSums(trials$n_pts)), c(3269, 1925, 252))
+  expect_identical(unname(colSums(trials$n_tox)), c(535, 719, 142))
+  expect_identical(unname(colSums(trials$n_bf)), c(543, 413, 0))
+  expect_equal(sum(trials$duration), 3128.86281688, tolerance = 1e-10)
+})

@@ -223,15 +223,19 @@ inline double tb12_desirability(const Tb12Interim& est, const B12Design& des,
 template <class Pb>
 inline bool tb12_admissible_set(const std::vector<Tb12Interim>& est,
                                 const Tb12Design& des, const Pb& pb,
-                                std::vector<char>& adm) {
+                                std::vector<char>& adm, int* toxic = NULL) {
   const int n_doses = static_cast<int>(est.size());
   bool tox_out = false;
   bool any_adm = false;
+  if (toxic != NULL) *toxic = n_doses + 1;
   for (int j = 0; j < n_doses; ++j) {
     const Tb12Interim& e = est[j];
     const bool t_ok = pb(des.target, 1.0 + e.ev_t, 1.0 + e.ne_t + e.s_t,
                          false) < des.cutoff_eli;
-    if (!t_ok) tox_out = true;
+    if (!t_ok) {
+      if (!tox_out && toxic != NULL) *toxic = j + 1;
+      tox_out = true;
+    }
     const bool r_ok = pb(des.target_resp, 1.0 + e.ev_e, 1.0 + e.ne_e + e.s_e,
                          true) < des.cutoff_eli_resp;
     const bool ok = t_ok && !tox_out && r_ok;

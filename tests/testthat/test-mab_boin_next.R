@@ -90,3 +90,36 @@ test_that("patients who have just arrived count as untreated", {
   expect_equal(x$doses$tox_rate[1], 0)
   expect_identical(x$backfill$dose, 1L)
 })
+
+test_that("the trial stops at a dose without responses below a toxic one", {
+  patients <- futile_below_toxic()
+  run <- function() {
+    mab_boin_next(target = 0.30, target_resp = 0.25, patients = patients,
+                  time = 2400, n_doses = 5, window = 30)
+  }
+  x <- run()
+  expect_identical(x$decision, "stop")
+  expect_identical(x$stop_reason, "no_higher_admissible_dose")
+  expect_identical(x$doses$status[3], "current, excluded")
+  expect_output(print(x), "the rule calls for a higher dose, none is")
+  # With responses at dose 3 the trial stays there.
+  patients$resp_time[patients$dose == 3] <- patients$enter[patients$dose == 3]
+  x <- run()
+  expect_identical(x$decision, "stay")
+  expect_match(x$note, "No higher dose is admissible", all = FALSE)
+})
+
+test_that("pending patients that count without a response are named", {
+  # 11 patients at dose 1 on day 33, a DLT window of 30 days and a response
+  # window of 300 days.
+  patients <- data.frame(
+    dose = 1, cohort = rep(c(1, NA), c(3, 8)), enter = rep(0:1, c(3, 8)),
+    tox_time = NA_real_, resp_time = NA_real_
+  )
+  x <- mab_boin_next(target = 0.30, target_resp = 0.25, patients = patients,
+                     time = 33, n_doses = 3, window = 30, resp_window = 300)
+  expect_identical(x$next_dose, 2L)
+  expect_true(x$doses$excluded[1])
+  expect_match(x$note, "11 of them still under assessment and counted as",
+               all = FALSE)
+})

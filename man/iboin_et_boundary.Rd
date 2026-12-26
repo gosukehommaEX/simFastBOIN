@@ -123,7 +123,10 @@ At a dose with \code{n} patients, \code{y} DLTs and \code{x} responses
   and \code{b_resp}, not the rates with these values. The probability of
   an incorrect decision is the formula of Appendix A.1, which takes
   \code{Bin(n * lambda2 - 1)} for the probability of a DLT rate below
-  \code{lambda2}, as for the BOIN-ET design.
+  \code{lambda2}, as for the BOIN-ET design. When \code{n * lambda2} is not
+  a whole number this is slightly less than the probability of the decision
+  rule itself; the formula is kept, because Table 2 of the article follows
+  it.
 
   For the M-iBOIN-ET design the boundaries are the closed forms of the
   article. They are not restricted to the ranges above, and where they are

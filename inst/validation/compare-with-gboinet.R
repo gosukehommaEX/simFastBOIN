@@ -15,7 +15,9 @@
 # parameters of its event times from these probabilities and cannot run at
 # 0 or 1. The scores are the equivalent toxicity and efficacy scores of the
 # article, the targets 0.47 / 1.5 and 0.95 / 1.5, and the boundaries those
-# of the grid search, which is the same in the two packages.
+# of the grid search, which is the same in the two packages; the default rules
+# of simFastBOIN remove the rounding error of the grid (see
+# boin_et_boundary()).
 #
 # For every dose, the percentage of trials selecting it as the OBD and the
 # average number of patients treated there are compared; the standard error

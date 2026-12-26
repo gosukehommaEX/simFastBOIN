@@ -30,7 +30,12 @@
 #   * the trial goes on at the lowest dose when neither the current nor the
 #     next lower dose is admissible;
 #   * the OBD is not checked for admissibility, and the isotonic regression
-#     is not weighted by the number of patients.
+#     is not weighted by the number of patients;
+#   * the trial stops as soon as any dose has 12 patients (in the text of the
+#     article, the dose recommended next), whereas sim_boin12() stops when the
+#     next cohort would stay at a dose with 12 patients. This rule alone
+#     matters: with n_earlystop_rule = "simple" the efficiencies of Section 4.4
+#     are about 34, 68 and 20, and with the default about 28, 53 and 17.
 #
 # The cutoffs therefore matter less there: the variants agree more often and
 # the efficiency is higher. With the rules of that package, programmed apart

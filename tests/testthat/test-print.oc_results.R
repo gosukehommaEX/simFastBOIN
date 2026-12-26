@@ -23,3 +23,10 @@ test_that("the results print one table per scenario", {
   expect_error(print(res, metric = "duration"), "per-dose quantities")
   expect_error(print.oc_results(data.frame(a = 1)), "oc_results")
 })
+
+test_that("a part of the columns prints as a data frame", {
+  res <- oc_results("3+3" = oc_3p3(c(0.10, 0.25, 0.40)))
+  out <- capture.output(print(res[1:2, c("metric", "value")]))
+  expect_match(out[1], "^ +metric +value$")
+  expect_length(out, 3L)
+})

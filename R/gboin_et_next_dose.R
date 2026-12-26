@@ -36,6 +36,7 @@ gboin_et_next_dose <- function(design, patients, time, n_doses, current,
                                settings = list()) {
 
   check_flag(boinet_compatible, "boinet_compatible")
+  if (boinet_compatible) boundary <- boin_et_grid_boundary(boundary)
   check_scalar_prob(cutoff_eli, "cutoff_eli")
   check_scalar_prob(cutoff_eli_resp, "cutoff_eli_resp")
   if (!is.null(n_earlystop)) check_count(n_earlystop, "n_earlystop", 1L)
@@ -109,9 +110,15 @@ gboin_et_next_dose <- function(design, patients, time, n_doses, current,
     }
     reason <- paste0(text, what)
     if (!stopped && length(rule) == 1L) {
-      note <- dose_next_move_note(rule, next_dose[1L], n_doses)
+      note <- dose_next_move_note(rule, next_dose[1L], current,
+                                  !res$admissible)
     }
   }
+  note <- c(note, dose_next_exclusions(
+    which(!res$tox_ok), which(!res$resp_ok), res$n,
+    if (graded) res$pt else res$rt, if (graded) res$pe else res$re,
+    graded = graded, upward = !boinet_compatible
+  ))
 
   tried <- res$n > 0L
   doses <- data.frame(n_pts = res$n)
@@ -135,7 +142,7 @@ gboin_et_next_dose <- function(design, patients, time, n_doses, current,
     doses$ess_resp <- next_dose_effective_n(patients, patients$end_resp, time,
                                             resp_window, n_doses)
   }
-  doses$excluded <- !res$admissible & tried
+  doses$excluded <- !res$admissible
   what <- if (graded) c("toxicity score", "efficacy score") else
     c("DLT rate", "response rate")
   dose_next_object(
@@ -152,7 +159,7 @@ gboin_et_next_dose <- function(design, patients, time, n_doses, current,
     next_dose = next_dose,
     doses = doses,
     reason = reason,
-    note = note,
+    note = c(note, patients$note),
     waiting = res$waiting,
     stop_reason = if (stopped) {
       boin_et_stop_reasons()[res$stop_code + 1L]

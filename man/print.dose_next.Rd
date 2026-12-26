@@ -10,6 +10,7 @@
 \item{x}{An object of class \code{dose_next}, returned by
 \code{\link{bf_boin_next}}, \code{\link{be_boin_next}},
 \code{\link{bf_boin_et_next}}, \code{\link{mab_boin_next}},
+\code{\link{two_stage_bf_boin_et_next}},
 \code{\link{tite_boin_et_next}}, \code{\link{gboin_et_next}},
 \code{\link{tite_gboin_et_next}}, \code{\link{tite_boin12_next}},
 \code{\link{pkboin12_next}}, \code{\link{tite_pkboin12_next}},

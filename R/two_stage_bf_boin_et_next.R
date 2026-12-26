@@ -38,9 +38,16 @@
 #'   dose, the escalation ends as soon as the dose of the next cohort has
 #'   \code{n_earlystop} patients, and every backfilled patient is assigned from
 #'   the rates at the time of arrival. A cohort is smaller than
-#'   \code{cohort_size} when fewer patients are missing to \code{n_earlystop}
-#'   at its dose or to \code{n_escalation}; a remark then tells how many can be
-#'   treated.
+#'   \code{cohort_size} when fewer patients are left before \code{n_earlystop}
+#'   is reached at its dose or \code{n_escalation} in the trial; a remark then
+#'   tells how many can be treated.
+#'
+#'   As in \code{\link{sim_two_stage_bf_boin_et}}, one DLT in 3 patients at the
+#'   current dose always leads to a stay, even when 1 / 3 is above the
+#'   de-escalation boundary that is shown. The backfill doses follow from the
+#'   last decision, not from the dose that was given after it: when the last
+#'   cohort was treated at a lower dose than the design had called for, they can
+#'   include that dose and higher ones.
 #'
 #'   With \code{backfill = "equal"} the dose of a backfilled patient is drawn
 #'   with the random number generator of R when several doses are open: call
@@ -178,6 +185,13 @@ two_stage_bf_boin_et_next <- function(target, target_resp, patients, time,
                })
       }
     )
+    if (res$backfill + 1L >= current) {
+      open_doses$reason <- paste(
+        open_doses$reason, "It is not below the current dose, because the",
+        "doses open for backfilling come from the last decision, which had",
+        "called for another dose than the one of the last cohort."
+      )
+    }
   }
 
   chosen <- which(res$candidate == 1L)
@@ -206,6 +220,8 @@ two_stage_bf_boin_et_next <- function(target, target_resp, patients, time,
     }
   } else if (res$waiting) {
     reason <- next_dose_dlt_pending(pts, time, here)
+    note <- dose_next_pending_exclusion(res$excluded, tox_ok, res$n, res$y,
+                                        n_elimination)
   } else {
     reason <- paste0(compared, ": the rule calls for ",
                      c("a de-escalation", "a stay",
@@ -227,12 +243,14 @@ two_stage_bf_boin_et_next <- function(target, target_resp, patients, time,
                        res$n[res$`next`], " patients, the number of ",
                        "'n_earlystop'.")
     } else if (!res$stop) {
-      note <- dose_next_move_note(current + category, res$`next`, n_doses)
+      note <- dose_next_move_note(current + category, res$`next`, current,
+                                  res$excluded)
       if (places < cohort_size) {
         note <- c(note, paste0(
           "The next cohort takes at most ", places,
           if (places == 1L) " patient" else " patients",
-          ", the number missing to 'n_earlystop' or 'n_escalation'."
+          ", the number left before 'n_earlystop' or 'n_escalation' is ",
+          "reached."
         ))
       }
     }
@@ -250,6 +268,11 @@ two_stage_bf_boin_et_next <- function(target, target_resp, patients, time,
       ))
     }
   }
+
+  note <- c(note, dose_next_exclusions(
+    which(res$excluded), integer(0), res$n, res$y, res$x,
+    tabulate(pts$dose[pts$end_tox > time] + 1L, n_doses)
+  ))
 
   tried <- res$n > 0L
   doses <- data.frame(
@@ -287,7 +310,7 @@ two_stage_bf_boin_et_next <- function(target, target_resp, patients, time,
     },
     doses = doses,
     reason = reason,
-    note = note,
+    note = c(note, pts$note),
     waiting = res$waiting,
     stop_reason = if (res$stop) {
       two_stage_escalation_reasons()[res$stop_code + 1L]

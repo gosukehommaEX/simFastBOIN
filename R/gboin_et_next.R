@@ -34,10 +34,16 @@
 #'   When the mean toxicity score lies between \code{lambda1} and
 #'   \code{lambda2} and the mean efficacy score is at most \code{eta1}, the
 #'   design goes to the dose with the highest mean efficacy score among the
-#'   current dose and its neighbors, and a tie is broken at random:
-#'   \code{next_dose} then holds all tied doses. The maximum number of cohorts
-#'   is not checked. \code{\link{gboin_et_decision_table}} gives the limits of
-#'   the decision in advance for every number of patients.
+#'   current dose and its neighbors, an untried higher dose being preferred, and
+#'   a tie is broken at random: \code{next_dose} then holds all tied doses. The
+#'   maximum number of cohorts is not checked.
+#'   \code{\link{gboin_et_decision_table}} gives the limits of the decision in
+#'   advance for every number of patients.
+#'
+#'   When the design calls for an escalation and no higher dose is admissible,
+#'   the next cohort stays at the current dose, even when its response data
+#'   exclude it; when its DLT data exclude it, the next cohort goes to the
+#'   highest admissible dose below it.
 #'
 #' @references
 #'   Takeda, K., Morita, S. and Taguri, M. (2022). gBOIN-ET: The generalized

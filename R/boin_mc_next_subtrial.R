@@ -48,7 +48,7 @@
 #' @references
 #'   Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
 #'   monotherapy and combination therapy. Statistical Methods in Medical
-#'   Research. \doi{10.1177/09622802261488216}
+#'   Research, 35(12), 2597-2614. \doi{10.1177/09622802261488216}
 #'
 #' @examples
 #' # Drug A alone has been studied at four levels. The MTD is A4 and the OBD is

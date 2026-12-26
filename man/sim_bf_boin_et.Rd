@@ -140,8 +140,8 @@ patient with a DLT and no response. Default to 100 and 0. The 'bfboinet'
 package calls them \code{ppsi10} and \code{ppsi01}.}
 
 \item{backfill_extension}{Numeric scalar. Time, in the unit of \code{window}, during which
-backfilling continues after the last cohort has been enrolled. Defaults
-to 100, the value fixed in the 'bfboinet' package.}
+backfilling continues once the DLT outcomes of the last cohort are known.
+Defaults to 100, the value fixed in the 'bfboinet' package.}
 
 \item{keep_trials}{Logical scalar. Keep the simulated trials and the selected OBDs in the
 result. Defaults to \code{FALSE}.}
@@ -200,8 +200,9 @@ The rules are those of \code{bfboinet::get.oc.backboinet()} (version
   1.1.0). A cohort is treated at the current dose. The next cohort starts
   with the first patient who arrives once the DLT window of the last patient
   of the cohort has ended or every patient of the cohort has had a DLT (or,
-  with \code{suspend}, once enough of the DLT outcomes are known), and after
-  the last cohort backfilling goes on for \code{backfill_extension}. The
+  with \code{suspend}, once enough of the DLT outcomes are known), and once
+  the DLT outcomes of the last cohort are known backfilling goes on for
+  \code{backfill_extension}. The
   patients who arrive in between are backfilled one by one, when the
   current dose is not the lowest, to the backfill dose with the highest
   utility (ties to the higher dose), the DLT rates being made monotone by
@@ -215,7 +216,19 @@ The rules are those of \code{bfboinet::get.oc.backboinet()} (version
   least \code{eta1} up to the current dose (escalation), the dose below it
   (stay) or two doses below it (de-escalation). Once excluded, a dose stays
   excluded, and an escalation moves past a dose excluded by its response
-  data only. The OBD is the admissible dose up to the estimated MTD with
+  data only. When no higher dose is admissible, the next cohort is treated
+  at the current dose, even when its response data exclude it, as in
+  'bfboinet'; when the DLT data exclude the current dose, which backfilled
+  patients at a lower dose can bring about, the next cohort is treated at
+  the highest admissible dose below it instead, whereas 'bfboinet' stays.
+
+  The probabilities of the exclusion rules count the patients still under
+  assessment as patients without the event, as in 'bfboinet'. When the
+  responses are assessed for longer than the DLTs, a dose can therefore be
+  excluded early for its response data, and it is not reopened when
+  responses follow.
+
+  The OBD is the admissible dose up to the estimated MTD with
   the highest utility, from the observed rates at the last decision; ties go
   to the lower dose. The utilities are compared after rounding to ten
   decimals, for the backfill dose and for the OBD, so that doses whose

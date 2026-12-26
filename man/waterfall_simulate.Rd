@@ -123,9 +123,13 @@ The dose matrix is divided into one-dimensional subtrials, each run with
   implementation by the authors of the article. Random variates are drawn
   one per patient in enrollment order, as that function draws them, so with
   \code{boin_compatible = TRUE}, the same seed and matching arguments the
-  two give the same trials. Four rules of that function are not in the
+  two give the same trials. Five rules of that function are not in the
   article:
   \itemize{
+    \item A subtrial ends when the dose chosen for the next cohort has
+      \code{n_earlystop} patients. In the article (Section 2.3) it ends when
+      the current dose has them, so that a subtrial can go on here where it
+      would end there.
     \item When the candidate MTD of the first subtrial lies in the first
       column below the highest level of drug A, the rows above it are
       excluded, and when the data at the candidate would lead to an

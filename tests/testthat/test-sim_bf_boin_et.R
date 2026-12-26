@@ -107,3 +107,18 @@ test_that("invalid input is rejected", {
   expect_error(do.call(sim_bf_boin_et, modifyList(args, list(window = 0))),
                "window")
 })
+
+test_that("the trial goes on at a dose that only the responses exclude", {
+  # Expected values from the separate program of the subtrials of BOIN-MC,
+  # which are BF-BOIN-ET trials except that they end at such a dose; with that
+  # rule 2607 patients would be treated at dose 2.
+  oc <- sim_bf_boin_et(
+    target = 0.30, target_resp = 0.30, p_true = c(0.05, 0.10, 0.55, 0.65),
+    p_resp = c(0.35, 0.12, 0.15, 0.20), n_cohort = 10, cohort_size = 3,
+    window = 1, accrual_rate = 3, n_elimination = 3, cutoff_eli = 0.85,
+    cutoff_eli_resp = 0.85, backfill_extension = 0, n_trials = 300,
+    keep_trials = TRUE, seed = 1
+  )
+  expect_equal(unname(colSums(oc$trials$n_pts)), c(2976, 3097, 1345, 229))
+  expect_equal(unname(colSums(oc$trials$n_bf)), c(1554, 331, 16, 7))
+})

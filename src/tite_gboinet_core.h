@@ -235,7 +235,9 @@ inline void simulate_tget_one(const GetDesign& des, const EtTiming& tm,
       e_ok[j] = get_resp_ok(re[j] / des.max_resp, nn[j], des.p_eli_resp,
                             des.cut_resp) ? 1 : 0;
     }
-    const bool any_adm = get_admissible_set(t_ok, e_ok, des.compat != 0, adm);
+    int toxic = 0;
+    const bool any_adm = get_admissible_set(t_ok, e_ok, des.compat != 0, adm,
+                                            &toxic);
     if (!any_adm) {
       stop_code = ET_STOP_NO_ADMISSIBLE;
       break;
@@ -248,7 +250,7 @@ inline void simulate_tget_one(const GetDesign& des, const EtTiming& tm,
       stop_code = ET_STOP_N_EARLYSTOP;
       break;
     }
-    if (!et_move(cur, nxt, adm, des.compat != 0, stop_code)) break;
+    if (!et_move(cur, nxt, adm, toxic, des.compat != 0, stop_code)) break;
   }
   duration = t_dec;
 }

@@ -30,7 +30,8 @@
 # sim_pop(), whose default is 3.
 #
 # The random scenarios follow the algorithm of Section 5.1 of the article. The
-# program of the authors also asks for a dose with a DLT probability within
+# program of the authors (https://github.com/staceyfu1029/PoP-design, file
+# JASA/code/Skeleton list.R) also asks for a dose with a DLT probability within
 # 0.05 of the target, which the article does not say. This condition is used
 # here; without it the percentages of correct selection are higher.
 #

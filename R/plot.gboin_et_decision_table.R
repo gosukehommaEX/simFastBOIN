@@ -34,6 +34,9 @@
 #'   scores can give, the columns of \code{x}. The legend reads from the
 #'   toxicity to the efficacy: the decision takes one region of each panel.
 #'
+#'   A region too low for its label is drawn without it; the print method gives
+#'   every limit.
+#'
 #'   Requires the \pkg{ggplot2} package, which is only suggested by
 #'   \pkg{simFastBOIN} rather than required.
 #'

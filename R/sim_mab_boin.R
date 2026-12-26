@@ -83,7 +83,8 @@
 #'     \item \code{"ucb"}: the posterior mean plus
 #'       \eqn{\sqrt{\log(N) / (2 n_j)}}, where \eqn{N} is the sum of the
 #'       \eqn{n_j} over the candidates (\eqn{\log(N)} counts as 0 when
-#'       \eqn{N < 1});
+#'       \eqn{N < 1}), as in the worked example of the article, whose text
+#'       defines \eqn{N} as the total number of patients treated;
 #'     \item \code{"thompson"}: a draw from
 #'       \eqn{Beta(x_j + 1, n_j - x_j + 1)}.
 #'   }
@@ -94,11 +95,26 @@
 #'
 #'   Once a dose has \code{n_elimination} patients it is excluded, with every
 #'   higher dose, by its DLT data, or alone by its response data, for the rest
-#'   of the trial. The exclusions, the moves of the dose escalation past an
-#'   excluded dose, the end of the trial and the selection of the OBD (the
-#'   admissible dose up to the estimated MTD with the highest utility) follow
-#'   \code{\link{sim_bf_boin_et}}, whose engine the function uses; the
-#'   article does not describe them in full.
+#'   of the trial. The patients still under assessment count for this as
+#'   patients without the event, so that a dose can be excluded early when the
+#'   responses are assessed for a long time. The exclusions, the moves of the
+#'   dose escalation past an excluded dose, the end of the trial and the
+#'   selection of the OBD (the admissible dose up to the estimated MTD with the
+#'   highest utility) follow \code{\link{sim_bf_boin_et}}, whose engine the
+#'   function uses; the article does not describe them in full. There are two
+#'   points to note:
+#'   \itemize{
+#'     \item When the decision is to escalate, no higher dose is admissible and
+#'       the response data exclude the current dose, the trial stops, because
+#'       the exclusion is meant to keep patients away from such a dose. This
+#'       gives one more \code{stop_reason},
+#'       \code{"no_higher_admissible_dose"}. \code{\link{sim_bf_boin_et}}
+#'       stays at the dose, as the 'bfboinet' package does.
+#'     \item The OBD is selected from the outcomes known at the last decision,
+#'       as in 'bfboinet'. The article selects it at the end of the trial. The
+#'       DLTs and responses that come after the last decision do not count here,
+#'       which matters most when the responses are assessed for a long time.
+#'   }
 #'
 #'   The article states the rule of \code{safe_range = "interim"} and applies
 #'   it in its worked example, where patients are backfilled at the current
@@ -111,9 +127,10 @@
 #'
 #'   The article has a fourth algorithm, Thompson sampling from a logistic
 #'   model of the response rate with a quadratic term. It is not available
-#'   here, because neither the article nor its supplement gives the prior
-#'   distribution of the model or the method of sampling. The article found no
-#'   clear gain from it.
+#'   here, because the article and its supplement give the form of the prior
+#'   distribution of the model, a multivariate normal one, but neither its
+#'   parameters nor the method of sampling. The article found no clear gain
+#'   from it.
 #'
 #' @references
 #'   Kojima, M. and Takeda, K. (2026). Multi-armed bandits backfill Bayesian
@@ -246,7 +263,7 @@ sim_mab_boin <- function(target, target_resp, p_true, p_resp, n_cohort,
     paired_key = paired_key(paired)
   )
 
-  found <- bf_boin_et_summarize(res)
+  found <- bf_boin_et_summarize(res, mab = TRUE)
 
   out <- c(list(
     design = "MAB-BOIN",

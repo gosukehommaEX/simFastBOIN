@@ -16,7 +16,8 @@
 # 0.47 / 1.5 and 1.75 / 3, a toxicity window of 30 days, an efficacy window
 # of 60 days, one patient per 10 days on average, a copula correlation of
 # 0.2, and the boundaries of the grid search, which is the same in the two
-# packages.
+# packages; the default rules of simFastBOIN remove the rounding error of the
+# grid (see boin_et_boundary()).
 #
 # For every dose, the percentage of trials selecting it as the OBD and the
 # average number of patients treated there are compared, and so is the

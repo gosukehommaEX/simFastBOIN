@@ -27,8 +27,11 @@
 #'   Within a subtrial the decision is that of
 #'   \code{\link{boin_decision_table}}. A subtrial ends when the next
 #'   combination already has \code{n_earlystop} patients or when its maximum
-#'   number of cohorts is enrolled. The next one runs along the row below that
-#'   of its candidate MTD, starting one column to the right of the candidate.
+#'   number of cohorts is enrolled. The first rule is that of the 'BOIN'
+#'   package; in the article a subtrial ends when the current combination has
+#'   that many patients, whatever the decision. The next subtrial runs along
+#'   the row below that of the candidate MTD of the one that has ended, starting
+#'   one column to the right of the candidate.
 #'
 #'   The function finds the current subtrial from \code{current}: the first
 #'   column and the last row belong to the first subtrial, and the rest of

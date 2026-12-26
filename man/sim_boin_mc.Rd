@@ -152,9 +152,9 @@ patient with a DLT and no response. Default to 100 and 0. The 'bfboinet'
 package calls them \code{ppsi10} and \code{ppsi01}.}
 
 \item{backfill_extension}{Numeric scalar. Time, in the unit of \code{window}, during which
-backfilling continues in a subtrial after its last cohort has been
-enrolled. Defaults to four times \code{window}, as in the program of the
-authors.}
+backfilling continues in a subtrial once the DLT outcomes of its last
+cohort are known. Defaults to four times \code{window}, as in the program
+of the authors.}
 
 \item{boinmc_compatible}{Logical scalar. Follow the program of Takeda and Kojima, with which the
 tables of the article were made, where it departs from the article, see
@@ -242,7 +242,9 @@ Simulate trials of the BOIN-MC design of Takeda and Kojima (2026) under
       level B(M-1), ..., B1 of drug B with a DLT rate of at most
       \code{lambda1} at A*, the levels of drug A above A* up to the MTD.
       Otherwise B1 to BM at the level of drug A below A*, and at still lower
-      levels as long as the DLT rate with B1 is above \code{lambda1}.
+      levels as long as the DLT rate with B1 is above \code{lambda1}. A
+      level of drug B without patients at A*, which can happen when the
+      second subtrial ends early, has no DLT rate and is passed over.
   }
   \code{\link{boin_mc_next_subtrial}} gives the next subtrial of a trial. At
   the end \code{\link{boin_mc_select_obd}} selects the OBD, a combination or
@@ -252,6 +254,21 @@ Simulate trials of the BOIN-MC design of Takeda and Kojima (2026) under
   combination takes no more backfilled patients once it has
   \code{n_earlystop} patients. The outcomes used after a subtrial are the
   final ones of all its patients.
+
+  Within a subtrial, patients still under assessment count as patients
+  without the event when a dose is excluded, see
+  \code{\link{sim_bf_boin_et}}. A subtrial ends when the decision is to
+  escalate, no higher dose of its path is admissible and the response data
+  exclude the current one, and it goes to the highest admissible lower dose
+  when the DLT data exclude the current one. The article does not describe
+  these cases; with \code{boinmc_compatible = TRUE} the next cohort stays at
+  the dose, as in the program of the authors.
+
+  The isotonic regression behind the final selection gives every
+  combination the same weight, as
+  \code{\link{boin_mc_select_obd}} describes; the functions for the BOIN
+  design of combinations, such as \code{\link{comb_boin_select_mtd}}, weight
+  the combinations by their numbers of patients.
 
   \strong{End of a trial.} The reasons are \code{"no_monotherapy_obd"}, when
   the first subtrial gives no OBD, which also selects none at the end,
@@ -292,6 +309,11 @@ Simulate trials of the BOIN-MC design of Takeda and Kojima (2026) under
       combinations with patients, the response data exclude no combination,
       and ties go to the highest levels.
   }
+  One point of that program is not followed: it selects the MTD and the OBD
+  of drug A alone by separate regressions, so that the OBD can be above the
+  MTD in a few trials. The OBD is kept at or below the MTD here, as in the
+  article.
+
   The published tables were moreover made with settings that differ from
   those stated in the article: \code{target_resp_comb = 0.60},
   \code{cutoff_eli_resp = 0.90} and 14 patients per 28 days, not one per 14
@@ -317,7 +339,7 @@ oc
 \references{
 Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
   monotherapy and combination therapy. Statistical Methods in Medical
-  Research. \doi{10.1177/09622802261488216}
+  Research, 35(12), 2597-2614. \doi{10.1177/09622802261488216}
 
   Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A Backfill
   Bayesian Optimal Interval Design Using Efficacy and Toxicity Outcomes for

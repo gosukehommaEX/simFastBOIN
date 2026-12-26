@@ -87,15 +87,21 @@ inline bool get_resp_ok(double x, int n, double p_eli_resp, double cut) {
 
 // Admissibility of every dose from the flags of its toxicity and efficacy
 // data. Unless compat is set, a dose excluded by its toxicity data also
-// excludes every higher dose. Returns whether any dose is admissible.
+// excludes every higher dose; toxic, when given, receives the lowest such dose
+// (1-based), or the number of doses plus 1. Returns whether any dose is
+// admissible.
 inline bool get_admissible_set(const std::vector<char>& t_ok,
                                const std::vector<char>& e_ok, bool compat,
-                               std::vector<char>& adm) {
+                               std::vector<char>& adm, int* toxic = NULL) {
   const int n_doses = static_cast<int>(t_ok.size());
   bool tox_out = false;
   bool any_adm = false;
+  if (toxic != NULL) *toxic = n_doses + 1;
   for (int j = 0; j < n_doses; ++j) {
-    if (!t_ok[j] && !compat) tox_out = true;
+    if (!t_ok[j] && !compat) {
+      if (!tox_out && toxic != NULL) *toxic = j + 1;
+      tox_out = true;
+    }
     const bool ok = t_ok[j] && !tox_out && e_ok[j];
     adm[j] = ok ? 1 : 0;
     if (ok) any_adm = true;
@@ -232,7 +238,9 @@ inline void simulate_get_one(const GetDesign& des, Rng& rng,
 
     const int nxt = get_next_dose(cur, nn, rt, re, des, rng);
 
-    const bool any_adm = get_admissible_set(t_ok, e_ok, des.compat != 0, adm);
+    int toxic = 0;
+    const bool any_adm = get_admissible_set(t_ok, e_ok, des.compat != 0, adm,
+                                            &toxic);
     if (!any_adm) {
       stop_code = ET_STOP_NO_ADMISSIBLE;
       return;
@@ -246,7 +254,7 @@ inline void simulate_get_one(const GetDesign& des, Rng& rng,
       return;
     }
 
-    if (!et_move(cur, nxt, adm, des.compat != 0, stop_code)) return;
+    if (!et_move(cur, nxt, adm, toxic, des.compat != 0, stop_code)) return;
   }
 }
 

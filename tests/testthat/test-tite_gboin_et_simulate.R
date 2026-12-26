@@ -106,7 +106,7 @@ test_that("the simulated trials have the expected averages", {
   fast <- tite_takeda_trials(4, n_trials = 1000, seed = 2023,
                              min_completed_share = 0)
   expect_equal(unname(colMeans(fast$n_pts)),
-               c(4.326, 7.698, 14.130, 6.078, 2.853, 0.897),
+               c(4.326, 7.725, 14.130, 6.051, 2.853, 0.897),
                tolerance = 1e-10)
   expect_lt(abs(mean(fast$duration) - 410.136485), 1e-5)
 })

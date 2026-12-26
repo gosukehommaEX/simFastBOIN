@@ -32,7 +32,7 @@
 #' @references
 #'   Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 #'   Optimization Design Accommodating Backfill and Late-Onset Toxicity.
-#'   Therapeutic Innovation and Regulatory Science.
+#'   Therapeutic Innovation and Regulatory Science, 60(6), 1848-1860.
 #'   \doi{10.1007/s43441-026-00994-0}
 #'
 #' @examples

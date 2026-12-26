@@ -2,7 +2,7 @@
 #
 # Zhao Y, Liu R, Lin J, Yuan Y. BARD: A seamless two-stage dose optimization
 # design integrating backfill and adaptive randomization. Clinical Trials
-# 2025. doi:10.1177/17407745251350596.
+# 2025; 22(4): 393-404. doi:10.1177/17407745251350596.
 #
 # The article compares BARD-BOIN with BOIN-SR (no backfill, simple
 # randomization, stages not combined) in 8 scenarios of five doses and 4 of
@@ -49,9 +49,11 @@
 #
 # of the published value, where the variance of a percentage is that of a
 # binomial proportion and that of an average comes from the simulated trials,
-# and FAIL otherwise. The intercepts must agree with the published response
-# rates within their rounding. The cells outside this tolerance whose cause is
-# known are listed in inst/validation/explained.csv and become EXPLAINED.
+# and FAIL otherwise. The true utilities must agree within 0.1, the last
+# published digit, because the article computes them from rounded response
+# rates, and the intercepts must agree with the published response rates within
+# their rounding. The cells outside this tolerance whose cause is known are
+# listed in inst/validation/explained.csv and become EXPLAINED.
 #
 # Usage, from the package root (about one minute):
 #

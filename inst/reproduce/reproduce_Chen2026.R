@@ -20,13 +20,16 @@
 #
 # The authors' program ('BOIN.CX' on GitHub) with seed 123 returns every
 # printed value of BOIN-C, BOIN-CS and BOIN-CE, so the published numbers are
-# those of that program. It differs from the article in the use of eliminated
-# combinations: when the set or the edge of the matrix leaves a single
-# combination for an escalation, the program goes there even if it has been
-# eliminated, and it chooses at random between two eliminated ones. This
-# package never gives an eliminated combination, as the article describes,
-# and it uses the random numbers in another order. The cells are therefore
-# compared within simulation error:
+# those of that program. It differs from the article in two points. The first
+# is the use of eliminated combinations: when the set or the edge of the matrix
+# leaves a single combination for an escalation, the program goes there even if
+# it has been eliminated, and between two eliminated ones it takes the one with
+# more patients, or one at random when they have the same number. The second is
+# a de-escalation of BOIN-CE between two combinations without patients, for
+# which the program always lowers drug A, whereas the article chooses at random.
+# This package never gives an eliminated combination and breaks this tie at
+# random, as the article describes, and it uses the random numbers in another
+# order. The cells are therefore compared within simulation error:
 #
 #   tolerance = 4 x SE(published - reproduced) + half of the last digit,
 #

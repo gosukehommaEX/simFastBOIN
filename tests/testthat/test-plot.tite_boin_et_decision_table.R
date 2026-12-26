@@ -24,3 +24,18 @@ test_that("invalid arguments are rejected", {
   expect_error(plot(tab, colors = c(E = "red")), "named")
   expect_error(plot(tab, text_size = -1), "positive number")
 })
+
+test_that("the labels are rounded towards the decision", {
+  skip_if_not_installed("ggplot2")
+
+  tab <- tite_boin_et_decision_table(target = 0.30, target_resp = 0.60,
+                                     max_n = 12)
+  label <- function(...) {
+    bars <- plot(tab, ...)$data
+    bars <- bars[grepl("Toxicity", bars$panel) & bars$n == 1, ]
+    bars$label[order(bars$ymin)]
+  }
+  # 1 / 0.35 = 2.8571 is an upper limit and 1 / 0.14 = 7.1429 a lower one.
+  expect_identical(label()[c(1, 3)], c("<= 2.85", ">= 7.15"))
+  expect_identical(label(digits = 1)[c(1, 3)], c("<= 2.8", ">= 7.2"))
+})

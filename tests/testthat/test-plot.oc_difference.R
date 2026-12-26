@@ -32,11 +32,13 @@ test_that("the differences are drawn with their intervals", {
   expect_equal(drawn$xmax - drawn$xmin,
                2 * stats::qnorm(0.975) * row$se_independent)
   expect_length(g$layers, 4L)
+  expect_match(g$labels$caption, "Pale: the interval of as many independent")
   expect_s3_class(ggplot2::ggplot_build(g), "ggplot_built")
 
   # Independent trials have no second interval.
   d <- oc_difference(BOIN = boin, PoP = run(sim_pop_multi, 2), truth = truth)
   expect_length(plot(d, metrics = "total_n_pts")$layers, 3L)
+  expect_null(plot(d, metrics = "total_n_pts")$labels$caption)
 
   expect_error(plot(d, metrics = "duration"), "no difference to draw")
   expect_error(plot(d, metrics = "x"), "must name columns")

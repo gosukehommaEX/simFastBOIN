@@ -114,20 +114,26 @@ inline bool et_admissible(int n, int y, int x, const std::vector<int>& tox_ok,
 
 // Admissibility of every dose from its patients nn, DLTs yy and responses xx.
 // Unless compat is set, a dose excluded by its DLT data also excludes every
-// higher dose. Returns whether any dose is admissible.
+// higher dose; toxic, when given, receives the lowest such dose (1-based), or
+// the number of doses plus 1. Returns whether any dose is admissible.
 inline bool et_admissible_set(const std::vector<int>& nn,
                               const std::vector<int>& yy,
                               const std::vector<int>& xx,
                               const std::vector<int>& tox_ok,
                               const std::vector<int>& resp_ok, int max_n,
-                              bool compat, std::vector<char>& adm) {
+                              bool compat, std::vector<char>& adm,
+                              int* toxic = NULL) {
   const int n_doses = static_cast<int>(nn.size());
   const int w = max_n + 1;
   bool tox_out = false;
   bool any_adm = false;
+  if (toxic != NULL) *toxic = n_doses + 1;
   for (int j = 0; j < n_doses; ++j) {
     const bool t_ok = tox_ok[nn[j] * w + yy[j]] == 1;
-    if (!t_ok && !compat) tox_out = true;
+    if (!t_ok && !compat) {
+      if (!tox_out && toxic != NULL) *toxic = j + 1;
+      tox_out = true;
+    }
     const bool ok = t_ok && !tox_out && resp_ok[nn[j] * w + xx[j]] == 1;
     adm[j] = ok ? 1 : 0;
     if (ok) any_adm = true;
@@ -136,15 +142,18 @@ inline bool et_admissible_set(const std::vector<int>& nn,
 }
 
 // Move from the current dose cur (1-based) to the dose nxt chosen by the
-// decision rule, given the admissibility adm of every dose. Returns false,
-// with stop_code set, when the trial stops. When nxt is not admissible, an
-// escalation moves to the lowest admissible dose above it (the next cohort
-// stays when there is none), and a stay or a de-escalation to the highest
-// admissible dose below it (the trial stops when there is none). An
-// escalation from the highest dose stays there; unless compat is set, the
-// trial stops instead when that dose is not admissible.
+// decision rule, given the admissibility adm of every dose and toxic, the
+// lowest dose (1-based) that DLT data exclude. Returns false, with stop_code
+// set, when the trial stops. When nxt is not admissible, a stay or a
+// de-escalation moves to the highest admissible dose below it (the trial
+// stops when there is none), and an escalation to the lowest admissible dose
+// above it. When there is none, the next cohort stays, unless the current
+// dose is among those that DLT data exclude: then it goes to the highest
+// admissible lower dose. An escalation from the highest dose stays there;
+// unless compat is set, the trial stops instead when that dose is not
+// admissible. With compat toxic is not used.
 inline bool et_move(int& cur, int nxt, const std::vector<char>& adm,
-                    bool compat, int& stop_code) {
+                    int toxic, bool compat, int& stop_code) {
   const int n_doses = static_cast<int>(adm.size());
   if (nxt == 0) {
     if (adm[0]) {
@@ -170,10 +179,11 @@ inline bool et_move(int& cur, int nxt, const std::vector<char>& adm,
     for (int j = nxt; j <= n_doses; ++j) {
       if (adm[j - 1]) {
         cur = j;
-        break;
+        return true;
       }
     }
-    return true;
+    if (compat || cur < toxic) return true;
+    nxt = cur - 1;
   }
   for (int j = nxt; j >= 1; --j) {
     if (adm[j - 1]) {
@@ -277,8 +287,10 @@ inline void simulate_et_one(const EtDesign& des, Rng& rng,
 
     const int nxt = et_next_dose(cur, nn, yy, xx, des, rng);
 
+    int toxic = 0;
     const bool any_adm = et_admissible_set(nn, yy, xx, des.tox_ok, des.resp_ok,
-                                           des.max_n, des.compat != 0, adm);
+                                           des.max_n, des.compat != 0, adm,
+                                           &toxic);
     if (!any_adm) {
       stop_code = ET_STOP_NO_ADMISSIBLE;
       return;
@@ -292,7 +304,7 @@ inline void simulate_et_one(const EtDesign& des, Rng& rng,
       return;
     }
 
-    if (!et_move(cur, nxt, adm, des.compat != 0, stop_code)) return;
+    if (!et_move(cur, nxt, adm, toxic, des.compat != 0, stop_code)) return;
   }
 }
 

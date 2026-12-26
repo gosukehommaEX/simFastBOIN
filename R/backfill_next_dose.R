@@ -59,6 +59,14 @@ backfill_next_dose <- function(design, target, patients, time, n_doses,
   current <- pts$dose[match(max(pts$cohort), pts$cohort)] + 1L
   here <- dose_next_label(current)
   rate <- res$rate[current]
+  # The lowest dose eliminated closes every higher one as well.
+  lowest_out <- match(TRUE, res$eliminated)
+  out_text <- if (!is.na(lowest_out)) {
+    n_out <- if (imputation) res$n[lowest_out] else res$n_done[lowest_out]
+    paste0("Dose ", lowest_out, " is eliminated (", res$y[lowest_out], " DLT",
+           if (res$y[lowest_out] != 1L) "s", " in ", n_out, " patients)",
+           if (lowest_out < n_doses) ", and every higher dose with it", ".")
+  }
   note <- NA_character_
   backfill <- NULL
   words <- c("an escalation", "a stay", "a de-escalation")
@@ -89,13 +97,22 @@ backfill_next_dose <- function(design, target, patients, time, n_doses,
               "close it.")
       }
     )
+    if (!is.null(out_text)) note <- out_text
   } else if (res$eliminated[current]) {
-    reason <- paste0("The data at ", here, " eliminate it: ",
-                     res$y[current], " DLTs in ",
-                     if (imputation) res$n[current] else res$n_done[current],
-                     " patients.")
+    reason <- out_text
+    if (!res$stop && res$`next` < lowest_out - 1L) {
+      note <- paste0("The data pooled with the backfilled doses lead to dose ",
+                     res$`next`, ".")
+    }
   } else {
-    own <- if (res$pending[current] == 0L || !imputation) {
+    # With pending patients the design de-escalates only when the DLTs observed
+    # reach the target among all patients at the dose.
+    held <- imputation && res$pending[current] > 0L &&
+      rate > bound$lambda_d &&
+      res$y[current] / res$n[current] < target - 1e-12
+    own <- if (held) {
+      1L
+    } else if (res$pending[current] == 0L || !imputation) {
       n <- res$n_done[current]
       if (res$y[current] <= bound$b_esc[n]) {
         0L
@@ -112,8 +129,13 @@ backfill_next_dose <- function(design, target, patients, time, n_doses,
       1L
     }
     reason <- paste0(
-      next_dose_interval_rule(rate, 1L - own, bound$lambda_e, bound$lambda_d,
+      next_dose_interval_rule(rate, if (held) -1L else 1L - own,
+                              bound$lambda_e, bound$lambda_d,
                               c("lambda_e", "lambda_d"), here),
+      if (held) {
+        paste0(", but the DLTs observed, ", res$y[current], " in ",
+               res$n[current], " patients, are below the target rate")
+      },
       ": the rule calls for ", words[own + 1L], "."
     )
     if (stay_on_1_of_3 && res$n_done[current] == 3L &&
@@ -129,15 +151,17 @@ backfill_next_dose <- function(design, target, patients, time, n_doses,
         paste0("The data pooled with the backfilled doses lead to dose ",
                res$`next`, ".")
       } else {
-        dose_next_move_note(current + 1L - res$decision, res$`next`, n_doses)
+        dose_next_move_note(current + 1L - res$decision, res$`next`, current,
+                            res$eliminated)
       }
       if (res$decision != own) {
         note <- c(note, dose_next_move_note(
           if (res$decision == 2L) res$`next` else current + 1L - res$decision,
-          res$`next`, n_doses
+          res$`next`, current, res$eliminated
         ))
       }
     }
+    if (!is.null(out_text)) note <- c(note, out_text)
   }
 
   doses <- data.frame(
@@ -161,7 +185,7 @@ backfill_next_dose <- function(design, target, patients, time, n_doses,
     next_dose = if (res$waiting || res$stop) integer(0) else res$`next`,
     doses = doses,
     reason = reason,
-    note = note,
+    note = c(note, pts$note),
     waiting = res$waiting,
     stop_reason = if (res$stop) {
       c("lowest_dose_eliminated", "lowest_dose_too_toxic",

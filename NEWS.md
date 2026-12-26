@@ -1,8 +1,9 @@
 # simFastBOIN (development version)
 
-This version adds eight designs: the PoP design of Fu, Zhou and Lee (2025),
-which decides from a predictive Bayes factor; BOIN-CS and BOIN-CE of Chen, Zhou
-et al. (2026), which run the drug-combination design on selected combinations;
+This version adds ten designs from eight articles: the PoP design of Fu, Zhou
+and Lee (2025), which decides from a predictive Bayes factor; BOIN-CS and
+BOIN-CE of Chen, Zhou et al. (2026), which run the drug-combination design on
+selected combinations;
 the iBOIN-ET design of Zhao, Liu and Takeda (2023), which brings prior
 information into BOIN-ET; PKBOIN-12 and TITE-PKBOIN-12 of Sun and Tu (2025),
 which add pharmacokinetic outcomes to BOIN12 and TITE-BOIN12; the seamless
@@ -15,7 +16,42 @@ chooses the backfill dose by a multi-armed bandit algorithm. Every design now
 has a decision table or a function that returns the next dose of a running
 trial, with a figure. Designs can be simulated on the same patients, the
 potential outcome simulation of Sweeting et al. (2025), and compared precisely
-with the new function `oc_difference()`. Existing functions keep their results.
+with the new function `oc_difference()`. A few rules of the designs with
+backfilling and of the BOIN-ET family have been corrected, which changes the
+results of version 2.3.0 in a small share of the trials; see the next section.
+The other designs keep their results for the same seed.
+
+## Corrected rules
+
+* BF-BOIN and BE-BOIN (`sim_bf_boin()`, `sim_be_boin()` and the functions behind
+  them): when the current dose is eliminated and the data of a backfilled lower
+  dose call for a more conservative decision as well, the next dose now follows
+  from the pooled data, as after a de-escalation. Table 2 of Zhao et al. (2024)
+  and Table 1 of Chen et al. (2026) treat the two alike. Before, the next dose
+  was always the highest one that was not eliminated.
+
+* BF-BOIN: while the escalation waits for the DLT assessments of a cohort, the
+  elimination rule is now applied to the lower doses whenever a patient arrives,
+  so that no patient is backfilled to a dose whose data already eliminate it.
+  When the lowest dose is eliminated in this way the trial stops at once.
+
+* BOIN-ET, TITE-BOIN-ET, gBOIN-ET, TITE-gBOIN-ET and BF-BOIN-ET: when the rule
+  calls for an escalation, no higher dose is admissible and the DLT data exclude
+  the current dose, the next cohort is treated at the highest admissible dose
+  below it. Before, it stayed at the excluded dose, which
+  `boinet_compatible = TRUE` still does, as the 'boinet' package.
+
+* `boin_et_boundary()` returns boundaries rounded to ten decimals, so that an
+  observed rate equal to a boundary counts as equal. The grid of the search
+  carries the rounding errors of the computer, and a mean score of 0.5 could
+  count as above an `eta1` of 0.5. `boinet_compatible = TRUE` keeps the values
+  of 'boinet'.
+
+* Among 20,000 trials in each of several scenarios, the doses given to the
+  patients change in up to 0.4 percent of the trials of BF-BOIN, and in at most
+  0.04 percent of those of BE-BOIN, BF-BOIN-ET, BOIN-ET and TITE-BOIN-ET. The
+  boundaries matter more where scores can hit them exactly: with the scores of
+  Takeda et al. (2022), gBOIN-ET changes in 14 to 19 percent of the trials.
 
 ## PoP
 
@@ -97,7 +133,9 @@ with the new function `oc_difference()`. Existing functions keep their results.
 
 * The functions run the C++ code of the simulation engines. Their answers were
   compared with every decision and every backfilled patient of simulated
-  trials in several settings per design, with no difference.
+  trials in several settings per design, with no difference but for one: a dose
+  that was eliminated when a patient arrived who was not enrolled is not known
+  from the data of the patients.
 
 ## Figures of the decision rules
 
@@ -124,13 +162,14 @@ with the new function `oc_difference()`. Existing functions keep their results.
 ## BOIN-CS and BOIN-CE
 
 * `sim_comb_boin()`, `sim_comb_boin_multi()`, `comb_boin_simulate()` and
-  `comb_boin_next()` take the argument `dose_set`, a logical matrix that marks
-  the combinations of the trial (BOIN-CS). Escalation and de-escalation
-  consider only the candidates in the set, and the trial stays where the rule
-  calls for a move that the set does not offer. Every combination of the set
-  but the lowest needs one of the set one level lower of drug A or of drug B.
-  The DLT rates of the other combinations can be `NA` in `p_true`. The tables
-  of the results and `plot()` leave out the combinations outside the set.
+  `comb_boin_next()` take the argument `dose_set`, after those of version 2.3.0,
+  a logical matrix that marks the combinations of the trial (BOIN-CS).
+  Escalation and de-escalation consider only the candidates in the set, and the
+  trial stays where the rule calls for a move that the set does not offer.
+  Every combination of the set but the lowest needs one of the set one level
+  lower of drug A or of drug B. The DLT rates of the other combinations can be
+  `NA` in `p_true`. The tables of the results and `plot()` leave out the
+  combinations outside the set.
 
 * `explore_deescalation = TRUE` gives the BOIN-CE design: when one of the two
   candidates of a de-escalation has patients and the other has none, the trial
@@ -181,11 +220,11 @@ with the new function `oc_difference()`. Existing functions keep their results.
   Table 2 of the article. The simulations of Table 3 do not agree with the
   exclusion rules of the article, which are the defaults: with these rules
   many more trials end without a dose. The 550 cells are therefore judged
-  without exclusions: 528 lie within simulation error, and 16 are explained by
-  a rule that ends the trial only when the lowest dose is too toxic
-  (`inst/validation/explained.csv`). The other six, all in Scenario 3, do not
-  agree, and the article does not describe the rule; they are left as they
-  are. The EffTox design of Table 3 is not compared.
+  without exclusions: 528 lie within simulation error, and the other 22 are
+  explained by a rule that ends the trial only when the lowest dose is too
+  toxic (`inst/validation/explained.csv`). The article does not describe this
+  rule; it was inferred from the published values. The EffTox design of Table 3
+  is not compared.
 
 ## PKBOIN-12 and TITE-PKBOIN-12
 
@@ -225,7 +264,7 @@ with the new function `oc_difference()`. Existing functions keep their results.
 ## Two-stage design with backfill
 
 * `two_stage_boundary()` finds the futility and efficacy boundaries of the
-  second stage, those of the BOP2-FE design of Xu et al. (2025), for a null
+  second stage, those of the BOP2-FE design of Xu et al. (2026), for a null
   and an alternative hypothesis on the joint outcome of a patient: the
   parameters with the highest power under a limit on the type I error rate,
   both computed exactly. It has a `print()` method, and boundaries given as a
@@ -239,13 +278,14 @@ with the new function `oc_difference()`. Existing functions keep their results.
   for futility and efficacy. The results have `print()` methods and enter
   `oc_results()` and `oc_compare()`.
 
-* The article was written with `get.oc.backboinet_rp2()` of the 'bfboinet'
-  package on GitHub, which departs from the text of the article in the rules
-  listed in the help page. The defaults follow the text;
-  `bfboinet_compatible = TRUE` follows that function.
+* The article was written with `get.oc.backboinet_rp2()` of version 1.1.0 of the
+  'bfboinet' package, which departs from the text of the article in the rules
+  listed in the help page. The defaults follow the text except for four rules,
+  also listed there, for example that one DLT in three patients never lowers
+  the dose; `bfboinet_compatible = TRUE` follows that function.
 
 * The C++ core was compared trial by trial with an implementation of the
-  text in Python (80 settings of 200 trials, no difference) and, with
+  default rules in Python (80 settings of 200 trials, no difference) and, with
   `bfboinet_compatible = TRUE`, with the function of 'bfboinet' fed with the
   same random numbers (140 settings of 40 trials, no difference once the
   utilities are rounded, so that doses whose utilities are equal as fractions
@@ -318,8 +358,8 @@ with the new function `oc_difference()`. Existing functions keep their results.
 
 * `inst/reproduce/reproduce_Zhao2025.R` compares BARD, BOIN-SR and the full
   Pocock-Simon randomization with Tables 3, 4, S1 to S3 and S6 to S8 of the
-  article: 456 of the 464 values lie within simulation error, and the other
-  eight are registered in `inst/validation/explained.csv`. Four of them come
+  article: 458 of the 464 values lie within simulation error, and the other
+  six are registered in `inst/validation/explained.csv`. Two of them come
   from differences equal to the margin of 0.05, which the article compares in
   double precision, and four from misprints in the supporting information. The
   version with a Bayesian logistic regression model in the first stage is not
@@ -341,14 +381,19 @@ with the new function `oc_difference()`. Existing functions keep their results.
   `require_response = TRUE` and `backfill_extension = 100` give. The fourth
   algorithm of the article, Thompson sampling from a logistic model of the
   response rate, is not provided, because neither the article nor its
-  supporting information gives the prior distribution or the method of
-  sampling.
+  supporting information gives the parameters of the prior distribution or the
+  method of sampling.
+
+* When no higher dose is admissible for an escalation and the response data
+  exclude the current dose, the trial stops (`"no_higher_admissible_dose"`), so
+  that no cohort is treated at a dose without sufficient efficacy. The article
+  does not cover this case.
 
 * The C++ core was compared trial by trial with an implementation in Python on
   the same random numbers (60 settings of 100 trials, no difference).
 
 * `inst/reproduce/reproduce_Kojima2026.R` compares the three algorithms with
-  Tables S3 to S6 of the supporting information: all 648 judged cells lie
+  Tables S3 to S6 of the supporting information: all 720 judged cells lie
   within simulation error.
 
 ## Other changes

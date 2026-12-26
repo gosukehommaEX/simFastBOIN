@@ -151,9 +151,9 @@ patient with a DLT and no response. Default to 100 and 0. The 'bfboinet'
 package calls them \code{ppsi10} and \code{ppsi01}.}
 
 \item{backfill_extension}{Numeric scalar. Time, in the unit of \code{window}, during which
-backfilling continues in a subtrial after its last cohort has been
-enrolled. Defaults to four times \code{window}, as in the program of the
-authors.}
+backfilling continues in a subtrial once the DLT outcomes of its last
+cohort are known. Defaults to four times \code{window}, as in the program
+of the authors.}
 
 \item{boinmc_compatible}{Logical scalar. Follow the program of Takeda and Kojima, with which the
 tables of the article were made, where it departs from the article, see
@@ -221,7 +221,7 @@ res
 \references{
 Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
   monotherapy and combination therapy. Statistical Methods in Medical
-  Research. \doi{10.1177/09622802261488216}
+  Research, 35(12), 2597-2614. \doi{10.1177/09622802261488216}
 }
 \seealso{
 \code{\link{sim_boin_mc}}, \code{\link{print.boin_mc_oc_multi}}

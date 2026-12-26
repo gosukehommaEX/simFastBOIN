@@ -68,7 +68,7 @@ bard_randomize(counts, patient = c("0", "yes"))
 \references{
 Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless Two-Stage
   Dose Optimization Design Integrating Backfill and Adaptive Randomization.
-  Clinical Trials. \doi{10.1177/17407745251350596}
+  Clinical Trials, 22(4), 393-404. \doi{10.1177/17407745251350596}
 
   Pocock, S. J. and Simon, R. (1975). Sequential Treatment Assignment with
   Balancing for Prognostic Factors in the Controlled Clinical Trial.

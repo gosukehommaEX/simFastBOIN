@@ -115,3 +115,18 @@ test_that("toxic data end the trial and invalid input is rejected", {
                "escalation_ended")
   expect_error(decide(patients, 60, backfill = "both"), "arg")
 })
+
+test_that("DLTs that will exclude a backfilled dose are named", {
+  patients <- data.frame(
+    dose = c(1, 1, 1, 2, 2, 2, 1, 1, 1),
+    cohort = c(1, 1, 1, 2, 2, 2, NA, NA, NA), enter = c(0:2, 40:45),
+    tox_time = c(5, rep(NA, 5), 46:48), resp_time = c(3, rep(NA, 8))
+  )
+  x <- decide(patients, 50)
+  expect_identical(x$decision, "wait")
+  expect_match(x$note, "4 DLTs in 6 patients at dose 1, would exclude",
+               all = FALSE)
+  x <- decide(patients, 72)
+  expect_identical(x$stop_reason, "no_admissible_dose")
+  expect_match(x$note, "Dose 1 is excluded for its DLT data", all = FALSE)
+})

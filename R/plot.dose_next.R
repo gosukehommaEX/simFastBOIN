@@ -128,7 +128,7 @@ plot.dose_next <- function(x, text_size = 1, colors = NULL, ...) {
     ) +
     ggplot2::scale_colour_identity() +
     ggplot2::scale_fill_manual(values = colors, limits = levels_status,
-                               drop = FALSE, name = NULL) +
+                               labels = tolower, drop = FALSE, name = NULL) +
     ggplot2::labs(title = title, subtitle = what) +
     ggplot2::coord_equal() +
     ggplot2::theme_minimal() +

@@ -44,15 +44,7 @@ print.tite_boin_et_decision_table <- function(x, digits = 2, ...) {
       ", lambda2 = ", format(round(bd$lambda2, 4)),
       ", eta1 = ", format(round(bd$eta1, 4)), "\n", sep = "")
 
-  number <- function(value, up) {
-    unit <- 10^digits
-    value <- if (up) {
-      ceiling(value * unit - 1e-9) / unit
-    } else {
-      floor(value * unit + 1e-9) / unit
-    }
-    formatC(value, format = "f", digits = as.integer(digits))
-  }
+  number <- function(value, up) safe_decimals(value, up, digits)
   low <- function(value) {
     ifelse(is.na(value), "-",
            ifelse(value <= 0, "always",

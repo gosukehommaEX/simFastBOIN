@@ -227,6 +227,21 @@ The arrivals, the waiting time of a decision and the estimates from the
   the dose, Beta(1 + \code{n * pi_hat}, 1 + \code{n * (1 - pi_hat)}),
   instead of the approximated likelihood.
 
+  Table 1 of the article and the program of the authors exclude a dose for
+  its DLTs at whole numbers of DLTs instead, for example 3 DLTs in 3
+  patients with a limit of 0.35. While patients are under assessment the
+  estimate \code{n * pi_hat} is not a whole number, and the formula of the
+  article, which is used here, can exclude a dose earlier than Table 1: with
+  2 DLTs in 3 patients, for example, as long as the third one has been
+  followed for less than about 40 percent of the window.
+
+  Two more rules are not in the article. The exclusions for the DLTs and the
+  responses are evaluated anew at every decision, so that a dose can become
+  admissible again when its patients complete the assessment, whereas the
+  program of the authors keeps them; the exclusion for the PK values is
+  kept. And that exclusion is applied before the design explores an untried
+  higher dose, whereas the program explores first. Both matter little.
+
   Given that a DLT or a response occurs, its time has the same distribution
   for all the patients of a dose, set by \code{event_time},
   \code{late_fraction} and \code{resp_late_fraction}. Sun and Tu (2025)
@@ -254,7 +269,7 @@ summary(trials$duration)
 \references{
 Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
   I/II design incorporating pharmacokinetics outcomes to find the optimal
-  biological dose. Pharmaceutical Statistics, 24(1), e2444.
+  biological dose. Pharmaceutical Statistics, 24(2), e2444.
   \doi{10.1002/pst.2444}
 
   Zhou, Y., Lin, R., Lee, J. J., Li, D., Wang, L., Li, R. and Yuan, Y.

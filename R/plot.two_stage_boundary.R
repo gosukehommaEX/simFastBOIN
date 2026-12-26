@@ -36,6 +36,9 @@
 #'   alone. They become smaller with the number of looks; enlarge the figure
 #'   when they are hard to read.
 #'
+#'   A region too low for its label is drawn without it; the print method gives
+#'   every limit.
+#'
 #'   Requires the \pkg{ggplot2} package, which is only suggested by
 #'   \pkg{simFastBOIN} rather than required.
 #'

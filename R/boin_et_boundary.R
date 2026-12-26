@@ -58,6 +58,14 @@
 #'   for the DLT and 0.60 for the response it gives the boundaries 0.14, 0.35
 #'   and 0.48 reported by Takeda et al. (2018).
 #'
+#'   The boundaries are rounded to ten decimals, \code{lambda2} down and the
+#'   others up, so that an observed rate equal to a boundary is treated as
+#'   equal. \code{boinet::gridoptim()} returns the grid values as computed,
+#'   which can lie a rounding error below or above: with target scores of
+#'   0.47 / 1.5 and 0.95 / 1.5, for example, its \code{eta1} is slightly below
+#'   0.5, and a mean score of 0.5 counts as above it. The simulations with
+#'   \code{boinet_compatible = TRUE} keep the values of 'boinet'.
+#'
 #' @references
 #'   Takeda, K., Taguri, M. and Morita, S. (2018). BOIN-ET: Bayesian optimal
 #'   interval design for dose finding based on both efficacy and toxicity
@@ -132,11 +140,13 @@ boin_et_boundary <- function(target, target_resp, p_saf = NULL, p_tox = NULL,
 
   best <- which(value == min(value))[1L]
 
+  # The steps of seq() leave rounding errors in the grid values, which would
+  # put a rate equal to a boundary on the wrong side of it.
   structure(
     list(
-      lambda1 = l1[s1[best]],
-      lambda2 = l2[s2[best]],
-      eta1 = e1[s3[best]],
+      lambda1 = boin_et_round_boundary(l1[s1[best]], upper = FALSE),
+      lambda2 = boin_et_round_boundary(l2[s2[best]], upper = TRUE),
+      eta1 = boin_et_round_boundary(e1[s3[best]], upper = FALSE),
       prob_incorrect = value[best],
       target = phi,
       target_resp = delta,

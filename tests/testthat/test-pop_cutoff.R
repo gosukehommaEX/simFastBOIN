@@ -26,6 +26,6 @@ test_that("losses outside the range of the article are rejected", {
   expect_error(pop_cutoff(b2 = 1), "strictly between")
   expect_error(pop_cutoff(b2 = 0.4, b3 = 0.2), "'b3' must be below half")
   expect_error(pop_cutoff(b1 = 0.6), "'b1' must be below")
-  # Above e = 2.718 no result leads to a stay.
+  # Above e = 2.718 no result of many patients leads to a stay.
   expect_warning(pop_cutoff(b1 = 0.15), "above e")
 })

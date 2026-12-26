@@ -120,7 +120,7 @@ where one exists, with a reference implementation in another R package, and
 its engine agrees trial by trial with a separate implementation in Python;
 the sections below give the results.
 
-The development version adds eight more. The PoP design of Fu, Zhou and Lee
+The development version adds ten more. The PoP design of Fu, Zhou and Lee
 (2025) decides from a predictive Bayes factor in the place of a fixed interval
 (`sim_pop()`). The BOIN-CS design of Chen, Zhou et
 al. (2026) runs the drug-combination design on selected combinations of the
@@ -159,8 +159,8 @@ scenarios side by side and judge them against the true MTDs and OBDs, with
 them to every family of designs. With `paired = TRUE`, new in the development
 version, the simulation functions treat the same simulated patients in every
 design, the potential outcome simulation of Sweeting et al. (2025), and
-`oc_difference()` estimates the difference between designs from far fewer
-trials.
+`oc_difference()` estimates the difference between similar designs from far
+fewer trials.
 
 ## Installation
 
@@ -785,9 +785,9 @@ oc
 How the implementation is checked:
 
 * `inst/reproduce/reproduce_Zhao2025.R` compares BARD, its comparator BOIN-SR
-  and a full Pocock-Simon randomization with the tables of the article: 456 of
-  the 464 values lie within simulation error, and the other eight are
-  explained, four by differences equal to the margin, which the article
+  and a full Pocock-Simon randomization with the tables of the article: 458 of
+  the 464 values lie within simulation error, and the other six are
+  explained, two by differences equal to the margin, which the article
   compares in double precision, and four by misprints in the supporting
   information.
 * The simulated trials agree exactly with a separate implementation written
@@ -1032,13 +1032,14 @@ arrives, the rule of the article and of its worked example. The tables of the
 article follow other rules, those of the 'bfboinet' package, which the
 arguments `safe_range`, `require_response` and `backfill_extension` give. The
 fourth algorithm of the article, with a logistic model of the response rate, is
-not provided, because the article does not give the prior distribution.
+not provided, because the article does not give the parameters of the prior
+distribution or the method of sampling.
 
 How the implementation is checked:
 
 * `inst/reproduce/reproduce_Kojima2026.R` compares the three algorithms with
   Tables S3 to S6 of the supporting information, under the rules of
-  'bfboinet': all 648 judged cells lie within simulation error.
+  'bfboinet': all 720 judged cells lie within simulation error.
 * The simulated trials agree exactly with a separate implementation written in
   Python, fed with the same random numbers.
 * The tests repeat the worked example of the supporting information with
@@ -1081,10 +1082,10 @@ How the implementation is checked:
   2 of the article and sets the simulations beside its Table 3. The
   published results do not agree with the exclusion rules of the article,
   the defaults, under which many more trials end without a dose, so the 550
-  cells are judged without exclusions: 528 lie within simulation error, 16
-  are explained by a rule that ends the trial only when the lowest dose is
-  too toxic, and six, all in one scenario, do not agree for a reason that was
-  not found.
+  cells are judged without exclusions: 528 lie within simulation error, and
+  22 are explained by a rule that ends the trial only when the lowest dose is
+  too toxic. The article does not describe this rule, which was inferred from
+  the published values.
 * The simulated trials agree exactly with a separate implementation written
   in Python, fed with the same random numbers. Without prior information
   they are those of BOIN-ET.
@@ -1097,7 +1098,7 @@ The design of Takeda, Zhu, Yimer and Hirakawa (2026) finds two doses with
 BF-BOIN-ET, the estimated MTD and the lower dose with the highest utility,
 and randomizes further patients to them in a second stage, with looks for
 futility and for efficacy in both outcomes. `two_stage_boundary()` finds the
-boundaries of the looks, those of the BOP2-FE design (Xu et al., 2025), with
+boundaries of the looks, those of the BOP2-FE design (Xu et al., 2026), with
 the highest power under a limit on the type I error rate.
 
 ```r
@@ -1121,8 +1122,8 @@ oc
 
 The article was written with a function of the 'bfboinet' package that
 departs from the text of the article in a few rules, listed in the help page.
-The defaults follow the text, and `bfboinet_compatible = TRUE` follows the
-package.
+The defaults follow the text except for four rules, also listed there, and
+`bfboinet_compatible = TRUE` follows the package.
 
 How the implementation is checked:
 
@@ -1421,7 +1422,9 @@ plot(nxt)
 
 The functions run the C++ code of the simulations, and their answers were
 compared with every decision and every backfilled patient of simulated trials
-in several settings per design, without a difference. See
+in several settings per design. The only difference was a dose that had been
+eliminated when a patient arrived who was not enrolled, which the data of the
+patients do not show. See
 `vignette("simFastBOIN-next-dose")`.
 
 ## The difference between two designs
@@ -1586,11 +1589,11 @@ Fast Accrual in Phase I Trials. *Clinical Cancer Research*, 31(13), 2573-2580.
 
 Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 Optimization Design Accommodating Backfill and Late-Onset Toxicity.
-*Therapeutic Innovation and Regulatory Science*.
+*Therapeutic Innovation and Regulatory Science*, 60(6), 1848-1860.
 
 Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless Two-Stage
 Dose Optimization Design Integrating Backfill and Adaptive Randomization.
-*Clinical Trials*. doi:10.1177/17407745251350596.
+*Clinical Trials*, 22(4), 393-404. doi:10.1177/17407745251350596.
 
 Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose Finding
 in Drug-Combination Trials. *Statistical Methods in Medical Research*, 26(5),
@@ -1638,13 +1641,13 @@ Takeda, K., Zhu, J., Yimer, B. B. and Hirakawa, A. (2026). A Seamless
 Two-Stage Phase I/II Trial Design With Backfill and Joint Monitoring for Dose
 Optimization. *Pharmaceutical Statistics*, 25, e70092.
 
-Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2025). BOP2-FE: Bayesian
+Xu, X., Hashimoto, A., Yimer, B. B. and Takeda, K. (2026). BOP2-FE: Bayesian
 Optimal Phase II Design With Futility and Efficacy Stopping Boundaries.
-*Journal of Biopharmaceutical Statistics*.
+*Journal of Biopharmaceutical Statistics*, 36(5), 1100-1117.
 
 Takeda, K. and Kojima, M. (2026). A Seamless Dose-Optimization Design for
 Monotherapy and Combination Therapy. *Statistical Methods in Medical
-Research*. doi:10.1177/09622802261488216.
+Research*, 35(12), 2597-2614. doi:10.1177/09622802261488216.
 
 Yamaguchi, Y., Takeda, K. and Maruo, K. (2025). boinet: An R Package for
 Bayesian Optimal Interval Design for Dose Finding Based on Both Efficacy and
@@ -1661,7 +1664,7 @@ Dose with Late-Onset Toxicity and Efficacy. *Statistics in Medicine*, 41(11),
 
 Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian Optimal Interval Phase I/II
 Design Incorporating Pharmacokinetics Outcomes to Find the Optimal Biological
-Dose. *Pharmaceutical Statistics*, 24(1), e2444.
+Dose. *Pharmaceutical Statistics*, 24(2), e2444.
 
 Lu, M., Zhang, J., Yuan, Y. and Lin, R. (2025). Comb-BOIN12: A Utility-Based
 Bayesian Optimal Interval Design for Dose Optimization in Cancer

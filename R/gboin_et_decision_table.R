@@ -49,7 +49,8 @@
 #'
 #'   With the scores \code{c(0, 1)} for both outcomes the totals are the
 #'   numbers of DLTs and of responses, and the table agrees with
-#'   \code{\link{boin_et_decision_table}}.
+#'   \code{\link{boin_et_decision_table}}. Like that one, the table holds for
+#'   \code{boinet_compatible = FALSE}.
 #'
 #' @references
 #'   Takeda, K., Morita, S. and Taguri, M. (2022). gBOIN-ET: The generalized

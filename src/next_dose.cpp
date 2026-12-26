@@ -173,6 +173,7 @@ List bf_boin_et_next_cpp(List design, List patients, double time,
   des.resp_ok = integers(design, "resp_ok");
   des.bandit = item<int>(design, "bandit");
   des.stay_one_in_three = des.bandit < 0;
+  des.stop_if_futile = des.bandit >= 0;
   des.interim_range = item<bool>(design, "interim_range");
   des.require_response = item<bool>(design, "require_response");
   const simfastboin::EtTiming tm = windows(design);
@@ -334,6 +335,7 @@ List gboin_et_next_cpp(List design, List patients, double time, int n_doses,
   std::vector<double> rt(n_doses, 0.0), re(n_doses, 0.0);
   std::vector<double> pt(n_doses, 0.0), pe(n_doses, 0.0);
   std::vector<char> t_ok(n_doses), e_ok(n_doses), adm(n_doses);
+  int toxic = 0;
   simfastboin::tget_rates(pts, time, tm, des, nn, count_tox, count_resp, rt,
                           re, pt, pe);
   for (int j = 0; j < n_doses; ++j) {
@@ -343,7 +345,8 @@ List gboin_et_next_cpp(List design, List patients, double time, int n_doses,
                                        des.p_eli_resp, des.cut_resp) ? 1 : 0;
   }
   const bool any_adm = simfastboin::get_admissible_set(t_ok, e_ok,
-                                                       des.compat != 0, adm);
+                                                       des.compat != 0, adm,
+                                                       &toxic);
   bool reached = false;
   for (int j = 0; j < n_doses; ++j) {
     if (nn[j] >= des.n_stop) reached = true;
@@ -361,7 +364,7 @@ List gboin_et_next_cpp(List design, List patients, double time, int n_doses,
       stop_code = simfastboin::ET_STOP_N_EARLYSTOP;
     } else {
       int cur = current;
-      if (simfastboin::et_move(cur, rule[i], adm, des.compat != 0,
+      if (simfastboin::et_move(cur, rule[i], adm, toxic, des.compat != 0,
                                stop_code)) {
         next[i] = cur;
       }
@@ -370,7 +373,8 @@ List gboin_et_next_cpp(List design, List patients, double time, int n_doses,
   return List::create(
     _["waiting"] = waiting, _["stop_code"] = stop_code, _["rule"] = rule,
     _["next"] = next, _["n"] = nn, _["done"] = done, _["rt"] = rt,
-    _["re"] = re, _["pt"] = pt, _["pe"] = pe, _["admissible"] = flags(adm)
+    _["re"] = re, _["pt"] = pt, _["pe"] = pe, _["admissible"] = flags(adm),
+    _["tox_ok"] = flags(t_ok), _["resp_ok"] = flags(e_ok)
   );
 }
 
@@ -408,7 +412,7 @@ List tite_boin12_next_cpp(List design, List patients, double time,
   std::vector<double> desir(n_doses);
   std::vector<char> adm(n_doses), pk_out(n_doses, 0);
   std::vector<simfastboin::Pk12Sum> pks(n_doses);
-  int cur = 0;
+  int cur = 0, toxic = 0;
   bool low_exposure = false;
 
   // Interim quantities and admissible doses at time t.
@@ -417,8 +421,10 @@ List tite_boin12_next_cpp(List design, List patients, double time,
       simfastboin::tb12_interim(now, j, t, tm, des.b12, des.pending, est[j]);
       desir[j] = simfastboin::tb12_desirability(est[j], des.b12, pb);
     }
-    if (!with_pk) return simfastboin::tb12_admissible_set(est, des, pb, adm);
-    simfastboin::pk12_admissible_tite(est, des, pb, adm);
+    if (!with_pk) {
+      return simfastboin::tb12_admissible_set(est, des, pb, adm, &toxic);
+    }
+    simfastboin::pk12_admissible_tite(est, des, pb, adm, &toxic);
     for (int j = 0; j < n_doses; ++j) if (pk_out[j]) adm[j] = 0;
     low_exposure = !simfastboin::pk12_exclude(cur - 1, pks, pk, pk_out, adm);
     return true;
@@ -481,7 +487,7 @@ List tite_boin12_next_cpp(List design, List patients, double time,
   }
   List out = List::create(
     _["waiting"] = waiting, _["stop_code"] = stop_code, _["next"] = next,
-    _["current"] = cur, _["done"] = done,
+    _["current"] = cur, _["done"] = done, _["toxic"] = toxic,
     _["data"] = b12_interim_list(est, desir, adm)
   );
   if (with_pk) {

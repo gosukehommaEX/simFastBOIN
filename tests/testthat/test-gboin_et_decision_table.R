@@ -6,9 +6,8 @@ graded_table <- function(max_n = 12, ...) {
 
 test_that("the limits are those of an independent program", {
   # Every total score of n patients, compared with 0.1413 and 0.3733 times
-  # 1.5 n and with the beta posterior in Python. eta1 is 0.38 plus twelve
-  # steps of 0.01, which is just below 0.5 in floating point, so a mean score
-  # of 0.5 is high.
+  # 1.5 n and with the beta posterior in Python. eta1 is 0.5, and a mean score
+  # of 0.5, for example a total of 1.5 from two patients, is low.
   tab <- graded_table()
   expect_s3_class(tab, "gboin_et_decision_table")
   expect_equal(tab$n, 1:12)
@@ -19,7 +18,7 @@ test_that("the limits are those of an independent program", {
   expect_equal(tab$tox_excluded,
                c(NA, 3, 3.5, 4.5, 5, 6, 6.5, 7.5, 8, 8.5, 9, 10))
   expect_equal(tab$resp_high,
-               c(1, 1.5, 2.5, 3, 4, 4.5, 5.5, 6, 7, 7.5, 8.5, 9))
+               c(1, 2, 2.5, 3.5, 4, 5, 5.5, 6.5, 7, 8, 8.5, 9.5))
   expect_equal(tab$resp_excluded, c(rep(NA, 8), 0, 0, 0, 1))
 })
 

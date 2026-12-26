@@ -110,3 +110,30 @@ two_cohorts <- function(...) {
     resp_time = c(NA, 30, NA, 95, 100, NA), ...
   )
 }
+
+# Dose 1 without a DLT, dose 2 with 3 backfilled patients and 'n_tox2' DLTs in
+# all, and the last cohort at dose 3 with 'n_tox3' DLTs.
+backfilled_conflict <- function(n_tox3, n_tox2 = 3) {
+  data.frame(
+    dose = rep(c(1, 2, 3, 2), each = 3),
+    cohort = c(rep(1:3, each = 3), NA, NA, NA),
+    enter = c(0:2, 40:42, 80:85),
+    tox_time = c(rep(NA, 6), ifelse(1:3 <= n_tox3, 86, NA),
+                 ifelse(1:3 <= n_tox2, 87, NA)),
+    resp_time = c(NA, NA, NA, 45, rep(NA, 8))
+  )
+}
+
+# Doses 1 to 4 with 3, 3, 10 and 6 patients, 5 DLTs at dose 4, no response and
+# the last cohort at dose 3, which 0 responses in 10 patients exclude while
+# dose 4 is excluded for its DLTs.
+futile_below_toxic <- function() {
+  dose <- c(rep(1:4, each = 3), 3, 3, 3, 3, 4, 4, 4, 3, 3, 3)
+  enter <- (seq_along(dose) - 1) * 100
+  data.frame(
+    dose = dose, cohort = c(rep(1:4, each = 3), 5, 5, 5, NA, 6, 6, 6, 7, 7, 7),
+    enter = enter,
+    tox_time = ifelse(seq_along(dose) %in% c(10, 11, 17:19), enter + 10, NA),
+    resp_time = NA_real_
+  )
+}

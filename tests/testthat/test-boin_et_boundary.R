@@ -39,6 +39,9 @@ test_that("the boundaries agree with boinet::gridoptim()", {
                              delta = s[2], delta1 = s[2] * 0.6)
     bd <- boin_et_boundary(target = s[1], target_resp = s[2])
     expect_identical(c(bd$lambda1, bd$lambda2, bd$eta1),
+                     round(c(ref$lambda1, ref$lambda2, ref$eta1), 10))
+    grid <- boin_et_grid_boundary(bd)
+    expect_identical(c(grid$lambda1, grid$lambda2, grid$eta1),
                      c(ref$lambda1, ref$lambda2, ref$eta1))
   }
 })
@@ -61,4 +64,33 @@ test_that("invalid design parameters are rejected", {
   expect_error(boin_et_boundary(target = 1.2, target_resp = 0.60), "target")
   expect_error(boin_et_boundary(target = 0.30, target_resp = 0.60,
                                 prior = rep(1 / 5, 5)), "prior")
+})
+
+test_that("a rate equal to a boundary is on the side of the rule", {
+  # The steps of seq() leave rounding errors in the values of the grids, which
+  # would decide on which side of a boundary an equal rate falls.
+  for (target in seq(0.05, 0.60, by = 0.01)) {
+    bd <- boin_et_boundary(target = target, target_resp = 0.60)
+    grid <- boin_et_grid_boundary(bd)
+    for (nm in c("lambda1", "lambda2", "eta1")) {
+      expect_lt(abs(bd[[nm]] - grid[[nm]]), 1.1e-10)
+      # Fractions of up to 60 patients next to the boundary.
+      n <- 1:60
+      k <- round(bd[[nm]] * n)
+      equal <- abs(k / n - bd[[nm]]) < 1e-9
+      if (nm == "lambda2") {
+        expect_true(all((k / n >= bd[[nm]])[equal]))
+      } else {
+        expect_true(all((k / n <= bd[[nm]])[equal]))
+      }
+    }
+  }
+  # The values themselves are moved to one side only.
+  expect_identical(boin_et_round_boundary(0.35 + 1e-16, TRUE), 0.35)
+  expect_true(boin_et_round_boundary(0.12345678912, TRUE) <= 0.12345678912)
+  expect_true(boin_et_round_boundary(0.12345678912, FALSE) >= 0.12345678912)
+  # Boundaries that were given are not searched and stay as they are.
+  given <- gboin_et_boundary_arg(0.30, 0.60, NULL, NULL, NULL, rep(1 / 6, 6),
+                                 lambda1 = 0.14, lambda2 = 0.35, eta1 = 0.48)
+  expect_identical(boin_et_grid_boundary(given), given)
 })

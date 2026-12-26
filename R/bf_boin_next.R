@@ -21,9 +21,13 @@
 #'   The current dose is the dose of the last cohort, also when it is not the
 #'   one that the design had called for. The dose of the next cohort is given
 #'   once every patient of the last cohort has completed the DLT assessment.
-#'   Until then a patient who arrives is backfilled. Doses once eliminated stay
+#'   Until then a patient who arrives is backfilled, unless the data at a lower
+#'   dose eliminate it; when the lowest dose is eliminated, the trial stops
+#'   without waiting for the cohort. Doses once eliminated stay
 #'   eliminated, so the function applies the elimination rule at the entry of
-#'   every earlier patient, as the simulations do. The maximum numbers of
+#'   every earlier patient, as the simulations do. A patient who arrived and
+#'   was not enrolled is not in the data, so a dose that was eliminated at such
+#'   an arrival only is not taken as eliminated later. The maximum numbers of
 #'   cohorts and of patients are not checked.
 #'
 #'   Without a backfilled patient at a lower dose the decision is that of
@@ -35,7 +39,7 @@
 #' @references
 #'   Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless Two-Stage
 #'   Dose Optimization Design Integrating Backfill and Adaptive Randomization.
-#'   Clinical Trials. \doi{10.1177/17407745251350596}
+#'   Clinical Trials, 22(4), 393-404. \doi{10.1177/17407745251350596}
 #'
 #'   Zhao, Y., Yuan, Y., Korn, E. L. and Freidlin, B. (2024). Backfilling
 #'   Patients in Phase I Dose-Escalation Trials Using Bayesian Optimal Interval

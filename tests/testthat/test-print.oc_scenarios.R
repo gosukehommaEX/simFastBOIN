@@ -20,3 +20,12 @@ test_that("the scenarios print with the true doses marked", {
   expect_error(print.oc_scenarios(data.frame(a = 1)), "oc_scenarios")
   expect_error(print(truth, digits = -1), "at least 0")
 })
+
+test_that("a part of the columns prints as a data frame", {
+  truth <- oc_scenarios(list(A = c(0.10, 0.25, 0.40)), target = 0.30)
+  out <- capture.output(print(truth[, c("scenario", "p_true")]))
+  expect_match(out[1], "^ +scenario +p_true$")
+  # Without the column of the doses the tables cannot be made either.
+  out <- capture.output(print(truth[, setdiff(names(truth), "dose")]))
+  expect_false(any(grepl("True scenarios", out)))
+})

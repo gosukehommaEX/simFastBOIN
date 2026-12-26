@@ -17,7 +17,7 @@
 #
 # Section 2.2.4 excludes a dose when Pr(DLT probability < 0.30) < 0.10 or
 # Pr(response probability > 0.50) < 0.10. The published numbers do not agree
-# with this rule: with it, about 30 to 75 percent of the trials select no
+# with this rule: with it, about 30 to 80 percent of the trials select no
 # dose, and the published percentages of such trials are between 0 and 3 in
 # eight of the ten scenarios for J-iBOIN-ET. The judged rows therefore
 # switch the exclusions off (cutoff_eli = cutoff_eli_resp = 0.9999), and the
@@ -36,13 +36,15 @@
 # binomial proportion and that of a number of patients comes from the
 # simulated trials, and FAIL otherwise.
 #
-# The cells outside this tolerance that a further rule brings back are listed
-# in inst/validation/explained.csv and become EXPLAINED. The rule was found by
-# comparing the published numbers with a simulation of the design written in
-# Python: a trial ends when Pr(DLT probability < 0.30) < 0.10 at the lowest
-# dose while the lowest dose is the current one, no other exclusion is
-# applied, and the optimal dose is selected after such an end as after a
-# complete trial. The cells that neither rule reproduces stay FAIL.
+# The cells outside this tolerance are listed in inst/validation/explained.csv
+# and become EXPLAINED. They follow a rule that the article does not describe.
+# It was found by comparing the published numbers with simulations of the design
+# written in Python: a trial ends when Pr(DLT probability < 0.30) is below about
+# 0.2, not 0.10, at the lowest dose while the lowest dose is the current one,
+# and no other exclusion is applied. After such an end BOIN-ET selects no dose,
+# whereas the iBOIN-ET designs select one as after a complete trial. The value
+# 0.2 is not unique: every value from 0.18 to 0.32 gives limits of the number of
+# DLTs with which all the cells agree.
 #
 # Usage, from the package root:
 #

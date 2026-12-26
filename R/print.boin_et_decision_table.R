@@ -22,6 +22,11 @@
 #'
 #' @export
 print.boin_et_decision_table <- function(x, ...) {
+  required <- c("n", "n_tox", "n_resp", "tox_excluded", "resp_excluded",
+                "decision")
+  if (is.null(attr(x, "boundary")) || !all(required %in% names(x))) {
+    return(NextMethod())
+  }
   df <- x
   class(df) <- "data.frame"
   bd <- attr(x, "boundary")

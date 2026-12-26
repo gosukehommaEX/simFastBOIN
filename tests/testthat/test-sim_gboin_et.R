@@ -5,22 +5,22 @@ test_that("sim_gboin_et gives the operating characteristics of the rules", {
 
   expect_s3_class(oc, "boin_et_oc")
   expect_identical(oc$design, "gBOIN-ET")
-  expect_equal(unname(oc$sel_percent), c(2.6, 9.6, 28.1, 56.0, 3.5, 0.0),
+  expect_equal(unname(oc$sel_percent), c(2.3, 8.8, 28.0, 57.0, 3.6, 0.0),
                tolerance = 1e-10)
-  expect_equal(oc$percent_no_obd, 0.2, tolerance = 1e-10)
-  expect_equal(oc$percent_early_stop, 0.2, tolerance = 1e-10)
+  expect_equal(oc$percent_no_obd, 0.3, tolerance = 1e-10)
+  expect_equal(oc$percent_early_stop, 0.3, tolerance = 1e-10)
   expect_equal(unname(oc$n_pts_dose),
-               c(3.375, 5.325, 9.207, 10.578, 1.425, 0.078),
+               c(3.390, 5.343, 8.853, 10.704, 1.581, 0.111),
                tolerance = 1e-10)
   expect_lt(max(abs(unname(oc$n_tox_dose) -
-                      c(0.243000, 0.682333, 1.998333, 3.381000, 0.690000,
-                        0.055333))), 1e-6)
+                      c(0.240333, 0.693333, 1.968000, 3.386000, 0.760333,
+                        0.078333))), 1e-6)
   expect_lt(max(abs(unname(oc$n_resp_dose) -
-                      c(0.276333, 1.280333, 3.477667, 6.740333, 0.977667,
-                        0.057667))), 1e-6)
-  expect_equal(oc$total_n_pts, 29.988, tolerance = 1e-10)
-  expect_lt(abs(oc$total_n_tox - 7.05), 1e-6)
-  expect_lt(abs(oc$total_n_resp - 12.81), 1e-6)
+                      c(0.276000, 1.265667, 3.351000, 6.832000, 1.066333,
+                        0.086000))), 1e-6)
+  expect_equal(oc$total_n_pts, 29.982, tolerance = 1e-10)
+  expect_lt(abs(oc$total_n_tox - 7.126333), 1e-6)
+  expect_lt(abs(oc$total_n_resp - 12.877), 1e-6)
   expect_identical(oc$est_method, "observed")
   expect_identical(oc$obd_method, "max_resp")
 })
@@ -30,11 +30,11 @@ test_that("the OBD selection of the article gives its own result", {
   oc <- takeda_oc(n_trials = 1000, seed = 2022, est_method = "fp_linear",
                   min_obd_sample = 6)
 
-  expect_equal(unname(oc$sel_percent), c(1.2, 3.8, 34.7, 56.4, 3.4, 0.0),
+  expect_equal(unname(oc$sel_percent), c(1.4, 3.2, 32.5, 57.9, 4.0, 0.0),
                tolerance = 1e-10)
-  expect_equal(oc$percent_no_obd, 0.5, tolerance = 1e-10)
+  expect_equal(oc$percent_no_obd, 1, tolerance = 1e-10)
   expect_equal(unname(oc$n_pts_dose),
-               c(3.375, 5.325, 9.207, 10.578, 1.425, 0.078),
+               c(3.390, 5.343, 8.853, 10.704, 1.581, 0.111),
                tolerance = 1e-10)
   expect_identical(oc$settings$min_obd_sample, 6)
 })

@@ -59,15 +59,6 @@
 #'   Logical scalar. Require the isotonic estimate at the selected combination
 #'   to be below the de-escalation boundary.
 #'
-#' @param dose_set
-#'   Logical matrix or \code{NULL}. The combinations that belong to the trial
-#'   in every scenario; see \code{\link{sim_comb_boin}}. Defaults to
-#'   \code{NULL}, the full matrix.
-#'
-#' @param explore_deescalation
-#'   Logical scalar. Prefer an untried combination for a de-escalation; see
-#'   \code{\link{sim_comb_boin}}. Defaults to \code{FALSE}.
-#'
 #' @param overdose_cutoff
 #'   Numeric scalar or \code{NULL}. Combinations whose true DLT probability
 #'   exceeds this value count as overdoses. Defaults to \code{NULL}, which uses
@@ -83,6 +74,15 @@
 #'   Integer scalar or \code{NULL}. Random seed, applied to every scenario, so
 #'   that a scenario simulated here matches the same scenario simulated on its own
 #'   with \code{\link{sim_comb_boin}}.
+#'
+#' @param dose_set
+#'   Logical matrix or \code{NULL}. The combinations that belong to the trial
+#'   in every scenario; see \code{\link{sim_comb_boin}}. Defaults to
+#'   \code{NULL}, the full matrix.
+#'
+#' @param explore_deescalation
+#'   Logical scalar. Prefer an untried combination for a de-escalation; see
+#'   \code{\link{sim_comb_boin}}. Defaults to \code{FALSE}.
 #'
 #' @param paired
 #'   Logical scalar. Give each simulated patient the same latent outcomes
@@ -130,11 +130,10 @@ sim_comb_boin_multi <- function(target, scenarios, n_cohort, cohort_size,
                                 n_earlystop = 18, p_saf = NULL, p_tox = NULL,
                                 cutoff_eli = 0.95, extrasafe = FALSE,
                                 offset = 0.05, titration = FALSE,
-                                bound_mtd = FALSE, dose_set = NULL,
-                                explore_deescalation = FALSE,
-                                overdose_cutoff = NULL,
+                                bound_mtd = FALSE, overdose_cutoff = NULL,
                                 keep_trials = FALSE, verbose = FALSE,
-                                seed = 123, paired = FALSE) {
+                                seed = 123, dose_set = NULL,
+                                explore_deescalation = FALSE, paired = FALSE) {
 
   call_expr <- match.call()
 

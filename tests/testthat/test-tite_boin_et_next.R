@@ -40,3 +40,32 @@ test_that("an assessment that ends at 'time' up to rounding has ended", {
   expect_identical(x$doses$n_pending[1], 0L)
   expect_identical(x$decision, "escalate")
 })
+
+test_that("a dose excluded with a lower one is left for a lower dose", {
+  # Dose 3 has 7 DLTs in 12 patients and is excluded with every higher dose.
+  # Dose 4, the current one, has 3 DLTs and 2 responses in 12 patients, for
+  # which the rule calls for the untried dose 5.
+  count <- function(n, k) seq_len(n) <= k
+  patients <- data.frame(
+    dose = rep(1:4, c(6, 6, 12, 12)), cohort = rep(1:12, each = 3),
+    enter = 100 * (1:36), tox_time = NA_real_, resp_time = NA_real_
+  )
+  tox <- c(count(6, 2), count(6, 1), count(12, 7), count(12, 3))
+  resp <- c(count(6, 0), count(6, 2), count(12, 0), count(12, 2))
+  patients$tox_time[tox] <- patients$enter[tox] + 5
+  patients$resp_time[resp] <- patients$enter[resp] + 9
+  run <- function(...) {
+    tite_boin_et_next(target = 0.30, target_resp = 0.60, patients = patients,
+                      time = 5000, n_doses = 5, window = 30, ...)
+  }
+  x <- run()
+  expect_identical(which(x$doses$excluded), 3:5)
+  expect_identical(x$decision, "de-escalate")
+  expect_identical(x$next_dose, 2L)
+  expect_match(x$note, "The current dose and every higher one are excluded",
+               all = FALSE)
+  # 'boinet' excludes dose 3 alone, and the trial escalates.
+  x <- run(boinet_compatible = TRUE)
+  expect_identical(which(x$doses$excluded), 3L)
+  expect_identical(x$next_dose, 5L)
+})

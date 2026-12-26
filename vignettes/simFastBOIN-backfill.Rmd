@@ -40,7 +40,8 @@ The trial has two parts that run side by side.
   current cohort has completed the assessment, the next dose follows the BOIN
   decision table applied to the completed patients at the current dose,
   backfilled ones included. Elimination is checked at the same moments, at
-  every dose.
+  every dose, and at the doses below the current one also whenever a patient
+  arrives while the escalation waits.
 * **Backfilling.** A patient who arrives while the escalation waits is treated
   at the highest dose below the current one that has not been eliminated, has
   fewer than `n_cap` patients (12 by default) and has a response observed at or
@@ -49,12 +50,13 @@ The trial has two parts that run side by side.
   above it close with it.
 * **Conflicts.** When the data of a backfilled dose call for a more cautious
   decision than those of the current dose (Table 2 of Zhao et al., 2024), the
-  decision is taken from the data pooled from that dose up to the current one.
+  decision is taken from the data pooled from that dose up to the current one,
+  also when the current dose is eliminated.
 
 The trial ends when the escalation has treated `n_cohort` cohorts, when
 `n_earlystop` patients, backfilled ones included, have been treated at the
 current dose and the decision is to stay, or when the lowest dose is
-eliminated.
+eliminated, also while the escalation waits.
 
 ## Operating characteristics of BF-BOIN
 
@@ -363,11 +365,11 @@ in Phase I Dose-Escalation Trials Using Bayesian Optimal Interval Design
 
 Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
 Optimization Design Accommodating Backfill and Late-Onset Toxicity.
-*Therapeutic Innovation and Regulatory Science*.
+*Therapeutic Innovation and Regulatory Science*, 60(6), 1848-1860.
 
 Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless Two-Stage
 Dose Optimization Design Integrating Backfill and Adaptive Randomization.
-*Clinical Trials*. doi:10.1177/17407745251350596.
+*Clinical Trials*, 22(4), 393-404. doi:10.1177/17407745251350596.
 
 Pocock, S. J. and Simon, R. (1975). Sequential Treatment Assignment with
 Balancing for Prognostic Factors in the Controlled Clinical Trial.

@@ -120,3 +120,21 @@ test_that("verbose reports the simulation", {
   )
   expect_true(any(grepl("Simulating", msgs)))
 })
+
+test_that("a subtrial ends at a dose that only the responses exclude", {
+  # Expected values from the independent program. If the subtrial went on at
+  # such a dose, 2119 patients would be treated at the second level of drug A
+  # alone.
+  oc <- sim_boin_mc(
+    target = 0.30, target_resp = 0.30,
+    p_true = rbind(c(0.05, 0.10), c(0.10, 0.15), c(0.55, 0.60)),
+    p_resp = rbind(c(0.35, 0.40), c(0.12, 0.20), c(0.15, 0.25)),
+    target_resp_comb = 0.30, n_cohort = 10, cohort_size = 3, window = 1,
+    resp_window = 1, accrual_rate = 3, n_earlystop = 12, n_elimination = 3,
+    cutoff_eli = 0.85, cutoff_eli_resp = 0.85, backfill_extension = 0,
+    n_trials = 200, keep_trials = TRUE, seed = 1
+  )
+  expect_equal(unname(apply(oc$trials$n_pts, 2:3, sum)),
+               rbind(c(1900, 1767), c(1663, 1644), c(889, 117)))
+  expect_equal(sum(is.na(oc$trials$obd_a)), 9)
+})

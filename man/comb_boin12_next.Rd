@@ -128,6 +128,12 @@ The desirabilities are those of \code{\link{boin12_decision_table}}. When
   combinations tie and the design chooses at random, the function returns
   all of them in \code{next_dose}. The maximum number of cohorts is not
   checked.
+
+  When neither the current combination nor one allowed for the next cohort
+  is admissible, \code{no_candidate = "nearest"} gives the nearest
+  admissible combination, which need not be a lower one even though the DLT
+  rate calls for a de-escalation; a remark then says so, and
+  \code{no_candidate = "stop"} ends the trial instead.
 }
 \examples{
 # Three levels of drug A and four of drug B; the last cohort was treated at

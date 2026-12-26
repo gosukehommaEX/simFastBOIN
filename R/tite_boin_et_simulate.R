@@ -170,6 +170,7 @@ tite_boin_et_simulate <- function(target, target_resp, p_true, p_resp,
 
   bd <- boin_et_boundary(target, target_resp, p_saf = p_saf, p_tox = p_tox,
                          p_saf_resp = p_saf_resp, prior = prior)
+  if (boinet_compatible) bd <- boin_et_grid_boundary(bd)
   eli <- boin_et_check_eli(p_eli, p_eli_resp, bd)
   adm <- boin_et_admissible_table(eli$p_eli, eli$p_eli_resp, cutoff_eli,
                                   cutoff_eli_resp, max_total_pts)

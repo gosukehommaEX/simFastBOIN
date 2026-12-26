@@ -274,8 +274,10 @@ inline void simulate_tite_et_one(const EtDesign& des, const EtTiming& tm,
     const int nxt = et_next_dose_rates(cur, nn, pt, pe, lambda1, lambda2,
                                        eta1, rng);
 
+    int toxic = 0;
     const bool any_adm = et_admissible_set(nn, yy, xx, des.tox_ok, des.resp_ok,
-                                           des.max_n, des.compat != 0, adm);
+                                           des.max_n, des.compat != 0, adm,
+                                           &toxic);
     if (!any_adm) {
       stop_code = ET_STOP_NO_ADMISSIBLE;
       break;
@@ -288,7 +290,7 @@ inline void simulate_tite_et_one(const EtDesign& des, const EtTiming& tm,
       stop_code = ET_STOP_N_EARLYSTOP;
       break;
     }
-    if (!et_move(cur, nxt, adm, des.compat != 0, stop_code)) break;
+    if (!et_move(cur, nxt, adm, toxic, des.compat != 0, stop_code)) break;
   }
   duration = t_dec;
 }

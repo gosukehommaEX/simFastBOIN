@@ -33,9 +33,12 @@
 #'   satisfy \eqn{0 < b_2 < 1}, \eqn{0 < b_3 < b_2 / 2} and
 #'   \eqn{0 < b_1 < b_2 (1 - b_3)}, as in the article.
 #'
-#'   The predictive Bayes factor is at most about \eqn{e = 2.718}, so a
-#'   transition cutoff above \eqn{e} leaves no room for a stay. A warning is
-#'   given in that case.
+#'   The largest possible value of the predictive Bayes factor approaches
+#'   \eqn{e = 2.718} as the number of patients grows, so a transition cutoff
+#'   above \eqn{e} leaves no room for a stay at a dose with many patients. A
+#'   warning is given in that case. With few patients the largest value is
+#'   higher, the more so the lower the target: among the numbers of patients up
+#'   to 60 it is 4.59 for a target of 0.05, 3.26 for 0.20 and 2.85 for 0.30.
 #'
 #' @references
 #'   Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for
@@ -66,8 +69,9 @@ pop_cutoff <- function(b1 = 0.2, b2 = 2 / 3, b3 = 1 / 6) {
 
   out <- c(transition = (b2 - b3) / b1, exclusion = b3 / (1 - b1))
   if (out[["transition"]] > exp(1)) {
-    warning("the transition cutoff is above e = 2.718, so the dose changes ",
-            "after almost every cohort", call. = FALSE)
+    warning("the transition cutoff is above e = 2.718, the limit of the ",
+            "predictive Bayes factor for many patients, so the dose changes ",
+            "after most cohorts", call. = FALSE)
   }
   out
 }

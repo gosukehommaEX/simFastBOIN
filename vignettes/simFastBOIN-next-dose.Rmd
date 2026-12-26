@@ -63,9 +63,11 @@ All of them can be printed, and all but `boin_boundary()`, `pop_boundary()`
 and `bard_randomize()` have a `plot()` method. The functions take the
 arguments of the simulation function of the design, apply the same rules and
 were compared with the simulated trials decision by decision (see the last
-section). None of them knows the planned number of cohorts, so the trial ends
-after the last one whatever the function returns; the selection of the dose is
-then left to the `*_select_*()` functions.
+section). Two of them know the planned size of the trial, `waterfall_next()`
+from `n_cohort` and `two_stage_bf_boin_et_next()` from `n_escalation`. The
+others do not, so the trial ends after the last cohort whatever the function
+returns; the selection of the dose is then left to the `*_select_*()`
+functions.
 
 ## A table with total scores
 
@@ -222,11 +224,13 @@ The functions run the C++ code of the simulation engines. To check the way from
 the data of a trial to that code, a copy of the engines recorded the patients
 of simulated trials, and the functions were asked for every decision and for
 the dose of every backfilled patient of these trials, in several settings per
-design: no answer differed. With another target DLT rate the comparison found
-differences, so it does notice wrong decisions. The tests of the package repeat
-it for three trials of every design. `gboin_et_decision_table()` and
-`tite_boin_et_decision_table()` were compared with the functions in the same
-way, and the first with a separate calculation in Python.
+design. One answer differed: a dose had been eliminated when a patient arrived
+who was not enrolled, which the data of the patients do not show. With another
+target DLT rate the comparison found many differences, so it does notice wrong
+decisions. The tests of the package repeat it for three trials of every design.
+`gboin_et_decision_table()` and `tite_boin_et_decision_table()` were compared
+with the functions in the same way, and the first with a separate calculation
+in Python.
 
 ## Reference
 

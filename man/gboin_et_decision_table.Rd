@@ -125,7 +125,8 @@ The totals are those of the scores as given, not normalized. The decision
 
   With the scores \code{c(0, 1)} for both outcomes the totals are the
   numbers of DLTs and of responses, and the table agrees with
-  \code{\link{boin_et_decision_table}}.
+  \code{\link{boin_et_decision_table}}. Like that one, the table holds for
+  \code{boinet_compatible = FALSE}.
 }
 \examples{
 # Toxicity grades 0 or 1, 2, 3 and 4, and stable or progressive disease,

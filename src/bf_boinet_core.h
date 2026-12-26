@@ -39,7 +39,9 @@ enum BfEtStop {
   BF_STOP_TOP_EXCLUDED = 2,      // escalation from an excluded highest dose
   BF_STOP_NO_LOWER = 3,          // no admissible dose at or below the target
   BF_STOP_N_EARLYSTOP = 4,       // n_stop patients at the current dose
-  BF_STOP_MAX_COHORTS = 5        // all cohorts were enrolled
+  BF_STOP_MAX_COHORTS = 5,       // all cohorts were enrolled
+  BF_STOP_NO_HIGHER = 6          // no admissible dose above a current dose
+                                 // excluded by its response data
 };
 
 // The settings of a BF-BOIN-ET trial that do not change from trial to trial.
@@ -77,9 +79,17 @@ struct BfEtDesign {
                                  // the current dose at every arrival
   bool require_response;         // backfilling waits for a response at one of
                                  // the backfill doses
+  // What follows an escalation without an admissible higher dose when the
+  // current dose itself is excluded.
+  bool lower_if_toxic;           // excluded by DLT data: the highest
+                                 // admissible lower dose is next; otherwise
+                                 // the next cohort stays
+  bool stop_if_futile;           // excluded by its response data alone: the
+                                 // trial ends; otherwise the next cohort stays
   BfEtDesign() : no_backfill(false), shared_resp_n(false),
                  stay_one_in_three(true), bandit(-1), interim_range(false),
-                 require_response(false) {}
+                 require_response(false), lower_if_toxic(true),
+                 stop_if_futile(false) {}
 };
 
 // Utility of a dose with response rate pe and DLT rate pt, rounded to ten
@@ -409,11 +419,27 @@ inline bool bf_et_decide(const BfEtDesign& des, const std::vector<int>& nn,
   } else if (adm[nxt - 1]) {
     cur = nxt;
   } else if (cur < nxt) {
+    int higher = 0;
     for (int j = nxt; j <= n_doses; ++j) {
       if (adm[j - 1]) {
-        cur = j;
+        higher = j;
         break;
       }
+    }
+    if (higher > 0) {
+      cur = higher;
+    } else if (elim_tox[d] && des.lower_if_toxic) {
+      int lower = d;
+      while (lower >= 1 && !adm[lower - 1]) --lower;
+      if (lower == 0) {
+        stop_code = BF_STOP_NO_LOWER;
+        return false;
+      }
+      cur = lower;
+      top = lower - 1;
+    } else if (elim_eff[d] && des.stop_if_futile) {
+      stop_code = BF_STOP_NO_HIGHER;
+      return false;
     }
   } else {
     int lower = 0;

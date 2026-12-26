@@ -18,7 +18,9 @@
 #'   of the marks of the exclusion rules.
 #'
 #' @param digits
-#'   Integer scalar. Number of decimals of the limits. Defaults to 1.
+#'   Integer scalar. Number of decimals of the limits. Lower limits are rounded
+#'   up and upper limits down, so that a value within a rounded limit is within
+#'   the limit. Defaults to 2.
 #'
 #' @param ...
 #'   Further arguments, currently ignored.
@@ -34,6 +36,9 @@
 #'   treated and not to the effective sample size; they are not drawn, and
 #'   \code{\link{print.tite_boin_et_decision_table}} shows them.
 #'
+#'   A region too low for its label is drawn without it; the print method gives
+#'   every limit.
+#'
 #'   Requires the \pkg{ggplot2} package, which is only suggested by
 #'   \pkg{simFastBOIN} rather than required.
 #'
@@ -47,7 +52,7 @@
 #'
 #' @export
 plot.tite_boin_et_decision_table <- function(x, text_size = 1, colors = NULL,
-                                             digits = 1, ...) {
+                                             digits = 2, ...) {
 
   defaults <- gboin_et_region_colors()
   colors <- plot_setup(text_size, colors, defaults[names(defaults) !=
@@ -59,8 +64,7 @@ plot.tite_boin_et_decision_table <- function(x, text_size = 1, colors = NULL,
          "tite_boin_et_decision_table()", call. = FALSE)
   }
   tag <- function(sign, value, drawn) {
-    ifelse(drawn, paste0(sign, " ", formatC(value, format = "f",
-                                            digits = as.integer(digits))), "")
+    ifelse(drawn, paste(sign, safe_decimals(value, sign == ">=", digits)), "")
   }
   region <- function(rows, panel, name, from, to, word, at, vjust) {
     data.frame(panel = panel, n = rows$total, region = name, ymin = from,

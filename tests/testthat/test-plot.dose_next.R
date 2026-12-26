@@ -18,6 +18,9 @@ test_that("plot.dose_next draws one cell per dose with its status", {
   expect_match(p$labels$title, "^Wait")
   expect_match(p$labels$subtitle, "First line: DLTs / patients treated")
   expect_true(isTRUE(p$layers[[1]]$show.legend))
+  # The legend has the words of the table that print() shows.
+  legend <- p$scales$get_scales("fill")$get_labels(c("Not treated", "Next"))
+  expect_identical(legend, c("not treated", "next"))
   expect_s3_class(ggplot2::ggplot_build(p), "ggplot_built")
 })
 

@@ -9,3 +9,10 @@ test_that("print.boin_et_decision_table shows one matrix per sample size", {
   # 12 patients without a response: the dose is no longer admissible.
   expect_true(any(grepl("\\*", out)))
 })
+
+test_that("a part of the columns prints as a data frame", {
+  tab <- boin_et_decision_table(target = 0.30, target_resp = 0.60, n = 3)
+  out <- capture.output(print(tab[tab$n_tox == 0, c("n_resp", "decision")]))
+  expect_match(out[1], "^ +n_resp +decision$")
+  expect_length(out, 5L)
+})

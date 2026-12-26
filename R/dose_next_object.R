@@ -89,18 +89,15 @@ dose_next_object <- function(design, rules, current, next_dose, doses, reason,
   if (decision != "stop") stop_reason <- NA_character_
 
   is_backfill <- !is.null(backfill) && !is.na(backfill$dose)
-  status <- ifelse(doses$n_pts > 0, "treated", "not treated")
-  status[doses$excluded] <- "excluded"
-  if (is_backfill) status[backfill$dose] <- "backfill"
-  status[current] <- if (is_backfill && backfill$dose == current) {
-    "current, backfill"
-  } else if (doses$excluded[current]) {
-    "current, excluded"
-  } else {
-    "current"
-  }
-  status[next_dose] <- ifelse(next_dose == current, "current, next", "next")
   n_doses <- nrow(doses)
+  status <- vapply(seq_len(n_doses), function(j) {
+    words <- c("current", "excluded", "backfill", "next")[c(
+      j == current, doses$excluded[j], is_backfill && backfill$dose == j,
+      j %in% next_dose
+    )]
+    if (length(words) > 0L) return(paste(words, collapse = ", "))
+    if (doses$n_pts[j] > 0) "treated" else "not treated"
+  }, "")
   index <- if (is.null(dims)) {
     data.frame(dose = seq_len(n_doses))
   } else {

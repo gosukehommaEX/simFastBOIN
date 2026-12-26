@@ -63,7 +63,7 @@
 #' @references
 #'   Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
 #'   monotherapy and combination therapy. Statistical Methods in Medical
-#'   Research. \doi{10.1177/09622802261488216}
+#'   Research, 35(12), 2597-2614. \doi{10.1177/09622802261488216}
 #'
 #'   Dykstra, R. L. and Robertson, T. (1982). An algorithm for isotonic
 #'   regression for two or more independent variables. The Annals of

@@ -137,9 +137,16 @@ Stage 1 differs from the BF-BOIN-ET design of
   dose, the escalation ends as soon as the dose of the next cohort has
   \code{n_earlystop} patients, and every backfilled patient is assigned from
   the rates at the time of arrival. A cohort is smaller than
-  \code{cohort_size} when fewer patients are missing to \code{n_earlystop}
-  at its dose or to \code{n_escalation}; a remark then tells how many can be
-  treated.
+  \code{cohort_size} when fewer patients are left before \code{n_earlystop}
+  is reached at its dose or \code{n_escalation} in the trial; a remark then
+  tells how many can be treated.
+
+  As in \code{\link{sim_two_stage_bf_boin_et}}, one DLT in 3 patients at the
+  current dose always leads to a stay, even when 1 / 3 is above the
+  de-escalation boundary that is shown. The backfill doses follow from the
+  last decision, not from the dose that was given after it: when the last
+  cohort was treated at a lower dose than the design had called for, they can
+  include that dose and higher ones.
 
   With \code{backfill = "equal"} the dose of a backfilled patient is drawn
   with the random number generator of R when several doses are open: call

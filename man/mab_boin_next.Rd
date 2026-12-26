@@ -120,6 +120,14 @@ The current dose is the dose of the last cohort, also when it is not the
   stay excluded, so the function takes the earlier decisions again, at the
   entry of the first patient of every cohort.
 
+  The probabilities of the exclusion rules count the patients still under
+  assessment as patients without the event. When the responses are assessed
+  for a long time, a dose can therefore be excluded for its response data
+  before the responses are seen, and it is not reopened when they follow; a
+  remark tells how many of its patients are still under assessment. When no
+  higher dose is admissible and the response data exclude the current dose,
+  the trial stops, as described in \code{\link{sim_mab_boin}}.
+
   With \code{algorithm = "thompson"} the values are random draws from the
   random number generator of R: call \code{\link{set.seed}} first to
   document an assignment. A single candidate is chosen without a draw, and

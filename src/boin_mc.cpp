@@ -62,6 +62,8 @@ List boin_mc_simulate_cpp(int n_trials, List rules, List design, List timing,
   rule.extension = as<double>(design["backfill_extension"]);
   rule.no_backfill = !as<bool>(design["backfill"]);
   rule.shared_resp_n = des.compat;
+  rule.lower_if_toxic = !des.compat;
+  rule.stop_if_futile = !des.compat;
 
   simfastboin::EtTiming& tm = des.tm;
   tm.window = as<double>(timing["window"]);

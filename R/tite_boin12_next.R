@@ -31,6 +31,12 @@
 #'   \code{tie_break = "random"} the function returns all tied doses in
 #'   \code{next_dose}. The maximum number of cohorts is not checked.
 #'
+#'   When neither the current dose nor a dose allowed for the next cohort is
+#'   admissible, \code{no_candidate = "nearest"} gives the nearest admissible
+#'   dose, which can be a higher one even though the DLT rate calls for a
+#'   de-escalation; a remark then says so, and \code{no_candidate = "stop"}
+#'   ends the trial instead.
+#'
 #'   With every assessment completed the desirabilities are those of
 #'   \code{\link{boin12_decision_table}}.
 #'

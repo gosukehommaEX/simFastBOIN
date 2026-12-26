@@ -440,6 +440,7 @@ List mab_boin_simulate_cpp(int n_trials,
   des.psi11 = psi11;
   des.stay_one_in_three = false;
   des.bandit = algorithm;
+  des.stop_if_futile = true;
   des.interim_range = interim_range;
   des.require_response = require_response;
   // The share of finished assessments is a rule of TITE-BOIN-ET only.

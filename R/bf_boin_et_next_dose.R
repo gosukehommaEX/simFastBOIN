@@ -109,15 +109,33 @@ bf_boin_et_next_dose <- function(target, target_resp, patients, time, n_doses,
                " has the highest utility.")
       }
     )
+    if (!bandit && length(open) > 1L && pts$cohort[length(pts$cohort)] > 0L) {
+      backfill$reason <- paste(
+        backfill$reason, "The first patient backfilled after a cohort is",
+        "assigned from the rates at the last decision, so that these",
+        "utilities do not use the events observed since then."
+      )
+    }
+    if (!bandit && res$backfill + 1L >= current) {
+      backfill$reason <- paste(
+        backfill$reason, "It is not below the current dose, because the",
+        "doses open for backfilling come from the last decision, which had",
+        "called for another dose than the one of the last cohort."
+      )
+    }
   }
   if (res$waiting) {
     reason <- next_dose_dlt_pending(pts, time, here)
+    note <- dose_next_pending_exclusion(
+      excluded, adm$tox_ok, res$n, res$y, n_elimination
+    )
   } else {
     reason <- paste0(compared, ": the rule calls for ",
                      c("a de-escalation", "a stay",
                        "an escalation")[category + 2L], ".")
     if (!res$stop) {
-      note <- dose_next_move_note(current + category, res$`next`, n_doses)
+      note <- dose_next_move_note(current + category, res$`next`, current,
+                                  excluded)
     }
     if (res$window_open) {
       note <- c(note, paste0(
@@ -127,6 +145,12 @@ bf_boin_et_next_dose <- function(target, target_resp, patients, time, n_doses,
       ))
     }
   }
+
+  note <- c(note, dose_next_exclusions(
+    which(res$excluded_tox), which(res$excluded_resp), res$n, res$y,
+    res$x, tabulate(pts$dose[pts$end_tox > time] + 1L, n_doses),
+    tabulate(pts$dose[pts$end_resp > time] + 1L, n_doses)
+  ))
 
   doses <- data.frame(
     n_pts = res$n,
@@ -162,7 +186,7 @@ bf_boin_et_next_dose <- function(target, target_resp, patients, time, n_doses,
     next_dose = if (res$waiting || res$stop) integer(0) else res$`next`,
     doses = doses,
     reason = reason,
-    note = note,
+    note = c(note, pts$note),
     waiting = res$waiting,
     stop_reason = if (res$stop) {
       bf_boin_et_stop_reasons()[res$stop_code + 1L]

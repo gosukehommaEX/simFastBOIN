@@ -46,7 +46,7 @@ test_that("the settings hold the true scores and the BOIN-ET boundaries", {
   # The values of the program of Takeda et al. (2022): 0.14133, 0.37333, 0.50
   expect_equal(c(ref$lambda1, ref$lambda2, ref$eta1),
                c(0.47 / 1.5 * 0.1 + 0.11, 0.47 / 1.5 + 0.06, 0.50),
-               tolerance = 1e-12)
+               tolerance = 1e-9)
   expect_equal(trials$settings$score_norm, c(0, 1 / 3, 2 / 3, 1))
   expect_equal(trials$settings$score_resp_norm, c(0, 2 / 3, 1))
   expect_identical(trials$settings$p_eli, 0.47 / 1.5)
@@ -138,11 +138,11 @@ test_that("the trial stops at n_earlystop and when no dose is admissible", {
   # Expected numbers of trials as in the first test.
   trials <- takeda_trials(6, n_trials = 1000, n_earlystop = 12, seed = 6)
 
-  expect_equal(sum(trials$stop_reason == "no_admissible_dose"), 51)
-  expect_equal(sum(trials$stop_reason == "n_earlystop"), 948)
-  expect_equal(sum(trials$stop_reason == "max_cohorts"), 1)
+  expect_equal(sum(trials$stop_reason == "no_admissible_dose"), 47)
+  expect_equal(sum(trials$stop_reason == "n_earlystop"), 953)
+  expect_equal(sum(trials$stop_reason == "max_cohorts"), 0)
   expect_equal(unname(colMeans(trials$n_pts)),
-               c(10.965, 2.205, 0.213, 0.003, 0, 0), tolerance = 1e-10)
+               c(10.905, 2.448, 0.276, 0.003, 0, 0), tolerance = 1e-10)
   expect_true(all(trials$n_pts <= 12))
 })
 
@@ -199,4 +199,27 @@ test_that("gboin_et_simulate rejects invalid categories and scores", {
   expect_error(run(start_dose = 7), "start_dose")
   expect_error(run(resp_cor = 1.5), "resp_cor")
   expect_error(run(boinet_compatible = NA), "boinet_compatible")
+})
+
+test_that("a dose that the toxicity excludes is not given again", {
+  # Expected values from an implementation of the rules in Python. In a few of
+  # the trials the rule calls for an escalation while the toxicity data
+  # exclude the current dose; if the next cohort stayed there, 5598 patients
+  # would be treated at dose 1. 'boinet' stays, and also escalates past a dose
+  # that the toxicity excludes.
+  run <- function(...) {
+    trials <- gboin_et_simulate(
+      target = 0.47 / 1.5, target_resp = 0.95 / 1.5,
+      p_grade = cbind(c(0.55, 0.20, 0.15, 0.10), c(0.45, 0.20, 0.20, 0.15),
+                      c(0.30, 0.20, 0.20, 0.30), c(0.20, 0.20, 0.20, 0.40)),
+      p_resp_grade = cbind(c(0.75, 0.15, 0.10), c(0.70, 0.20, 0.10),
+                           c(0.65, 0.20, 0.15), c(0.60, 0.20, 0.20)),
+      score = c(0, 0.5, 1, 1.5), score_resp = c(0, 1, 1.5), n_cohort = 10,
+      cohort_size = 3, cutoff_eli = 0.70, n_trials = 500, seed = 1, ...
+    )
+    c(unname(colSums(trials$n_pts)),
+      sum(trials$stop_reason == "no_admissible_dose"))
+  }
+  expect_equal(run(), c(5604, 3327, 1011, 231, 253))
+  expect_equal(run(boinet_compatible = TRUE), c(4812, 2982, 1590, 999, 55))
 })

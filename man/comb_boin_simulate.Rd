@@ -18,9 +18,9 @@ comb_boin_simulate(
   extrasafe = FALSE,
   offset = 0.05,
   titration = FALSE,
+  seed = 123,
   dose_set = NULL,
   explore_deescalation = FALSE,
-  seed = 123,
   paired = FALSE
 )
 }
@@ -68,22 +68,24 @@ relaxed for the safety stopping rule. Defaults to 0.05.}
 either drug, until the first DLT, before switching to full cohorts. Ignored
 when the first cohort size is one. Defaults to \code{FALSE}.}
 
+\item{seed}{Integer scalar or \code{NULL}. Random seed. When \code{NULL} the current
+state of the random number generator is used. The state of the calling
+session is restored on exit. Defaults to 123.}
+
 \item{dose_set}{Logical matrix or \code{NULL}. The combinations that belong to the trial,
 \code{TRUE} for those that can be given, with the shape of \code{p_true}.
 Defaults to \code{NULL}, the full matrix. A smaller set gives the BOIN-CS
 design of Chen, Zhou and colleagues (2026). The set must hold the lowest
 combination and the starting one, and every combination above the lowest
 must have one of the set one level lower of drug A or of drug B, to which
-the design can de-escalate.}
+the design can de-escalate. The article asks only that the set is connected
+by steps of one level. Leave out the levels of a drug that the trial does
+not use, so that the lowest combination is level 1 of both drugs.}
 
 \item{explore_deescalation}{Logical scalar. When a de-escalation can go to a combination that has
 treated patients and to one that has not, go to the latter, as in the
 BOIN-CE design of Chen, Zhou and colleagues (2026). Defaults to
 \code{FALSE}.}
-
-\item{seed}{Integer scalar or \code{NULL}. Random seed. When \code{NULL} the current
-state of the random number generator is used. The state of the calling
-session is restored on exit. Defaults to 123.}
 
 \item{paired}{Logical scalar. Give each simulated patient the same latent outcomes
 whatever the design, so that designs simulated with the same \code{seed}
@@ -141,6 +143,14 @@ The decision boundaries are those of the single-agent design, from
   (BOIN-CE) changes only the choice between two combinations when the design
   de-escalates. Chen, Zhou and colleagues (2026) also describe BOIN-CB, which
   breaks ties with a Bayesian logistic regression model; it is not provided.
+
+  Two of the rules above differ from the wording of the article, and its
+  published results follow the rules used here. The article ends a trial at
+  \code{n_earlystop} patients when the DLT rate stays within the interval;
+  here, as in 'BOIN', a trial also ends when the rate calls for an escalation
+  that no combination allows, or for a de-escalation at the lowest
+  combination. And the article chooses at random between two combinations
+  with the same posterior probability, without the 0.0005 per patient.
 
   The program published with the article, the 'BOIN.CX' package, can escalate
   to an eliminated combination when that is the only one that the set or the

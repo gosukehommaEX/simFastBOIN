@@ -4,7 +4,7 @@
 \alias{plot.tite_boin_et_decision_table}
 \title{Plot the Decision Table of the TITE-BOIN-ET and TITE-gBOIN-ET Designs}
 \usage{
-\method{plot}{tite_boin_et_decision_table}(x, text_size = 1, colors = NULL, digits = 1, ...)
+\method{plot}{tite_boin_et_decision_table}(x, text_size = 1, colors = NULL, digits = 2, ...)
 }
 \arguments{
 \item{x}{An object of class \code{tite_boin_et_decision_table}.}
@@ -16,7 +16,9 @@ Defaults to 1.}
 \code{\link{plot.gboin_et_decision_table}}. \code{"excluded"} is the color
 of the marks of the exclusion rules.}
 
-\item{digits}{Integer scalar. Number of decimals of the limits. Defaults to 1.}
+\item{digits}{Integer scalar. Number of decimals of the limits. Lower limits are rounded
+up and upper limits down, so that a value within a rounded limit is within
+the limit. Defaults to 2.}
 
 \item{...}{Further arguments, currently ignored.}
 }
@@ -35,6 +37,9 @@ A bar begins at the total itself, or the total normalized score, because
   ends at \code{max_n}. The exclusion rules refer to the number of patients
   treated and not to the effective sample size; they are not drawn, and
   \code{\link{print.tite_boin_et_decision_table}} shows them.
+
+  A region too low for its label is drawn without it; the print method gives
+  every limit.
 
   Requires the \pkg{ggplot2} package, which is only suggested by
   \pkg{simFastBOIN} rather than required.

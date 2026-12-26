@@ -78,7 +78,8 @@ A dose is admissible when it meets both the safety and the efficacy
   the lower dose has a higher posterior probability of excessive toxicity
   than the higher dose, the two probabilities are made monotone by isotonic
   regression first, that is, both are replaced by their mean weighted by the
-  numbers of patients. The article does not state the weights.
+  numbers of patients. The article states neither the weights nor the priors
+  \code{prior_tox} and \code{prior_resp}.
 
   When both doses are admissible, the first rule selects the lower dose if
   the response rate of the higher dose exceeds that of the lower dose by no
@@ -103,7 +104,7 @@ bard_select_obd(n_outcome)
 \references{
 Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A Seamless Two-Stage
   Dose Optimization Design Integrating Backfill and Adaptive Randomization.
-  Clinical Trials. \doi{10.1177/17407745251350596}
+  Clinical Trials, 22(4), 393-404. \doi{10.1177/17407745251350596}
 }
 \seealso{
 \code{\link{sim_bard}}, \code{\link{bard_randomize}}

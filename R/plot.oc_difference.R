@@ -89,8 +89,12 @@ plot.oc_difference <- function(x,
                             position = shift, linewidth = 0.9) +
     ggplot2::geom_point(position = shift, size = 2) +
     ggplot2::facet_wrap(~ metric, scales = "free_x") +
-    ggplot2::labs(x = paste("Difference from", d$reference[1L]), y = NULL,
-                  colour = NULL) +
+    ggplot2::labs(
+      x = paste("Difference from", d$reference[1L]), y = NULL, colour = NULL,
+      caption = if (any(d$paired)) {
+        "Pale: the interval of as many independent trials"
+      }
+    ) +
     ggplot2::theme_minimal() +
     ggplot2::theme(
       axis.text = ggplot2::element_text(size = 10 * text_size),
@@ -98,6 +102,7 @@ plot.oc_difference <- function(x,
       strip.text = ggplot2::element_text(size = 11 * text_size,
                                          face = "bold"),
       legend.position = "bottom",
-      legend.text = ggplot2::element_text(size = 10 * text_size)
+      legend.text = ggplot2::element_text(size = 10 * text_size),
+      plot.caption = ggplot2::element_text(size = 9 * text_size)
     )
 }

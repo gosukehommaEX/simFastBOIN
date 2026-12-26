@@ -34,6 +34,8 @@ test_that("a low exposure excludes a lower dose or stops the trial", {
   expect_gt(x$doses$prob_low[2], 0.95)
   expect_identical(x$doses$excluded, c(TRUE, FALSE, FALSE, FALSE))
   expect_identical(x$next_dose, 3L)
+  expect_match(x$note, "excluded for its PK values (mean 510 in 3 patients)",
+               all = FALSE, fixed = TRUE)
   # Dose 2 is the highest dose.
   x <- run(2)
   expect_identical(x$decision, "stop")
@@ -50,6 +52,7 @@ test_that("pkboin12_next rejects invalid data", {
   expect_error(run(patients), "0 or 1")
   patients$dlt <- 0
   expect_error(run(patients[names(patients) != "pk"]), "pk")
+  expect_error(run(transform(patients, pk = 0:2)), "positive numbers")
   expect_error(run(patients, pk_low = 7000), "pk_low")
   expect_error(run(patients, n_eli_pk = 1), "n_eli_pk")
 })

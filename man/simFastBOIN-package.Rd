@@ -277,7 +277,7 @@ Liu S. and Yuan, Y. (2015). Bayesian Optimal Interval Designs for Phase I Clinic
 
   Chen, K., Zhao, Y., Takeda, K. and Yuan, Y. (2026). BE-BOIN: A Dose
   Optimization Design Accommodating Backfill and Late-Onset Toxicity.
-  Therapeutic Innovation and Regulatory Science.
+  Therapeutic Innovation and Regulatory Science, 60(6), 1848-1860.
   \doi{10.1007/s43441-026-00994-0}
 
   Lin, R. and Yin, G. (2017). Bayesian Optimal Interval Design for Dose
@@ -339,11 +339,11 @@ Liu S. and Yuan, Y. (2015). Bayesian Optimal Interval Designs for Phase I Clinic
 
   Takeda, K. and Kojima, M. (2026). A seamless dose-optimization design for
   monotherapy and combination therapy. Statistical Methods in Medical
-  Research. \doi{10.1177/09622802261488216}
+  Research, 35(12), 2597-2614. \doi{10.1177/09622802261488216}
 
   Zhao, Y., Liu, R., Lin, J. and Yuan, Y. (2025). BARD: A seamless two-stage
   dose optimization design integrating backfill and adaptive randomization.
-  Clinical Trials. \doi{10.1177/17407745251350596}
+  Clinical Trials, 22(4), 393-404. \doi{10.1177/17407745251350596}
 
   Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12: Bayesian
   optimal interval phase I/II trial design for utility-based dose finding
@@ -362,7 +362,7 @@ Liu S. and Yuan, Y. (2015). Bayesian Optimal Interval Designs for Phase I Clinic
 
   Sun, H. and Tu, J. (2025). PKBOIN-12: A Bayesian optimal interval phase
   I/II design incorporating pharmacokinetics outcomes to find the optimal
-  biological dose. Pharmaceutical Statistics, 24(1), e2444.
+  biological dose. Pharmaceutical Statistics, 24(2), e2444.
   \doi{10.1002/pst.2444}
 
   Zhou, Y., Lee, J. J. and Yuan, Y. (2019). A utility-based Bayesian optimal

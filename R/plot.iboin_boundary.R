@@ -122,7 +122,10 @@ plot.iboin_boundary <- function(x, dose = NULL, cohort_size = NULL,
     ggplot2::scale_fill_manual(
       values = colors, labels = legend_labels, drop = FALSE, name = NULL
     ) +
-    ggplot2::scale_x_discrete(expand = c(0, 0)) +
+    ggplot2::scale_x_discrete(
+      breaks = n[plot_thin_breaks(n, ceiling(sqrt(length(dose))), text_size)],
+      expand = c(0, 0)
+    ) +
     ggplot2::scale_y_continuous(breaks = plot_whole_breaks,
                                 expand = c(0, 0)) +
     ggplot2::labs(

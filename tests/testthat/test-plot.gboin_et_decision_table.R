@@ -12,12 +12,14 @@ test_that("the bars meet at the limits and carry the total scores", {
   label <- function(panel, region) {
     bars$label[grepl(panel, bars$panel) & bars$region == region]
   }
+  # The regions of 0.5, 1 and 1 points on an axis of 18 points are too low for
+  # a label.
   expect_equal(label("toxicity", "tox_low"),
-               paste("Low <=", c("0.5", "1.0", "1.5", "2.5")))
+               c("", "", "Low <= 1.5", "Low <= 2.5"))
   expect_equal(label("toxicity", "tox_high"),
                paste("High >=", c("2.0", "3.5", "5.5", "7.0")))
   expect_equal(label("toxicity", "excluded"),
-               paste("Excl. >=", c("3.5", "6.0", "8.0", "10.0")))
+               c("", "Excl. >= 6.0", "Excl. >= 8.0", "Excl. >= 10.0"))
   for (part in split(bars, list(bars$panel, bars$n), drop = TRUE)) {
     part <- part[order(part$ymin), ]
     expect_equal(part$ymin[1], 0)

@@ -17,3 +17,12 @@ test_that("the comparison prints one block per scenario", {
   expect_false(r$visible)
   expect_error(print.oc_compare(data.frame(a = 1)), "oc_compare")
 })
+
+test_that("a part of the columns prints as a data frame", {
+  p <- c(0.10, 0.25, 0.40, 0.55)
+  cmp <- oc_compare("3+3" = list(A = oc_3p3(p)),
+                    truth = oc_scenarios(list(A = p), target = 0.30))
+  out <- capture.output(print(cmp[, c("design", "pct_correct")]))
+  expect_match(out[1], "^ +design +pct_correct$")
+  expect_false(any(grepl("Comparison", out)))
+})

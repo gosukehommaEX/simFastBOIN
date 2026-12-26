@@ -311,3 +311,14 @@ test_that("an invalid dose_set is rejected", {
     "p_true"
   )
 })
+
+test_that("the arguments of version 2.3.0 keep their positions", {
+  # The arguments added in 2.4.0 come last, so that calls with unnamed
+  # arguments keep their meaning.
+  added <- c("dose_set", "explore_deescalation", "paired")
+  for (f in list(comb_boin_simulate, sim_comb_boin, sim_comb_boin_multi)) {
+    args <- names(formals(f))
+    expect_identical(utils::tail(args, 3L), added)
+    expect_identical(args[length(args) - 3L], "seed")
+  }
+})

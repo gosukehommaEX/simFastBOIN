@@ -65,6 +65,14 @@ The grids run from \code{p_saf} to \code{target} for \code{lambda1}, from
   hypothesis, and with the default design parameters and a target of 0.30
   for the DLT and 0.60 for the response it gives the boundaries 0.14, 0.35
   and 0.48 reported by Takeda et al. (2018).
+
+  The boundaries are rounded to ten decimals, \code{lambda2} down and the
+  others up, so that an observed rate equal to a boundary is treated as
+  equal. \code{boinet::gridoptim()} returns the grid values as computed,
+  which can lie a rounding error below or above: with target scores of
+  0.47 / 1.5 and 0.95 / 1.5, for example, its \code{eta1} is slightly below
+  0.5, and a mean score of 0.5 counts as above it. The simulations with
+  \code{boinet_compatible = TRUE} keep the values of 'boinet'.
 }
 \examples{
 bd <- boin_et_boundary(target = 0.30, target_resp = 0.60)

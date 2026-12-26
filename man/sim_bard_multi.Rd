@@ -144,8 +144,8 @@ Defaults to \code{c(1, 1)}.}
 Defaults to \code{c(1, 1)}.}
 
 \item{n_cap}{Integer scalar. A dose is no longer backfilled once this many patients
-have been treated at it. Not used when \code{backfill = FALSE}. Defaults
-to 12.}
+have been treated at it; the article counts the patients who can be
+evaluated. Not used when \code{backfill = FALSE}. Defaults to 12.}
 
 \item{backfill_dose}{Character scalar. Which dose receives a backfill patient when several are
 open: \code{"highest"} (the default, as in both articles) or
