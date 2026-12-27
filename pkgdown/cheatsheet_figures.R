@@ -11,6 +11,8 @@
 #   figures/comb_next.png   plot(nxt)
 #   figures/results.png     plot(results)
 #   figures/compare.png     plot(comparison)
+#   figures/difference.png  plot(difference)
+#   figures/next_dose.png   plot(following)
 #
 # Usage, from the package root, with the package and 'ggplot2' installed:
 #
@@ -83,7 +85,9 @@ run_cheatsheet <- function(
     "decision.png" = list(plot = plot(env$decisions), height = 5.2),
     "comb_next.png" = list(plot = plot(env$nxt), height = 3.6),
     "results.png" = list(plot = plot(env$results), height = 3.6),
-    "compare.png" = list(plot = plot(env$comparison), height = 4.8)
+    "compare.png" = list(plot = plot(env$comparison), height = 4.8),
+    "difference.png" = list(plot = plot(env$difference), height = 3.6),
+    "next_dose.png" = list(plot = plot(env$following), height = 3.2)
   )
   files <- character(0)
   for (f in names(figures)) {
