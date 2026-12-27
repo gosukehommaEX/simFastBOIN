@@ -10,15 +10,6 @@
 [![Codecov test coverage](https://codecov.io/gh/gosukehommaEX/simFastBOIN/graph/badge.svg)](https://app.codecov.io/gh/gosukehommaEX/simFastBOIN)
 <!-- badges: end -->
 
-<!-- development notice: start (remove before the CRAN submission) -->
-> **This is the development version of simFastBOIN (2.3.0.9000).** It is on the
-> way to the next release, and new functions may still change. The released
-> version is 2.3.0, on
-> [CRAN](https://CRAN.R-project.org/package=simFastBOIN), with its documentation
-> at <https://gosukehommaex.github.io/simFastBOIN/>. The documentation of the
-> development version is at <https://gosukehommaex.github.io/simFastBOIN/dev/>.
-<!-- development notice: end -->
-
 Simulation tools for Bayesian optimal interval (BOIN) designs in phase I
 dose-finding trials. The documentation, with the eight vignettes, is also
 available at <https://gosukehommaex.github.io/simFastBOIN/>, with a
@@ -120,7 +111,7 @@ where one exists, with a reference implementation in another R package, and
 its engine agrees trial by trial with a separate implementation in Python;
 the sections below give the results.
 
-The development version adds ten more. The PoP design of Fu, Zhou and Lee
+Version 2.4.0 adds ten more. The PoP design of Fu, Zhou and Lee
 (2025) decides from a predictive Bayes factor in the place of a fixed interval
 (`sim_pop()`). The BOIN-CS design of Chen, Zhou et
 al. (2026) runs the drug-combination design on selected combinations of the
@@ -143,7 +134,7 @@ the MTD and the dose below it (`sim_bard()`). MAB-BOIN (Kojima and Takeda,
 chooses from the responses so far (`sim_mab_boin()`). They are checked in the
 same way.
 
-The development version also serves the conduct of a trial with every design.
+Version 2.4.0 also serves the conduct of a trial with every design.
 Where the decisions fit in a table, there is a function for it, with a figure
 for a protocol or a presentation: `plot()` takes the decision tables and
 boundaries of iBOIN, gBOIN, PoP, BOIN-ET, iBOIN-ET, gBOIN-ET, TITE-BOIN-ET,
@@ -156,8 +147,8 @@ For every design but the waterfall design, `oc_scenarios()`, `oc_results()`
 and `oc_compare()` set the operating characteristics of several designs and
 scenarios side by side and judge them against the true MTDs and OBDs, with
 `print()` and `plot()` methods; `vignette("simFastBOIN-comparison")` applies
-them to every family of designs. With `paired = TRUE`, new in the development
-version, the simulation functions treat the same simulated patients in every
+them to every family of designs. With `paired = TRUE`, new in version
+2.4.0, the simulation functions treat the same simulated patients in every
 design, the potential outcome simulation of Sweeting et al. (2025), and
 `oc_difference()` estimates the difference between similar designs from far
 fewer trials.

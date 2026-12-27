@@ -1,4 +1,4 @@
-# simFastBOIN (development version)
+# simFastBOIN 2.4.0
 
 This version adds ten designs from eight articles: the PoP design of Fu, Zhou
 and Lee (2025), which decides from a predictive Bayes factor; BOIN-CS and
@@ -18,7 +18,7 @@ trial, with a figure. Designs can be simulated on the same patients, the
 potential outcome simulation of Sweeting et al. (2025), and compared precisely
 with the new function `oc_difference()`. A few rules of the designs with
 backfilling and of the BOIN-ET family have been corrected, which changes the
-results of version 2.3.0 in a small share of the trials; see the next section.
+results of version 2.3.0 in some of the trials; see the next section.
 The other designs keep their results for the same seed.
 
 ## Corrected rules
@@ -416,8 +416,6 @@ The other designs keep their results for the same seed.
 * The article "Computation time" gives the times of the new designs.
   `run_benchmark()` of `inst/benchmark/benchmark.R` takes the argument
   `designs` to measure some designs only and keep the times of the others.
-
-* README and the pkgdown site show that this is the development version.
 
 # simFastBOIN 2.3.0
 

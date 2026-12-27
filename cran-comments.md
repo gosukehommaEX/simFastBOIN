@@ -1,29 +1,38 @@
 ## Submission
 
-This is version 2.3.0 of simFastBOIN, an update of version 2.2.0 currently on
-CRAN. It adds six designs:
+This is version 2.4.0 of simFastBOIN, an update of version 2.3.0 currently on
+CRAN. It adds ten designs from eight articles:
 
-* the iBOIN design (Zhou et al., 2021), which brings prior information on
-  the DLT probabilities into the decision boundaries;
-* the gBOIN design (Mu et al., 2019), which decides from toxicity grades;
-* the gBOIN-ET design (Takeda et al., 2022) and its time-to-event version
-  TITE-gBOIN-ET (Takeda et al., 2023), which select the optimal biological
-  dose from graded toxicity and graded efficacy;
-* for two drugs given together, the waterfall design (Zhang and Yuan, 2016),
-  which finds the contour of maximum tolerated doses;
-* the U-BOIN design (Zhou, Lee and Yuan, 2019), which selects the optimal
-  biological dose by the utility of the joint outcome of a patient.
+* the PoP design (Fu, Zhou and Lee, 2025), which decides from a predictive
+  Bayes factor;
+* BOIN-CS and BOIN-CE (Chen et al., 2026), which run the drug-combination
+  design on selected combinations;
+* iBOIN-ET (Zhao, Liu and Takeda, 2023), which brings prior information into
+  BOIN-ET;
+* PKBOIN-12 and TITE-PKBOIN-12 (Sun and Tu, 2025), which add pharmacokinetic
+  outcomes to BOIN12 and TITE-BOIN12;
+* the seamless two-stage design of Takeda et al. (2026), which compares two
+  doses in a second stage after BF-BOIN-ET;
+* BOIN-MC (Takeda and Kojima, 2026), which finds the optimal dose of a drug
+  alone and then together with a second drug;
+* BARD (Zhao et al., 2025), which compares two doses in a second stage after
+  BF-BOIN;
+* MAB-BOIN (Kojima and Takeda, 2026), which chooses the backfill dose by a
+  multi-armed bandit algorithm.
 
-It also adds a vignette that sets designs and scenarios side by side.
-Existing functions keep their results, except that BOIN-ET, TITE-BOIN-ET
-and BF-BOIN-ET now compare the utilities of the doses after rounding, so
-that a tie between two doses no longer depends on rounding error and the
-selection is the same on every platform (NEWS.md).
+Every design now has a decision table or a function that returns the next dose
+of a running trial, with a figure, and a new vignette describes them. Designs
+can also be simulated on the same patients.
 
-The new engines are compiled code in src/ (iboin.cpp, gboin.cpp,
-gboinet.cpp, tite_gboinet.cpp, waterfall.cpp and uboin.cpp, with their
-headers), written in standard C++ with Rcpp as before. There are no new
-dependencies. The DESCRIPTION cites the new articles by DOI.
+No function has been removed. Existing functions keep their results for the
+same seed, except for a few corrected rules of the designs with backfilling
+and of the BOIN-ET family, which change the results of some of the trials
+(NEWS.md, "Corrected rules").
+
+The new engines are compiled code in src/ (bard.cpp, boin_mc.cpp,
+next_dose.cpp, pkboin12.cpp, pop.cpp and two_stage.cpp, with their headers),
+written in standard C++ with Rcpp as before. There are no new dependencies.
+The DESCRIPTION cites the new articles by DOI.
 
 As in the previous versions, the tests check the published tables and
 compare the engines trial by trial with fixtures computed by separate
@@ -31,33 +40,18 @@ implementations, and the scripts in inst/reproduce and inst/validation set
 the simulations beside the published tables and the reference
 implementations; their tables of judgments are installed in
 inst/reproduce/results and inst/validation/results and summarized in the
-vignettes. A script in inst/benchmark times the package against the
-reference implementations, with its results in inst/benchmark/results.
+vignettes.
 
 ## Test environments
 
-* local: Windows 11 x64, R 4.6.1
-* win-builder: R-devel (2026-11-17 r90926 ucrt) and R 4.6.2 (2026-10-29 ucrt)
+* local: Windows 11 x64, R TO-FILL
+* win-builder: R-devel (TO-FILL) and R-release (TO-FILL)
 * GitHub Actions: macOS-latest (release), windows-latest (release),
   ubuntu-latest (devel, release, oldrel-1)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
-
-The note is raised by the incoming feasibility check on win-builder, under both
-R-devel and R-release:
-
-    Possibly misspelled words in DESCRIPTION:
-      Zhang (36:66)
-      gBOIN (24:17, 43:47)
-      iBOIN (22:57)
-
-The words are spelled correctly. Zhang is the family name of the first author
-of a cited article (Zhang and Yuan, 2016). iBOIN and gBOIN are the names that
-the cited articles give to their designs, the BOIN design with prior
-information (Zhou et al., 2021) and the generalized BOIN design (Mu et al.,
-2019), as BOIN is the name of the Bayesian optimal interval design.
+TO-FILL from the logs of win-builder
 
 ## Downstream dependencies
 
