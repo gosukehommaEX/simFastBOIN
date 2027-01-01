@@ -46,9 +46,13 @@ response rate of \code{\link{sim_bf_boin_et}}, 0.197 for
 and with both, on the scale where a response without a DLT scores 100 and
 a DLT without a response scores 0. Default to 40 and 60.}
 
-\item{plateau}{Numeric scalar. Probability that the response probability stays constant
-above the OBD. Otherwise it increases up to a dose that is drawn from the
-OBD and the higher doses, and decreases after it. Defaults to 0.5.}
+\item{plateau}{Numeric scalar. Probability of drawing response probabilities that stay
+constant above the OBD. Otherwise they increase up to a dose that is drawn
+from the OBD and the higher doses, and decrease after it. Defaults to 0.5,
+the value of the article. Drawn scenarios that do not meet the conditions
+in the details are dropped, more often those of the second kind, so that
+the share of constant ones among the scenarios returned is larger, about
+two thirds with the default settings.}
 }
 \value{
 An object of class \code{random_scenarios} as in

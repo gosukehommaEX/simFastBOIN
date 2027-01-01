@@ -51,11 +51,18 @@ random_truth_cells <- function(scenarios, truth, overdose_cutoff, input,
     p_true <- by_row(truth$p_true)
     correct <- by_row(if (set$target_type == "MTD") truth$true_mtd else
       truth$true_obd)
-    if (!is.null(input$p_true) &&
-        (!identical(dim(p_true), dim(input$p_true)) ||
-         any(abs(p_true - input$p_true) > 1e-10))) {
+    differ <- function(a, b) {
+      !is.null(a) && !is.null(b) &&
+        (!identical(dim(a), dim(b)) || any(abs(a - b) > 1e-10))
+    }
+    if (differ(p_true, input$p_true)) {
       stop("the DLT probabilities differ between 'scenarios' and 'truth'",
            call. = FALSE)
+    }
+    p_resp <- if (!is.null(truth$p_resp)) by_row(truth$p_resp)
+    if (differ(p_resp, input$p_resp)) {
+      stop("the response probabilities differ between 'scenarios' and ",
+           "'truth'", call. = FALSE)
     }
     if (is.null(overdose_cutoff)) overdose_cutoff <- attr(truth, "tox_limit")
   }

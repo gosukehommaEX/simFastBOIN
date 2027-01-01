@@ -39,7 +39,7 @@
 # scenarios come from random_tox_resp_scenarios(), which follows the algorithm
 # of Section 3.3 step by step, and sim_random_scenarios() simulates one trial in
 # each. The published averages are not reproduced, while the cells of the fixed
-# scenarios are. The program for the random scenarios has not been published.
+# scenarios are.
 #
 # The article rounds to one decimal, so a cell is judged PASS when it lies
 # within four standard errors (of the difference between two independent

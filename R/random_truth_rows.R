@@ -11,12 +11,14 @@
 #'   List with \code{rows}, one matrix per argument with one row per scenario,
 #'   matrices column by column, \code{dims}, the dimensions of every argument
 #'   (\code{NULL} for vectors), \code{names}, the names of the scenarios, and
-#'   \code{p_true}, the DLT probabilities when they are given.
+#'   \code{p_true} and \code{p_resp}, the DLT and response probabilities when
+#'   they are given.
 #'
 #' @noRd
 random_truth_rows <- function(scenarios, des) {
   need <- des$truth
   if (inherits(scenarios, "random_scenarios")) {
+    random_check_scenarios(scenarios)
     if (is.null(scenarios$p_resp) && "p_resp" %in% need) {
       stop(des$name, "() needs response probabilities; use ",
            "random_tox_resp_scenarios()", call. = FALSE)
@@ -82,9 +84,10 @@ random_truth_rows <- function(scenarios, des) {
   if (anyDuplicated(nms)) {
     stop("scenario names must be unique", call. = FALSE)
   }
-  p_true <- rows[["p_true"]]
-  if (is.null(p_true) && !is.null(scenarios[[1L]][["p_true"]])) {
-    p_true <- collect("p_true")
+  given <- function(name) {
+    if (!is.null(rows[[name]])) return(rows[[name]])
+    if (!is.null(scenarios[[1L]][[name]])) collect(name)
   }
-  list(rows = rows, dims = dims, names = nms, p_true = p_true)
+  list(rows = rows, dims = dims, names = nms, p_true = given("p_true"),
+       p_resp = given("p_resp"))
 }

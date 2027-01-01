@@ -230,8 +230,12 @@ test_that("random scenarios are compared scenario by scenario", {
     list(value = 100 * r, each = 100 * (n - r * total) / mean(total))
   }
   expect_equal(row$difference, part(pop)$value - part(boin)$value)
-  expect_equal(row$se,
-               sd(part(pop)$each - part(boin)$each) / sqrt(400))
+  # The position of the MTD is fixed in advance.
+  within <- function(x) sqrt(mean(tapply(x, sc$mtd, var)) / 400)
+  a <- part(pop)$each
+  b <- part(boin)$each
+  expect_equal(row$se, within(a - b))
+  expect_equal(row$se_independent, sqrt(within(a)^2 + within(b)^2))
 
   # Numbers of trials may differ when the seeds do, and 3+3 is exact.
   more <- run(sim_boin, n_trials = 3, seed = 2, paired = FALSE)
@@ -247,4 +251,21 @@ test_that("random scenarios are compared scenario by scenario", {
   expect_error(oc_difference(A = boin, B = pop,
                              truth = oc_scenarios(as.list(sc, 1:2), 0.30)),
                "belong in sim_random_scenarios()", fixed = TRUE)
+})
+
+test_that("only scenarios with a correct dose of both designs are compared", {
+  x <- random_part()
+  d <- oc_difference(BOIN = x$boin, BOIN12 = x$boin12)
+  row <- d[d$scenario == "All scenarios" & d$metric == "pct_correct", ]
+  both <- !is.na(x$boin12$by_scenario$pct_correct)
+  expect_identical(sum(both), 2L)
+  a <- x$boin12$by_scenario$pct_correct[both]
+  b <- x$boin$by_scenario$pct_correct[both]
+  expect_equal(row$value, mean(a))
+  expect_equal(row$value_reference, mean(b))
+  expect_equal(row$difference, mean(a - b))
+  expect_equal(row$se, sd(a - b) / sqrt(2))
+  # The other quantities use every scenario.
+  row <- d[d$scenario == "All scenarios" & d$metric == "total_n_pts", ]
+  expect_equal(row$value, mean(x$boin12$by_scenario$total_n_pts))
 })

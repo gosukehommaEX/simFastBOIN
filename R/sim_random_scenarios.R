@@ -69,6 +69,10 @@
 #'   \item{design, target_type}{The name of the design, and whether it selects
 #'     an MTD or an OBD.}
 #'   \item{p_true}{Matrix of the DLT probabilities, one row per scenario.}
+#'   \item{true_values, correct, strata}{List of the true values given to the
+#'     design, a logical matrix that marks the correct doses, and the level of
+#'     the correct dose when the levels took turns (\code{balanced = TRUE}),
+#'     otherwise \code{NULL}; one row or element per scenario.}
 #'   \item{overdose_cutoff, n_scenarios, n_trials, settings}{The settings;
 #'     \code{settings} holds the arguments of the design.}
 #'   \item{trials}{With \code{keep_trials = TRUE}, a list with the vector
@@ -95,13 +99,22 @@
 #'   scenario therefore gives the smallest standard error. More trials per
 #'   scenario are needed to see how a quantity varies between scenarios, for
 #'   example the percentage of correct selection in \code{by_scenario}. The
-#'   standard errors treat the scenarios as a random sample. They cover both
-#'   sources of variation, and are slightly too large when the correct doses
-#'   were spread evenly over the dose levels (\code{balanced = TRUE}).
+#'   standard errors cover both sources of variation. For scenarios whose
+#'   correct doses were spread evenly over the dose levels
+#'   (\code{balanced = TRUE}), those of the averages over all scenarios are the
+#'   standard errors of a sample stratified by the level, since the number of
+#'   scenarios per level does not vary. Otherwise the scenarios count as a
+#'   random sample.
 #'
 #'   Scenarios without a correct dose do not count for \code{pct_correct}. The
 #'   percentages of the patients are ratios of the averages over all scenarios,
 #'   not averages of the ratios.
+#'
+#'   The correct doses of generated scenarios belong to the scenarios and not
+#'   to the design. In scenarios of \code{\link{random_tox_resp_scenarios}} the
+#'   OBD has the highest utility for the scores \code{psi00} and \code{psi11}
+#'   of that function, and is not found again when a design has other scores or
+#'   another \code{target_resp}.
 #'
 #'   The correct MTD is the dose closest to the target, so in many random
 #'   scenarios its DLT probability is above the target. With the default
@@ -170,10 +183,15 @@ sim_random_scenarios <- function(design, scenarios, n_trials = 1, ...,
   input <- random_truth_rows(scenarios, des)
   n_scenarios <- length(input$names)
   target <- args[["target"]]
-  if (inherits(scenarios, "random_scenarios") && is.numeric(target) &&
-      length(target) == 1L && isTRUE(abs(target - scenarios$target) > 1e-8)) {
-    warning("the scenarios were generated for a target of ",
-            scenarios$target, ", not ", target, call. = FALSE)
+  generated <- inherits(scenarios, "random_scenarios")
+  # The target of designs with grades is not a DLT probability.
+  made_for <- if (generated) scenarios$target else if ("p_true" %in% des$truth)
+    attr(truth, "target")
+  if (is.numeric(target) && length(target) == 1L &&
+      isTRUE(abs(target - made_for) > 1e-8)) {
+    warning(if (generated) "the scenarios were generated" else
+              "'truth' was made", " for a target of ", made_for, ", not ",
+            target, call. = FALSE)
   }
 
   find_cells <- function(set) {
@@ -239,14 +257,18 @@ sim_random_scenarios <- function(design, scenarios, n_trials = 1, ...,
     if (is.null(cells$contour)) cells$correct else cells$contour,
     set$target_type, set$type
   )
-  tables <- random_oc_tables(by, group)
+  strata <- random_strata(scenarios)
+  tables <- random_oc_tables(by, group, strata)
   by <- cbind(data.frame(scenario = input$names, group = group,
                          stringsAsFactors = FALSE), by)
   rownames(by) <- NULL
   structure(
     list(oc = tables$oc, se = tables$se, by_scenario = by,
          design = set$design, target_type = set$target_type, type = set$type,
-         p_true = cells$p_true, overdose_cutoff = cells$overdose_cutoff,
+         p_true = cells$p_true, true_values = input$rows,
+         correct = if (is.null(cells$contour)) cells$correct else
+           cells$contour,
+         strata = strata, overdose_cutoff = cells$overdose_cutoff,
          n_scenarios = n_scenarios, n_trials = n_trials,
          settings = c(args, list(fun = des$name, seed = seed,
                                  paired = paired)),

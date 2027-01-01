@@ -86,6 +86,9 @@ get_random_seed <- function() {
 restore_random_seed <- function(old_seed) {
   if (!is.null(old_seed)) {
     assign(".Random.seed", old_seed, envir = globalenv())
+  } else if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+    # The session had not used random numbers before.
+    rm(".Random.seed", envir = globalenv())
   }
   invisible(NULL)
 }

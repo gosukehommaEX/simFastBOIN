@@ -84,7 +84,8 @@ plot.random_scenarios <- function(x, n_curves = 30, text_size = 1, ...) {
     ggplot2::scale_y_continuous(limits = c(0, 1)) +
     ggplot2::facet_wrap(~ factor(panel, levels = unique(panel))) +
     ggplot2::labs(x = "Dose level", y = "Probability",
-                  caption = "Thick: average over the scenarios") +
+                  caption = paste("Thick: average over the scenarios.",
+                                  "Dotted: target.")) +
     ggplot2::theme_minimal() +
     ggplot2::theme(
       axis.text = ggplot2::element_text(size = 10 * text_size),

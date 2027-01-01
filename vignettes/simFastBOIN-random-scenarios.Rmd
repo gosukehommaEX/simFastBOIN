@@ -162,9 +162,9 @@ percentage depends on how far the doses next to the MTD are from the target.
 `random_tox_resp_scenarios()` follows the algorithm of Takeda, Zhu and Hirakawa
 (2025), for designs that select an optimal biological dose (OBD). The OBD is
 the dose with the highest utility, and all levels are the OBD equally often.
-Above the OBD the response probability stays constant in half of the scenarios.
-In the others it increases up to a dose drawn at random and decreases after
-it.
+Above the OBD the response probability stays constant in about two thirds of
+the scenarios. In the others it increases up to a dose drawn at random and
+decreases after it.
 
 ```{r}
 et_scenarios <- random_tox_resp_scenarios(n_scenarios = 5000, n_doses = 5,
@@ -246,15 +246,16 @@ Three scripts in `inst/reproduce/` compare the package with averages over random
 scenarios in articles, within four standard errors plus the rounding.
 
 * **Liu and Yuan (2015), Table 3.** `r n_pass(liu)` of the `r nrow(liu)` values
-  of the BOIN design agree. The others belong to the scenarios with the largest
-  steps, for which the article does not give all settings.
+  of the BOIN design agree. The article does not give the means of its normal
+  variates, which are chosen here to match its average step sizes; the values
+  that differ belong to the largest step size.
 * **Fu, Zhou and Lee (2025), Tables 2 and A2.** `r n_pass(fu)` of the
   `r nrow(fu)` values of the PoP and BOIN designs agree.
 * **Takeda, Zhu and Hirakawa (2025), Tables 3 and S8.** Only `r n_pass(tak)` of
   the `r nrow(tak)` values agree, although the scenarios follow the algorithm
   of the article step by step and the values of its fixed scenarios are
-  reproduced. The program for the random scenarios has not been published. The
-  averages of this package should not be set beside those of the article.
+  reproduced. The averages of this package should not be set beside those of
+  the article.
 
 The generated probabilities were also compared with separate programs in
 Python, which follow the descriptions in the articles, and the trials of every

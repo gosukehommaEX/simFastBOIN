@@ -69,6 +69,10 @@ An object of class \code{random_oc}, a list with
   \item{design, target_type}{The name of the design, and whether it selects
     an MTD or an OBD.}
   \item{p_true}{Matrix of the DLT probabilities, one row per scenario.}
+  \item{true_values, correct, strata}{List of the true values given to the
+    design, a logical matrix that marks the correct doses, and the level of
+    the correct dose when the levels took turns (\code{balanced = TRUE}),
+    otherwise \code{NULL}; one row or element per scenario.}
   \item{overdose_cutoff, n_scenarios, n_trials, settings}{The settings;
     \code{settings} holds the arguments of the design.}
   \item{trials}{With \code{keep_trials = TRUE}, a list with the vector
@@ -103,13 +107,22 @@ The true values are used to draw the outcomes of the patients only. The
   scenario therefore gives the smallest standard error. More trials per
   scenario are needed to see how a quantity varies between scenarios, for
   example the percentage of correct selection in \code{by_scenario}. The
-  standard errors treat the scenarios as a random sample. They cover both
-  sources of variation, and are slightly too large when the correct doses
-  were spread evenly over the dose levels (\code{balanced = TRUE}).
+  standard errors cover both sources of variation. For scenarios whose
+  correct doses were spread evenly over the dose levels
+  (\code{balanced = TRUE}), those of the averages over all scenarios are the
+  standard errors of a sample stratified by the level, since the number of
+  scenarios per level does not vary. Otherwise the scenarios count as a
+  random sample.
 
   Scenarios without a correct dose do not count for \code{pct_correct}. The
   percentages of the patients are ratios of the averages over all scenarios,
   not averages of the ratios.
+
+  The correct doses of generated scenarios belong to the scenarios and not
+  to the design. In scenarios of \code{\link{random_tox_resp_scenarios}} the
+  OBD has the highest utility for the scores \code{psi00} and \code{psi11}
+  of that function, and is not found again when a design has other scores or
+  another \code{target_resp}.
 
   The correct MTD is the dose closest to the target, so in many random
   scenarios its DLT probability is above the target. With the default

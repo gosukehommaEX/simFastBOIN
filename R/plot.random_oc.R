@@ -71,11 +71,18 @@ plot.random_oc <- function(x,
     ggplot2::geom_linerange(ggplot2::aes(ymin = lower, ymax = upper),
                             colour = "#2A78D6", linewidth = 0.8) +
     ggplot2::geom_point(colour = "#2A78D6", size = 2.2) +
-    ggplot2::facet_wrap(~ metric, scales = "free_y") +
+    # Long titles take two lines when the text is large.
+    ggplot2::facet_wrap(
+      ~ metric, scales = "free_y",
+      labeller = ggplot2::label_wrap_gen(width = floor(34 / text_size))
+    ) +
     ggplot2::labs(x = NULL, y = NULL, title = x$design,
-                  caption = paste("Dashed: average over all",
-                                  format(x$n_scenarios, big.mark = ","),
-                                  "scenarios")) +
+                  caption = if (x$n_scenarios == 1L) {
+                    "Dashed: value of the scenario"
+                  } else {
+                    paste("Dashed: average over all",
+                          format(x$n_scenarios, big.mark = ","), "scenarios")
+                  }) +
     ggplot2::theme_minimal() +
     ggplot2::theme(
       axis.text = ggplot2::element_text(size = 10 * text_size),

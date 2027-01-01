@@ -108,7 +108,11 @@ With \code{paired = TRUE} the i-th patient of the dose escalation in the
   \code{se_independent} is the standard error for designs that are simulated
   over different scenarios. With \code{paired = TRUE} in
   \code{\link{sim_random_scenarios}}, the designs treat the same simulated
-  patients as well.
+  patients as well. Scenarios without a correct dose for one of the two
+  designs do not count for \code{pct_correct}, so that \code{value} can then
+  differ from the result of \code{\link{oc_compare}}. The correlation is
+  taken over the scenarios, within the levels of the correct dose when they
+  took turns (\code{balanced = TRUE}).
 }
 \examples{
 # How much does a stricter elimination rule change the BOIN design?

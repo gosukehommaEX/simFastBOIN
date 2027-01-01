@@ -134,21 +134,23 @@ The other designs keep their results for the same seed.
 
 * The simulations of single scenarios are unchanged: in 28 settings of all
   simulation functions, each with and without pairing in four scenarios, the
-  results are identical to those before the change of the engines.
+  results are identical to those before the change of the engines. In other
+  settings, durations can differ by rounding error.
 
-* For the same patients, the trials over many scenarios agree one by one
-  with those of one call per scenario, for every simulation function. The
-  generated probabilities were compared with separate programs in Python that
+* For the same patients (`paired = TRUE`), the trials over many scenarios agree
+  one by one with those of one call per scenario, for every simulation function.
+  The generated probabilities were compared with separate programs in Python that
   follow the descriptions in the articles, with no difference beyond chance.
 
 * `inst/reproduce/reproduce_Liu2015.R` compares BOIN with Table 3 of Liu and
   Yuan (2015): 16 of the 18 averages over random scenarios lie within simulation
-  error, and the other two belong to scenarios whose settings the article does
-  not give completely. `inst/reproduce/reproduce_Fu2025.R` uses the new
+  error, and the other two belong to the scenarios with the largest steps. The
+  article does not give the means of its normal variates, which are chosen to
+  match its average step sizes. `inst/reproduce/reproduce_Fu2025.R` uses the new
   functions for Tables 2 and A2 of Fu, Zhou and Lee (2025) and takes seconds
-  instead of minutes. `inst/reproduce/reproduce_Takeda2025.R` now covers Tables 3 and S8 of
-  Takeda et al. (2025), averages over random scenarios: 99 of the 108 values
-  differ. The program for these scenarios has not been published.
+  instead of minutes. `inst/reproduce/reproduce_Takeda2025.R` now covers Tables
+  3 and S8 of Takeda et al. (2025), averages over random scenarios: 99 of the
+  108 values differ.
 
 * The new vignette `vignette("simFastBOIN-random-scenarios")` shows their use.
 

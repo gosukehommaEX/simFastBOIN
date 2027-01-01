@@ -55,6 +55,13 @@ print.oc_compare <- function(x, digits = 1, ...) {
       }, "\n", sep = "")
   cat("Correct: the true MTD for designs selecting an MTD, the true OBD for",
       "designs selecting an OBD\n")
+  n_with <- attr(x, "n_with_correct")
+  n_with <- n_with[names(n_with) %in% levels(x$design) & n_with < n_scenarios]
+  if (length(n_with) > 0L) {
+    cat("  over the scenarios with a correct dose only:",
+        paste(names(n_with), format(n_with, big.mark = ",", trim = TRUE),
+              collapse = ", "), "\n")
+  }
   if (!is.null(attr(x, "overdose_cutoff"))) {
     cat("Overdose: true DLT probability above",
         format(attr(x, "overdose_cutoff"), digits = 3), "\n")

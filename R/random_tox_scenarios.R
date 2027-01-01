@@ -48,7 +48,10 @@
 #' @param mean_step
 #'   Numeric scalar. Only with \code{method = "probit"}: the average
 #'   difference in DLT probability between the MTD and each of the doses next
-#'   to it. Defaults to 0.10. It is not used when \code{mu} is given.
+#'   to it. Defaults to 0.10, and cannot exceed the target. When it is close to
+#'   the target, the DLT probabilities of the doses below the MTD are almost 0,
+#'   so that a target near 0.10 needs a smaller value. It is not used when
+#'   \code{mu} is given.
 #'
 #' @param mu
 #'   Numeric vector of length two or \code{NULL}. Only with
@@ -102,8 +105,10 @@
 #'   quantile of the target. Every other dose lies a squared normal variate away
 #'   from its neighbor on the same scale, and the MTD stays the dose closest to
 #'   the target. Unless \code{mu} is given, the means of these variates are
-#'   chosen so that the steps around the MTD have the average size
-#'   \code{mean_step}. Liu and Yuan (2015) used 0.07, 0.10 and 0.15.
+#'   chosen so that the steps to the doses next to the MTD, below and above it,
+#'   both have the average size \code{mean_step}. Liu and Yuan (2015) used
+#'   average differences around the target of 0.07, 0.10 and 0.15 and give
+#'   neither the means nor an exact definition of this average.
 #'
 #' @references
 #'   Clertant, M. and O'Quigley, J. (2017). Semiparametric dose finding
@@ -120,7 +125,7 @@
 #'
 #'   Paoletti, X., O'Quigley, J. and Maccario, J. (2004). Design efficiency in
 #'   dose finding studies. Computational Statistics and Data Analysis, 45,
-#'   197-214.
+#'   197-214. \doi{10.1016/S0167-9473(02)00323-7}
 #'
 #'   Zhou, Y., Lee, J. J., Wang, S., Bailey, S. and Yuan, Y. (2021).
 #'   Incorporating historical information to improve phase I clinical trials.

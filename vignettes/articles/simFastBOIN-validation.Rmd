@@ -317,7 +317,8 @@ four standard errors plus 0.05. The scenarios come from
 `random_tox_scenarios()` with `method = "probit"`. The article says that the
 means of its normal variates were chosen to give these sizes, but not which
 values they have; the two values that fail belong to the largest size and change
-by as much with the choice of these means.
+by as much with the choice of these means. Of the choices tried, none
+reproduces all six values of this size.
 
 ```{r}
 by_part("reproduce_Liu2015.R")
@@ -474,13 +475,12 @@ other values that fail are not explained.
 
 **BF-BOIN-ET.** `reproduce_Takeda2025.R` compares BF-BOIN-ET-C and
 BF-BOIN-ET-A with Tables 1 and 2 of Takeda et al. (2025) and, over random
-scenarios, with Tables 3 and S8, within four
-standard errors plus 0.05, and `compare-with-bfboinet.R` compares
-`sim_bf_boin_et()` with `bfboinet::get.oc.backboinet()`, within four
-standard errors. The averages over random scenarios of the article are not
-reproduced. The scenarios here come from `random_tox_resp_scenarios()`, which
-follows the algorithm of Section 3.3 of the article step by step. The program
-for these scenarios has not been published.
+scenarios, with Tables 3 and S8, within four standard errors plus 0.05, and
+`compare-with-bfboinet.R` compares `sim_bf_boin_et()` with
+`bfboinet::get.oc.backboinet()`, within four standard errors. The averages over
+random scenarios of the article are not reproduced. The scenarios here come from
+`random_tox_resp_scenarios()`, which follows the algorithm of Section 3.3 of the
+article step by step.
 
 ```{r}
 by_part("reproduce_Takeda2025.R")

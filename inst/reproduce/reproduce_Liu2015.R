@@ -8,7 +8,7 @@
 # averages over 10,000 random dose-toxicity scenarios with one trial each. The
 # local BOIN design is the BOIN design of this package.
 #
-# The settings of Section 3.3 are used: six doses, a target of 0.25 and 12
+# The settings of Section 3 are used: six doses, a target of 0.25 and 12
 # cohorts of 3 patients, starting at the lowest dose. The average sample size
 # of about 35 of the 36 patients shows that the trials do not stop for the
 # number of patients at a dose, so that n_earlystop is above 36.
@@ -21,7 +21,7 @@
 # cells for 0.07 and 0.10 are reproduced. For 0.15 the percentage of patients
 # at the MTD and the risk of poor allocation differ by two to three points;
 # other values of mu1 and mu2 with the same average difference change the cells
-# by as much.
+# by as much, and none of those tried reproduces all six cells for 0.15.
 #
 # The risk of poor allocation is the percentage of trials with fewer than n / 6
 # patients at the MTD, and the risk of high toxicity the percentage of trials

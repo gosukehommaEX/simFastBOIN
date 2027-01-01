@@ -93,6 +93,12 @@ test_that("the seed gives the same scenarios and keeps the random numbers", {
   set.seed(5)
   expect_identical(random_tox_scenarios(50, 5, 0.30, seed = NULL)$p_true,
                    b$p_true)
+  # A session without random numbers so far is left without them.
+  after <- .Random.seed
+  rm(".Random.seed", envir = globalenv())
+  random_tox_scenarios(5, 3, 0.30, seed = 1)
+  expect_false(exists(".Random.seed", globalenv(), inherits = FALSE))
+  assign(".Random.seed", after, envir = globalenv())
 })
 
 test_that("wrong arguments of random_tox_scenarios are refused", {

@@ -21,5 +21,10 @@ random_oc_compare <- function(found) {
   rownames(out) <- NULL
   structure(out, class = c("oc_compare", "data.frame"),
             overdose_cutoff = found$sets[[1L]]$overdose_cutoff,
-            n_scenarios = found$sets[[1L]]$n_scenarios)
+            n_scenarios = found$sets[[1L]]$n_scenarios,
+            n_with_correct = stats::setNames(
+              vapply(found$sets, function(x) sum(rowSums(x$correct) > 0),
+                     numeric(1)),
+              found$designs
+            ))
 }

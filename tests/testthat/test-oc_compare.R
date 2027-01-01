@@ -146,3 +146,26 @@ test_that("results over the same random scenarios are compared", {
   single <- sim_boin(0.30, sc$p_true[1, ], 6, 3, n_trials = 10)
   expect_error(oc_compare(A = boin, B = single), "only be compared with each")
 })
+
+test_that("the scenarios without a correct dose are reported", {
+  x <- random_part()
+  cmp <- oc_compare(BOIN = x$boin, BOIN12 = x$boin12)
+  expect_equal(attr(cmp, "n_with_correct"), c(BOIN = 4, BOIN12 = 2))
+  out <- capture.output(print(cmp))
+  expect_match(out, "with a correct dose only: BOIN12 2", all = FALSE)
+  alone <- capture.output(print(oc_compare(BOIN = x$boin)))
+  expect_no_match(alone, "with a correct dose only")
+})
+
+test_that("random scenarios with other true values are not compared", {
+  x <- random_part()
+  turned <- random_part(function(p) rev(p))
+  # The reference has no response probabilities, the two others differ.
+  expect_error(oc_compare(x$boin, A = x$boin12, B = turned$boin12),
+               "different values of 'p_resp'")
+  expect_error(oc_difference(A = x$boin12, B = turned$boin12),
+               "different values of 'p_resp'")
+  other <- random_part(target_resp = 0.45)
+  expect_error(oc_compare(A = x$boin12, B = other$boin12),
+               "different true OBDs")
+})

@@ -30,6 +30,10 @@ random_oc_collect <- function(args) {
     stop("design names must be unique; name the arguments, for example ",
          "oc_compare(A = res_a, B = res_b)", call. = FALSE)
   }
+  # The values that two results share must be the same.
+  differ <- function(a, b) {
+    identical(dim(a), dim(b)) && any(abs(a - b) > 1e-10)
+  }
   first <- args[[1L]]
   for (k in seq_along(args)[-1L]) {
     x <- args[[k]]
@@ -41,6 +45,21 @@ random_oc_collect <- function(args) {
     if (abs(x$overdose_cutoff - first$overdose_cutoff) > 1e-10) {
       stop("designs '", designs[1L], "' and '", designs[k], "' have ",
            "different values of 'overdose_cutoff'", call. = FALSE)
+    }
+    for (j in seq_len(k - 1L)) {
+      y <- args[[j]]
+      shared <- intersect(names(x$true_values), names(y$true_values))
+      for (name in shared) {
+        if (differ(x$true_values[[name]], y$true_values[[name]])) {
+          stop("designs '", designs[j], "' and '", designs[k], "' were ",
+               "simulated with different values of '", name, "'",
+               call. = FALSE)
+        }
+      }
+      if (x$target_type == y$target_type && differ(x$correct, y$correct)) {
+        stop("designs '", designs[j], "' and '", designs[k], "' have ",
+             "different true ", x$target_type, "s", call. = FALSE)
+      }
     }
   }
   from <- match("OBD", vapply(args, function(z) z$target_type, character(1)),

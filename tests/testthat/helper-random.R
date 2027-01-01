@@ -40,3 +40,25 @@ random_small <- function(design = sim_boin, ..., n_scenarios = 200,
                        ..., target = 0.30, n_cohort = 8, cohort_size = 3,
                        seed = seed)
 }
+
+# BOIN and BOIN12 over four scenarios, two of which have no OBD.
+random_part <- function(change = identity, target_resp = 0.25) {
+  scen <- list(
+    A = list(p_true = c(0.05, 0.12, 0.30, 0.45),
+             p_resp = change(c(0.20, 0.40, 0.50, 0.50))),
+    B = list(p_true = c(0.10, 0.30, 0.45, 0.60),
+             p_resp = change(c(0.30, 0.50, 0.50, 0.50))),
+    C = list(p_true = c(0.30, 0.45, 0.60, 0.70),
+             p_resp = change(c(0.02, 0.03, 0.03, 0.03))),
+    D = list(p_true = c(0.02, 0.05, 0.10, 0.30),
+             p_resp = change(c(0.02, 0.03, 0.04, 0.05)))
+  )
+  truth <- oc_scenarios(scen, target = 0.30, target_resp = target_resp)
+  run <- function(design, ...) {
+    sim_random_scenarios(design, scen, ..., truth = truth, target = 0.30,
+                         n_cohort = 8, cohort_size = 3, n_trials = 50,
+                         paired = TRUE)
+  }
+  list(boin = run(sim_boin),
+       boin12 = run(sim_boin12, target_resp = target_resp))
+}

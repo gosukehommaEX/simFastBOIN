@@ -17,9 +17,6 @@ random_oc_difference <- function(found, reference, conf_level) {
   z_value <- stats::qnorm(1 - (1 - conf_level) / 2)
   sets <- found$sets
   ref <- sets[[reference]]
-  std_error <- function(x) {
-    apply(x, 2L, stats::sd, na.rm = TRUE) / sqrt(colSums(!is.na(x)))
-  }
   average <- function(x) {
     out <- colMeans(x, na.rm = TRUE)
     out[is.nan(out)] <- NA_real_
@@ -33,26 +30,33 @@ random_oc_difference <- function(found, reference, conf_level) {
   rows <- list()
   for (g in names(members)) {
     i <- members[[g]]
-    of_ref <- random_contributions(ref$by_scenario[i, , drop = FALSE])
+    strata <- if (g == "All scenarios") ref$strata
     for (k in seq_along(sets)[-reference]) {
       # Stops when the trials are neither independent nor paired.
       oc_is_paired(sets[[k]], ref, found$designs[c(k, reference)])
       of_set <- random_contributions(
         sets[[k]]$by_scenario[i, , drop = FALSE]
       )
+      of_ref <- random_contributions(ref$by_scenario[i, , drop = FALSE])
+      # Scenarios without a correct dose for one of the designs do not count.
+      # A quantity that one design does not have at all is left alone.
+      both <- !is.na(of_set) & !is.na(of_ref)
+      both[, colSums(both) == 0] <- TRUE
+      of_set[!both] <- NA
+      of_ref[!both] <- NA
       value <- average(of_set)
       value_reference <- average(of_ref)
       difference <- value - value_reference
-      se <- std_error(of_set - of_ref)
-      se_independent <- sqrt(std_error(of_set)^2 + std_error(of_ref)^2)
-      correlation <- vapply(seq_along(metrics), function(m) {
-        both <- cbind(of_set[, m], of_ref[, m])
-        both <- both[stats::complete.cases(both), , drop = FALSE]
-        if (nrow(both) < 2L || any(apply(both, 2L, stats::sd) <= 0)) {
-          return(NA_real_)
-        }
-        stats::cor(both)[1L, 2L]
-      }, numeric(1))
+      se <- random_std_error(of_set - of_ref, strata)
+      se_set <- random_std_error(of_set, strata)
+      se_ref <- random_std_error(of_ref, strata)
+      se_independent <- sqrt(se_set^2 + se_ref^2)
+      # From var(a - b) = var(a) + var(b) - 2 cor(a, b) sd(a) sd(b)
+      correlation <- rep(NA_real_, length(metrics))
+      some <- !is.na(se) & se_set > 0 & se_ref > 0
+      correlation[some] <- pmax(-1, pmin(1, (
+        (se_independent^2 - se^2) / (2 * se_set * se_ref)
+      )[some]))
       efficiency <- rep(NA_real_, length(metrics))
       some <- !is.na(se) & se > 0
       efficiency[some] <- (se_independent[some] / se[some])^2

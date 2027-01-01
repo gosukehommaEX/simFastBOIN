@@ -76,7 +76,11 @@ plot.oc_compare <- function(x,
   left <- if (is.null(attr(x, "n_scenarios"))) 5.5 else 16 * text_size
   p +
     ggplot2::geom_point(size = 2) +
-    ggplot2::facet_wrap(~ metric, scales = "free_y") +
+    # Long titles take two lines when the text is large.
+    ggplot2::facet_wrap(
+      ~ metric, scales = "free_y",
+      labeller = ggplot2::label_wrap_gen(width = floor(34 / text_size))
+    ) +
     ggplot2::labs(x = NULL, y = NULL, colour = NULL) +
     ggplot2::theme_minimal() +
     ggplot2::theme(

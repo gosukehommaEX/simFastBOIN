@@ -111,13 +111,25 @@ test_that("the averages and their standard errors are right", {
   row <- x$oc$scenario == "MTD at dose 3"
   expect_equal(x$oc$pct_correct[row], mean(part$pct_correct))
   expect_equal(x$se$pct_correct[row], sd(part$pct_correct) / sqrt(50))
+  # The position of the MTD is fixed in advance: the standard error over all
+  # scenarios comes from the variances within the positions.
+  within <- function(x) sqrt(mean(tapply(x, by$group, var)) / 200)
+  expect_equal(x$se$pct_correct[1], within(by$pct_correct))
+  expect_lt(x$se$total_n_pts[1], sd(by$total_n_pts) / sqrt(200))
   # The share of the patients is a ratio of averages, with the standard error
   # of a ratio estimator.
   r <- sum(by$n_pts_correct) / sum(by$total_n_pts)
   expect_equal(x$oc$pct_patients_correct[1], 100 * r)
   expect_equal(x$se$pct_patients_correct[1],
-               100 * sd(by$n_pts_correct - r * by$total_n_pts) /
-                 mean(by$total_n_pts) / sqrt(200))
+               100 * within(by$n_pts_correct - r * by$total_n_pts) /
+                 mean(by$total_n_pts))
+  # A random position of the MTD gives the usual standard error.
+  free <- sim_random_scenarios(
+    sim_boin, random_tox_scenarios(200, 4, 0.30, balanced = FALSE),
+    target = 0.30, n_cohort = 6, cohort_size = 3
+  )
+  expect_equal(free$se$pct_correct[1],
+               sd(free$by_scenario$pct_correct) / sqrt(200))
   # From the trials
   mtd <- rep(random_tox_scenarios(200, 4, 0.30)$mtd, each = 5)
   expect_equal(x$oc$pct_correct[1],
@@ -214,7 +226,7 @@ test_that("the overdose cutoff follows the scenarios unless it is given", {
   # No scenario is without a correct dose, but a list may have one.
   scen <- random_list()[c(1, 2)]
   truth <- oc_scenarios(scen, target = 0.25, target_resp = 0.20)
-  z <- sim_random_scenarios(sim_boin12, scen, n_trials = 20, target = 0.30,
+  z <- sim_random_scenarios(sim_boin12, scen, n_trials = 20, target = 0.25,
                             target_resp = 0.20, n_cohort = 6,
                             cohort_size = 3, truth = truth)
   expect_identical(levels(z$by_scenario$group), c("OBD at dose 2", "No OBD"))
@@ -242,6 +254,12 @@ test_that("wrong arguments of sim_random_scenarios are refused", {
   expect_error(run(truth = 1), "'truth' is for scenarios given as a list")
   expect_error(run(scenarios = 1:3), "'scenarios' must be the result")
   expect_error(run(scenarios = list("a")), "each scenario must be")
+  cut <- sc
+  cut$p_true <- cut$p_true[1:5, ]
+  expect_error(run(scenarios = cut), "do not fit together")
+  cut <- sc
+  cut$p_true[2, ] <- rev(cut$p_true[2, ])
+  expect_error(run(scenarios = cut), "do not fit together")
   scen <- random_list()
   tox <- lapply(scen, `[[`, "p_true")
   expect_error(run(scenarios = tox), "need 'truth'")
@@ -250,6 +268,15 @@ test_that("wrong arguments of sim_random_scenarios are refused", {
   expect_error(run(scenarios = tox[4:1], truth = truth), "same order")
   expect_error(run(scenarios = lapply(tox, function(p) p / 2), truth = truth),
                "differ between 'scenarios' and 'truth'")
+  expect_warning(run(scenarios = tox, truth = oc_scenarios(tox, 0.25)),
+                 "made for a target of 0.25, not 0.3")
+  flat <- lapply(scen, function(z) {
+    z$p_resp <- rev(z$p_resp)
+    z
+  })
+  expect_error(run(sim_boin12, scen, target_resp = 0.20, truth = oc_scenarios(
+    flat, target = 0.30, target_resp = 0.20
+  )), "response probabilities differ between")
   bad <- tox
   bad[[3]] <- bad[[3]][-1]
   expect_error(run(scenarios = bad, truth = truth), "of the same size")

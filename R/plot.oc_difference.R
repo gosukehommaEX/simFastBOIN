@@ -88,7 +88,11 @@ plot.oc_difference <- function(x,
     ggplot2::geom_linerange(ggplot2::aes(xmin = lower, xmax = upper),
                             position = shift, linewidth = 0.9) +
     ggplot2::geom_point(position = shift, size = 2) +
-    ggplot2::facet_wrap(~ metric, scales = "free_x") +
+    # Long titles take two lines when the text is large.
+    ggplot2::facet_wrap(
+      ~ metric, scales = "free_x",
+      labeller = ggplot2::label_wrap_gen(width = floor(34 / text_size))
+    ) +
     ggplot2::labs(
       x = paste("Difference from", d$reference[1L]), y = NULL, colour = NULL,
       caption = if (!is.null(attr(x, "n_scenarios"))) {

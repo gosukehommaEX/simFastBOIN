@@ -55,7 +55,10 @@
 #'
 #'   Results of \code{\link{sim_random_scenarios}} give one row per design for
 #'   all scenarios and one for each position of the correct dose, which is the
-#'   true OBD when one of the designs selects an OBD.
+#'   true OBD when one of the designs selects an OBD. Scenarios without a
+#'   correct dose for a design do not count for its \code{pct_correct}, so that
+#'   this percentage can belong to fewer scenarios for a design selecting an
+#'   OBD than for one selecting an MTD; \code{print()} then says so.
 #'
 #' @examples
 #' scen <- list(
