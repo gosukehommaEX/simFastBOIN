@@ -37,6 +37,7 @@
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin-et.html">Optimal dose finding with the BOIN-ET family</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin12.html">Utility-based dose finding: BOIN12, its extensions and U-BOIN</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-comparison.html">Comparing designs and scenarios</a></li>
+    <li><a class="dropdown-item" href="../articles/simFastBOIN-random-scenarios.html">Simulation over random scenarios</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-next-dose.html">The next dose of a trial: decision tables and functions</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-validation.html">How the package is checked</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-speed.html">Computation time</a></li>
@@ -87,12 +88,14 @@
 <dd><p>Design results, named by the design, as for <code><a href="oc_compare.html">oc_compare</a></code>.
 They must have been simulated with <code>keep_trials = TRUE</code>. The result
 of <code><a href="oc_3p3.html">oc_3p3</a></code>, which is free of Monte Carlo error, is allowed
-as well.</p></dd>
+as well. Results of <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code> for the same
+scenarios can be compared with each other and need not keep their trials.</p></dd>
 
 
 <dt id="arg-truth">truth<a class="anchor" aria-label="anchor" href="#arg-truth"></a></dt>
 <dd><p>The result of <code><a href="oc_scenarios.html">oc_scenarios</a></code> for the same scenarios, as for
-<code><a href="oc_compare.html">oc_compare</a></code>.</p></dd>
+<code><a href="oc_compare.html">oc_compare</a></code>. Not used for results of
+<code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code>.</p></dd>
 
 
 <dt id="arg-reference">reference<a class="anchor" aria-label="anchor" href="#arg-reference"></a></dt>
@@ -103,7 +106,8 @@ designs, or its name. Defaults to 1, the first one.</p></dd>
 <dt id="arg-overdose-cutoff">overdose_cutoff<a class="anchor" aria-label="anchor" href="#arg-overdose-cutoff"></a></dt>
 <dd><p>Numeric scalar or <code>NULL</code>. A dose whose true DLT probability is above
 this value is an overdose. Defaults to <code>NULL</code>, the <code>tox_limit</code>
-of <code>truth</code>.</p></dd>
+of <code>truth</code>. Not used for results of
+<code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code>, which have their own value.</p></dd>
 
 
 <dt id="arg-conf-level">conf_level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
@@ -186,6 +190,14 @@ Carlo error only. Defaults to 0.95.</p></dd>
 <p>The 3+3 design can be compared through <code><a href="oc_3p3.html">oc_3p3</a></code>, whose
   values are exact, so that the error of the difference is the one of the
   other design.</p>
+<p>Results of <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code> are compared scenario by
+  scenario, for all scenarios and by the position of the correct dose. The
+  standard error of the difference comes from the differences in the single
+  scenarios, so that <code>paired</code> is always <code>TRUE</code>, and
+  <code>se_independent</code> is the standard error for designs that are simulated
+  over different scenarios. With <code>paired = TRUE</code> in
+  <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code>, the designs treat the same simulated
+  patients as well.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -197,7 +209,8 @@ Carlo error only. Defaults to 0.95.</p></dd>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="oc_compare.html">oc_compare</a></code>, <code><a href="oc_scenarios.html">oc_scenarios</a></code>,
-  <code><a href="print.oc_difference.html">print.oc_difference</a></code>, <code><a href="plot.oc_difference.html">plot.oc_difference</a></code></p></div>
+  <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code>, <code><a href="print.oc_difference.html">print.oc_difference</a></code>,
+  <code><a href="plot.oc_difference.html">plot.oc_difference</a></code></p></div>
     </div>
 
     <div class="section level2">

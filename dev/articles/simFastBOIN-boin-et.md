@@ -1423,7 +1423,9 @@ the rounding of the published value.
   compared after adding the mean interval between arrivals before the
   first patient.
 - **Takeda et al. (2025).** 336 of the 336 cells of Tables 1 and 2 pass,
-  with and without the suspension rule.
+  with and without the suspension rule. Tables 3 and S8 are averages
+  over random scenarios, and only 9 of their 108 cells pass; see
+  [`vignette("simFastBOIN-random-scenarios")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-random-scenarios.md).
 - **‘boinet’.** The operating characteristics of
   [`sim_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin_et.md)
   and

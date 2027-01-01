@@ -37,6 +37,7 @@
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin-et.html">Optimal dose finding with the BOIN-ET family</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin12.html">Utility-based dose finding: BOIN12, its extensions and U-BOIN</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-comparison.html">Comparing designs and scenarios</a></li>
+    <li><a class="dropdown-item" href="../articles/simFastBOIN-random-scenarios.html">Simulation over random scenarios</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-next-dose.html">The next dose of a trial: decision tables and functions</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-validation.html">How the package is checked</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-speed.html">Computation time</a></li>
@@ -78,20 +79,24 @@
 
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Design results, named by the design, as for <code><a href="oc_results.html">oc_results</a></code>.</p></dd>
+<dd><p>Design results, named by the design, as for <code><a href="oc_results.html">oc_results</a></code>, or
+results of <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code> for the same scenarios.</p></dd>
 
 
 <dt id="arg-truth">truth<a class="anchor" aria-label="anchor" href="#arg-truth"></a></dt>
 <dd><p>The result of <code><a href="oc_scenarios.html">oc_scenarios</a></code> for the same scenarios, with the
 same scenario names. The DLT probabilities of every scenario must agree
 with those stored in the results. Designs that select an OBD need
-scenarios with response probabilities.</p></dd>
+scenarios with response probabilities. Results of
+<code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code> know their true doses and need no
+<code>truth</code>.</p></dd>
 
 
 <dt id="arg-overdose-cutoff">overdose_cutoff<a class="anchor" aria-label="anchor" href="#arg-overdose-cutoff"></a></dt>
 <dd><p>Numeric scalar or <code>NULL</code>. A dose whose true DLT probability is above
 this value is an overdose. Defaults to <code>NULL</code>, the <code>tox_limit</code>
-of <code>truth</code>.</p></dd>
+of <code>truth</code>. Results of <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code> have their
+own value, the same for all designs.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -137,11 +142,15 @@ of <code>truth</code>.</p></dd>
   again and the results need not keep the trials. A dose is an overdose
   when its DLT probability exceeds <code>overdose_cutoff</code> by more than
   <code>1e-12</code>.</p>
+<p>Results of <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code> give one row per design for
+  all scenarios and one for each position of the correct dose, which is the
+  true OBD when one of the designs selects an OBD.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="oc_scenarios.html">oc_scenarios</a></code>, <code><a href="oc_results.html">oc_results</a></code>,
-  <code><a href="print.oc_compare.html">print.oc_compare</a></code>, <code><a href="plot.oc_compare.html">plot.oc_compare</a></code></p></div>
+  <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code>, <code><a href="print.oc_compare.html">print.oc_compare</a></code>,
+  <code><a href="plot.oc_compare.html">plot.oc_compare</a></code></p></div>
     </div>
 
     <div class="section level2">

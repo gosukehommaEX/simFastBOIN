@@ -201,8 +201,7 @@ sim_tite_boin(target = 0.30, p_true = c(0.05, 0.15, 0.30, 0.45, 0.60),
 **BF-BOIN** backfills the patients who arrive while the escalation waits
 to lower doses that are safe and have shown a response; **BE-BOIN** does
 so around the time-to-event design, with the same arguments in
-`sim_be_boin()`. **BARD** (`sim_bard()`) goes on after BF-BOIN with a
-second stage at the MTD and the dose below it, balanced by minimization.
+`sim_be_boin()`.
 
 ``` r
 sim_bf_boin(target = 0.25, p_true = c(0.04, 0.12, 0.25, 0.43, 0.63),
@@ -210,6 +209,17 @@ sim_bf_boin(target = 0.25, p_true = c(0.04, 0.12, 0.25, 0.43, 0.63),
             n_cohort = 10, cohort_size = 3, window = 1,
             accrual_rate = 3, n_earlystop = 9, n_trials = 10000,
             seed = 123)
+```
+
+**BARD** goes on after BF-BOIN with a second stage at the MTD and the
+dose below it, balanced by minimization, and selects the OBD.
+
+``` r
+sim_bard(target = 0.25, p_true = c(0.04, 0.12, 0.25, 0.43, 0.63),
+         p_resp = c(0.10, 0.20, 0.30, 0.45, 0.58),
+         n_cohort = 10, cohort_size = 3, window = 1,
+         accrual_rate = 3, n_earlystop = 9, n_trials = 500,
+         seed = 123)
 ```
 
 The results of the designs with time also give the duration of the
@@ -247,6 +257,19 @@ combination for the next cohort, A1B2, marked.](figures/comb_next.png)
 `plot(nxt)`: DLTs and patients at every combination, the current one,
 the next one and those eliminated.
 
+**BOIN-CS** runs the design on the combinations that `dose_set` selects;
+`explore_deescalation = TRUE` gives **BOIN-CE**, which de-escalates to
+an untried combination where it can.
+
+``` r
+p_cs <- matrix(c(0.05, 0.10,   NA,   NA,
+                   NA, 0.12, 0.20,   NA,
+                   NA,   NA, 0.22, 0.30), nrow = 3, byrow = TRUE)
+sim_comb_boin(target = 0.30, p_true = p_cs, dose_set = !is.na(p_cs),
+              n_cohort = 15, cohort_size = 3, n_earlystop = 9,
+              n_trials = 2000, seed = 123)
+```
+
 The **waterfall** design finds the MTD contour, one combination at every
 level of drug A.
 
@@ -260,8 +283,23 @@ sim_waterfall(target = 0.30, p_true = p_wf, cohort_size = 3,
 
 `boin_compatible = TRUE` follows `BOIN::get.oc.comb(mtd.contour = TRUE)`
 trial by trial. Comb-BOIN12 and BOIN-ETC look for the optimal dose
-combination with `p_resp` as a matrix, and BOIN-MC first for the optimal
-dose of drug A alone, the first column of the matrices.
+combination with `p_resp` as a matrix.
+
+**BOIN-MC** finds the optimal dose of drug A alone, the first column of
+the matrices, and then, in the same trial, together with drug B.
+
+``` r
+p_tox <- cbind(B0 = c(0.01, 0.04, 0.11, 0.15, 0.30),
+               B1 = c(0.05, 0.10, 0.15, 0.30, 0.45),
+               B2 = c(0.07, 0.13, 0.30, 0.45, 0.55))
+p_eff <- cbind(B0 = c(0.10, 0.20, 0.30, 0.40, 0.60),
+               B1 = c(0.20, 0.30, 0.40, 0.60, 0.65),
+               B2 = c(0.30, 0.40, 0.60, 0.65, 0.70))
+sim_boin_mc(target = 0.30, target_resp = 0.25, p_true = p_tox,
+            p_resp = p_eff, n_cohort = 10, cohort_size = 3,
+            window = 1, resp_window = 2, accrual_rate = 2,
+            n_trials = 200, seed = 1)
+```
 
 ## Optimal biological dose
 
@@ -301,6 +339,65 @@ sim_uboin(tox_upper = 0.30, resp_lower = 0.20,
 | `psi00`, `psi11` | Utility of no DLT and no response, and of a DLT with a response (40 and 60) |
 | `utility` | Utilities of the four joint outcomes of U-BOIN |
 | `p_grade`, `p_resp_grade` | Probabilities of the grades of toxicity and efficacy of gBOIN-ET |
+
+## Optimal biological dose with prior information, PK, bandits or a second stage
+
+**iBOIN-ET** brings a skeleton of DLT rates and one of response rates
+into the boundaries of BOIN-ET; **PKBOIN-12** adds the exposure of the
+patients to BOIN12.
+
+``` r
+# iBOIN-ET: Scenario 1 of Zhao, Liu and Takeda (2023)
+sim_iboin_et(target = 0.30, target_resp = 0.50,
+             p_true = c(0.05, 0.15, 0.30, 0.45, 0.55),
+             p_resp = c(0.20, 0.35, 0.50, 0.60, 0.70),
+             skeleton = c(0.06, 0.18, 0.30, 0.47, 0.52),
+             skeleton_resp = c(0.22, 0.33, 0.50, 0.61, 0.72),
+             prior_ess = 5, n_cohort = 10, cohort_size = 3,
+             cutoff_eli_resp = 0.99, n_trials = 1000, seed = 123)
+
+# PKBOIN-12: Scenario 5 of Sun and Tu (2025)
+sim_pkboin12(target = 0.35, target_resp = 0.25,
+             p_true = c(0.03, 0.05, 0.10, 0.20, 0.30, 0.45),
+             p_resp = c(0.10, 0.30, 0.45, 0.55, 0.55, 0.55),
+             pk_true = c(1000, 2000, 4000, 6000, 7500, 9000),
+             pk_target = 6000, n_cohort = 15, cohort_size = 3,
+             n_trials = 1000, seed = 123)
+```
+
+**MAB-BOIN** backfills to the dose that a bandit algorithm chooses from
+the responses so far. The **two-stage** design goes on after BF-BOIN-ET
+with more patients at two doses, and stops them for futility or
+efficacy.
+
+``` r
+# MAB-BOIN: Scenario 2 of Kojima and Takeda (2026)
+sim_mab_boin(target = 0.30, target_resp = 0.25,
+             p_true = c(0.05, 0.10, 0.15, 0.20, 0.25, 0.30),
+             p_resp = c(0.05, 0.25, 0.50, 0.45, 0.40, 0.35),
+             n_cohort = 12, cohort_size = 3, window = 30,
+             resp_window = 45, accrual_rate = 1 / 10,
+             algorithm = "ucb", n_trials = 300, seed = 123)
+
+# Two stages: Scenario 4 of Takeda et al. (2026)
+stage2 <- two_stage_boundary(h0 = c(0.10, 0.15, 0.30, 0.45),
+                             h1 = c(0.05, 0.45, 0.15, 0.35),
+                             looks = c(18, 24, 30, 36))
+plot(stage2)
+sim_two_stage_bf_boin_et(target = 0.30, target_resp = 0.25,
+                         p_true = c(0.03, 0.06, 0.10, 0.30, 0.45),
+                         p_resp = c(0.10, 0.20, 0.40, 0.45, 0.50),
+                         boundary = stage2, window = 1,
+                         accrual_rate = 3, n_trials = 300, seed = 123)
+```
+
+|  |  |
+|----|----|
+| `prior_ess` | Number of patients that the skeletons are worth |
+| `pk_target` | Lowest mean PK value at which the drug is expected to work |
+| `algorithm` | `"epsilon_greedy"`, `"ucb"` or `"thompson"` |
+| `h0`, `h1` | Probabilities of response with DLT, response alone, DLT alone and neither under the two hypotheses |
+| `looks` | Numbers of patients at a dose at which its data are examined |
 
 ## Compare designs and scenarios
 
@@ -359,10 +456,58 @@ difference
 plot(difference)
 ```
 
+![Differences between PoP and BOIN in correct selection and in overdose
+selection, one point per scenario with its 95 percent confidence
+interval, beside a line at zero.](figures/difference.png)
+
+`plot(difference)`: the difference from the first design in every
+scenario, with its 95% confidence interval; pale, the interval that as
+many independent trials would give.
+
 The designs must be all for one drug or all for two drugs, with the same
 doses. A design is given as the result of a `sim_*()` function, of its
 `_multi()` version, or as a list of results named by the scenarios. The
 waterfall design has its own summaries of the contour.
+
+## Random scenarios
+
+Averages over thousands of scenarios generated at random, in which every
+dose is the correct one equally often. All scenarios are simulated in
+one call.
+
+``` r
+random <- random_tox_scenarios(n_scenarios = 10000, n_doses = 5,
+                               target = 0.30)
+plot(random)
+over <- list(scenarios = random, target = 0.30, n_cohort = 10,
+             cohort_size = 3)
+average <- oc_compare(
+  BOIN  = do.call(sim_random_scenarios, c(sim_boin, over)),
+  PoP   = do.call(sim_random_scenarios, c(sim_pop, over)),
+  "3+3" = sim_random_scenarios(oc_3p3, random)
+)
+average
+plot(average)
+
+# DLT and response probabilities, for the OBD
+random_tox_resp_scenarios(n_scenarios = 1000, n_doses = 5,
+                          target = 0.30, target_resp = 0.25)
+```
+
+![Panels of the percentage of trials selecting the true MTD, the
+percentage of patients treated there, the percentage of trials selecting
+an overdose and the number of patients treated at overdoses, by the
+level of the MTD and over all scenarios, for BOIN, PoP and
+3+3.](figures/random.png)
+
+`plot(average)`: averages over the scenarios with the MTD at each dose,
+and over all of them.
+
+`sim_random_scenarios()` takes the simulation function of any design;
+for grades, pharmacokinetic outcomes and combinations the scenarios are
+given as a list. One trial per scenario gives the most precise averages.
+See [random
+scenarios](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-random-scenarios.md).
 
 ## The 3+3 design
 
@@ -396,9 +541,19 @@ patients <- data.frame(
   tox_time  = c(NA, NA, NA, NA, NA, 75, NA),
   resp_time = c(NA, 30, NA, 60, NA, 80, NA)
 )
-bf_boin_et_next(target = 0.30, target_resp = 0.25, patients = patients,
-                time = 90, n_doses = 5, window = 30)
+following <- bf_boin_et_next(target = 0.30, target_resp = 0.25,
+                             patients = patients, time = 90,
+                             n_doses = 5, window = 30)
+following                             # the decision with its reason
+plot(following)
 ```
+
+![Row of five doses with the numbers of DLTs, of responses and of
+patients at each: dose 1 is marked for backfilling, dose 2 is the
+current dose, doses 3 to 5 are not treated.](figures/next_dose.png)
+
+`plot(following)`: DLTs and responses among the patients of every dose,
+the current dose, the next one and the one for backfilling.
 
 At the end, the selection functions take the numbers of patients and
 DLTs of every dose, one row per trial.
@@ -451,6 +606,8 @@ vignette("simFastBOIN-introduction", package = "simFastBOIN")
   U-BOIN](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-boin12.md),
   [comparing designs and
   scenarios](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-comparison.md),
+  [random
+  scenarios](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-random-scenarios.md),
   [the next dose of a
   trial](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.md).
 - [Reference](https://gosukehommaex.github.io/simFastBOIN/dev/reference/index.md)
@@ -459,8 +616,5 @@ vignette("simFastBOIN-introduction", package = "simFastBOIN")
 - Source and issues:
   [github.com/gosukehommaEX/simFastBOIN](https://github.com/gosukehommaEX/simFastBOIN).
 
-This sheet describes the development version, 2.3.0.9000. PoP, BOIN-CS,
-BOIN-CE, iBOIN-ET, PKBOIN-12, TITE-PKBOIN-12, MAB-BOIN, BOIN-MC, BARD,
-the two-stage design after BF-BOIN-ET, the `*_next()` functions but
-`comb_boin_next()`, the argument `paired` and `oc_difference()` are not
-in the released version, 2.3.0.
+This sheet describes the development version, 2.3.0.9000. Its new
+designs and functions are not in the version on CRAN.

@@ -13,6 +13,7 @@ print(
   metrics = c("pct_correct", "pct_patients_correct", "pct_overdose_selected",
     "n_pts_overdose", "pct_no_selection", "total_n_pts", "duration"),
   digits = 2,
+  scenarios = NULL,
   ...
 )
 ```
@@ -33,6 +34,13 @@ print(
 - digits:
 
   Integer scalar. Number of decimals. Defaults to 2.
+
+- scenarios:
+
+  Character vector. The names of the scenarios to show. Defaults to
+  `NULL`, all of them, and only the averages over all scenarios for
+  results of
+  [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md).
 
 - ...:
 

@@ -606,3 +606,26 @@ their Monte Carlo errors.
   : Print the Differences Between Designs
 - [`plot(`*`<oc_difference>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.oc_difference.md)
   : Plot the Differences Between Designs
+
+## Simulation over random scenarios
+
+Scenarios generated at random, and any design of the package over
+thousands of them in one call. The results of several designs go to
+oc_compare() and oc_difference().
+
+- [`random_tox_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_scenarios.md)
+  : Random Dose-Toxicity Scenarios
+- [`random_tox_resp_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_resp_scenarios.md)
+  : Random Dose-Toxicity and Dose-Response Scenarios
+- [`as.list(`*`<random_scenarios>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/as.list.random_scenarios.md)
+  : Turn Random Scenarios into a List of Scenarios
+- [`print(`*`<random_scenarios>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.random_scenarios.md)
+  : Print Random Scenarios
+- [`plot(`*`<random_scenarios>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.random_scenarios.md)
+  : Plot Random Scenarios
+- [`sim_random_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
+  : Simulate a Design over Many Scenarios at Once
+- [`print(`*`<random_oc>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.random_oc.md)
+  : Print the Results over Many Scenarios
+- [`plot(`*`<random_oc>`*`)`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.random_oc.md)
+  : Plot the Results over Many Scenarios

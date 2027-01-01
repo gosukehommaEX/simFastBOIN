@@ -9,6 +9,7 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-comparison.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-introduction.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-next-dose.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-random-scenarios.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-speed.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-tite.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-validation.html</loc></url>
@@ -18,6 +19,7 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/news/index.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/as.data.frame.boin_boundary.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/as.data.frame.pop_boundary.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/as.list.random_scenarios.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_randomize.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/bard_select_obd.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/be_boin_next.html</loc></url>
@@ -91,6 +93,8 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.oc_results.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.oc_scenarios.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.pop_decision_table.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.random_oc.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.random_scenarios.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.tite_boin_decision_table.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.tite_boin_et_decision_table.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.two_stage_boundary.html</loc></url>
@@ -148,6 +152,8 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.oc_scenarios.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.pop_boundary.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.pop_decision_table.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.random_oc.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.random_scenarios.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.tite_boin_decision_table.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.tite_boin_et_decision_table.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.tite_boin_oc.html</loc></url>
@@ -162,6 +168,8 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.waterfall_oc.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.waterfall_oc_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.waterfall_trials.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_resp_scenarios.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_scenarios.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/simFastBOIN-deprecated.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/simFastBOIN-package.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_3p3.html</loc></url>
@@ -201,6 +209,7 @@
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pkboin12_multi.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_pop_multi.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin12.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_tite_boin12_multi.html</loc></url>

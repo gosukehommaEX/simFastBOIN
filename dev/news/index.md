@@ -21,9 +21,10 @@ Designs can be simulated on the same patients, the potential outcome
 simulation of Sweeting et al. (2025), and compared precisely with the
 new function
 [`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md).
-A few rules of the designs with backfilling and of the BOIN-ET family
-have been corrected, which changes the results of version 2.3.0 in a
-small share of the trials; see the next section. The other designs keep
+Every design can also be simulated over thousands of random scenarios in
+one call. A few rules of the designs with backfilling and of the BOIN-ET
+family have been corrected, which changes the results of version 2.3.0
+in some of the trials; see the next section. The other designs keep
 their results for the same seed.
 
 ### Corrected rules
@@ -145,6 +146,66 @@ their results for the same seed.
   comparison of two variants of BOIN12 is listed for information,
   because the article uses the ‘escalation’ package, whose BOIN12 design
   has other rules.
+
+### Simulation over random scenarios
+
+- [`random_tox_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_scenarios.md)
+  generates many scenarios of DLT probabilities at random, by the
+  pseudo-uniform algorithm of Clertant and O’Quigley (2017) or by that
+  of Paoletti et al. (2004) in the form of Liu and Yuan (2015), and
+  [`random_tox_resp_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_resp_scenarios.md)
+  scenarios of DLT and response probabilities by the algorithm of Takeda
+  et al. (2025). Every dose is the correct one equally often. The
+  scenarios have [`print()`](https://rdrr.io/r/base/print.html),
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) and
+  [`as.list()`](https://rdrr.io/r/base/list.html) methods.
+
+- [`sim_random_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
+  simulates any design of the package over many scenarios in one call of
+  its C++ engine, which takes little longer than the same number of
+  trials of one scenario. It gives the average operating characteristics
+  with their standard errors, over all scenarios and by the position of
+  the correct dose, and the results of every scenario. The scenarios can
+  also be a list of true values, for the designs with grades,
+  pharmacokinetic outcomes or two drugs. With `design = oc_3p3` the 3+3
+  design is computed exactly. The results have
+  [`print()`](https://rdrr.io/r/base/print.html) and
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
+
+- [`oc_compare()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md)
+  and
+  [`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
+  take these results as well.
+  [`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
+  compares the designs scenario by scenario, and its
+  [`print()`](https://rdrr.io/r/base/print.html) method has the new
+  argument `scenarios`, the scenarios to show.
+
+- The simulations of single scenarios are unchanged: in 28 settings of
+  all simulation functions, each with and without pairing in four
+  scenarios, the results are identical to those before the change of the
+  engines.
+
+- For the same patients, the trials over many scenarios agree one by one
+  with those of one call per scenario, for every simulation function.
+  The generated probabilities were compared with separate programs in
+  Python that follow the descriptions in the articles, with no
+  difference beyond chance.
+
+- `inst/reproduce/reproduce_Liu2015.R` compares BOIN with Table 3 of Liu
+  and Yuan (2015): 16 of the 18 averages over random scenarios lie
+  within simulation error, and the other two belong to scenarios whose
+  settings the article does not give completely.
+  `inst/reproduce/reproduce_Fu2025.R` uses the new functions for Tables
+  2 and A2 of Fu, Zhou and Lee (2025) and takes seconds instead of
+  minutes. `inst/reproduce/reproduce_Takeda2025.R` now covers Tables 3
+  and S8 of Takeda et al. (2025), averages over random scenarios: 99 of
+  the 108 values differ. The program for these scenarios has not been
+  published.
+
+- The new vignette
+  [`vignette("simFastBOIN-random-scenarios")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-random-scenarios.md)
+  shows their use.
 
 ### The next dose of a trial
 
@@ -566,8 +627,6 @@ their results for the same seed.
   `run_benchmark()` of `inst/benchmark/benchmark.R` takes the argument
   `designs` to measure some designs only and keep the times of the
   others.
-
-- README and the pkgdown site show that this is the development version.
 
 ## simFastBOIN 2.3.0
 

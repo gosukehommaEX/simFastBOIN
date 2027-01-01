@@ -42,6 +42,11 @@ selected dose per trial;
 [`vignette("simFastBOIN-combination")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-combination.md)
 describes its own summaries of the MTD contour.
 
+This vignette uses a few scenarios chosen by hand.
+[`vignette("simFastBOIN-random-scenarios")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-random-scenarios.md)
+compares designs in the same way over thousands of scenarios generated
+at random.
+
 ## Designs that select the MTD
 
 Three scenarios of five doses, a target DLT rate of 0.30 and 30 patients

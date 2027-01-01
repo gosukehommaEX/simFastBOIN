@@ -71,6 +71,7 @@ with other packages need these packages.
 
 | Design | Script | Compared with | PASS | EXPLAINED | FAIL | INFO |
 |:---|:---|:---|---:|---:|---:|---:|
+| BOIN | reproduce_Liu2015.R | Liu and Yuan (2015) | 16 | 0 | 2 | 0 |
 | iBOIN | reproduce_Zhou2021.R | Zhou et al. (2021) | 244 | 6 | 0 | 100 |
 | gBOIN | reproduce_Mu2019.R | Mu et al. (2019) | 115 | 3 | 16 | 120 |
 | gBOIN | compare-with-UnifiedDoseFinding.R | ‘UnifiedDoseFinding’ | 130 | 0 | 0 | 130 |
@@ -84,7 +85,7 @@ with other packages need these packages.
 | BOIN-ET | reproduce_Takeda2018.R | Takeda et al. (2018) | 220 | 0 | 4 | 13 |
 | TITE-BOIN-ET | reproduce_Takeda2020.R | Takeda et al. (2020) | 312 | 0 | 12 | 27 |
 | BOIN-ET, TITE-BOIN-ET | compare-with-boinet.R | ‘boinet’ | 508 | 0 | 0 | 0 |
-| BF-BOIN-ET | reproduce_Takeda2025.R | Takeda et al. (2025) | 336 | 0 | 0 | 0 |
+| BF-BOIN-ET | reproduce_Takeda2025.R | Takeda et al. (2025) | 345 | 0 | 99 | 0 |
 | BF-BOIN-ET | compare-with-bfboinet.R | ‘bfboinet’ | 85 | 0 | 0 | 0 |
 | MAB-BOIN | reproduce_Kojima2026.R | Kojima and Takeda (2026) | 720 | 0 | 0 | 720 |
 | BOIN-ETC | reproduce_Kakizume2024.R | Kakizume et al. (2024) | 1168 | 8 | 0 | 996 |
@@ -104,11 +105,32 @@ with other packages need these packages.
 | U-BOIN | reproduce_Zhou2019.R | Zhou, Lee and Yuan (2019) | 1340 | 36 | 0 | 0 |
 | Paired simulation | reproduce_Sweeting2025.R | Sweeting et al. (2025) | 20 | 0 | 0 | 45 |
 
-Of the 19,647 values judged by the 32 scripts, 19,079 pass, 469 are
-explained and 99 fail, and 6,799 more are listed for information. The
+Of the 19,773 values judged by the 33 scripts, 19,104 pass, 469 are
+explained and 200 fail, and 6,799 more are listed for information. The
 sections below describe what each script compares.
 
 ## Designs that select the MTD
+
+**BOIN over random scenarios.** `reproduce_Liu2015.R` compares the BOIN
+design with the rows “Local BOIN” of Table 3 of Liu and Yuan (2015),
+averages over 10,000 random scenarios with three sizes of the steps
+around the MTD, within four standard errors plus 0.05. The scenarios
+come from
+[`random_tox_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_scenarios.md)
+with `method = "probit"`. The article says that the means of its normal
+variates were chosen to give these sizes, but not which values they
+have; the two values that fail belong to the largest size and change by
+as much with the choice of these means.
+
+| Part                             | PASS | EXPLAINED | FAIL | INFO |
+|:---------------------------------|-----:|----------:|-----:|-----:|
+| Table 3, average difference 0.10 |    6 |         0 |    0 |    0 |
+| Table 3, average difference 0.07 |    6 |         0 |    0 |    0 |
+| Table 3, average difference 0.15 |    4 |         0 |    2 |    0 |
+
+The agreement of
+[`sim_boin()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_boin.md)
+with the ‘BOIN’ package is described below.
 
 **iBOIN.** `reproduce_Zhou2021.R` compares
 [`iboin_boundary()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/iboin_boundary.md)
@@ -152,14 +174,15 @@ elimination rule.
 **PoP.** `reproduce_Fu2025.R` compares the decision boundaries of Table
 1 of Fu, Zhou and Lee (2025), exactly, and the simulations of PoP and
 BOIN with Tables 2, 3, A1 and A2, within four standard errors plus 0.05.
-Tables 2 and A2 are averages over random scenarios, and the standard
-error there comes from the differences between the scenarios. Two
-details of the published simulations are in the program of the authors
-only: the rule that eliminates doses from the selection of the MTD
-applies to any number of patients (`n_elimination = 1`), and every
-random scenario has a dose with a DLT rate within 0.05 of the target.
-Table A2 prints the loss 0.15 of the text as 0.2. The Keyboard design
-and the CRM of the article are not in the package.
+Tables 2 and A2 are averages over random scenarios, generated here by
+[`random_tox_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_scenarios.md),
+and the standard error there comes from the differences between the
+scenarios. Two details of the published simulations are in the program
+of the authors only: the rule that eliminates doses from the selection
+of the MTD applies to any number of patients (`n_elimination = 1`), and
+every random scenario has a dose with a DLT rate within 0.05 of the
+target. Table A2 prints the loss 0.15 of the text as 0.2. The Keyboard
+design and the CRM of the article are not in the package.
 `compare-with-PoPdesign.R` compares the package with ‘PoPdesign’: the
 boundaries for 12 targets and four pairs of cutoffs, where a row has the
 number of equal values, and the operating characteristics of the
@@ -355,19 +378,30 @@ patients whose outcomes are known, which the article does not state. The
 other values that fail are not explained.
 
 **BF-BOIN-ET.** `reproduce_Takeda2025.R` compares BF-BOIN-ET-C and
-BF-BOIN-ET-A with Tables 1 and 2 of Takeda et al. (2025), within four
-standard errors plus 0.05, and `compare-with-bfboinet.R` compares
+BF-BOIN-ET-A with Tables 1 and 2 of Takeda et al. (2025) and, over
+random scenarios, with Tables 3 and S8, within four standard errors plus
+0.05, and `compare-with-bfboinet.R` compares
 [`sim_bf_boin_et()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_bf_boin_et.md)
 with
 [`bfboinet::get.oc.backboinet()`](https://rdrr.io/pkg/bfboinet/man/get.oc.backboinet.html),
-within four standard errors.
+within four standard errors. The averages over random scenarios of the
+article are not reproduced. The scenarios here come from
+[`random_tox_resp_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_resp_scenarios.md),
+which follows the algorithm of Section 3.3 of the article step by step.
+The program for these scenarios has not been published.
 
-| Part                            | PASS | EXPLAINED | FAIL | INFO |
-|:--------------------------------|-----:|----------:|-----:|-----:|
-| Table 1 (30 days), BF-BOIN-ET-C |   84 |         0 |    0 |    0 |
-| Table 1 (30 days), BF-BOIN-ET-A |   84 |         0 |    0 |    0 |
-| Table 2 (60 days), BF-BOIN-ET-C |   84 |         0 |    0 |    0 |
-| Table 2 (60 days), BF-BOIN-ET-A |   84 |         0 |    0 |    0 |
+| Part                             | PASS | EXPLAINED | FAIL | INFO |
+|:---------------------------------|-----:|----------:|-----:|-----:|
+| Table 1 (30 days), BF-BOIN-ET-C  |   84 |         0 |    0 |    0 |
+| Table 1 (30 days), BF-BOIN-ET-A  |   84 |         0 |    0 |    0 |
+| Table 2 (60 days), BF-BOIN-ET-C  |   84 |         0 |    0 |    0 |
+| Table 2 (60 days), BF-BOIN-ET-A  |   84 |         0 |    0 |    0 |
+| Table 3 (30 days), BF-BOIN-ET-C  |    1 |         0 |   17 |    0 |
+| Table 3 (30 days), BF-BOIN-ET-A  |    1 |         0 |   17 |    0 |
+| Table 3 (60 days), BF-BOIN-ET-C  |    0 |         0 |   18 |    0 |
+| Table 3 (60 days), BF-BOIN-ET-A  |    1 |         0 |   17 |    0 |
+| Table S8 (30 days), BF-BOIN-ET-A |    2 |         0 |   16 |    0 |
+| Table S8 (60 days), BF-BOIN-ET-A |    4 |         0 |   14 |    0 |
 
 | Part                                         | PASS | EXPLAINED | FAIL | INFO |
 |:---------------------------------------------|-----:|----------:|-----:|-----:|
@@ -720,6 +754,21 @@ of
 [`oc_difference()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md)
 with the variation of the differences over repeated simulations.
 
+## Random scenarios
+
+[`sim_random_scenarios()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
+simulates a design over many scenarios in one call. For every simulation
+function of the package, its trials were compared with those of one call
+per scenario for the same patients: the dose selected, the numbers of
+patients, DLTs and responses and the duration of every trial are the
+same, and the averages agree with a separate calculation. The generators
+were compared with programs in Python that follow the descriptions in
+the articles with rejection loops, by Kolmogorov-Smirnov tests of every
+DLT and response probability, with no difference beyond chance. The
+published averages over random scenarios are part of
+`reproduce_Liu2015.R`, `reproduce_Fu2025.R` and
+`reproduce_Takeda2025.R`, described above.
+
 ## Values that are explained
 
 The rows of `inst/validation/explained.csv`, grouped by script and
@@ -826,13 +875,15 @@ reason.
 
 ## Values that fail
 
-The 99 values that fail, by script. For Kojima et al. (2024), Mu et
+The 200 values that fail, by script. For Kojima et al. (2024), Mu et
 al. (2019), Takeda et al. (2022) and Zhou et al. (2022) no reason was
-found; for Takeda et al. (2018) and (2020) and Lu et al. (2025) the
-sections above describe them.
+found; for Liu and Yuan (2015), Takeda et al. (2018), (2020) and (2025)
+and Lu et al. (2025) the sections above describe them.
 
 | Script | Value | Published | Reproduced | Tolerance |
 |:---|:---|:---|:---|:---|
+| reproduce_Liu2015.R | Table 3, local BOIN, Patients at the MTD (%) | 43.4 | 40.61 | 1.14 |
+| reproduce_Liu2015.R | Table 3, local BOIN, Risk of poor allocation (%) | 18 | 15.48 | 1.57 |
 | reproduce_Mu2019.R | gBOIN, Scenario 1, Patients DL3 | 8.4 | 9.358 | 0.495 |
 | reproduce_Mu2019.R | gBOIN, Scenario 1, Patients DL5 | 3.7 | 2.872 | 0.345 |
 | reproduce_Mu2019.R | gBOIN, Scenario 2, Selection (%) DL2 | 0 | 1.26 | 1.092 |
@@ -868,6 +919,105 @@ sections above describe them.
 | reproduce_Takeda2020.R | BOIN-ET, Scenario 2, allocation, 2 | 5 | 3.76 | 0.96 |
 | reproduce_Takeda2020.R | BOIN-ET, Scenario 4, allocation, 2 | 5 | 3.94 | 0.94 |
 | reproduce_Takeda2020.R | BOIN-ET, Scenario 5, allocation, 1 | 4 | 3.21 | 0.67 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 4 doses, PCS | 49.1 | 53.53 | 1.46 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 4 doses, PCA | 33.5 | 32.37 | 0.46 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 4 doses, PTS | 0.1 | 8.79 | 0.85 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 4 doses, PTA | 1 | 17.08 | 0.67 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 4 doses, N | 25.4 | 31.7 | 0.32 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 4 doses, Dur | 12.6 | 14.36 | 0.15 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 4 doses, PCS | 46.4 | 50.74 | 1.46 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 4 doses, PCA | 29 | 31.12 | 0.5 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 4 doses, PTS | 0.1 | 8.16 | 0.82 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 4 doses, PTA | 2.9 | 18.7 | 0.72 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 4 doses, N | 25.1 | 27.86 | 0.29 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 4 doses, Dur | 9.5 | 10.98 | 0.13 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 4 doses, PCS | 48.4 | 52.86 | 1.46 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 4 doses, PCA | 33.5 | 32.29 | 0.46 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 4 doses, PTS | 0.1 | 8.18 | 0.82 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 4 doses, PTA | 1 | 17.03 | 0.67 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 4 doses, N | 25.4 | 31.64 | 0.32 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 4 doses, Dur | 13.5 | 15.22 | 0.15 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 4 doses, PCS | 46 | 49.42 | 1.46 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 4 doses, PCA | 29.1 | 31.17 | 0.5 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 4 doses, PTS | 0.1 | 7.34 | 0.79 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 4 doses, PTA | 2.9 | 18.89 | 0.72 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 4 doses, N | 25.1 | 27.75 | 0.29 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 4 doses, Dur | 10.4 | 11.81 | 0.13 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 4 doses, PCS | 47.6 | 51.06 | 1.46 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 4 doses, PCA | 30.4 | 31.17 | 0.5 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 4 doses, PTS | 0.5 | 8.09 | 0.82 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 4 doses, PTA | 4.2 | 19.03 | 0.73 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 4 doses, Dur | 9.9 | 10.78 | 0.13 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 4 doses, PCA | 30.2 | 30.88 | 0.5 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 4 doses, PTS | 0.5 | 7.53 | 0.8 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 4 doses, PTA | 4.3 | 19.11 | 0.73 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 4 doses, Dur | 10.8 | 11.61 | 0.13 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 5 doses, PCS | 41.4 | 45.86 | 1.31 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 5 doses, PCA | 27.1 | 26.24 | 0.39 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 5 doses, PTS | 0.5 | 7.54 | 0.72 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 5 doses, PTA | 1.5 | 14.66 | 0.54 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 5 doses, N | 28.7 | 36.36 | 0.34 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 5 doses, Dur | 13.7 | 15.94 | 0.15 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 5 doses, PCS | 40.5 | 44.34 | 1.31 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 5 doses, PCA | 24.3 | 25.16 | 0.4 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 5 doses, PTS | 0.1 | 7.07 | 0.7 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 5 doses, PTA | 2.6 | 15.56 | 0.57 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 5 doses, N | 28.9 | 32.98 | 0.34 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 5 doses, Dur | 11 | 12.77 | 0.15 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 5 doses, PCS | 41.5 | 46.01 | 1.31 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 5 doses, PCA | 27.1 | 26.23 | 0.38 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 5 doses, PTS | 0.6 | 7.14 | 0.7 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 5 doses, PTA | 1.5 | 14.63 | 0.54 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 5 doses, N | 28.6 | 36.47 | 0.34 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 5 doses, Dur | 14.6 | 16.84 | 0.15 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 5 doses, PCS | 40 | 43.47 | 1.3 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 5 doses, PCA | 24.4 | 25.12 | 0.4 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 5 doses, PTS | 0.1 | 6.65 | 0.68 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 5 doses, PTA | 2.6 | 15.61 | 0.57 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 5 doses, N | 29 | 32.95 | 0.35 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 5 doses, Dur | 11.9 | 13.65 | 0.15 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 5 doses, PCS | 40.1 | 43.97 | 1.31 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 5 doses, PTS | 0.5 | 7.09 | 0.7 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 5 doses, PTA | 3.1 | 15.64 | 0.57 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 5 doses, N | 29.3 | 32.98 | 0.34 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 5 doses, Dur | 10.6 | 12.61 | 0.15 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 5 doses, PCS | 40.6 | 43.53 | 1.3 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 5 doses, PTS | 0.4 | 6.74 | 0.68 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 5 doses, PTA | 3.2 | 15.77 | 0.58 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 5 doses, N | 29.4 | 32.95 | 0.35 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 5 doses, Dur | 11.4 | 13.52 | 0.15 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 6 doses, PCS | 35.4 | 40.52 | 1.18 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 6 doses, PTS | 0.7 | 6.37 | 0.61 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 6 doses, PTA | 1.4 | 12.04 | 0.45 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 6 doses, N | 31.2 | 41.01 | 0.38 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-C, 6 doses, Dur | 14.7 | 17.5 | 0.15 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 6 doses, PCS | 35.8 | 39.42 | 1.18 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 6 doses, PTS | 0.1 | 6.14 | 0.6 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 6 doses, PTA | 1.9 | 12.23 | 0.46 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 6 doses, N | 33.3 | 38.81 | 0.4 |
+| reproduce_Takeda2025.R | Table 3 (30 days), BF-BOIN-ET-A, 6 doses, Dur | 12.4 | 14.79 | 0.17 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 6 doses, PCS | 35.2 | 40.55 | 1.18 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 6 doses, PCA | 22.2 | 21.72 | 0.33 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 6 doses, PTS | 0.7 | 5.98 | 0.6 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 6 doses, PTA | 1.4 | 11.85 | 0.44 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 6 doses, N | 31.1 | 41.04 | 0.38 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-C, 6 doses, Dur | 15.5 | 18.41 | 0.15 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 6 doses, PCS | 35.5 | 39.02 | 1.18 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 6 doses, PTS | 0.2 | 5.7 | 0.59 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 6 doses, PTA | 1.9 | 12.1 | 0.46 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 6 doses, N | 33.4 | 38.78 | 0.4 |
+| reproduce_Takeda2025.R | Table 3 (60 days), BF-BOIN-ET-A, 6 doses, Dur | 13.4 | 15.68 | 0.17 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 6 doses, PCS | 35.3 | 39.65 | 1.18 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 6 doses, PCA | 21.1 | 20.68 | 0.32 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 6 doses, PTS | 0.5 | 6.19 | 0.61 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 6 doses, PTA | 2.5 | 12.21 | 0.46 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 6 doses, N | 32.2 | 38.94 | 0.4 |
+| reproduce_Takeda2025.R | Table S8 (30 days), BF-BOIN-ET-A, 6 doses, Dur | 11.6 | 14.67 | 0.17 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 6 doses, PCS | 36 | 39.28 | 1.18 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 6 doses, PTS | 0.4 | 6.02 | 0.6 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 6 doses, PTA | 2.5 | 12.27 | 0.46 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 6 doses, N | 31.8 | 39.02 | 0.41 |
+| reproduce_Takeda2025.R | Table S8 (60 days), BF-BOIN-ET-A, 6 doses, Dur | 12.4 | 15.63 | 0.17 |
 | reproduce_Takeda2022.R | gBOIN-ET, Scenario 2, Selection (%) DL2 | 9 | 12.27 | 2.807 |
 | reproduce_Takeda2022.R | gBOIN-ET, Scenario 3, Patients DL3 | 6.6 | 5.962 | 0.606 |
 | reproduce_Takeda2022.R | gBOIN-ET, Scenario 5, Patients DL6 | 2.4 | 2.009 | 0.342 |
@@ -963,6 +1113,10 @@ Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12: Bayesian
 optimal interval phase I/II trial design for utility-based dose finding
 in immunotherapy and targeted therapies. *JCO Precision Oncology*, 4,
 1393-1402.
+
+Liu, S. and Yuan, Y. (2015). Bayesian optimal interval designs for phase
+I clinical trials. *Journal of the Royal Statistical Society: Series C*,
+64, 507-523.
 
 Lu, M., Zhang, J., Yuan, Y. and Lin, R. (2025). Comb-BOIN12: A
 utility-based Bayesian optimal interval design for dose optimization in

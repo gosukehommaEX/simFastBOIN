@@ -952,7 +952,9 @@ of
 and the comparison by that of
 [`oc_compare()`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md).
 [`vignette("simFastBOIN-comparison")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-comparison.md)
-applies the three functions to the other designs of the package.
+applies the three functions to the other designs of the package, and
+[`vignette("simFastBOIN-random-scenarios")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-random-scenarios.md)
+compares designs over thousands of scenarios generated at random.
 
 ``` r
 

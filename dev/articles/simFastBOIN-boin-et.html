@@ -45,6 +45,7 @@
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin-et.html">Optimal dose finding with the BOIN-ET family</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-boin12.html">Utility-based dose finding: BOIN12, its extensions and U-BOIN</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-comparison.html">Comparing designs and scenarios</a></li>
+    <li><a class="dropdown-item" href="../articles/simFastBOIN-random-scenarios.html">Simulation over random scenarios</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-next-dose.html">The next dose of a trial: decision tables and functions</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-validation.html">How the package is checked</a></li>
     <li><a class="dropdown-item" href="../articles/simFastBOIN-speed.html">Computation time</a></li>
@@ -1401,7 +1402,9 @@ after adding the mean interval between arrivals before the first
 patient.</li>
 <li>
 <strong>Takeda et al. (2025).</strong> 336 of the 336 cells of
-Tables 1 and 2 pass, with and without the suspension rule.</li>
+Tables 1 and 2 pass, with and without the suspension rule. Tables 3 and
+S8 are averages over random scenarios, and only 9 of their 108 cells
+pass; see <code><a href="../articles/simFastBOIN-random-scenarios.html">vignette("simFastBOIN-random-scenarios")</a></code>.</li>
 <li>
 <strong>‘boinet’.</strong> The operating characteristics of
 <code><a href="../reference/sim_boin_et.html">sim_boin_et()</a></code> and <code><a href="../reference/sim_tite_boin_et.html">sim_tite_boin_et()</a></code> with

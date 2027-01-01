@@ -29,7 +29,10 @@ oc_difference(
   [`oc_compare`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md).
   They must have been simulated with `keep_trials = TRUE`. The result of
   [`oc_3p3`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_3p3.md),
-  which is free of Monte Carlo error, is allowed as well.
+  which is free of Monte Carlo error, is allowed as well. Results of
+  [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
+  for the same scenarios can be compared with each other and need not
+  keep their trials.
 
 - truth:
 
@@ -37,6 +40,8 @@ oc_difference(
   [`oc_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_scenarios.md)
   for the same scenarios, as for
   [`oc_compare`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md).
+  Not used for results of
+  [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md).
 
 - reference:
 
@@ -47,7 +52,9 @@ oc_difference(
 
   Numeric scalar or `NULL`. A dose whose true DLT probability is above
   this value is an overdose. Defaults to `NULL`, the `tox_limit` of
-  `truth`.
+  `truth`. Not used for results of
+  [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md),
+  which have their own value.
 
 - conf_level:
 
@@ -145,6 +152,16 @@ The 3+3 design can be compared through
 whose values are exact, so that the error of the difference is the one
 of the other design.
 
+Results of
+[`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
+are compared scenario by scenario, for all scenarios and by the position
+of the correct dose. The standard error of the difference comes from the
+differences in the single scenarios, so that `paired` is always `TRUE`,
+and `se_independent` is the standard error for designs that are
+simulated over different scenarios. With `paired = TRUE` in
+[`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md),
+the designs treat the same simulated patients as well.
+
 ## References
 
 Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
@@ -156,6 +173,7 @@ dose-finding designs. Biometrics, 81, ujaf012.
 
 [`oc_compare`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md),
 [`oc_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_scenarios.md),
+[`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md),
 [`print.oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.oc_difference.md),
 [`plot.oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.oc_difference.md)
 

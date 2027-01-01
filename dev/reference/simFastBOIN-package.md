@@ -645,6 +645,26 @@ seed agree to the last trial.
   simulated on the same patients (`paired = TRUE`, Sweeting et
   al., 2025) or on independent ones, with print and plot methods.
 
+## Simulation over random scenarios
+
+- [`random_tox_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_scenarios.md):
+
+  Many scenarios of DLT probabilities, generated at random, with print
+  and plot methods.
+
+- [`random_tox_resp_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_resp_scenarios.md):
+
+  The same for DLT and response probabilities.
+
+- [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md):
+
+  Operating characteristics of any design of the package over many
+  scenarios in one call, with print and plot methods; several results go
+  to
+  [`oc_compare`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md)
+  and
+  [`oc_difference`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_difference.md).
+
 ## References
 
 Liu S. and Yuan, Y. (2015). Bayesian Optimal Interval Designs for Phase

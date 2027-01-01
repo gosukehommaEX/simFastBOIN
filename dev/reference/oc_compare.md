@@ -20,7 +20,10 @@ oc_compare(..., truth, overdose_cutoff = NULL)
 - ...:
 
   Design results, named by the design, as for
-  [`oc_results`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.md).
+  [`oc_results`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.md),
+  or results of
+  [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
+  for the same scenarios.
 
 - truth:
 
@@ -29,13 +32,17 @@ oc_compare(..., truth, overdose_cutoff = NULL)
   for the same scenarios, with the same scenario names. The DLT
   probabilities of every scenario must agree with those stored in the
   results. Designs that select an OBD need scenarios with response
-  probabilities.
+  probabilities. Results of
+  [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
+  know their true doses and need no `truth`.
 
 - overdose_cutoff:
 
   Numeric scalar or `NULL`. A dose whose true DLT probability is above
   this value is an overdose. Defaults to `NULL`, the `tox_limit` of
-  `truth`.
+  `truth`. Results of
+  [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
+  have their own value, the same for all designs.
 
 ## Value
 
@@ -87,10 +94,17 @@ Every quantity is computed from the per-dose averages of the results
 results need not keep the trials. A dose is an overdose when its DLT
 probability exceeds `overdose_cutoff` by more than `1e-12`.
 
+Results of
+[`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
+give one row per design for all scenarios and one for each position of
+the correct dose, which is the true OBD when one of the designs selects
+an OBD.
+
 ## See also
 
 [`oc_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_scenarios.md),
 [`oc_results`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_results.md),
+[`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md),
 [`print.oc_compare`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/print.oc_compare.md),
 [`plot.oc_compare`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/plot.oc_compare.md)
 
