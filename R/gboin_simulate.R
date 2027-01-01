@@ -260,6 +260,7 @@ gboin_simulate <- function(target, p_grade, score, n_cohort, cohort_size,
   res <- gboin_simulate_cpp(
     n_trials = as.integer(n_trials),
     cum_prob = grades$cum_prob,
+    cum_rows = grades$cum_rows,
     score = as.numeric(score),
     cohort_size = cohort_size_vec,
     start_dose = as.integer(start_dose),

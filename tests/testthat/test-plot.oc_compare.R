@@ -21,3 +21,13 @@ test_that("the comparison is drawn as points by scenario", {
   expect_error(plot(cmp, metrics = "x"), "must name columns")
   expect_error(plot.oc_compare(data.frame(a = 1)), "oc_compare")
 })
+
+test_that("the average over random scenarios is not joined to the groups", {
+  skip_if_not_installed("ggplot2")
+  expect_true(have_package("ggplot2"))
+  cmp <- oc_compare(BOIN = random_small(), PoP = random_small(sim_pop))
+  g <- plot(cmp, metrics = "pct_correct")
+  # Lines through the four positions of the MTD, points for all five rows
+  expect_identical(nrow(ggplot2::layer_data(g, 1L)), 8L)
+  expect_identical(nrow(ggplot2::layer_data(g, 2L)), 10L)
+})

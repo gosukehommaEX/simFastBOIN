@@ -30,11 +30,13 @@ gboin_check_grades <- function(p_grade, score) {
          "'p_grade', not all zero", call. = FALSE)
   }
   score_norm <- as.numeric(score) / max(score)
+  cum_rows <- scenario_cum_rows(p_grade)
   p_grade <- unname(p_grade)
   cum_prob <- apply(p_grade, 2L, function(p) rev(cumsum(rev(p))))
   list(
     score_norm = score_norm,
     p_true = as.numeric(colSums(p_grade * score_norm)),
-    cum_prob = cum_prob
+    cum_prob = cum_prob,
+    cum_rows = cum_rows
   )
 }

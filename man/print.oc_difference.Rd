@@ -9,6 +9,7 @@
   metrics = c("pct_correct", "pct_patients_correct", "pct_overdose_selected",
     "n_pts_overdose", "pct_no_selection", "total_n_pts", "duration"),
   digits = 2,
+  scenarios = NULL,
   ...
 )
 }
@@ -21,6 +22,10 @@ Defaults to \code{c("pct_correct", "pct_patients_correct",
 "total_n_pts", "duration")}.}
 
 \item{digits}{Integer scalar. Number of decimals. Defaults to 2.}
+
+\item{scenarios}{Character vector. The names of the scenarios to show. Defaults to
+\code{NULL}, all of them, and only the averages over all scenarios for
+results of \code{\link{sim_random_scenarios}}.}
 
 \item{...}{Further arguments, currently ignored.}
 }

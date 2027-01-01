@@ -193,7 +193,7 @@ boin_simulate <- function(target, p_true, n_cohort, cohort_size,
 
   res <- boin_simulate_cpp(
     n_trials = as.integer(n_trials),
-    p_true = as.numeric(p_true),
+    p_true = scenario_rows(p_true),
     cohort_size = cohort_size_vec,
     start_dose = as.integer(start_dose),
     n_earlystop = as.integer(n_earlystop),

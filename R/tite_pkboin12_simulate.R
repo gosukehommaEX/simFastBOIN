@@ -141,9 +141,11 @@ tite_pkboin12_simulate <- function(target, target_resp, p_true, p_resp,
   }
   boin_et_check_timing(window, resp_window, accrual_rate, late_fraction,
                        resp_late_fraction)
-  par_t <- boin_et_event_params(p_true, window, late_fraction, event_time,
+  par_t <- boin_et_event_params(scenario_rows(p_true), window,
+                                late_fraction, event_time,
                                 "p_true")
-  par_e <- boin_et_event_params(p_resp, resp_window, resp_late_fraction,
+  par_e <- boin_et_event_params(scenario_rows(p_resp), resp_window,
+                                resp_late_fraction,
                                 event_time, "p_resp")
   timing <- list(
     pending = if (pending_estimate == "marginal") 1L else 0L,

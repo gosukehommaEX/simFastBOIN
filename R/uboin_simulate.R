@@ -203,12 +203,16 @@ uboin_simulate <- function(tox_upper, resp_lower, p_true = NULL,
       stop("'p_resp' must hold one response probability between 0 and 1 ",
            "per dose in 'p_true'", call. = FALSE)
     }
+    p_rows <- uboin_outcome_probs(as.vector(scenario_rows(p_true)),
+                                  as.vector(scenario_rows(p_resp)),
+                                  resp_assoc)
     p_outcome <- uboin_outcome_probs(p_true, p_resp, resp_assoc)
   } else {
     if (!is.null(p_true) || !is.null(p_resp)) {
       stop("give 'p_true' and 'p_resp', or 'p_outcome', not both",
            call. = FALSE)
     }
+    p_rows <- scenario_rows(p_outcome)
     p_outcome <- uboin_check_outcome(p_outcome)
     p_true <- p_outcome[, 1L] + p_outcome[, 3L]
     p_resp <- p_outcome[, 3L] + p_outcome[, 4L]
@@ -244,6 +248,7 @@ uboin_simulate <- function(tox_upper, resp_lower, p_true = NULL,
   res <- uboin_simulate_cpp(
     n_trials = as.integer(n_trials),
     p_outcome = p_outcome,
+    p_rows = uboin_outcome_rows(p_rows, n_doses),
     n_cohort = as.integer(n_cohort),
     cohort_size = as.integer(cohort_size),
     start_dose = as.integer(start_dose),

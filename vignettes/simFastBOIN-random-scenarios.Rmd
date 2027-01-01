@@ -1,0 +1,286 @@
+---
+title: "Simulation over random scenarios"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Simulation over random scenarios}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(simFastBOIN)
+```
+
+## Why random scenarios
+
+The operating characteristics of a design are usually given for a handful of
+scenarios that somebody has chosen. A design can look better or worse than
+another one because of this choice. Many articles therefore add a simulation
+over thousands of scenarios generated at random, in which every dose is the
+correct one equally often, and report averages.
+
+The package does this in three steps.
+
+* `random_tox_scenarios()` generates DLT probabilities, and
+  `random_tox_resp_scenarios()` DLT and response probabilities.
+* `sim_random_scenarios()` simulates a design over all of them in one call.
+* `oc_compare()` and `oc_difference()` set the results of several designs side
+  by side, as for a few scenarios in `vignette("simFastBOIN-comparison")`.
+
+The true probabilities are only used to draw the outcomes of the patients. The
+decisions of a design never depend on them, so that the C++ engines can change
+them from trial to trial. Ten thousand scenarios with one trial each take
+little longer than one scenario with ten thousand trials.
+
+## Random dose-toxicity scenarios
+
+```{r}
+scenarios <- random_tox_scenarios(n_scenarios = 10000, n_doses = 5,
+                                  target = 0.30)
+scenarios
+```
+
+The default is the pseudo-uniform algorithm of Clertant and O'Quigley (2017),
+in the form in which Zhou et al. (2021) and Fu, Zhou and Lee (2025) describe
+it: sorted uniform DLT probabilities below a random upper bound, for a given
+level of the MTD. The levels of the MTD take turns
+(`balanced = TRUE`). `plot()` draws the first scenarios of every level and, as
+a thick line, the average of all.
+
+```{r scenarios-plot, fig.width = 7, fig.height = 4.5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(scenarios)
+```
+
+In some of these scenarios the DLT probability of the MTD is far from the
+target, or two doses are almost the same. Zhou et al. (2021) required that the
+MTD be within 0.05 of the target and the doses next to it between 0.05 and 0.30
+away. Two arguments do this.
+
+```{r}
+random_tox_scenarios(n_scenarios = 10000, n_doses = 5, target = 0.30,
+                     max_distance = 0.05, step_range = c(0.05, 0.30))
+```
+
+`method = "probit"` gives the algorithm of Paoletti et al. (2004) as Liu and
+Yuan (2015) used it. Its argument `mean_step` sets the average difference
+between the MTD and the doses next to it, and with it the difficulty of the
+scenarios.
+
+## One design over all scenarios
+
+`sim_random_scenarios()` takes the simulation function of the design, the
+scenarios and the other arguments of that function.
+
+```{r}
+boin <- sim_random_scenarios(sim_boin, scenarios, target = 0.30,
+                             n_cohort = 10, cohort_size = 3,
+                             paired = TRUE, keep_trials = TRUE)
+boin
+```
+
+The first row is the average over all scenarios, with its standard error below.
+The other rows are averages over the scenarios with the MTD at one level. The
+quantities are those of `oc_compare()`.
+
+An overdose is a dose with a true DLT probability above the target, unless
+`overdose_cutoff` says otherwise. The MTD is the dose closest to the target, so
+in many of these scenarios it lies above the target itself. Selecting it is then
+both correct and an overdose, and the two percentages can add up to more than
+100.
+
+```{r boin-plot, fig.width = 7, fig.height = 5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(boin)
+```
+
+## Several designs
+
+The PoP design of Fu, Zhou and Lee (2025) runs over the same scenarios. The 3+3
+design needs no simulation, because `oc_3p3()` gives its exact operating
+characteristics in every scenario.
+
+```{r}
+pop <- sim_random_scenarios(sim_pop, scenarios, target = 0.30,
+                            n_cohort = 10, cohort_size = 3,
+                            paired = TRUE, keep_trials = TRUE)
+three <- sim_random_scenarios(oc_3p3, scenarios)
+comparison <- oc_compare(BOIN = boin, PoP = pop, "3+3" = three)
+print(comparison[comparison$scenario == "All scenarios", ])
+```
+
+```{r compare-plot, fig.width = 7, fig.height = 6, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(comparison)
+```
+
+`oc_difference()` compares the designs scenario by scenario, which removes the
+variation between the scenarios from the difference. With `paired = TRUE` and
+`keep_trials = TRUE`, as above, the designs also treat the same simulated
+patients.
+
+```{r}
+difference <- oc_difference(BOIN = boin, PoP = pop)
+difference
+```
+
+```{r, include = FALSE}
+diff_all <- function(column, metric = "pct_correct") {
+  difference[[column]][difference$scenario == "All scenarios" &
+                         difference$metric == metric]
+}
+```
+
+Over all scenarios, PoP selects the MTD more often by
+`r round(diff_all("difference"), 1)` points, with a standard error of
+`r round(diff_all("se"), 2)` points. Independent simulations would need
+`r round(diff_all("efficiency"), 1)` times as many trials for the same
+precision.
+
+## How many trials per scenario?
+
+An average over random scenarios varies with the scenarios and with the trials.
+For the same total number of trials, one trial in each scenario
+(`n_trials = 1`, the default) gives the smallest standard error, since every
+trial then brings a new scenario.
+
+More trials per scenario show how much a quantity varies between the
+scenarios. The results of every scenario are in `by_scenario`.
+
+```{r}
+several <- random_tox_scenarios(n_scenarios = 200, n_doses = 5, target = 0.30)
+x <- sim_random_scenarios(sim_boin, several, n_trials = 1000, target = 0.30,
+                          n_cohort = 10, cohort_size = 3)
+round(do.call(rbind, tapply(x$by_scenario$pct_correct, x$by_scenario$group,
+                            quantile)))
+```
+
+The rows are the levels of the MTD, and the columns the quartiles of the
+percentage of correct selection over the scenarios. The spread is large: the
+percentage depends on how far the doses next to the MTD are from the target.
+
+## DLT and response
+
+`random_tox_resp_scenarios()` follows the algorithm of Takeda, Zhu and Hirakawa
+(2025), for designs that select an optimal biological dose (OBD). The OBD is
+the dose with the highest utility, and all levels are the OBD equally often.
+Above the OBD the response probability stays constant in half of the scenarios.
+In the others it increases up to a dose drawn at random and decreases after
+it.
+
+```{r}
+et_scenarios <- random_tox_resp_scenarios(n_scenarios = 5000, n_doses = 5,
+                                          target = 0.30, target_resp = 0.25)
+et_scenarios
+```
+
+```{r et-plot, fig.width = 7, fig.height = 5, eval = requireNamespace("ggplot2", quietly = TRUE)}
+plot(et_scenarios)
+```
+
+```{r}
+settings <- list(scenarios = et_scenarios, target = 0.30, target_resp = 0.25,
+                 n_cohort = 12, cohort_size = 3, paired = TRUE)
+et <- do.call(sim_random_scenarios, c(sim_boin_et, settings))
+et_utility <- do.call(sim_random_scenarios,
+                      c(sim_boin_et, settings,
+                        list(obd_method = "utility_scoring")))
+boin12 <- do.call(sim_random_scenarios, c(sim_boin12, settings))
+et_comparison <- oc_compare("BOIN-ET" = et, "BOIN-ET, utility" = et_utility,
+                            BOIN12 = boin12)
+print(et_comparison[et_comparison$scenario == "All scenarios", ])
+```
+
+The scenarios define the OBD by the utility. BOIN-ET selects by default the
+admissible dose with the highest response rate, a different aim, and is judged
+by the same OBD here.
+
+## Scenarios of your own
+
+Every design of the package can be simulated over many scenarios, also those
+with toxicity grades, pharmacokinetic outcomes or two drugs. The articles give
+no complete algorithm for random scenarios of these kinds, so that the
+scenarios are given as a list, with one element per scenario that holds the
+true values of the simulation function. `oc_scenarios()` finds the correct
+doses. Here the DLT probabilities of 1,000 combinations of two drugs come from
+a logistic model without interaction with random steps between the dose levels.
+
+```{r}
+set.seed(1)
+combinations <- lapply(1:1000, function(i) {
+  a <- cumsum(c(0, runif(2, 0.3, 1.2)))
+  b <- cumsum(c(0, runif(2, 0.3, 1.2)))
+  list(p_true = plogis(runif(1, -3.5, -0.5) + outer(a, b, "+")))
+})
+comb_truth <- oc_scenarios(combinations, target = 0.30)
+sim_random_scenarios(sim_comb_boin, combinations, truth = comb_truth,
+                     target = 0.30, n_cohort = 16, cohort_size = 3)
+```
+
+For combinations, the scenarios are grouped by the number of correct
+combinations, which is one in all of these scenarios, so that only the average
+over all scenarios is shown.
+
+`as.list()` goes the other way: it turns some of the generated scenarios into
+the list that `oc_scenarios()` and the functions ending in `_multi` take.
+
+```{r}
+as.list(scenarios, which = 3:4)
+```
+
+## Results of articles
+
+```{r, include = FALSE}
+read_result <- function(file) {
+  utils::read.csv(system.file("reproduce", "results", file,
+                              package = "simFastBOIN"),
+                  stringsAsFactors = FALSE)
+}
+n_pass <- function(x) sum(x$judgement == "PASS")
+liu <- read_result("reproduce_Liu2015.csv")
+fu <- read_result("reproduce_Fu2025.csv")
+fu <- fu[fu$item %in% c("Table 2", "Table A2"), ]
+tak <- read_result("reproduce_Takeda2025.csv")
+tak <- tak[grepl("^Table (3|S8)", tak$table), ]
+```
+
+Three scripts in `inst/reproduce/` compare the package with averages over random
+scenarios in articles, within four standard errors plus the rounding.
+
+* **Liu and Yuan (2015), Table 3.** `r n_pass(liu)` of the `r nrow(liu)` values
+  of the BOIN design agree. The others belong to the scenarios with the largest
+  steps, for which the article does not give all settings.
+* **Fu, Zhou and Lee (2025), Tables 2 and A2.** `r n_pass(fu)` of the
+  `r nrow(fu)` values of the PoP and BOIN designs agree.
+* **Takeda, Zhu and Hirakawa (2025), Tables 3 and S8.** Only `r n_pass(tak)` of
+  the `r nrow(tak)` values agree, although the scenarios follow the algorithm
+  of the article step by step and the values of its fixed scenarios are
+  reproduced. The program for the random scenarios has not been published. The
+  averages of this package should not be set beside those of the article.
+
+The generated probabilities were also compared with separate programs in
+Python, which follow the descriptions in the articles, and the trials of every
+design with those of one call per scenario; see the article
+[How the package is checked](https://gosukehommaex.github.io/simFastBOIN/articles/simFastBOIN-validation.html).
+
+## References
+
+Clertant, M. and O'Quigley, J. (2017). Semiparametric dose finding methods.
+*Journal of the Royal Statistical Society: Series B*, 79, 1487-1508.
+
+Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior predictive design for phase
+I clinical trials. *Journal of the American Statistical Association*,
+120(552), 2646-2657.
+
+Liu, S. and Yuan, Y. (2015). Bayesian optimal interval designs for phase I
+clinical trials. *Journal of the Royal Statistical Society: Series C*, 64,
+507-523.
+
+Paoletti, X., O'Quigley, J. and Maccario, J. (2004). Design efficiency in dose
+finding studies. *Computational Statistics and Data Analysis*, 45, 197-214.
+
+Takeda, K., Zhu, J. and Hirakawa, A. (2025). BF-BOIN-ET: A backfill Bayesian
+optimal interval design using efficacy and toxicity outcomes for dose
+optimization. *Pharmaceutical Statistics*, 24(2), e2470.
+
+Zhou, Y., Lee, J. J., Wang, S., Bailey, S. and Yuan, Y. (2021). Incorporating
+historical information to improve phase I clinical trials. *Pharmaceutical
+Statistics*, 20, 1017-1034.

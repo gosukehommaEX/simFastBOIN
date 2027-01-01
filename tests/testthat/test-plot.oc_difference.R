@@ -45,3 +45,14 @@ test_that("the differences are drawn with their intervals", {
   expect_error(plot(d, text_size = -1), "positive number")
   expect_error(plot.oc_difference(data.frame(a = 1)), "oc_difference")
 })
+
+test_that("differences over random scenarios are drawn", {
+  skip_if_not_installed("ggplot2")
+  expect_true(have_package("ggplot2"))
+  d <- oc_difference(BOIN = random_small(paired = TRUE),
+                     PoP = random_small(sim_pop, paired = TRUE))
+  g <- plot(d)
+  expect_identical(levels(g$data$scenario)[5], "All scenarios")
+  expect_match(g$labels$caption, "simulated over different scenarios")
+  expect_s3_class(ggplot2::ggplot_build(g), "ggplot_built")
+})

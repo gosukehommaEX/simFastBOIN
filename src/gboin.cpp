@@ -4,6 +4,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "gboin_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -21,6 +22,7 @@ double post_prob_above_real(double target, double x, int n) {
 // [[Rcpp::export]]
 List gboin_simulate_cpp(int n_trials,
                         NumericMatrix cum_prob,
+                        NumericMatrix cum_rows,
                         NumericVector score,
                         IntegerVector cohort_size,
                         int start_dose,
@@ -41,10 +43,11 @@ List gboin_simulate_cpp(int n_trials,
   const int n_cat = cum_prob.nrow();
   const int n_doses = cum_prob.ncol();
 
-  std::vector<double> cp(n_doses * n_cat);
-  for (int j = 0; j < n_doses; ++j) {
-    for (int k = 0; k < n_cat; ++k) cp[j * n_cat + k] = cum_prob(k, j);
-  }
+  // cum_rows has one row per scenario and the columns of cum_prob one after
+  // the other.
+  std::vector<double> cp;
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(cum_rows, cp);
   // The scores as given by the user; the core divides the totals by the
   // largest score.
   const std::vector<double> sc(score.begin(), score.end());
@@ -65,6 +68,7 @@ List gboin_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     simfastboin::simulate_one_gboin(cp, sc, cs, n_doses, start_dose,

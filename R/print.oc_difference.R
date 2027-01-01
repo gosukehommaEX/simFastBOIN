@@ -16,6 +16,11 @@
 #' @param digits
 #'   Integer scalar. Number of decimals. Defaults to 2.
 #'
+#' @param scenarios
+#'   Character vector. The names of the scenarios to show. Defaults to
+#'   \code{NULL}, all of them, and only the averages over all scenarios for
+#'   results of \code{\link{sim_random_scenarios}}.
+#'
 #' @param ...
 #'   Further arguments, currently ignored.
 #'
@@ -44,7 +49,7 @@ print.oc_difference <- function(x,
                                             "n_pts_overdose",
                                             "pct_no_selection",
                                             "total_n_pts", "duration"),
-                                digits = 2, ...) {
+                                digits = 2, scenarios = NULL, ...) {
   if (!inherits(x, "oc_difference")) {
     stop("'x' must be the result of oc_difference()", call. = FALSE)
   }
@@ -54,6 +59,9 @@ print.oc_difference <- function(x,
   if (!all(required %in% names(x))) return(NextMethod())
   oc_check_metrics(metrics)
   check_count(digits, "digits", min_value = 0L)
+  if (!is.null(scenarios) && !all(scenarios %in% x$scenario)) {
+    stop("'scenarios' must hold names of scenarios in 'x'", call. = FALSE)
+  }
   labels <- oc_metric_labels()
   fmt <- function(v, d = digits) {
     ifelse(is.na(v), "-", formatC(v, format = "f", digits = d))
@@ -61,14 +69,27 @@ print.oc_difference <- function(x,
   level <- attr(x, "conf_level")
   level <- if (is.null(level)) "" else paste0(format(100 * level), "% ")
 
-  cat("Difference from the reference design\n")
+  n_scenarios <- attr(x, "n_scenarios")
+  cat("Difference from the reference design",
+      if (!is.null(n_scenarios)) {
+        paste(" over", format(n_scenarios, big.mark = ","), "scenarios")
+      }, "\n", sep = "")
   if (!is.null(attr(x, "overdose_cutoff"))) {
-    cat("Overdose: true DLT probability above", attr(x, "overdose_cutoff"),
-        "\n")
+    cat("Overdose: true DLT probability above",
+        format(attr(x, "overdose_cutoff"), digits = 3), "\n")
   }
   blocks <- unique(data.frame(scenario = as.character(x$scenario),
                               design = as.character(x$design),
                               stringsAsFactors = FALSE))
+  random <- !is.null(n_scenarios)
+  if (is.null(scenarios)) {
+    scenarios <- if (random && "All scenarios" %in% blocks$scenario) {
+      "All scenarios"
+    } else {
+      blocks$scenario
+    }
+  }
+  blocks <- blocks[blocks$scenario %in% scenarios, , drop = FALSE]
   for (i in seq_len(nrow(blocks))) {
     d <- x[x$scenario == blocks$scenario[i] & x$design == blocks$design[i] &
              x$metric %in% metrics & !is.na(x$difference), , drop = FALSE]
@@ -84,9 +105,10 @@ print.oc_difference <- function(x,
                    Efficiency = fmt(d$efficiency, 1L))
     }
     rownames(tab) <- labels[d$metric]
+    how <- if (random) "paired by scenario" else
+      if (d$paired[1L]) "paired trials" else "independent trials"
     cat("\n", blocks$scenario[i], ": ", blocks$design[i], " - ",
-        d$reference[1L], if (d$paired[1L]) " (paired trials)" else
-          " (independent trials)", "\n", sep = "")
+        d$reference[1L], " (", how, ")\n", sep = "")
     print(tab, quote = FALSE, right = TRUE)
   }
   invisible(x)

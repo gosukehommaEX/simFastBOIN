@@ -656,7 +656,8 @@ percent of the trials and the 3+3 design in `r round(correct_4("3+3"), 1)`
 percent. The selection of every dose is drawn by the `plot()` method of
 `oc_results()`, and the comparison by that of `oc_compare()`.
 `vignette("simFastBOIN-comparison")` applies the three functions to the
-other designs of the package.
+other designs of the package, and `vignette("simFastBOIN-random-scenarios")`
+compares designs over thousands of scenarios generated at random.
 
 ```{r results-plot, fig.width = 7, fig.height = 4.5, eval = requireNamespace("ggplot2", quietly = TRUE)}
 plot(results)

@@ -912,7 +912,10 @@ t20_tite_late <- t20_tite[t20_tite$item %in%
                             t20_tite$quantity != "recommendation (%)", ]
 t20_tite_other <- n_fail(t20_tite) - n_fail(t20_tite_late)
 
-t25 <- read_result("reproduce", "reproduce_Takeda2025.csv")
+t25_all <- read_result("reproduce", "reproduce_Takeda2025.csv")
+t25_random <- grepl("^Table (3|S8)", t25_all$table)
+t25 <- t25_all[!t25_random, ]
+t25_random <- t25_all[t25_random, ]
 
 cb <- read_result("validation", "compare-with-boinet.csv")
 cb_et <- cb[cb$design == "BOIN-ET", ]
@@ -998,7 +1001,10 @@ the published value.
   `r t20_tite_other` are not explained. The durations are compared after
   adding the mean interval between arrivals before the first patient.
 * **Takeda et al. (2025).** `r n_pass(t25)` of the `r nrow(t25)` cells of
-  Tables 1 and 2 pass, with and without the suspension rule.
+  Tables 1 and 2 pass, with and without the suspension rule. Tables 3 and S8
+  are averages over random scenarios, and only `r n_pass(t25_random)` of their
+  `r nrow(t25_random)` cells pass; see
+  `vignette("simFastBOIN-random-scenarios")`.
 * **'boinet'.** The operating characteristics of `sim_boin_et()` and
   `sim_tite_boin_et()` with `boinet_compatible = TRUE` are compared with
   those of `boinet::boinet()` and `boinet::tite.boinet()`:

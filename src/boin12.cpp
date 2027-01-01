@@ -5,6 +5,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "boin12_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -57,9 +58,9 @@ simfastboin::B12Design make_b12_design(
 }  // namespace
 
 // [[Rcpp::export]]
-List boin12_simulate_cpp(int n_trials, NumericVector p_true,
-                         NumericVector p_resp, NumericVector q0,
-                         NumericVector q1, int cor_type, double resp_cor,
+List boin12_simulate_cpp(int n_trials, NumericMatrix p_true,
+                         NumericMatrix p_resp, NumericMatrix q0,
+                         NumericMatrix q1, int cor_type, double resp_cor,
                          IntegerVector cohort_size, int start_dose,
                          int n_earlystop, bool early_stop_simple, int n_star,
                          int n_explore, int tie_break, int no_candidate,
@@ -69,12 +70,18 @@ List boin12_simulate_cpp(int n_trials, NumericVector p_true,
                          IntegerVector tox_ok, IntegerVector resp_ok,
                          double paired_key) {
 
-  const simfastboin::B12Design des = make_b12_design(
-    p_true, p_resp, q0, q1, cor_type, resp_cor, cohort_size, start_dose,
-    n_earlystop, early_stop_simple, n_star, n_explore, tie_break,
-    no_candidate, explore_from, lambda_e, lambda_d, psi00, psi11, alpha, beta,
-    u_benchmark, max_n, tox_ok, resp_ok);
-  const int n_doses = p_true.size();
+  simfastboin::B12Design des = make_b12_design(
+    simfastboin::first_row(p_true), simfastboin::first_row(p_resp),
+    simfastboin::first_row(q0), simfastboin::first_row(q1), cor_type, resp_cor,
+    cohort_size, start_dose, n_earlystop, early_stop_simple, n_star, n_explore,
+    tie_break, no_candidate, explore_from, lambda_e, lambda_d, psi00, psi11,
+    alpha, beta, u_benchmark, max_n, tox_ok, resp_ok);
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.p_true);
+  truth.bind(p_resp, des.p_resp);
+  truth.bind(q0, des.q0);
+  truth.bind(q1, des.q1);
+  const int n_doses = p_true.ncol();
 
   IntegerMatrix n_pts(n_trials, n_doses);
   IntegerMatrix n_tox(n_trials, n_doses);
@@ -89,6 +96,7 @@ List boin12_simulate_cpp(int n_trials, NumericVector p_true,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     simfastboin::b12_simulate_one(des, rng, pb, nn, yy, xx, zz, used, code);

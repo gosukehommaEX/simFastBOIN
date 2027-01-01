@@ -107,3 +107,42 @@ test_that("Comb-BOIN12 is judged against the true OBD combinations", {
   expect_equal(cmp$pct_overdose_selected, oc$overdose$pct_selected)
   expect_equal(cmp$pct_no_selection, oc$percent_no_obd)
 })
+
+test_that("results over the same random scenarios are compared", {
+  sc <- random_tox_resp_scenarios(200, 4, 0.30, 0.25, seed = 6)
+  run <- function(design, ...) {
+    sim_random_scenarios(design, sc, target = 0.30, n_cohort = 6,
+                         cohort_size = 3, ...)
+  }
+  boin <- run(sim_boin)
+  boin12 <- run(sim_boin12, target_resp = 0.25)
+  cmp <- oc_compare(BOIN = boin, boin12)
+  expect_s3_class(cmp, "oc_compare")
+  expect_identical(levels(cmp$design), c("BOIN", "BOIN12"))
+  # The scenarios are grouped by the OBD for both designs.
+  expect_identical(levels(cmp$scenario),
+                   c("All scenarios", paste("OBD at dose", 1:4)))
+  expect_equal(cmp$pct_correct[cmp$design == "BOIN12"],
+               boin12$oc$pct_correct)
+  part <- boin$by_scenario[sc$obd == 3, ]
+  expect_equal(cmp$pct_correct[cmp$design == "BOIN" &
+                                 cmp$scenario == "OBD at dose 3"],
+               mean(part$pct_correct))
+  expect_identical(attr(cmp, "n_scenarios"), 200L)
+  out <- capture.output(print(cmp))
+  expect_match(out[1], "with the true doses over 200 scenarios")
+  # Two designs that select an MTD are grouped by the MTD.
+  alone <- oc_compare(A = boin, B = run(sim_pop))
+  expect_match(levels(alone$scenario)[-1], "^MTD at dose")
+
+  expect_error(oc_compare(boin, run(sim_boin, seed = 2)), "must be unique")
+  other <- sim_random_scenarios(sim_boin, random_tox_scenarios(200, 4, 0.30),
+                                target = 0.30, n_cohort = 6, cohort_size = 3)
+  expect_error(oc_compare(A = boin, B = other), "over the same scenarios")
+  expect_error(oc_compare(A = boin, B = run(sim_boin, overdose_cutoff = 0.4)),
+               "different values of 'overdose_cutoff'")
+  expect_error(oc_compare(A = boin, overdose_cutoff = 0.3),
+               "belong in sim_random_scenarios()", fixed = TRUE)
+  single <- sim_boin(0.30, sc$p_true[1, ], 6, 3, n_trials = 10)
+  expect_error(oc_compare(A = boin, B = single), "only be compared with each")
+})

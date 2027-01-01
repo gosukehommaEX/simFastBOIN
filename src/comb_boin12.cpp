@@ -9,6 +9,7 @@
 #include <cmath>
 #include "engine_rng.h"
 #include "comb_boin12_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -96,9 +97,9 @@ simfastboin::Cb12Logistic make_cb12_logistic(NumericVector fa,
 }  // namespace
 
 // [[Rcpp::export]]
-List comb_boin12_simulate_cpp(int n_trials, NumericVector p_true,
-                              NumericVector p_resp, NumericVector q0,
-                              NumericVector q1, int cor_type,
+List comb_boin12_simulate_cpp(int n_trials, NumericMatrix p_true,
+                              NumericMatrix p_resp, NumericMatrix q0,
+                              NumericMatrix q1, int cor_type,
                               double resp_cor, int n_rows, int n_cols,
                               IntegerVector cohort_size, int start_row,
                               int start_col, int n_earlystop,
@@ -112,11 +113,18 @@ List comb_boin12_simulate_cpp(int n_trials, NumericVector p_true,
                               IntegerVector resp_ok,
                               double paired_key) {
 
-  const simfastboin::Cb12Design des = make_cb12_design(
-    p_true, p_resp, q0, q1, cor_type, resp_cor, n_rows, n_cols, cohort_size,
-    start_row, start_col, n_earlystop, early_stop_simple, n_star, tie_break,
-    no_candidate, lambda_e, lambda_d, psi00, psi11, alpha, beta, u_benchmark,
-    max_n, tox_ok, tox_ok_lowest, resp_ok);
+  simfastboin::Cb12Design des = make_cb12_design(
+    simfastboin::first_row(p_true), simfastboin::first_row(p_resp),
+    simfastboin::first_row(q0), simfastboin::first_row(q1), cor_type, resp_cor,
+    n_rows, n_cols, cohort_size, start_row, start_col, n_earlystop,
+    early_stop_simple, n_star, tie_break, no_candidate, lambda_e, lambda_d,
+    psi00, psi11, alpha, beta, u_benchmark, max_n, tox_ok, tox_ok_lowest,
+    resp_ok);
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.b12.p_true);
+  truth.bind(p_resp, des.b12.p_resp);
+  truth.bind(q0, des.b12.q0);
+  truth.bind(q1, des.b12.q1);
   const int n_cells = n_rows * n_cols;
 
   IntegerVector n_pts(n_trials * n_cells);
@@ -132,6 +140,7 @@ List comb_boin12_simulate_cpp(int n_trials, NumericVector p_true,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     simfastboin::cb12_simulate_one(des, rng, pb, nn, yy, xx, zz, used, code);

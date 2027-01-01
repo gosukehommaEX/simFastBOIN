@@ -4,6 +4,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "backfill_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -23,6 +24,22 @@ struct ScriptedStream {
     return values[next++];
   }
 };
+
+// The models of the times to a DLT and to a response, which depend on the true
+// probabilities.
+void set_time_models(simfastboin::BackfillDesign& des, int dlt_time,
+                     double late_fraction, double resp_window,
+                     double resp_late_fraction) {
+  const int n_doses = static_cast<int>(des.p_true.size());
+  des.time_model.resize(n_doses);
+  des.resp_model.resize(n_doses);
+  for (int j = 0; j < n_doses; ++j) {
+    des.time_model[j] = simfastboin::make_dlt_time_model(
+      dlt_time, des.p_true[j], des.window, late_fraction);
+    des.resp_model[j] = simfastboin::make_dlt_time_model(
+      dlt_time, des.p_resp[j], resp_window, resp_late_fraction);
+  }
+}
 
 // The design shared by every trial of a simulation.
 simfastboin::BackfillDesign make_design(int estimate,
@@ -48,7 +65,6 @@ simfastboin::BackfillDesign make_design(int estimate,
                                         double resp_cor, int n_cap,
                                         int backfill_dose, int conflict_dose,
                                         int no_slot) {
-  const int n_doses = p_true.size();
   simfastboin::BackfillDesign des;
   des.estimate = estimate;
   des.p_true.assign(p_true.begin(), p_true.end());
@@ -73,14 +89,8 @@ simfastboin::BackfillDesign make_design(int estimate,
   des.window = window;
   des.accrual = accrual;
   des.accrual_rate = accrual_rate;
-  des.time_model.resize(n_doses);
-  des.resp_model.resize(n_doses);
-  for (int j = 0; j < n_doses; ++j) {
-    des.time_model[j] = simfastboin::make_dlt_time_model(
-      dlt_time, des.p_true[j], window, late_fraction);
-    des.resp_model[j] = simfastboin::make_dlt_time_model(
-      dlt_time, des.p_resp[j], resp_window, resp_late_fraction);
-  }
+  set_time_models(des, dlt_time, late_fraction, resp_window,
+                  resp_late_fraction);
   des.resp_cor = resp_cor;
   des.n_cap = n_cap;
   des.backfill_dose = backfill_dose;
@@ -94,8 +104,8 @@ simfastboin::BackfillDesign make_design(int estimate,
 // [[Rcpp::export]]
 List backfill_simulate_cpp(int n_trials,
                            int estimate,
-                           NumericVector p_true,
-                           NumericVector p_resp,
+                           NumericMatrix p_true,
+                           NumericMatrix p_resp,
                            IntegerVector cohort_size,
                            int start_dose,
                            int n_earlystop,
@@ -128,15 +138,19 @@ List backfill_simulate_cpp(int n_trials,
                            double stream_seed,
                            double paired_key) {
 
-  const int n_doses = p_true.size();
+  const int n_doses = p_true.ncol();
 
-  const simfastboin::BackfillDesign des = make_design(
-    estimate, p_true, p_resp, cohort_size, start_dose, n_earlystop,
+  simfastboin::BackfillDesign des = make_design(
+    estimate, simfastboin::first_row(p_true),
+    simfastboin::first_row(p_resp), cohort_size, start_dose, n_earlystop,
     early_stop_simple, extrasafe, target, cutoff_eli, offset, b_esc, b_deesc,
     b_elim, max_total_pts, lambda_e, lambda_d, max_pending_ratio,
     min_completed, min_follow_up, window, accrual, accrual_rate, dlt_time,
     late_fraction, resp_window, resp_late_fraction, resp_cor, n_cap,
     backfill_dose, conflict_dose, no_slot);
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.p_true);
+  truth.bind(p_resp, des.p_resp);
 
   IntegerMatrix n_pts(n_trials, n_doses);
   IntegerMatrix n_tox(n_trials, n_doses);
@@ -162,6 +176,10 @@ List backfill_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    if (truth.load(t)) {
+      set_time_models(des, dlt_time, late_fraction, resp_window,
+                      resp_late_fraction);
+    }
     int used = 0, code = 0, susp = 0, away = 0;
     double dur = 0.0, susp_time = 0.0;
     trial.run(rng, rng2, rng3, nn, yy, bb, rr, el, used, code, dur, susp,

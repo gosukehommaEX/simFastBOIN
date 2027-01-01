@@ -12,6 +12,7 @@
 #   figures/results.png     plot(results)
 #   figures/compare.png     plot(comparison)
 #   figures/difference.png  plot(difference)
+#   figures/random.png      plot(average)
 #   figures/next_dose.png   plot(following)
 #
 # Usage, from the package root, with the package and 'ggplot2' installed:
@@ -87,6 +88,7 @@ run_cheatsheet <- function(
     "results.png" = list(plot = plot(env$results), height = 3.6),
     "compare.png" = list(plot = plot(env$comparison), height = 4.8),
     "difference.png" = list(plot = plot(env$difference), height = 3.6),
+    "random.png" = list(plot = plot(env$average), height = 4.8),
     "next_dose.png" = list(plot = plot(env$following), height = 3.2)
   )
   files <- character(0)

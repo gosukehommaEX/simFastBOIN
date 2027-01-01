@@ -47,3 +47,19 @@ test_that("a part of the columns prints as a data frame", {
   expect_match(out[1], "^ +metric +difference$")
   expect_length(out, 2L)
 })
+
+test_that("the averages over random scenarios are printed first", {
+  a <- random_small(paired = TRUE)
+  b <- random_small(sim_pop, paired = TRUE)
+  d <- oc_difference(BOIN = a, PoP = b)
+  out <- capture.output(print(d))
+  expect_identical(out[1],
+                   "Difference from the reference design over 200 scenarios")
+  expect_match(out, "All scenarios: PoP - BOIN (paired by scenario)",
+               all = FALSE, fixed = TRUE)
+  expect_false(any(grepl("MTD at dose", out)))
+  out <- capture.output(print(d, scenarios = "MTD at dose 2"))
+  expect_match(out, "MTD at dose 2: PoP - BOIN", all = FALSE)
+  expect_false(any(grepl("All scenarios:", out)))
+  expect_error(print(d, scenarios = "x"), "'scenarios' must hold names")
+})

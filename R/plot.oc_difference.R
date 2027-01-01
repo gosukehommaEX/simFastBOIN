@@ -91,7 +91,9 @@ plot.oc_difference <- function(x,
     ggplot2::facet_wrap(~ metric, scales = "free_x") +
     ggplot2::labs(
       x = paste("Difference from", d$reference[1L]), y = NULL, colour = NULL,
-      caption = if (any(d$paired)) {
+      caption = if (!is.null(attr(x, "n_scenarios"))) {
+        "Pale: the interval for designs simulated over different scenarios"
+      } else if (any(d$paired)) {
         "Pale: the interval of as many independent trials"
       }
     ) +

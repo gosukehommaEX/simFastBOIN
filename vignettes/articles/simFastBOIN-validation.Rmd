@@ -19,7 +19,8 @@ n_of <- function(x, j) sum(x$judgement == j)
 show <- function(df) knitr::kable(df, row.names = FALSE)
 
 scripts <- data.frame(
-  design = c("iBOIN", "gBOIN", "gBOIN", "PoP", "PoP", "Accelerated BOIN",
+  design = c("BOIN", "iBOIN", "gBOIN", "gBOIN", "PoP", "PoP",
+             "Accelerated BOIN",
              "BARD", "BOIN-CS, BOIN-CE", "Waterfall", "Waterfall", "BOIN-ET",
              "TITE-BOIN-ET", "BOIN-ET, TITE-BOIN-ET", "BF-BOIN-ET",
              "BF-BOIN-ET", "MAB-BOIN", "BOIN-ETC", "BOIN-ETC", "BOIN-MC",
@@ -28,7 +29,8 @@ scripts <- data.frame(
              "Two-stage BF-BOIN-ET", "BOIN12", "BOIN12", "TITE-BOIN12",
              "Comb-BOIN12, TITE-Comb-BOIN12", "PKBOIN-12, TITE-PKBOIN-12",
              "U-BOIN", "Paired simulation"),
-  script = c("reproduce_Zhou2021.R", "reproduce_Mu2019.R",
+  script = c("reproduce_Liu2015.R",
+             "reproduce_Zhou2021.R", "reproduce_Mu2019.R",
              "compare-with-UnifiedDoseFinding.R", "reproduce_Fu2025.R",
              "compare-with-PoPdesign.R", "reproduce_Kojima2024.R",
              "reproduce_Zhao2025.R",
@@ -46,7 +48,8 @@ scripts <- data.frame(
              "compare-with-escalation.R", "reproduce_Zhou2022.R",
              "reproduce_Lu2025.R", "reproduce_Sun2025.R",
              "reproduce_Zhou2019.R", "reproduce_Sweeting2025.R"),
-  against = c("Zhou et al. (2021)", "Mu et al. (2019)",
+  against = c("Liu and Yuan (2015)",
+              "Zhou et al. (2021)", "Mu et al. (2019)",
               "'UnifiedDoseFinding'", "Fu, Zhou and Lee (2025)",
               "'PoPdesign'", "Kojima et al. (2024)",
               "Zhao et al. (2025)",
@@ -90,6 +93,10 @@ mc_quantity <- function(quantity) {
 
 # The parts of a results file shown in the tables of judgments.
 part <- list(
+  "reproduce_Liu2015.R" = function(x) {
+    paste0("Table 3, average difference ", formatC(x$mean_step, digits = 2,
+                                                   format = "f"))
+  },
   "reproduce_Zhou2021.R" = function(x) {
     ifelse(startsWith(x$item, "Table"), "Table 1",
            paste0("Table S.1, ", x$design))
@@ -303,6 +310,21 @@ information. The sections below describe what each script compares.
 
 ## Designs that select the MTD
 
+**BOIN over random scenarios.** `reproduce_Liu2015.R` compares the BOIN design
+with the rows "Local BOIN" of Table 3 of Liu and Yuan (2015), averages over
+10,000 random scenarios with three sizes of the steps around the MTD, within
+four standard errors plus 0.05. The scenarios come from
+`random_tox_scenarios()` with `method = "probit"`. The article says that the
+means of its normal variates were chosen to give these sizes, but not which
+values they have; the two values that fail belong to the largest size and change
+by as much with the choice of these means.
+
+```{r}
+by_part("reproduce_Liu2015.R")
+```
+
+The agreement of `sim_boin()` with the 'BOIN' package is described below.
+
 **iBOIN.** `reproduce_Zhou2021.R` compares `iboin_boundary()` with the
 boundaries of Table 1 of Zhou et al. (2021), exactly, and the simulations
 with the rows BOIN, iBOIN and iBOINR (the robust prior) of Table S.1 of its
@@ -331,7 +353,8 @@ by_part("compare-with-UnifiedDoseFinding.R")
 **PoP.** `reproduce_Fu2025.R` compares the decision boundaries of Table 1 of
 Fu, Zhou and Lee (2025), exactly, and the simulations of PoP and BOIN with
 Tables 2, 3, A1 and A2, within four standard errors plus 0.05. Tables 2 and
-A2 are averages over random scenarios, and the standard error there comes from
+A2 are averages over random scenarios, generated here by
+`random_tox_scenarios()`, and the standard error there comes from
 the differences between the scenarios. Two details of the published
 simulations are in the program of the authors only: the rule that eliminates
 doses from the selection of the MTD applies to any number of patients
@@ -450,10 +473,14 @@ patients whose outcomes are known, which the article does not state. The
 other values that fail are not explained.
 
 **BF-BOIN-ET.** `reproduce_Takeda2025.R` compares BF-BOIN-ET-C and
-BF-BOIN-ET-A with Tables 1 and 2 of Takeda et al. (2025), within four
+BF-BOIN-ET-A with Tables 1 and 2 of Takeda et al. (2025) and, over random
+scenarios, with Tables 3 and S8, within four
 standard errors plus 0.05, and `compare-with-bfboinet.R` compares
 `sim_bf_boin_et()` with `bfboinet::get.oc.backboinet()`, within four
-standard errors.
+standard errors. The averages over random scenarios of the article are not
+reproduced. The scenarios here come from `random_tox_resp_scenarios()`, which
+follows the algorithm of Section 3.3 of the article step by step. The program
+for these scenarios has not been published.
 
 ```{r}
 by_part("reproduce_Takeda2025.R")
@@ -674,6 +701,19 @@ trials without pairing in distribution, and the standard errors of
 `oc_difference()` with the variation of the differences over repeated
 simulations.
 
+## Random scenarios
+
+`sim_random_scenarios()` simulates a design over many scenarios in one call. For
+every simulation function of the package, its trials were compared with those of
+one call per scenario for the same patients: the dose selected, the numbers of
+patients, DLTs and responses and the duration of every trial are the same, and
+the averages agree with a separate calculation. The generators were
+compared with programs in Python that follow the descriptions in the articles
+with rejection loops, by Kolmogorov-Smirnov tests of every DLT and response
+probability, with no difference beyond chance. The published averages over random
+scenarios are part of `reproduce_Liu2015.R`, `reproduce_Fu2025.R` and
+`reproduce_Takeda2025.R`, described above.
+
 ## Values that are explained
 
 The rows of `inst/validation/explained.csv`, grouped by script and reason.
@@ -693,8 +733,8 @@ fail_table <- do.call(rbind, lapply(scripts$script, fails))
 
 The `r nrow(fail_table)` values that fail, by script. For Kojima et al.
 (2024), Mu et al. (2019), Takeda et al. (2022) and Zhou et al. (2022) no
-reason was found; for Takeda et al. (2018) and (2020) and Lu et al. (2025)
-the sections above describe them.
+reason was found; for Liu and Yuan (2015), Takeda et al. (2018), (2020) and
+(2025) and Lu et al. (2025) the sections above describe them.
 
 ```{r}
 show(fail_table)
@@ -730,6 +770,10 @@ Lin, R., Zhou, Y., Yan, F., Li, D. and Yuan, Y. (2020). BOIN12: Bayesian
 optimal interval phase I/II trial design for utility-based dose finding in
 immunotherapy and targeted therapies. *JCO Precision Oncology*, 4,
 1393-1402.
+
+Liu, S. and Yuan, Y. (2015). Bayesian optimal interval designs for phase I
+clinical trials. *Journal of the Royal Statistical Society: Series C*, 64,
+507-523.
 
 Lu, M., Zhang, J., Yuan, Y. and Lin, R. (2025). Comb-BOIN12: A utility-based
 Bayesian optimal interval design for dose optimization in cancer

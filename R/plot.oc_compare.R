@@ -65,10 +65,15 @@ plot.oc_compare <- function(x,
   long <- long[!is.na(long$value), , drop = FALSE]
   p <- ggplot2::ggplot(long, ggplot2::aes(x = scenario, y = value,
                                           colour = design, group = design))
-  # Lines join the scenarios of a design only when there are several.
-  if (nlevels(droplevels(long$scenario)) > 1L) {
-    p <- p + ggplot2::geom_line(linewidth = 0.6)
+  # Lines join the scenarios of a design only when there are several, and
+  # not the average over all of them.
+  joined <- long[is.null(attr(x, "n_scenarios")) |
+                   long$scenario != "All scenarios", , drop = FALSE]
+  if (nlevels(droplevels(joined$scenario)) > 1L) {
+    p <- p + ggplot2::geom_line(data = joined, linewidth = 0.6)
   }
+  # The names of the groups of random scenarios are long: room on the left.
+  left <- if (is.null(attr(x, "n_scenarios"))) 5.5 else 16 * text_size
   p +
     ggplot2::geom_point(size = 2) +
     ggplot2::facet_wrap(~ metric, scales = "free_y") +
@@ -80,6 +85,7 @@ plot.oc_compare <- function(x,
       strip.text = ggplot2::element_text(size = 11 * text_size,
                                          face = "bold"),
       legend.position = "bottom",
-      legend.text = ggplot2::element_text(size = 10 * text_size)
+      legend.text = ggplot2::element_text(size = 10 * text_size),
+      plot.margin = ggplot2::margin(5.5, 5.5, 5.5, left)
     )
 }

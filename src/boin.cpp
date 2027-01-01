@@ -4,6 +4,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "boin_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -19,7 +20,7 @@ double post_prob_above(double target, int y, int n) {
 
 // [[Rcpp::export]]
 List boin_simulate_cpp(int n_trials,
-                       NumericVector p_true,
+                       NumericMatrix p_true,
                        IntegerVector cohort_size,
                        int start_dose,
                        int n_earlystop,
@@ -36,9 +37,11 @@ List boin_simulate_cpp(int n_trials,
                        int max_total_pts,
                        double paired_key) {
 
-  const int n_doses = p_true.size();
+  const int n_doses = p_true.ncol();
 
-  const std::vector<double> p(p_true.begin(), p_true.end());
+  std::vector<double> p;
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, p);
   const std::vector<int> cs(cohort_size.begin(), cohort_size.end());
   const std::vector<int> be(b_esc.begin(), b_esc.end());
   const std::vector<int> bd(b_deesc.begin(), b_deesc.end());
@@ -56,6 +59,7 @@ List boin_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     simfastboin::simulate_one(p, cs, start_dose, n_earlystop, early_stop_simple,

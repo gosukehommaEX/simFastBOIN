@@ -256,7 +256,7 @@ comb_boin_simulate <- function(target, p_true, n_cohort, cohort_size,
 
   res <- comb_boin_simulate_cpp(
     n_trials = as.integer(n_trials),
-    p_true = as.numeric(p_true),
+    p_true = scenario_rows(p_true),
     n_rows = as.integer(n_rows),
     n_cols = as.integer(n_cols),
     cohort_size = cohort_size_vec,

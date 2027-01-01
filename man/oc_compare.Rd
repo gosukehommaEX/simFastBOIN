@@ -7,16 +7,20 @@
 oc_compare(..., truth, overdose_cutoff = NULL)
 }
 \arguments{
-\item{...}{Design results, named by the design, as for \code{\link{oc_results}}.}
+\item{...}{Design results, named by the design, as for \code{\link{oc_results}}, or
+results of \code{\link{sim_random_scenarios}} for the same scenarios.}
 
 \item{truth}{The result of \code{\link{oc_scenarios}} for the same scenarios, with the
 same scenario names. The DLT probabilities of every scenario must agree
 with those stored in the results. Designs that select an OBD need
-scenarios with response probabilities.}
+scenarios with response probabilities. Results of
+\code{\link{sim_random_scenarios}} know their true doses and need no
+\code{truth}.}
 
 \item{overdose_cutoff}{Numeric scalar or \code{NULL}. A dose whose true DLT probability is above
 this value is an overdose. Defaults to \code{NULL}, the \code{tox_limit}
-of \code{truth}.}
+of \code{truth}. Results of \code{\link{sim_random_scenarios}} have their
+own value, the same for all designs.}
 }
 \value{
 A data frame of class \code{c("oc_compare", "data.frame")} with one row
@@ -52,6 +56,10 @@ Every quantity is computed from the per-dose averages of the results
   again and the results need not keep the trials. A dose is an overdose
   when its DLT probability exceeds \code{overdose_cutoff} by more than
   \code{1e-12}.
+
+  Results of \code{\link{sim_random_scenarios}} give one row per design for
+  all scenarios and one for each position of the correct dose, which is the
+  true OBD when one of the designs selects an OBD.
 }
 \examples{
 scen <- list(
@@ -71,5 +79,6 @@ oc_compare(BOIN12 = boin12, BOIN = boin, truth = truth)
 }
 \seealso{
 \code{\link{oc_scenarios}}, \code{\link{oc_results}},
-  \code{\link{print.oc_compare}}, \code{\link{plot.oc_compare}}
+  \code{\link{sim_random_scenarios}}, \code{\link{print.oc_compare}},
+  \code{\link{plot.oc_compare}}
 }

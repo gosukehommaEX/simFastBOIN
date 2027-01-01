@@ -5,32 +5,19 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "tite_gboinet_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
 // beta_cdf(), which the core needs, is defined in comb.cpp with R's
 // incomplete beta function.
 
-namespace {
-
-// Copies a matrix with one row per category and one column per dose into
-// the layout of the core, one block per dose.
-std::vector<double> tget_by_dose(NumericMatrix m) {
-  const int n_cat = m.nrow();
-  const int n_doses = m.ncol();
-  std::vector<double> out(static_cast<std::size_t>(n_doses) * n_cat);
-  for (int j = 0; j < n_doses; ++j) {
-    for (int k = 0; k < n_cat; ++k) out[j * n_cat + k] = m(k, j);
-  }
-  return out;
-}
-
-}  // namespace
-
 // [[Rcpp::export]]
 List tite_gboin_et_simulate_cpp(int n_trials,
                                 NumericMatrix cum_tox,
                                 NumericMatrix cum_resp,
+                                NumericMatrix tox_rows,
+                                NumericMatrix resp_rows,
                                 NumericVector score_tox,
                                 NumericVector score_resp,
                                 double resp_cor,
@@ -50,10 +37,10 @@ List tite_gboin_et_simulate_cpp(int n_trials,
                                 double accrual_rate,
                                 int arrival,
                                 int event_time,
-                                NumericVector shape_t,
-                                NumericVector scale_t,
-                                NumericVector shape_e,
-                                NumericVector scale_e,
+                                NumericMatrix shape_t,
+                                NumericMatrix scale_t,
+                                NumericMatrix shape_e,
+                                NumericMatrix scale_e,
                                 double min_completed_share,
                                 double paired_key) {
 
@@ -62,8 +49,9 @@ List tite_gboin_et_simulate_cpp(int n_trials,
   const int n_doses = cum_tox.ncol();
 
   simfastboin::GetDesign des;
-  des.cum_tox = tget_by_dose(cum_tox);
-  des.cum_resp = tget_by_dose(cum_resp);
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(tox_rows, des.cum_tox);
+  truth.bind(resp_rows, des.cum_resp);
   des.score_tox.assign(score_tox.begin(), score_tox.end());
   des.score_resp.assign(score_resp.begin(), score_resp.end());
   des.max_tox = simfastboin::max_score(des.score_tox);
@@ -87,10 +75,7 @@ List tite_gboin_et_simulate_cpp(int n_trials,
   tm.accrual_rate = accrual_rate;
   tm.arrival = arrival;
   tm.event_time = event_time;
-  tm.shape_t.assign(shape_t.begin(), shape_t.end());
-  tm.scale_t.assign(scale_t.begin(), scale_t.end());
-  tm.shape_e.assign(shape_e.begin(), shape_e.end());
-  tm.scale_e.assign(scale_e.begin(), scale_e.end());
+  simfastboin::bind_timing(truth, shape_t, scale_t, shape_e, scale_e, tm);
   tm.min_share = min_completed_share;
 
   IntegerMatrix n_pts(n_trials, n_doses);
@@ -107,6 +92,7 @@ List tite_gboin_et_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     double dur = 0.0;

@@ -16,17 +16,20 @@ oc_difference(
 \item{...}{Design results, named by the design, as for \code{\link{oc_compare}}.
 They must have been simulated with \code{keep_trials = TRUE}. The result
 of \code{\link{oc_3p3}}, which is free of Monte Carlo error, is allowed
-as well.}
+as well. Results of \code{\link{sim_random_scenarios}} for the same
+scenarios can be compared with each other and need not keep their trials.}
 
 \item{truth}{The result of \code{\link{oc_scenarios}} for the same scenarios, as for
-\code{\link{oc_compare}}.}
+\code{\link{oc_compare}}. Not used for results of
+\code{\link{sim_random_scenarios}}.}
 
 \item{reference}{The design with which the others are compared: its number among the
 designs, or its name. Defaults to 1, the first one.}
 
 \item{overdose_cutoff}{Numeric scalar or \code{NULL}. A dose whose true DLT probability is above
 this value is an overdose. Defaults to \code{NULL}, the \code{tox_limit}
-of \code{truth}.}
+of \code{truth}. Not used for results of
+\code{\link{sim_random_scenarios}}, which have their own value.}
 
 \item{conf_level}{Numeric scalar. Level of the confidence intervals, which cover the Monte
 Carlo error only. Defaults to 0.95.}
@@ -97,6 +100,15 @@ With \code{paired = TRUE} the i-th patient of the dose escalation in the
   The 3+3 design can be compared through \code{\link{oc_3p3}}, whose
   values are exact, so that the error of the difference is the one of the
   other design.
+
+  Results of \code{\link{sim_random_scenarios}} are compared scenario by
+  scenario, for all scenarios and by the position of the correct dose. The
+  standard error of the difference comes from the differences in the single
+  scenarios, so that \code{paired} is always \code{TRUE}, and
+  \code{se_independent} is the standard error for designs that are simulated
+  over different scenarios. With \code{paired = TRUE} in
+  \code{\link{sim_random_scenarios}}, the designs treat the same simulated
+  patients as well.
 }
 \examples{
 # How much does a stricter elimination rule change the BOIN design?
@@ -123,5 +135,6 @@ Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
 }
 \seealso{
 \code{\link{oc_compare}}, \code{\link{oc_scenarios}},
-  \code{\link{print.oc_difference}}, \code{\link{plot.oc_difference}}
+  \code{\link{sim_random_scenarios}}, \code{\link{print.oc_difference}},
+  \code{\link{plot.oc_difference}}
 }

@@ -8,6 +8,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "comb_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -31,7 +32,7 @@ IntegerVector trial_dims(int n_trials, int n_rows, int n_cols) {
 
 // [[Rcpp::export]]
 List comb_boin_simulate_cpp(int n_trials,
-                            NumericVector p_true,
+                            NumericMatrix p_true,
                             int n_rows,
                             int n_cols,
                             IntegerVector cohort_size,
@@ -54,7 +55,9 @@ List comb_boin_simulate_cpp(int n_trials,
 
   const int n_cells = n_rows * n_cols;
 
-  const std::vector<double> p(p_true.begin(), p_true.end());
+  std::vector<double> p;
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, p);
   const std::vector<int> cs(cohort_size.begin(), cohort_size.end());
   const std::vector<int> be(b_esc.begin(), b_esc.end());
   const std::vector<int> bd(b_deesc.begin(), b_deesc.end());
@@ -73,6 +76,7 @@ List comb_boin_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     simfastboin::comb_simulate_one(p, n_rows, n_cols, cs, start_row - 1,

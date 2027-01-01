@@ -203,6 +203,13 @@
 #'     \item{\code{\link{oc_difference}}}{Differences between designs with their Monte Carlo errors, for designs simulated on the same patients (\code{paired = TRUE}, Sweeting et al., 2025) or on independent ones, with print and plot methods.}
 #'   }
 #'
+#' @section Simulation over random scenarios:
+#'   \describe{
+#'     \item{\code{\link{random_tox_scenarios}}}{Many scenarios of DLT probabilities, generated at random, with print and plot methods.}
+#'     \item{\code{\link{random_tox_resp_scenarios}}}{The same for DLT and response probabilities.}
+#'     \item{\code{\link{sim_random_scenarios}}}{Operating characteristics of any design of the package over many scenarios in one call, with print and plot methods; several results go to \code{\link{oc_compare}} and \code{\link{oc_difference}}.}
+#'   }
+#'
 #' @references
 #'   Liu S. and Yuan, Y. (2015). Bayesian Optimal Interval Designs for Phase I Clinical
 #'   Trials. Journal of the Royal Statistical Society: Series C, 64, 507-523.
@@ -363,3 +370,7 @@ globalVariables(c("n_resp", "cell_size", "shade", "region", "position",
 # plot.oc_results(), plot.oc_compare() and plot.oc_difference().
 globalVariables(c("dose", "value", "series", "p_true", "design", "scenario",
                   "difference", "lower", "upper", "from_bottom"))
+
+# Column name of the data frame built inside plot.random_scenarios(), beside
+# those of the previous list, which plot.random_oc() uses as well.
+globalVariables("curve")

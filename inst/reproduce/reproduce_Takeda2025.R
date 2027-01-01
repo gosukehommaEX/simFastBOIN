@@ -34,13 +34,20 @@
 # probability above 0.30. PCA and PTA are ratios of the total numbers of
 # patients over all trials, as in bfboinet.
 #
+# Table 3 and Table S8 (suspend = 0.5 for BF-BOIN-ET-A) are averages over
+# random scenarios with 4, 5 or 6 doses, 10,000 for each level of the OD. The
+# scenarios come from random_tox_resp_scenarios(), which follows the algorithm
+# of Section 3.3 step by step, and sim_random_scenarios() simulates one trial in
+# each. The published averages are not reproduced, while the cells of the fixed
+# scenarios are. The program for the random scenarios has not been published.
+#
 # The article rounds to one decimal, so a cell is judged PASS when it lies
 # within four standard errors (of the difference between two independent
 # simulations) plus 0.05 for the rounding, and FAIL otherwise.
 #
 # The scenarios and the published values were extracted from the text of the
-# article (Tables 1 and 2) and of its Supporting Information (Table S1); the
-# boldface of Table S1 was read from the rendered page.
+# article (Tables 1 to 3) and of its Supporting Information (Tables S1 and
+# S8); the boldface of Table S1 was read from the rendered page.
 #
 # Usage, from the package root:
 #
@@ -240,13 +247,90 @@ reproduce_takeda2025_tables <- function(n_trials = 10000, seed = 2025) {
   out
 }
 
+# Rows of Table 3 and of Table S8 (PCS, PCA, PTS, PTA, N, Dur) for 4, 5 and 6
+# doses.
+takeda2025_random_tables <- function() {
+  list(
+    "Table 3 (30 days)" = list(
+      "BF-BOIN-ET-C" = rbind(c(49.1, 33.5, 0.1, 1.0, 25.4, 12.6),
+                             c(41.4, 27.1, 0.5, 1.5, 28.7, 13.7),
+                             c(35.4, 22.1, 0.7, 1.4, 31.2, 14.7)),
+      "BF-BOIN-ET-A" = rbind(c(46.4, 29.0, 0.1, 2.9, 25.1, 9.5),
+                             c(40.5, 24.3, 0.1, 2.6, 28.9, 11.0),
+                             c(35.8, 20.6, 0.1, 1.9, 33.3, 12.4))
+    ),
+    "Table 3 (60 days)" = list(
+      "BF-BOIN-ET-C" = rbind(c(48.4, 33.5, 0.1, 1.0, 25.4, 13.5),
+                             c(41.5, 27.1, 0.6, 1.5, 28.6, 14.6),
+                             c(35.2, 22.2, 0.7, 1.4, 31.1, 15.5)),
+      "BF-BOIN-ET-A" = rbind(c(46.0, 29.1, 0.1, 2.9, 25.1, 10.4),
+                             c(40.0, 24.4, 0.1, 2.6, 29.0, 11.9),
+                             c(35.5, 20.7, 0.2, 1.9, 33.4, 13.4))
+    ),
+    "Table S8 (30 days)" = list(
+      "BF-BOIN-ET-A" = rbind(c(47.6, 30.4, 0.5, 4.2, 27.8, 9.9),
+                             c(40.1, 24.8, 0.5, 3.1, 29.3, 10.6),
+                             c(35.3, 21.1, 0.5, 2.5, 32.2, 11.6))
+    ),
+    "Table S8 (60 days)" = list(
+      "BF-BOIN-ET-A" = rbind(c(48.3, 30.2, 0.5, 4.3, 27.8, 10.8),
+                             c(40.6, 24.6, 0.4, 3.2, 29.4, 11.4),
+                             c(36.0, 20.8, 0.4, 2.5, 31.8, 12.4))
+    )
+  )
+}
+
+reproduce_takeda2025_random <- function(n_scenarios = 10000, seed = 2025) {
+  pub <- takeda2025_random_tables()
+  metrics <- c("pct_correct", "pct_patients_correct", "pct_overdose_selected",
+               "pct_patients_overdose", "total_n_pts", "duration")
+  rows <- list()
+  for (n_doses in 4:6) {
+    # n_scenarios for each level of the OD, as in the article
+    scenarios <- random_tox_resp_scenarios(
+      n_scenarios = n_scenarios * n_doses, n_doses = n_doses, target = 0.30,
+      target_resp = 0.25, seed = seed + n_doses
+    )
+    for (tb in names(pub)) {
+      for (design in names(pub[[tb]])) {
+        suspend <- if (design == "BF-BOIN-ET-C") 0 else
+          if (startsWith(tb, "Table 3")) 0.33 else 0.5
+        oc <- sim_random_scenarios(
+          sim_bf_boin_et, scenarios, target = 0.30, target_resp = 0.25,
+          n_cohort = 10, cohort_size = 3, window = 1,
+          resp_window = if (grepl("30 days", tb)) 1 else 2, accrual_rate = 3,
+          resp_cor = 0.2, n_earlystop = 12, n_elimination = 6,
+          suspend = suspend, cutoff_eli = 0.95, cutoff_eli_resp = 0.90,
+          overdose_cutoff = 0.30, seed = seed
+        )
+        factor_se <- sqrt(1 + n_scenarios / 10000)
+        rows[[length(rows) + 1L]] <- data.frame(
+          item = paste(n_doses, "doses"), table = tb, design = design,
+          quantity = c("PCS", "PCA", "PTS", "PTA", "N", "Dur"),
+          published = pub[[tb]][[design]][n_doses - 3L, ],
+          reproduced = unlist(oc$oc[1L, metrics]),
+          tolerance = 4 * factor_se * unlist(oc$se[1L, metrics]) + 0.05,
+          stringsAsFactors = FALSE
+        )
+      }
+    }
+  }
+  out <- do.call(rbind, rows)
+  rownames(out) <- NULL
+  out
+}
+
 run_reproduce_takeda2025 <- function(n_trials = 10000, seed = 2025,
+                                     n_scenarios = 10000,
                                      out_dir = "inst/reproduce/results") {
   # The functions of the package under development must be loaded.
   if (!exists("sim_bf_boin_et", mode = "function")) {
     stop("run devtools::load_all() from the package root first", call. = FALSE)
   }
-  res <- reproduce_takeda2025_tables(n_trials = n_trials, seed = seed)
+  res <- rbind(
+    reproduce_takeda2025_tables(n_trials = n_trials, seed = seed),
+    reproduce_takeda2025_random(n_scenarios = n_scenarios, seed = seed)
+  )
   res$judgement <- ifelse(abs(res$published - res$reproduced) <=
                             res$tolerance + 1e-12, "PASS", "FAIL")
   res$reproduced <- round(res$reproduced, 2)

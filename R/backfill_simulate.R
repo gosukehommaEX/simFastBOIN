@@ -62,10 +62,10 @@ backfill_simulate <- function(design, target, p_true, p_resp, n_cohort,
   check_scalar_prob(late_fraction, "late_fraction")
   check_scalar_prob(resp_late_fraction, "resp_late_fraction")
   check_scalar_prob(resp_cor, "resp_cor", lower = -1, upper = 1)
-  if (dlt_time == "weibull" && any(p_true >= 1)) {
+  if (dlt_time == "weibull" && any(scenario_rows(p_true) >= 1)) {
     stop("'p_true' must be below 1 when 'dlt_time' is \"weibull\"", call. = FALSE)
   }
-  if (dlt_time == "weibull" && any(p_resp >= 1)) {
+  if (dlt_time == "weibull" && any(scenario_rows(p_resp) >= 1)) {
     stop("'p_resp' must be below 1 when 'dlt_time' is \"weibull\"", call. = FALSE)
   }
   if (!is.null(seed) && (!is.numeric(seed) || length(seed) != 1L ||
@@ -108,8 +108,8 @@ backfill_simulate <- function(design, target, p_true, p_resp, n_cohort,
   res <- backfill_simulate_cpp(
     n_trials = as.integer(n_trials),
     estimate = if (imputation) 1L else 0L,
-    p_true = as.numeric(p_true),
-    p_resp = as.numeric(p_resp),
+    p_true = scenario_rows(p_true),
+    p_resp = scenario_rows(p_resp),
     cohort_size = cohort_size_vec,
     start_dose = as.integer(start_dose),
     n_earlystop = as.integer(n_earlystop),

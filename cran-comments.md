@@ -22,7 +22,8 @@ CRAN. It adds ten designs from eight articles:
 
 Every design now has a decision table or a function that returns the next dose
 of a running trial, with a figure, and a new vignette describes them. Designs
-can also be simulated on the same patients.
+can also be simulated on the same patients, and over many scenarios generated
+at random in one call, which another new vignette shows.
 
 No function has been removed. Existing functions keep their results for the
 same seed, except for a few corrected rules of the designs with backfilling
@@ -30,7 +31,8 @@ and of the BOIN-ET family, which change the results of some of the trials
 (NEWS.md, "Corrected rules").
 
 The new engines are compiled code in src/ (bard.cpp, boin_mc.cpp,
-next_dose.cpp, pkboin12.cpp, pop.cpp and two_stage.cpp, with their headers),
+next_dose.cpp, pkboin12.cpp, pop.cpp, random_scenarios.cpp and two_stage.cpp,
+with their headers),
 written in standard C++ with Rcpp as before. There are no new dependencies.
 The DESCRIPTION cites the new articles by DOI.
 

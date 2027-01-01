@@ -45,11 +45,13 @@ gboin_et_check_resp <- function(p_resp_grade, score_resp, n_doses) {
          "'p_resp_grade', not all zero", call. = FALSE)
   }
   score_norm <- as.numeric(score_resp) / max(score_resp)
+  cum_rows <- scenario_cum_rows(p_resp_grade)
   p_resp_grade <- unname(p_resp_grade)
   cum_prob <- apply(p_resp_grade, 2L, function(p) rev(cumsum(rev(p))))
   list(
     score_norm = score_norm,
     p_resp = as.numeric(colSums(p_resp_grade * score_norm)),
-    cum_prob = cum_prob
+    cum_prob = cum_prob,
+    cum_rows = cum_rows
   )
 }

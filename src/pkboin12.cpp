@@ -5,6 +5,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "pkboin12_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -73,9 +74,13 @@ simfastboin::Pk12Design make_pk12(const List& x) {
 List pkboin12_simulate_cpp(int n_trials, List design, List pk_part,
                            List timing,
                            double paired_key) {
-  const simfastboin::Pk12Design pk = make_pk12(pk_part);
+  simfastboin::TruthRows truth(n_trials);
+  simfastboin::Pk12Design pk = make_pk12(pk_part);
+  truth.bind(as<NumericMatrix>(pk_part["pk_true"]), pk.pk_true);
   simfastboin::Tb12Design des;
   des.b12 = make_pk12_b12(design);
+  truth.bind(as<NumericMatrix>(design["p_true"]), des.b12.p_true);
+  truth.bind(as<NumericMatrix>(design["p_resp"]), des.b12.p_resp);
   des.target = as<double>(design["target"]);
   des.target_resp = as<double>(design["target_resp"]);
   des.cutoff_eli = as<double>(design["cutoff_eli"]);
@@ -91,10 +96,7 @@ List pkboin12_simulate_cpp(int n_trials, List design, List pk_part,
     tm.accrual_rate = as<double>(timing["accrual_rate"]);
     tm.arrival = as<int>(timing["arrival"]);
     tm.event_time = as<int>(timing["event_time"]);
-    tm.shape_t = pk12_numbers(timing, "shape_t");
-    tm.scale_t = pk12_numbers(timing, "scale_t");
-    tm.shape_e = pk12_numbers(timing, "shape_e");
-    tm.scale_e = pk12_numbers(timing, "scale_e");
+    simfastboin::bind_timing(truth, timing, tm);
     tm.min_share = as<double>(timing["min_completed_share"]);
   }
 
@@ -117,6 +119,7 @@ List pkboin12_simulate_cpp(int n_trials, List design, List pk_part,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     if (tite) {
       simfastboin::pk12_simulate_tite_one(des, pk, tm, rng, pb, pts, nn, yy,
                                           xx, zz, res);

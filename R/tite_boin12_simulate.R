@@ -217,9 +217,11 @@ tite_boin12_simulate <- function(target, target_resp, p_true, p_resp,
   }
   boin_et_check_timing(window, resp_window, accrual_rate, late_fraction,
                        resp_late_fraction)
-  par_t <- boin_et_event_params(p_true, window, late_fraction, event_time,
+  par_t <- boin_et_event_params(scenario_rows(p_true), window,
+                                late_fraction, event_time,
                                 "p_true")
-  par_e <- boin_et_event_params(p_resp, resp_window, resp_late_fraction,
+  par_e <- boin_et_event_params(scenario_rows(p_resp), resp_window,
+                                resp_late_fraction,
                                 event_time, "p_resp")
   des <- boin12_check_design(target, target_resp, p_saf = p_saf,
                              p_tox = p_tox, psi00 = psi00, psi11 = psi11,
@@ -230,11 +232,7 @@ tite_boin12_simulate <- function(target, target_resp, p_true, p_resp,
   max_total_pts <- sum(cohort_size_vec)
   if (!is.null(n_earlystop)) check_count(n_earlystop, "n_earlystop", 1L)
 
-  if (resp_cor_type == "binary") {
-    link <- boin_et_resp_link(p_true, p_resp, resp_cor)
-  } else {
-    link <- list(q0 = rep(0, n_doses), q1 = rep(0, n_doses))
-  }
+  link <- scenario_link(p_true, p_resp, resp_cor, resp_cor_type)
 
   if (!is.null(seed)) {
     old_seed <- get_random_seed()
@@ -244,10 +242,10 @@ tite_boin12_simulate <- function(target, target_resp, p_true, p_resp,
 
   res <- tite_boin12_simulate_cpp(
     n_trials = as.integer(n_trials),
-    p_true = as.numeric(p_true),
-    p_resp = as.numeric(p_resp),
-    q0 = as.numeric(link$q0),
-    q1 = as.numeric(link$q1),
+    p_true = scenario_rows(p_true),
+    p_resp = scenario_rows(p_resp),
+    q0 = link$q0,
+    q1 = link$q1,
     cor_type = if (resp_cor_type == "binary") 1L else 0L,
     resp_cor = as.numeric(resp_cor),
     cohort_size = cohort_size_vec,

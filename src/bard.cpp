@@ -5,6 +5,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "bard_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -34,6 +35,8 @@ List bard_stage2_cpp(IntegerVector n_outcome, IntegerVector mtd,
                      double stream_seed, double paired_key) {
   simfastboin::BardDesign des;
   bard_rules(rules, des);
+  const int n_trials = mtd.size();
+  simfastboin::TruthRows truth(n_trials);
   des.n_doses = as<int>(stage2["n_doses"]);
   des.n2 = as<int>(stage2["n2"]);
   des.combine = as<bool>(stage2["combine"]);
@@ -42,16 +45,15 @@ List bard_stage2_cpp(IntegerVector n_outcome, IntegerVector mtd,
   des.n_factors = as<int>(stage2["n_factors"]);
   des.balanced = as<std::vector<int> >(stage2["balanced"]);
   des.profile_cum = as<std::vector<double> >(stage2["profile_cum"]);
-  des.cum_resp = as<std::vector<double> >(stage2["cum_resp"]);
-  des.cum_no_resp = as<std::vector<double> >(stage2["cum_no_resp"]);
-  des.p_resp = as<std::vector<double> >(stage2["p_resp"]);
-  des.p_dlt_resp = as<std::vector<double> >(stage2["p_dlt_resp"]);
-  des.p_dlt_no_resp = as<std::vector<double> >(stage2["p_dlt_no_resp"]);
+  truth.bind(as<NumericMatrix>(stage2["cum_resp"]), des.cum_resp);
+  truth.bind(as<NumericMatrix>(stage2["cum_no_resp"]), des.cum_no_resp);
+  truth.bind(as<NumericMatrix>(stage2["p_resp"]), des.p_resp);
+  truth.bind(as<NumericMatrix>(stage2["p_dlt_resp"]), des.p_dlt_resp);
+  truth.bind(as<NumericMatrix>(stage2["p_dlt_no_resp"]), des.p_dlt_no_resp);
   des.accrual = as<int>(stage2["accrual"]);
   des.accrual_rate = as<double>(stage2["accrual_rate"]);
   des.follow_up = as<double>(stage2["follow_up"]);
 
-  const int n_trials = mtd.size();
   const int n_doses = des.n_doses;
   const int n_out = simfastboin::BARD_OUTCOMES;
   IntegerMatrix n_new(n_trials, n_doses), new_tox(n_trials, n_doses),
@@ -74,6 +76,7 @@ List bard_stage2_cpp(IntegerVector n_outcome, IntegerVector mtd,
     if (t % 1000 == 0) checkUserInterrupt();
     if (mtd[t] == NA_INTEGER) continue;
     rng.start_trial(t);
+    truth.load(t);
     for (int j = 0; j < n_doses; ++j) {
       for (int h = 0; h < n_out; ++h) {
         stage1[j * n_out + h] = n_outcome[t + n_trials * (j + n_doses * h)];

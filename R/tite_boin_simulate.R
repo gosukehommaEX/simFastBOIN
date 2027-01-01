@@ -252,7 +252,7 @@ tite_boin_simulate <- function(target, p_true, n_cohort, cohort_size,
   prior_weights <- prior_weights / sum(prior_weights)
   # Equal weights take the unweighted computation of STFT in the engine.
   weighted <- any(abs(prior_weights - 1 / 3) > 1e-12)
-  if (dlt_time == "weibull" && any(p_true >= 1)) {
+  if (dlt_time == "weibull" && any(scenario_rows(p_true) >= 1)) {
     stop("'p_true' must be below 1 when 'dlt_time' is \"weibull\"", call. = FALSE)
   }
   if (!is.null(seed) && (!is.numeric(seed) || length(seed) != 1L ||
@@ -291,7 +291,7 @@ tite_boin_simulate <- function(target, p_true, n_cohort, cohort_size,
 
   res <- tite_boin_simulate_cpp(
     n_trials = as.integer(n_trials),
-    p_true = as.numeric(p_true),
+    p_true = scenario_rows(p_true),
     cohort_size = cohort_size_vec,
     start_dose = as.integer(start_dose),
     n_earlystop = as.integer(n_earlystop),

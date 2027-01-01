@@ -4,12 +4,13 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "tite_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
 // [[Rcpp::export]]
 List tite_boin_simulate_cpp(int n_trials,
-                            NumericVector p_true,
+                            NumericMatrix p_true,
                             IntegerVector cohort_size,
                             int start_dose,
                             int n_earlystop,
@@ -38,9 +39,11 @@ List tite_boin_simulate_cpp(int n_trials,
                             double stream_seed,
                             double paired_key) {
 
-  const int n_doses = p_true.size();
+  const int n_doses = p_true.ncol();
 
-  const std::vector<double> p(p_true.begin(), p_true.end());
+  std::vector<double> p;
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, p);
   const std::vector<int> cs(cohort_size.begin(), cohort_size.end());
   const std::vector<int> be(b_esc.begin(), b_esc.end());
   const std::vector<int> bd(b_deesc.begin(), b_deesc.end());
@@ -48,10 +51,13 @@ List tite_boin_simulate_cpp(int n_trials,
   const std::vector<double> pw(prior_weights.begin(), prior_weights.end());
 
   std::vector<simfastboin::DltTimeModel> models(n_doses);
-  for (int j = 0; j < n_doses; ++j) {
-    models[j] = simfastboin::make_dlt_time_model(dlt_time, p[j], window,
-                                                 late_fraction);
-  }
+  auto set_models = [&]() {
+    for (int j = 0; j < n_doses; ++j) {
+      models[j] = simfastboin::make_dlt_time_model(dlt_time, p[j], window,
+                                                   late_fraction);
+    }
+  };
+  set_models();
 
   IntegerMatrix n_pts(n_trials, n_doses);
   IntegerMatrix n_tox(n_trials, n_doses);
@@ -70,6 +76,7 @@ List tite_boin_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    if (truth.load(t)) set_models();
     int used = 0, code = 0, susp = 0;
     double dur = 0.0, susp_time = 0.0;
     simfastboin::simulate_tite_one(p, cs, start_dose, n_earlystop,

@@ -352,6 +352,20 @@ reference:
   - oc_difference
   - print.oc_difference
   - plot.oc_difference
+- title: Simulation over random scenarios
+  desc: >
+    Scenarios generated at random, and any design of the package over thousands
+    of them in one call. The results of several designs go to oc_compare() and
+    oc_difference().
+  contents:
+  - random_tox_scenarios
+  - random_tox_resp_scenarios
+  - as.list.random_scenarios
+  - print.random_scenarios
+  - plot.random_scenarios
+  - sim_random_scenarios
+  - print.random_oc
+  - plot.random_oc
 
 articles:
 - title: Articles
@@ -364,6 +378,7 @@ articles:
   - simFastBOIN-boin-et
   - simFastBOIN-boin12
   - simFastBOIN-comparison
+  - simFastBOIN-random-scenarios
   - simFastBOIN-next-dose
 - title: How the package is checked
   navbar: ~

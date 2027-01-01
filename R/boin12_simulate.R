@@ -280,11 +280,7 @@ boin12_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
 
   adm <- boin12_admissible_table(target, target_resp, cutoff_eli,
                                  cutoff_eli_resp, max_total_pts)
-  if (resp_cor_type == "binary") {
-    link <- boin_et_resp_link(p_true, p_resp, resp_cor)
-  } else {
-    link <- list(q0 = rep(0, n_doses), q1 = rep(0, n_doses))
-  }
+  link <- scenario_link(p_true, p_resp, resp_cor, resp_cor_type)
 
   if (!is.null(seed)) {
     old_seed <- get_random_seed()
@@ -294,10 +290,10 @@ boin12_simulate <- function(target, target_resp, p_true, p_resp, n_cohort,
 
   res <- boin12_simulate_cpp(
     n_trials = as.integer(n_trials),
-    p_true = as.numeric(p_true),
-    p_resp = as.numeric(p_resp),
-    q0 = as.numeric(link$q0),
-    q1 = as.numeric(link$q1),
+    p_true = scenario_rows(p_true),
+    p_resp = scenario_rows(p_resp),
+    q0 = link$q0,
+    q1 = link$q1,
     cor_type = if (resp_cor_type == "binary") 1L else 0L,
     resp_cor = as.numeric(resp_cor),
     cohort_size = cohort_size_vec,

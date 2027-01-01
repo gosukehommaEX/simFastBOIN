@@ -10,8 +10,17 @@
 [![Codecov test coverage](https://codecov.io/gh/gosukehommaEX/simFastBOIN/graph/badge.svg)](https://app.codecov.io/gh/gosukehommaEX/simFastBOIN)
 <!-- badges: end -->
 
+<!-- development notice: start (remove before the CRAN submission) -->
+> **This is the development version of simFastBOIN (2.3.0.9000).** It is on the
+> way to the next release, and new functions may still change. The released
+> version is 2.3.0, on
+> [CRAN](https://CRAN.R-project.org/package=simFastBOIN), with its documentation
+> at <https://gosukehommaex.github.io/simFastBOIN/>. The documentation of the
+> development version is at <https://gosukehommaex.github.io/simFastBOIN/dev/>.
+<!-- development notice: end -->
+
 Simulation tools for Bayesian optimal interval (BOIN) designs in phase I
-dose-finding trials. The documentation, with the eight vignettes, is also
+dose-finding trials. The documentation, with the nine vignettes, is also
 available at <https://gosukehommaex.github.io/simFastBOIN/>, with a
 [cheat sheet](https://gosukehommaex.github.io/simFastBOIN/cheatsheet/simFastBOIN_cheatsheet.html)
 of the functions and articles on
@@ -111,7 +120,7 @@ where one exists, with a reference implementation in another R package, and
 its engine agrees trial by trial with a separate implementation in Python;
 the sections below give the results.
 
-Version 2.4.0 adds ten more. The PoP design of Fu, Zhou and Lee
+The development version adds ten more. The PoP design of Fu, Zhou and Lee
 (2025) decides from a predictive Bayes factor in the place of a fixed interval
 (`sim_pop()`). The BOIN-CS design of Chen, Zhou et
 al. (2026) runs the drug-combination design on selected combinations of the
@@ -134,7 +143,7 @@ the MTD and the dose below it (`sim_bard()`). MAB-BOIN (Kojima and Takeda,
 chooses from the responses so far (`sim_mab_boin()`). They are checked in the
 same way.
 
-Version 2.4.0 also serves the conduct of a trial with every design.
+The development version also serves the conduct of a trial with every design.
 Where the decisions fit in a table, there is a function for it, with a figure
 for a protocol or a presentation: `plot()` takes the decision tables and
 boundaries of iBOIN, gBOIN, PoP, BOIN-ET, iBOIN-ET, gBOIN-ET, TITE-BOIN-ET,
@@ -147,11 +156,17 @@ For every design but the waterfall design, `oc_scenarios()`, `oc_results()`
 and `oc_compare()` set the operating characteristics of several designs and
 scenarios side by side and judge them against the true MTDs and OBDs, with
 `print()` and `plot()` methods; `vignette("simFastBOIN-comparison")` applies
-them to every family of designs. With `paired = TRUE`, new in version
-2.4.0, the simulation functions treat the same simulated patients in every
+them to every family of designs. With `paired = TRUE`, new in the development
+version, the simulation functions treat the same simulated patients in every
 design, the potential outcome simulation of Sweeting et al. (2025), and
 `oc_difference()` estimates the difference between similar designs from far
 fewer trials.
+
+Many articles compare designs on average over thousands of scenarios generated
+at random. `random_tox_scenarios()` and `random_tox_resp_scenarios()` generate
+such scenarios, and `sim_random_scenarios()` simulates any design of the package
+over all of them in one call, which takes little longer than the simulation of
+one scenario; see `vignette("simFastBOIN-random-scenarios")`.
 
 ## Installation
 
@@ -530,6 +545,14 @@ sim_comb_boin(
 | `oc_results()` | Results of several designs and scenarios in one long table |
 | `oc_compare()` | Several designs judged against the true doses: correct selection, overdosing, sample size |
 | `oc_difference()` | Differences between designs with their Monte Carlo errors, most precise for designs simulated with `paired = TRUE` |
+
+**Simulation over random scenarios**
+
+| Function | Purpose |
+|---|---|
+| `random_tox_scenarios()` | Many scenarios of DLT probabilities generated at random |
+| `random_tox_resp_scenarios()` | The same with response probabilities |
+| `sim_random_scenarios()` | Operating characteristics of any design over many scenarios in one call; the results go to `oc_compare()` and `oc_difference()` |
 
 ## Design options
 
@@ -1463,6 +1486,51 @@ How the implementation is checked:
 
 See `vignette("simFastBOIN-comparison")`.
 
+## Simulation over random scenarios
+
+The results of a comparison depend on the scenarios that somebody has chosen.
+Averages over many random scenarios, in which every dose is the correct one
+equally often, do not have this weakness.
+
+```r
+scenarios <- random_tox_scenarios(n_scenarios = 10000, n_doses = 5,
+                                  target = 0.30)
+boin <- sim_random_scenarios(sim_boin, scenarios, target = 0.30,
+                             n_cohort = 10, cohort_size = 3)
+pop <- sim_random_scenarios(sim_pop, scenarios, target = 0.30,
+                            n_cohort = 10, cohort_size = 3)
+three <- sim_random_scenarios(oc_3p3, scenarios)
+boin
+comparison <- oc_compare(BOIN = boin, PoP = pop, "3+3" = three)
+comparison
+plot(comparison)
+```
+
+`random_tox_scenarios()` has the pseudo-uniform algorithm of Clertant and
+O'Quigley (2017) and the algorithm of Paoletti et al. (2004) in the form of Liu
+and Yuan (2015). `random_tox_resp_scenarios()` follows Takeda et al. (2025), for
+designs that select an optimal biological dose. For the designs with
+toxicity grades, pharmacokinetic outcomes or two drugs,
+`sim_random_scenarios()` takes a list of scenarios.
+
+How the implementation is checked:
+
+* For every simulation function, the trials agree one by one with those of one
+  call per scenario.
+* The generated probabilities agree in distribution with separate programs in
+  Python that follow the descriptions in the articles.
+* `inst/reproduce/reproduce_Liu2015.R` reproduces 16 of the 18 averages of the
+  BOIN design in Table 3 of Liu and Yuan (2015); the other two belong to
+  scenarios whose settings the article does not give completely.
+  `inst/reproduce/reproduce_Fu2025.R` reproduces all 282 averages of Tables 2
+  and A2 of Fu, Zhou and Lee (2025).
+* `inst/reproduce/reproduce_Takeda2025.R` does not reproduce the averages of
+  Tables 3 and S8 of Takeda et al. (2025): 99 of the 108 values differ. The
+  program for these scenarios has not been published. The values of the fixed
+  scenarios of the article are reproduced.
+
+See `vignette("simFastBOIN-random-scenarios")`.
+
 ## Why the trials stop
 
 `boin_simulate()` records a reason for every trial, and `sim_boin()` reports the
@@ -1558,6 +1626,12 @@ Bayesian Optimal Interval Designs. *Journal of Statistical Software*, 94(13),
 Fu, C., Zhou, S. and Lee, J. J. (2025). Posterior Predictive Design for Phase I
 Clinical Trials. *Journal of the American Statistical Association*, 120(552),
 2646-2657.
+
+Clertant, M. and O'Quigley, J. (2017). Semiparametric Dose Finding Methods.
+*Journal of the Royal Statistical Society: Series B*, 79, 1487-1508.
+
+Paoletti, X., O'Quigley, J. and Maccario, J. (2004). Design Efficiency in Dose
+Finding Studies. *Computational Statistics and Data Analysis*, 45, 197-214.
 
 Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential Outcome
 Simulation for Efficient Head-to-Head Comparison of Adaptive Dose-Finding

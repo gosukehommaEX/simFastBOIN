@@ -238,6 +238,15 @@ Tools for designing and evaluating phase I dose-finding trials that use the
   }
 }
 
+\section{Simulation over random scenarios}{
+
+  \describe{
+    \item{\code{\link{random_tox_scenarios}}}{Many scenarios of DLT probabilities, generated at random, with print and plot methods.}
+    \item{\code{\link{random_tox_resp_scenarios}}}{The same for DLT and response probabilities.}
+    \item{\code{\link{sim_random_scenarios}}}{Operating characteristics of any design of the package over many scenarios in one call, with print and plot methods; several results go to \code{\link{oc_compare}} and \code{\link{oc_difference}}.}
+  }
+}
+
 \references{
 Liu S. and Yuan, Y. (2015). Bayesian Optimal Interval Designs for Phase I Clinical
   Trials. Journal of the Royal Statistical Society: Series C, 64, 507-523.

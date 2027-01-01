@@ -6,6 +6,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "two_stage_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -86,8 +87,9 @@ List two_stage_simulate_cpp(int n_trials, List design, List timing,
 
   simfastboin::TwoStageDesign des;
   simfastboin::BfEtDesign& bf = des.bf;
-  bf.p_true = as<std::vector<double> >(design["p_true"]);
-  bf.p_resp = as<std::vector<double> >(design["p_resp"]);
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(as<NumericMatrix>(design["p_true"]), bf.p_true);
+  truth.bind(as<NumericMatrix>(design["p_resp"]), bf.p_resp);
   bf.resp_cor = as<double>(design["resp_cor"]);
   bf.start_dose = as<int>(design["start_dose"]);
   bf.lambda1 = as<double>(design["lambda1"]);
@@ -121,10 +123,7 @@ List two_stage_simulate_cpp(int n_trials, List design, List timing,
   tm.accrual_rate = as<double>(timing["accrual_rate"]);
   tm.arrival = as<int>(timing["arrival"]);
   tm.event_time = as<int>(timing["event_time"]);
-  tm.shape_t = as<std::vector<double> >(timing["shape_t"]);
-  tm.scale_t = as<std::vector<double> >(timing["scale_t"]);
-  tm.shape_e = as<std::vector<double> >(timing["shape_e"]);
-  tm.scale_e = as<std::vector<double> >(timing["scale_e"]);
+  simfastboin::bind_timing(truth, timing, tm);
   tm.min_share = 0.0;
 
   const int n_doses = static_cast<int>(bf.p_true.size());
@@ -144,6 +143,7 @@ List two_stage_simulate_cpp(int n_trials, List design, List timing,
   simfastboin::TwoStageTrial tr;
   for (int i = 0; i < n_trials; ++i) {
     rng.start_trial(i);
+    truth.load(i);
     simfastboin::simulate_two_stage_one(des, tm, rng, tr);
     const std::vector<int>* const from[] = {
       &tr.n1, &tr.nb, &tr.n2, &tr.y1, &tr.x1, &tr.yy, &tr.xx, &tr.candidate,

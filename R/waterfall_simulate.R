@@ -233,7 +233,7 @@ waterfall_simulate <- function(target, p_true, cohort_size, n_cohort = NULL,
 
   res <- waterfall_simulate_cpp(
     n_trials = as.integer(n_trials),
-    p_true = as.numeric(p_true),
+    p_true = scenario_rows(p_true),
     n_rows = as.integer(n_rows),
     n_cols = as.integer(n_cols),
     n_cohort = n_cohort,

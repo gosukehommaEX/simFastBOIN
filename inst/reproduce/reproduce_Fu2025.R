@@ -29,7 +29,8 @@
 # patients at the lowest dose select no dose. This is n_elimination = 1 in
 # sim_pop(), whose default is 3.
 #
-# The random scenarios follow the algorithm of Section 5.1 of the article. The
+# The random scenarios follow the algorithm of Section 5.1 of the article and
+# come from random_tox_scenarios(); sim_random_scenarios() simulates them. The
 # program of the authors (https://github.com/staceyfu1029/PoP-design, file
 # JASA/code/Skeleton list.R) also asks for a dose with a DLT probability within
 # 0.05 of the target, which the article does not say. This condition is used
@@ -49,7 +50,7 @@
 # published trials) or from the differences between the random scenarios
 # (Tables 2 and A2, 10,000 published scenarios).
 #
-# Usage, from the package root (about seven minutes):
+# Usage, from the package root (less than a minute):
 #
 #   devtools::load_all()
 #   source("inst/reproduce/reproduce_Fu2025.R")
@@ -73,45 +74,25 @@ fu2025_scenarios <- function() {
   )
 }
 
-# Random scenarios, one per row: the number of the MTD is uniform, and
-# uniform DLT probabilities are drawn until the MTD is the one closest to the
-# target.
-fu2025_random <- function(target, n_doses, n_scenarios, seed) {
-  set.seed(seed)
-  t(vapply(seq_len(n_scenarios), function(i) {
-    mtd <- sample(n_doses, 1L)
-    upper <- target +
-      (1 - target) * stats::rbeta(1L, max(n_doses - mtd, 0.5), 1)
-    repeat {
-      p <- sort(stats::runif(n_doses, 0, upper))
-      distance <- abs(p - target)
-      if (which.min(distance) == mtd && min(distance) <= 0.05) return(p)
-    }
-  }, numeric(n_doses)))
-}
-
-# One design with the settings of the article.
-fu2025_design <- function(design, target, p_true, n_max, n_trials, seed,
-                          cutoff = pop_cutoff()) {
+# The arguments of one design with the settings of the article, for one
+# scenario or, with fun = sim_random_scenarios, for many.
+fu2025_design <- function(design, target, n_max, cutoff = pop_cutoff()) {
   if (design == "PoP") {
-    sim_pop(target = target, p_true = p_true, n_cohort = n_max,
-            cohort_size = 1, n_trials = n_trials, titration = TRUE,
-            cutoff_transition = cutoff[["transition"]],
-            cutoff_exclusion = cutoff[["exclusion"]], n_elimination = 1,
-            keep_trials = TRUE, seed = seed)
+    list(target = target, n_cohort = n_max, cohort_size = 1,
+         titration = TRUE, cutoff_transition = cutoff[["transition"]],
+         cutoff_exclusion = cutoff[["exclusion"]], n_elimination = 1)
   } else {
     # No stop for the number of patients at a dose.
-    sim_boin(target = target, p_true = p_true, n_cohort = n_max,
-             cohort_size = 1, n_trials = n_trials, titration = TRUE,
-             n_earlystop = n_max + 1, keep_trials = TRUE, seed = seed)
+    list(target = target, n_cohort = n_max, cohort_size = 1,
+         titration = TRUE, n_earlystop = n_max + 1)
   }
 }
 
 # Percentage of trials with more than 70 percent of the patients above the
-# MTD, in every trial 0 or 100.
-fu2025_risk <- function(oc, mtd, n_max) {
-  above <- seq_along(oc$sel_percent) > mtd
-  100 * (rowSums(oc$trials$n_pts[, above, drop = FALSE]) > 0.7 * n_max)
+# MTD, in every trial 0 or 100. mtd is a number or has one element per trial.
+fu2025_risk <- function(n_pts, mtd, n_max) {
+  above <- col(n_pts) > mtd
+  100 * (rowSums(n_pts * above) > 0.7 * n_max)
 }
 
 fu2025_rows <- function(table, target, setting, design, quantity, published,
@@ -142,9 +123,14 @@ fu2025_table1 <- function(tab) {
 fu2025_scenario <- function(tab, n_trials, seed, n_pub = 20000) {
   p_true <- fu2025_scenarios()[[tab$setting[1L]]]
   target <- tab$target[1L]
-  oc <- fu2025_design(tab$design[1L], target, p_true, 36, n_trials, seed)
+  simulate <- if (tab$design[1L] == "PoP") sim_pop else sim_boin
+  oc <- do.call(simulate, c(
+    list(p_true = p_true, n_trials = n_trials, keep_trials = TRUE,
+         seed = seed),
+    fu2025_design(tab$design[1L], target, 36)
+  ))
   # The article counts 0.25 as the MTD for the target 0.20, too.
-  risk <- fu2025_risk(oc, which(p_true == 0.25), 36)
+  risk <- fu2025_risk(oc$trials$n_pts, which(p_true == 0.25), 36)
   reproduced <- c(oc$sel_percent, oc$percent_no_mtd, mean(risk),
                   oc$n_pts_dose)
   p <- (tab$published[1:8] + reproduced[1:8]) / 200
@@ -158,21 +144,28 @@ fu2025_scenario <- function(tab, n_trials, seed, n_pub = 20000) {
 fu2025_average <- function(tab, scenarios, n_max, cutoff, n_trials, seed,
                            n_pub = 10000) {
   target <- tab$target[1L]
-  each <- vapply(seq_len(nrow(scenarios)), function(i) {
-    p_true <- scenarios[i, ]
-    mtd <- which.min(abs(p_true - target))
-    oc <- fu2025_design(tab$design[1L], target, p_true, n_max, n_trials,
-                        seed + i, cutoff)
-    c(oc$sel_percent[[mtd]], 100 * oc$n_pts_dose[[mtd]] / n_max,
-      mean(fu2025_risk(oc, mtd, n_max)),
-      sum(oc$sel_percent[seq_along(p_true) > mtd]), oc$total_n_pts)
-  }, numeric(5L))
+  simulate <- if (tab$design[1L] == "PoP") sim_pop else sim_boin
+  oc <- do.call(sim_random_scenarios, c(
+    list(design = simulate, scenarios = scenarios, n_trials = n_trials,
+         keep_trials = TRUE, seed = seed),
+    fu2025_design(tab$design[1L], target, n_max, cutoff)
+  ))
+  # One row per scenario
+  by_scenario <- function(x) colMeans(matrix(x, nrow = n_trials))
+  mtd <- scenarios$mtd[oc$trials$scenario]
+  selected <- oc$trials$selected
+  each <- cbind(
+    oc$by_scenario$pct_correct, 100 * oc$by_scenario$n_pts_correct / n_max,
+    by_scenario(fu2025_risk(oc$trials$n_pts, mtd, n_max)),
+    by_scenario(100 * (!is.na(selected) & selected > mtd)),
+    oc$by_scenario$total_n_pts
+  )
   quantity <- c("PCS (%)", "PCA (%)", "Risk of overdosing (%)", "POS (%)",
                 "Patients")
   k <- match(tab$quantity, quantity)
-  se <- apply(each, 1, stats::sd) * sqrt(1 / nrow(scenarios) + 1 / n_pub)
+  se <- apply(each, 2, stats::sd) * sqrt(1 / nrow(each) + 1 / n_pub)
   fu2025_rows(tab$table, target, tab$setting, tab$design, tab$quantity,
-              tab$published, rowMeans(each)[k], 4 * se[k] + 0.05)
+              tab$published, colMeans(each)[k], 4 * se[k] + 0.05)
 }
 
 # Cutoffs for a setting of Table A2 such as "b1 = 0.2, b2 = 2/3, b3 = 1/6".
@@ -186,8 +179,8 @@ fu2025_cutoff <- function(setting) {
   pop_cutoff(loss[1L], loss[2L], loss[3L])
 }
 
-run_reproduce_fu2025 <- function(n_trials = 50000, n_scenarios = 1000,
-                                 n_trials_random = 100, seed = 123,
+run_reproduce_fu2025 <- function(n_trials = 50000, n_scenarios = 10000,
+                                 n_trials_random = 10, seed = 123,
                                  out_dir = "inst/reproduce/results") {
   # The functions of the package under development must be loaded.
   if (!exists("sim_pop", mode = "function")) {
@@ -214,8 +207,10 @@ run_reproduce_fu2025 <- function(n_trials = 50000, n_scenarios = 1000,
     # The designs and the losses are compared in the same random scenarios.
     id <- paste(n_doses, z$target[1L])
     if (is.null(drawn[[id]])) {
-      drawn[[id]] <- fu2025_random(z$target[1L], n_doses, n_scenarios,
-                                   seed + length(drawn))
+      drawn[[id]] <- random_tox_scenarios(
+        n_scenarios = n_scenarios, n_doses = n_doses, target = z$target[1L],
+        balanced = FALSE, max_distance = 0.05, seed = seed + length(drawn)
+      )
     }
     cutoff <- fu2025_cutoff(if (average) "" else z$setting[1L])
     res[[length(res) + 1L]] <- fu2025_average(z, drawn[[id]], n_max, cutoff,

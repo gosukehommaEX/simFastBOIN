@@ -284,9 +284,11 @@ sim_two_stage_bf_boin_et <- function(target, target_resp, p_true, p_resp,
   check_scalar_prob(resp_cor, "resp_cor", lower = -1, upper = 1)
   boin_et_check_timing(window, resp_window, accrual_rate, late_fraction,
                        resp_late_fraction)
-  par_t <- boin_et_event_params(p_true, window, late_fraction, event_time,
+  par_t <- boin_et_event_params(scenario_rows(p_true), window,
+                                late_fraction, event_time,
                                 "p_true")
-  par_e <- boin_et_event_params(p_resp, resp_window, resp_late_fraction,
+  par_e <- boin_et_event_params(scenario_rows(p_resp), resp_window,
+                                resp_late_fraction,
                                 event_time, "p_resp")
 
   # Only the DLT data exclude a dose in this design.
@@ -304,7 +306,7 @@ sim_two_stage_bf_boin_et <- function(target, target_resp, p_true, p_resp,
   res <- two_stage_simulate_cpp(
     n_trials = as.integer(n_trials),
     design = list(
-      p_true = as.numeric(p_true), p_resp = as.numeric(p_resp),
+      p_true = scenario_rows(p_true), p_resp = scenario_rows(p_resp),
       resp_cor = as.numeric(resp_cor), start_dose = as.integer(start_dose),
       lambda1 = bounds$lambda1, lambda2 = bounds$lambda2, eta1 = bounds$eta1,
       n_elimination = as.integer(n_elimination),

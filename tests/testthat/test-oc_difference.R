@@ -198,3 +198,53 @@ test_that("results that cannot be compared are refused", {
                              truth = oc_scenarios(list(p2), 0.30)),
                "differ between")
 })
+
+test_that("random scenarios are compared scenario by scenario", {
+  sc <- random_tox_scenarios(400, 4, 0.30, seed = 6)
+  run <- function(design, ..., seed = 1, paired = TRUE) {
+    sim_random_scenarios(design, sc, ..., target = 0.30, n_cohort = 6,
+                         cohort_size = 3, seed = seed, paired = paired)
+  }
+  boin <- run(sim_boin)
+  pop <- run(sim_pop)
+  d <- oc_difference(BOIN = boin, PoP = pop, conf_level = 0.90)
+  expect_s3_class(d, "oc_difference")
+  expect_identical(levels(d$scenario),
+                   c("All scenarios", paste("MTD at dose", 1:4)))
+  expect_true(all(d$paired))
+  row <- d[d$scenario == "MTD at dose 2" & d$metric == "pct_correct", ]
+  a <- pop$by_scenario$pct_correct[sc$mtd == 2]
+  b <- boin$by_scenario$pct_correct[sc$mtd == 2]
+  expect_equal(row$difference, mean(a) - mean(b))
+  expect_equal(row$se, sd(a - b) / sqrt(100))
+  expect_equal(row$se_independent, sqrt((var(a) + var(b)) / 100))
+  expect_equal(row$correlation, cor(a, b))
+  expect_equal(row$upper - row$difference, qnorm(0.95) * row$se)
+  # The ratio of the averages, with the delta method
+  row <- d[d$scenario == "All scenarios" &
+             d$metric == "pct_patients_correct", ]
+  part <- function(x) {
+    n <- x$by_scenario$n_pts_correct
+    total <- x$by_scenario$total_n_pts
+    r <- sum(n) / sum(total)
+    list(value = 100 * r, each = 100 * (n - r * total) / mean(total))
+  }
+  expect_equal(row$difference, part(pop)$value - part(boin)$value)
+  expect_equal(row$se,
+               sd(part(pop)$each - part(boin)$each) / sqrt(400))
+
+  # Numbers of trials may differ when the seeds do, and 3+3 is exact.
+  more <- run(sim_boin, n_trials = 3, seed = 2, paired = FALSE)
+  three <- sim_random_scenarios(oc_3p3, sc)
+  d <- oc_difference("3+3" = three, BOIN = boin, More = more, reference = 2)
+  expect_identical(levels(d$design), c("3+3", "More"))
+  expect_true(all(is.na(d$difference[d$metric == "duration"])))
+  expect_error(oc_difference(A = boin, B = run(sim_pop, paired = FALSE)),
+               "same seed but are not paired")
+  expect_error(oc_difference(A = boin), "at least two")
+  expect_error(oc_difference(A = boin, B = pop, reference = "C"),
+               "'reference' must be")
+  expect_error(oc_difference(A = boin, B = pop,
+                             truth = oc_scenarios(as.list(sc, 1:2), 0.30)),
+               "belong in sim_random_scenarios()", fixed = TRUE)
+})

@@ -9,6 +9,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "boin_mc_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -49,8 +50,9 @@ List boin_mc_simulate_cpp(int n_trials, List rules, List design, List timing,
   simfastboin::McDesign des = mc_design(rules);
   des.n_rows = as<int>(design["n_rows"]);
   des.n_cols = as<int>(design["n_cols"]);
-  des.p_true = as<std::vector<double> >(design["p_true"]);
-  des.p_resp = as<std::vector<double> >(design["p_resp"]);
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(as<NumericMatrix>(design["p_true"]), des.p_true);
+  truth.bind(as<NumericMatrix>(design["p_resp"]), des.p_resp);
   des.eta1_mono = as<double>(design["eta1_mono"]);
   des.eta1_comb = as<double>(design["eta1_comb"]);
   simfastboin::BfEtDesign& rule = des.rule;
@@ -71,10 +73,7 @@ List boin_mc_simulate_cpp(int n_trials, List rules, List design, List timing,
   tm.accrual_rate = as<double>(timing["accrual_rate"]);
   tm.arrival = as<int>(timing["arrival"]);
   tm.event_time = as<int>(timing["event_time"]);
-  tm.shape_t = as<std::vector<double> >(timing["shape_t"]);
-  tm.scale_t = as<std::vector<double> >(timing["scale_t"]);
-  tm.shape_e = as<std::vector<double> >(timing["shape_e"]);
-  tm.scale_e = as<std::vector<double> >(timing["scale_e"]);
+  simfastboin::bind_timing(truth, timing, tm);
   tm.min_share = 0.0;
 
   const int n_cells = des.n_rows * des.n_cols;
@@ -88,6 +87,7 @@ List boin_mc_simulate_cpp(int n_trials, List rules, List design, List timing,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     if (t % 1000 == 0) checkUserInterrupt();
     simfastboin::mc_simulate_one(des, rng, trial);
     for (int c = 0; c < n_cells; ++c) {

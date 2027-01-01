@@ -10,18 +10,22 @@
 #'   \code{plot()} methods.
 #'
 #' @param ...
-#'   Design results, named by the design, as for \code{\link{oc_results}}.
+#'   Design results, named by the design, as for \code{\link{oc_results}}, or
+#'   results of \code{\link{sim_random_scenarios}} for the same scenarios.
 #'
 #' @param truth
 #'   The result of \code{\link{oc_scenarios}} for the same scenarios, with the
 #'   same scenario names. The DLT probabilities of every scenario must agree
 #'   with those stored in the results. Designs that select an OBD need
-#'   scenarios with response probabilities.
+#'   scenarios with response probabilities. Results of
+#'   \code{\link{sim_random_scenarios}} know their true doses and need no
+#'   \code{truth}.
 #'
 #' @param overdose_cutoff
 #'   Numeric scalar or \code{NULL}. A dose whose true DLT probability is above
 #'   this value is an overdose. Defaults to \code{NULL}, the \code{tox_limit}
-#'   of \code{truth}.
+#'   of \code{truth}. Results of \code{\link{sim_random_scenarios}} have their
+#'   own value, the same for all designs.
 #'
 #' @return
 #'   A data frame of class \code{c("oc_compare", "data.frame")} with one row
@@ -49,6 +53,10 @@
 #'   when its DLT probability exceeds \code{overdose_cutoff} by more than
 #'   \code{1e-12}.
 #'
+#'   Results of \code{\link{sim_random_scenarios}} give one row per design for
+#'   all scenarios and one for each position of the correct dose, which is the
+#'   true OBD when one of the designs selects an OBD.
+#'
 #' @examples
 #' scen <- list(
 #'   "Scenario 1" = list(p_true = c(0.05, 0.12, 0.27, 0.35, 0.50),
@@ -65,10 +73,19 @@
 #' oc_compare(BOIN12 = boin12, BOIN = boin, truth = truth)
 #'
 #' @seealso \code{\link{oc_scenarios}}, \code{\link{oc_results}},
-#'   \code{\link{print.oc_compare}}, \code{\link{plot.oc_compare}}
+#'   \code{\link{sim_random_scenarios}}, \code{\link{print.oc_compare}},
+#'   \code{\link{plot.oc_compare}}
 #'
 #' @export
 oc_compare <- function(..., truth, overdose_cutoff = NULL) {
+  random <- random_oc_collect(list(...))
+  if (!is.null(random)) {
+    if (!missing(truth) || !is.null(overdose_cutoff)) {
+      stop("'truth' and 'overdose_cutoff' belong in sim_random_scenarios()",
+           call. = FALSE)
+    }
+    return(random_oc_compare(random))
+  }
   if (missing(truth) || !inherits(truth, "oc_scenarios") ||
       is.null(attr(truth, "type"))) {
     stop("'truth' must be the result of oc_scenarios()", call. = FALSE)

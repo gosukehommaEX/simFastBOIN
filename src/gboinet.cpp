@@ -5,32 +5,19 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "gboinet_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
 // beta_cdf(), which the core needs, is defined in comb.cpp with R's
 // incomplete beta function.
 
-namespace {
-
-// Copies a matrix with one row per category and one column per dose into
-// the layout of the core, one block per dose.
-std::vector<double> by_dose(NumericMatrix m) {
-  const int n_cat = m.nrow();
-  const int n_doses = m.ncol();
-  std::vector<double> out(static_cast<std::size_t>(n_doses) * n_cat);
-  for (int j = 0; j < n_doses; ++j) {
-    for (int k = 0; k < n_cat; ++k) out[j * n_cat + k] = m(k, j);
-  }
-  return out;
-}
-
-}  // namespace
-
 // [[Rcpp::export]]
 List gboin_et_simulate_cpp(int n_trials,
                            NumericMatrix cum_tox,
                            NumericMatrix cum_resp,
+                           NumericMatrix tox_rows,
+                           NumericMatrix resp_rows,
                            NumericVector score_tox,
                            NumericVector score_resp,
                            double resp_cor,
@@ -52,8 +39,9 @@ List gboin_et_simulate_cpp(int n_trials,
   const int n_doses = cum_tox.ncol();
 
   simfastboin::GetDesign des;
-  des.cum_tox = by_dose(cum_tox);
-  des.cum_resp = by_dose(cum_resp);
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(tox_rows, des.cum_tox);
+  truth.bind(resp_rows, des.cum_resp);
   des.score_tox.assign(score_tox.begin(), score_tox.end());
   des.score_resp.assign(score_resp.begin(), score_resp.end());
   des.max_tox = simfastboin::max_score(des.score_tox);
@@ -84,6 +72,7 @@ List gboin_et_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     simfastboin::simulate_get_one(des, rng, nn, ct, ce, used, code);

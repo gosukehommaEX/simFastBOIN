@@ -8,6 +8,7 @@
 #include "boinet_core.h"
 #include "tite_boinet_core.h"
 #include "bf_boinet_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -16,7 +17,8 @@ namespace {
 // Simulate the trials of BF-BOIN-ET or of MAB-BOIN and return them as matrices
 // with one row per trial.
 List run_bf_et(const simfastboin::BfEtDesign& des,
-               const simfastboin::EtTiming& tm, int n_trials,
+               const simfastboin::EtTiming& tm,
+               simfastboin::TruthRows& truth, int n_trials,
                double paired_key) {
   const int n_doses = static_cast<int>(des.p_true.size());
   IntegerMatrix n_pts(n_trials, n_doses);
@@ -37,6 +39,7 @@ List run_bf_et(const simfastboin::BfEtDesign& des,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     bool early = false;
@@ -78,10 +81,10 @@ List run_bf_et(const simfastboin::BfEtDesign& des,
 
 // [[Rcpp::export]]
 List boin_et_simulate_cpp(int n_trials,
-                          NumericVector p_true,
-                          NumericVector p_resp,
-                          NumericVector q0,
-                          NumericVector q1,
+                          NumericMatrix p_true,
+                          NumericMatrix p_resp,
+                          NumericMatrix q0,
+                          NumericMatrix q1,
                           int cor_type,
                           double resp_cor,
                           IntegerVector cohort_size,
@@ -96,10 +99,11 @@ List boin_et_simulate_cpp(int n_trials,
                           double paired_key) {
 
   simfastboin::EtDesign des;
-  des.p_true.assign(p_true.begin(), p_true.end());
-  des.p_resp.assign(p_resp.begin(), p_resp.end());
-  des.q0.assign(q0.begin(), q0.end());
-  des.q1.assign(q1.begin(), q1.end());
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.p_true);
+  truth.bind(p_resp, des.p_resp);
+  truth.bind(q0, des.q0);
+  truth.bind(q1, des.q1);
   des.cor_type = cor_type;
   des.resp_cor = resp_cor;
   des.cohort_size.assign(cohort_size.begin(), cohort_size.end());
@@ -111,7 +115,7 @@ List boin_et_simulate_cpp(int n_trials,
   des.resp_ok.assign(resp_ok.begin(), resp_ok.end());
   des.compat = boinet_compatible;
 
-  const int n_doses = p_true.size();
+  const int n_doses = p_true.ncol();
   des.dec_stride = dec_by_dose ? des.dec.size() / n_doses : 0;
 
   IntegerMatrix n_pts(n_trials, n_doses);
@@ -125,6 +129,7 @@ List boin_et_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     simfastboin::simulate_et_one(des, rng, nn, yy, xx, used, code);
@@ -218,19 +223,13 @@ namespace {
 // Event-time settings shared by the time-to-event designs.
 simfastboin::EtTiming make_timing(double window, double resp_window,
                                   double accrual_rate, int arrival,
-                                  int event_time, NumericVector shape_t,
-                                  NumericVector scale_t, NumericVector shape_e,
-                                  NumericVector scale_e, double min_share) {
+                                  int event_time, double min_share) {
   simfastboin::EtTiming tm;
   tm.window = window;
   tm.resp_window = resp_window;
   tm.accrual_rate = accrual_rate;
   tm.arrival = arrival;
   tm.event_time = event_time;
-  tm.shape_t.assign(shape_t.begin(), shape_t.end());
-  tm.scale_t.assign(scale_t.begin(), scale_t.end());
-  tm.shape_e.assign(shape_e.begin(), shape_e.end());
-  tm.scale_e.assign(scale_e.begin(), scale_e.end());
   tm.min_share = min_share;
   return tm;
 }
@@ -239,8 +238,8 @@ simfastboin::EtTiming make_timing(double window, double resp_window,
 
 // [[Rcpp::export]]
 List tite_boin_et_simulate_cpp(int n_trials,
-                               NumericVector p_true,
-                               NumericVector p_resp,
+                               NumericMatrix p_true,
+                               NumericMatrix p_resp,
                                double resp_cor,
                                IntegerVector cohort_size,
                                int start_dose,
@@ -257,16 +256,17 @@ List tite_boin_et_simulate_cpp(int n_trials,
                                double accrual_rate,
                                int arrival,
                                int event_time,
-                               NumericVector shape_t,
-                               NumericVector scale_t,
-                               NumericVector shape_e,
-                               NumericVector scale_e,
+                               NumericMatrix shape_t,
+                               NumericMatrix scale_t,
+                               NumericMatrix shape_e,
+                               NumericMatrix scale_e,
                                double min_completed_share,
                                double paired_key) {
 
   simfastboin::EtDesign des;
-  des.p_true.assign(p_true.begin(), p_true.end());
-  des.p_resp.assign(p_resp.begin(), p_resp.end());
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.p_true);
+  truth.bind(p_resp, des.p_resp);
   des.cor_type = simfastboin::ET_COR_COPULA;
   des.resp_cor = resp_cor;
   des.cohort_size.assign(cohort_size.begin(), cohort_size.end());
@@ -276,11 +276,12 @@ List tite_boin_et_simulate_cpp(int n_trials,
   des.tox_ok.assign(tox_ok.begin(), tox_ok.end());
   des.resp_ok.assign(resp_ok.begin(), resp_ok.end());
   des.compat = boinet_compatible;
-  const simfastboin::EtTiming tm = make_timing(
-    window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t,
-    shape_e, scale_e, min_completed_share);
+  simfastboin::EtTiming tm = make_timing(
+    window, resp_window, accrual_rate, arrival, event_time,
+    min_completed_share);
+  simfastboin::bind_timing(truth, shape_t, scale_t, shape_e, scale_e, tm);
 
-  const int n_doses = p_true.size();
+  const int n_doses = p_true.ncol();
   IntegerMatrix n_pts(n_trials, n_doses);
   IntegerMatrix n_tox(n_trials, n_doses);
   IntegerMatrix n_resp(n_trials, n_doses);
@@ -293,6 +294,7 @@ List tite_boin_et_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     double dur = 0.0;
@@ -320,8 +322,8 @@ List tite_boin_et_simulate_cpp(int n_trials,
 
 // [[Rcpp::export]]
 List bf_boin_et_simulate_cpp(int n_trials,
-                             NumericVector p_true,
-                             NumericVector p_resp,
+                             NumericMatrix p_true,
+                             NumericMatrix p_resp,
                              double resp_cor,
                              IntegerVector cohort_size,
                              int start_dose,
@@ -345,15 +347,16 @@ List bf_boin_et_simulate_cpp(int n_trials,
                              double accrual_rate,
                              int arrival,
                              int event_time,
-                             NumericVector shape_t,
-                             NumericVector scale_t,
-                             NumericVector shape_e,
-                             NumericVector scale_e,
+                             NumericMatrix shape_t,
+                             NumericMatrix scale_t,
+                             NumericMatrix shape_e,
+                             NumericMatrix scale_e,
                              double paired_key) {
 
   simfastboin::BfEtDesign des;
-  des.p_true.assign(p_true.begin(), p_true.end());
-  des.p_resp.assign(p_resp.begin(), p_resp.end());
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.p_true);
+  truth.bind(p_resp, des.p_resp);
   des.resp_cor = resp_cor;
   des.cohort_size.assign(cohort_size.begin(), cohort_size.end());
   des.start_dose = start_dose;
@@ -373,11 +376,11 @@ List bf_boin_et_simulate_cpp(int n_trials,
   des.psi10 = psi10;
   des.psi11 = psi11;
   // The share of finished assessments is a rule of TITE-BOIN-ET only.
-  const simfastboin::EtTiming tm = make_timing(
-    window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t,
-    shape_e, scale_e, 0.0);
+  simfastboin::EtTiming tm = make_timing(
+    window, resp_window, accrual_rate, arrival, event_time, 0.0);
+  simfastboin::bind_timing(truth, shape_t, scale_t, shape_e, scale_e, tm);
 
-  return run_bf_et(des, tm, n_trials, paired_key);
+  return run_bf_et(des, tm, truth, n_trials, paired_key);
 }
 
 // Simulate MAB-BOIN trials: BF-BOIN-ET with the backfill dose chosen by a
@@ -385,8 +388,8 @@ List bf_boin_et_simulate_cpp(int n_trials,
 // 2 Thompson sampling), see mab_choose() in bf_boinet_core.h.
 // [[Rcpp::export]]
 List mab_boin_simulate_cpp(int n_trials,
-                           NumericVector p_true,
-                           NumericVector p_resp,
+                           NumericMatrix p_true,
+                           NumericMatrix p_resp,
                            double resp_cor,
                            IntegerVector cohort_size,
                            int start_dose,
@@ -411,15 +414,16 @@ List mab_boin_simulate_cpp(int n_trials,
                            double accrual_rate,
                            int arrival,
                            int event_time,
-                           NumericVector shape_t,
-                           NumericVector scale_t,
-                           NumericVector shape_e,
-                           NumericVector scale_e,
+                           NumericMatrix shape_t,
+                           NumericMatrix scale_t,
+                           NumericMatrix shape_e,
+                           NumericMatrix scale_e,
                            double paired_key) {
 
   simfastboin::BfEtDesign des;
-  des.p_true.assign(p_true.begin(), p_true.end());
-  des.p_resp.assign(p_resp.begin(), p_resp.end());
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.p_true);
+  truth.bind(p_resp, des.p_resp);
   des.resp_cor = resp_cor;
   des.cohort_size.assign(cohort_size.begin(), cohort_size.end());
   des.start_dose = start_dose;
@@ -444,9 +448,9 @@ List mab_boin_simulate_cpp(int n_trials,
   des.interim_range = interim_range;
   des.require_response = require_response;
   // The share of finished assessments is a rule of TITE-BOIN-ET only.
-  const simfastboin::EtTiming tm = make_timing(
-    window, resp_window, accrual_rate, arrival, event_time, shape_t, scale_t,
-    shape_e, scale_e, 0.0);
+  simfastboin::EtTiming tm = make_timing(
+    window, resp_window, accrual_rate, arrival, event_time, 0.0);
+  simfastboin::bind_timing(truth, shape_t, scale_t, shape_e, scale_e, tm);
 
-  return run_bf_et(des, tm, n_trials, paired_key);
+  return run_bf_et(des, tm, truth, n_trials, paired_key);
 }

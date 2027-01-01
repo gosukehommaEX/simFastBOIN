@@ -5,6 +5,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "tite_boin12_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -62,9 +63,9 @@ simfastboin::Tb12Design make_tb12_design(
 }  // namespace
 
 // [[Rcpp::export]]
-List tite_boin12_simulate_cpp(int n_trials, NumericVector p_true,
-                              NumericVector p_resp, NumericVector q0,
-                              NumericVector q1, int cor_type,
+List tite_boin12_simulate_cpp(int n_trials, NumericMatrix p_true,
+                              NumericMatrix p_resp, NumericMatrix q0,
+                              NumericMatrix q1, int cor_type,
                               double resp_cor, IntegerVector cohort_size,
                               int start_dose, int n_earlystop,
                               bool early_stop_simple, int n_star,
@@ -78,16 +79,24 @@ List tite_boin12_simulate_cpp(int n_trials, NumericVector p_true,
                               int pending, double window,
                               double resp_window, double accrual_rate,
                               int arrival, int event_time,
-                              NumericVector shape_t, NumericVector scale_t,
-                              NumericVector shape_e, NumericVector scale_e,
+                              NumericMatrix shape_t, NumericMatrix scale_t,
+                              NumericMatrix shape_e, NumericMatrix scale_e,
                               double min_completed_share,
                               double paired_key) {
 
-  const simfastboin::Tb12Design des = make_tb12_design(
-    p_true, p_resp, q0, q1, cor_type, resp_cor, cohort_size, start_dose,
-    n_earlystop, early_stop_simple, n_star, n_explore, tie_break,
-    no_candidate, explore_from, lambda_e, lambda_d, psi00, psi11, alpha, beta,
-    u_benchmark, target, target_resp, cutoff_eli, cutoff_eli_resp, pending);
+  simfastboin::Tb12Design des = make_tb12_design(
+    simfastboin::first_row(p_true), simfastboin::first_row(p_resp),
+    simfastboin::first_row(q0), simfastboin::first_row(q1), cor_type, resp_cor,
+    cohort_size, start_dose, n_earlystop, early_stop_simple, n_star, n_explore,
+    tie_break, no_candidate, explore_from, lambda_e, lambda_d, psi00, psi11,
+    alpha, beta, u_benchmark, target, target_resp, cutoff_eli, cutoff_eli_resp,
+    pending);
+
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.b12.p_true);
+  truth.bind(p_resp, des.b12.p_resp);
+  truth.bind(q0, des.b12.q0);
+  truth.bind(q1, des.b12.q1);
 
   simfastboin::EtTiming tm;
   tm.window = window;
@@ -95,13 +104,10 @@ List tite_boin12_simulate_cpp(int n_trials, NumericVector p_true,
   tm.accrual_rate = accrual_rate;
   tm.arrival = arrival;
   tm.event_time = event_time;
-  tm.shape_t.assign(shape_t.begin(), shape_t.end());
-  tm.scale_t.assign(scale_t.begin(), scale_t.end());
-  tm.shape_e.assign(shape_e.begin(), shape_e.end());
-  tm.scale_e.assign(scale_e.begin(), scale_e.end());
+  simfastboin::bind_timing(truth, shape_t, scale_t, shape_e, scale_e, tm);
   tm.min_share = min_completed_share;
 
-  const int n_doses = p_true.size();
+  const int n_doses = p_true.ncol();
   IntegerMatrix n_pts(n_trials, n_doses);
   IntegerMatrix n_tox(n_trials, n_doses);
   IntegerMatrix n_resp(n_trials, n_doses);
@@ -117,6 +123,7 @@ List tite_boin12_simulate_cpp(int n_trials, NumericVector p_true,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     double dur = 0.0;

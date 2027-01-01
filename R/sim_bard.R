@@ -282,6 +282,8 @@ sim_bard <- function(target, p_true, p_resp, n_cohort, cohort_size, window,
   storage.mode(outcome1) <- "integer"
   factors <- bard_factors(p_true, p_resp, resp_cor, covariate_effects,
                           covariate_prob)
+  rows <- bard_factor_rows(factors, p_true, p_resp, resp_cor,
+                           covariate_effects, covariate_prob)
   max_n <- max(trials$n_pts) + n2
   res <- bard_stage2_cpp(
     n_outcome = outcome1, mtd = mtd, duration = trials$duration,
@@ -289,7 +291,7 @@ sim_bard <- function(target, p_true, p_resp, n_cohort, cohort_size, window,
                              cutoff_tox, cutoff_resp, prior_tox, prior_resp,
                              max_n = max_n),
     stage2 = c(
-      factors[names(factors) != "intercept"],
+      rows,
       list(n_doses = n_doses, n2 = as.integer(n2), combine = combine_stages,
            randomization = match(randomization,
                                  c("minimization", "simple")) - 1L,

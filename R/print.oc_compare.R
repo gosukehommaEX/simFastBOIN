@@ -48,12 +48,16 @@ print.oc_compare <- function(x, digits = 1, ...) {
   if (all(is.na(x$duration))) cols <- cols[names(cols) != "duration"]
   fmt <- function(v) ifelse(is.na(v), "-",
                             formatC(v, format = "f", digits = digits))
-  cat("Comparison of", nlevels(x$design), "design(s) with the true doses\n")
+  n_scenarios <- attr(x, "n_scenarios")
+  cat("Comparison of ", nlevels(x$design), " design(s) with the true doses",
+      if (!is.null(n_scenarios)) {
+        paste(" over", format(n_scenarios, big.mark = ","), "scenarios")
+      }, "\n", sep = "")
   cat("Correct: the true MTD for designs selecting an MTD, the true OBD for",
       "designs selecting an OBD\n")
   if (!is.null(attr(x, "overdose_cutoff"))) {
-    cat("Overdose: true DLT probability above", attr(x, "overdose_cutoff"),
-        "\n")
+    cat("Overdose: true DLT probability above",
+        format(attr(x, "overdose_cutoff"), digits = 3), "\n")
   }
   for (s in levels(x$scenario)) {
     d <- x[x$scenario == s, , drop = FALSE]

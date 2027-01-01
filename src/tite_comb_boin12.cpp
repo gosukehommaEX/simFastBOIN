@@ -9,6 +9,7 @@
 #include <cmath>
 #include "engine_rng.h"
 #include "tite_comb_boin12_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -24,9 +25,9 @@ struct RPbetaTcb12 {
 }  // namespace
 
 // [[Rcpp::export]]
-List tite_comb_boin12_simulate_cpp(int n_trials, NumericVector p_true,
-                                   NumericVector p_resp, NumericVector q0,
-                                   NumericVector q1, int cor_type,
+List tite_comb_boin12_simulate_cpp(int n_trials, NumericMatrix p_true,
+                                   NumericMatrix p_resp, NumericMatrix q0,
+                                   NumericMatrix q1, int cor_type,
                                    double resp_cor, int n_rows, int n_cols,
                                    IntegerVector cohort_size, int start_row,
                                    int start_col, int n_earlystop,
@@ -41,20 +42,21 @@ List tite_comb_boin12_simulate_cpp(int n_trials, NumericVector p_true,
                                    int pending_use,
                                    double window, double resp_window,
                                    double accrual_rate, int arrival,
-                                   int event_time, NumericVector shape_t,
-                                   NumericVector scale_t,
-                                   NumericVector shape_e,
-                                   NumericVector scale_e,
+                                   int event_time, NumericMatrix shape_t,
+                                   NumericMatrix scale_t,
+                                   NumericMatrix shape_e,
+                                   NumericMatrix scale_e,
                                    double min_completed_share,
                                    double paired_key) {
 
   simfastboin::Tcb12Design des;
   simfastboin::Cb12Design& cb = des.cb;
   simfastboin::B12Design& b = cb.b12;
-  b.p_true.assign(p_true.begin(), p_true.end());
-  b.p_resp.assign(p_resp.begin(), p_resp.end());
-  b.q0.assign(q0.begin(), q0.end());
-  b.q1.assign(q1.begin(), q1.end());
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, b.p_true);
+  truth.bind(p_resp, b.p_resp);
+  truth.bind(q0, b.q0);
+  truth.bind(q1, b.q1);
   b.cor_type = cor_type;
   b.resp_cor = resp_cor;
   b.cohort_size.assign(cohort_size.begin(), cohort_size.end());
@@ -94,10 +96,7 @@ List tite_comb_boin12_simulate_cpp(int n_trials, NumericVector p_true,
   tm.accrual_rate = accrual_rate;
   tm.arrival = arrival;
   tm.event_time = event_time;
-  tm.shape_t.assign(shape_t.begin(), shape_t.end());
-  tm.scale_t.assign(scale_t.begin(), scale_t.end());
-  tm.shape_e.assign(shape_e.begin(), shape_e.end());
-  tm.scale_e.assign(scale_e.begin(), scale_e.end());
+  simfastboin::bind_timing(truth, shape_t, scale_t, shape_e, scale_e, tm);
   tm.min_share = min_completed_share;
 
   const int n_cells = n_rows * n_cols;
@@ -116,6 +115,7 @@ List tite_comb_boin12_simulate_cpp(int n_trials, NumericVector p_true,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int code = 0;
     double dur = 0.0;

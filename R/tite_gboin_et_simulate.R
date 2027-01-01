@@ -228,8 +228,12 @@ tite_gboin_et_simulate <- function(target, target_resp, p_grade,
          "with event_time = \"weibull\"", call. = FALSE)
   }
   # Probabilities of an event: those of the categories above the first.
-  p_event <- tox$cum_prob[2L, ]
-  p_event_resp <- resp$cum_prob[2L, ]
+  second <- function(set) {
+    n_cat <- nrow(set$cum_prob)
+    set$cum_rows[, 2L + n_cat * (seq_len(n_doses) - 1L), drop = FALSE]
+  }
+  p_event <- second(tox)
+  p_event_resp <- second(resp)
   par_t <- boin_et_event_params(p_event, window, late_fraction, event_time,
                                 "p_grade")
   par_e <- boin_et_event_params(p_event_resp, resp_window,
@@ -256,6 +260,8 @@ tite_gboin_et_simulate <- function(target, target_resp, p_grade,
     n_trials = as.integer(n_trials),
     cum_tox = tox$cum_prob,
     cum_resp = resp$cum_prob,
+    tox_rows = tox$cum_rows,
+    resp_rows = resp$cum_rows,
     score_tox = as.numeric(score),
     score_resp = as.numeric(score_resp),
     resp_cor = as.numeric(resp_cor),

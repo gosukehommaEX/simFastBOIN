@@ -13,11 +13,13 @@
 #'   Design results, named by the design, as for \code{\link{oc_compare}}.
 #'   They must have been simulated with \code{keep_trials = TRUE}. The result
 #'   of \code{\link{oc_3p3}}, which is free of Monte Carlo error, is allowed
-#'   as well.
+#'   as well. Results of \code{\link{sim_random_scenarios}} for the same
+#'   scenarios can be compared with each other and need not keep their trials.
 #'
 #' @param truth
 #'   The result of \code{\link{oc_scenarios}} for the same scenarios, as for
-#'   \code{\link{oc_compare}}.
+#'   \code{\link{oc_compare}}. Not used for results of
+#'   \code{\link{sim_random_scenarios}}.
 #'
 #' @param reference
 #'   The design with which the others are compared: its number among the
@@ -26,7 +28,8 @@
 #' @param overdose_cutoff
 #'   Numeric scalar or \code{NULL}. A dose whose true DLT probability is above
 #'   this value is an overdose. Defaults to \code{NULL}, the \code{tox_limit}
-#'   of \code{truth}.
+#'   of \code{truth}. Not used for results of
+#'   \code{\link{sim_random_scenarios}}, which have their own value.
 #'
 #' @param conf_level
 #'   Numeric scalar. Level of the confidence intervals, which cover the Monte
@@ -90,6 +93,15 @@
 #'   values are exact, so that the error of the difference is the one of the
 #'   other design.
 #'
+#'   Results of \code{\link{sim_random_scenarios}} are compared scenario by
+#'   scenario, for all scenarios and by the position of the correct dose. The
+#'   standard error of the difference comes from the differences in the single
+#'   scenarios, so that \code{paired} is always \code{TRUE}, and
+#'   \code{se_independent} is the standard error for designs that are simulated
+#'   over different scenarios. With \code{paired = TRUE} in
+#'   \code{\link{sim_random_scenarios}}, the designs treat the same simulated
+#'   patients as well.
+#'
 #' @references
 #'   Sweeting, M., Slade, D., Jackson, D. and Brock, K. (2025). Potential
 #'   outcome simulation for efficient head-to-head comparison of adaptive
@@ -113,11 +125,22 @@
 #' oc_difference(BOIN = boin, "BOIN, extra safe" = strict, truth = truth)
 #'
 #' @seealso \code{\link{oc_compare}}, \code{\link{oc_scenarios}},
-#'   \code{\link{print.oc_difference}}, \code{\link{plot.oc_difference}}
+#'   \code{\link{sim_random_scenarios}}, \code{\link{print.oc_difference}},
+#'   \code{\link{plot.oc_difference}}
 #'
 #' @export
 oc_difference <- function(..., truth, reference = 1, overdose_cutoff = NULL,
                           conf_level = 0.95) {
+  random <- random_oc_collect(list(...))
+  if (!is.null(random)) {
+    if (!missing(truth) || !is.null(overdose_cutoff)) {
+      stop("'truth' and 'overdose_cutoff' belong in sim_random_scenarios()",
+           call. = FALSE)
+    }
+    check_scalar_prob(conf_level, "conf_level")
+    reference <- oc_reference(reference, random$designs)
+    return(random_oc_difference(random, reference, conf_level))
+  }
   if (missing(truth) || !inherits(truth, "oc_scenarios") ||
       is.null(attr(truth, "type"))) {
     stop("'truth' must be the result of oc_scenarios()", call. = FALSE)
@@ -128,15 +151,7 @@ oc_difference <- function(..., truth, reference = 1, overdose_cutoff = NULL,
   sets <- oc_collect(list(...))
   oc_check_truth(truth, sets)
   designs <- vapply(sets, function(z) z$design, character(1))
-  if (length(sets) < 2L) {
-    stop("give at least two design results", call. = FALSE)
-  }
-  if (is.character(reference)) reference <- match(reference, designs)
-  if (!is.numeric(reference) || length(reference) != 1L ||
-      !reference %in% seq_along(sets)) {
-    stop("'reference' must be the number or the name of one of the designs",
-         call. = FALSE)
-  }
+  reference <- oc_reference(reference, designs)
 
   ref <- sets[[reference]]
   metrics <- names(oc_metric_labels())

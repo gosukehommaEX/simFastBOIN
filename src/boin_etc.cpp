@@ -9,6 +9,7 @@
 #include <cmath>
 #include "engine_rng.h"
 #include "boin_etc_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -21,9 +22,9 @@ IntegerVector etc_dims(int n_trials, int n_rows, int n_cols) {
 }  // namespace
 
 // [[Rcpp::export]]
-List boin_etc_simulate_cpp(int n_trials, NumericVector p_true,
-                           NumericVector p_resp, NumericVector q0,
-                           NumericVector q1, int cor_type, double resp_cor,
+List boin_etc_simulate_cpp(int n_trials, NumericMatrix p_true,
+                           NumericMatrix p_resp, NumericMatrix q0,
+                           NumericMatrix q1, int cor_type, double resp_cor,
                            int n_rows, int n_cols, IntegerVector cohort_size,
                            int subtrials, int start_rule, int rule4,
                            int n_stop, int max_n, IntegerVector dec,
@@ -33,10 +34,11 @@ List boin_etc_simulate_cpp(int n_trials, NumericVector p_true,
   simfastboin::EtcDesign des;
   des.n_rows = n_rows;
   des.n_cols = n_cols;
-  des.p_true.assign(p_true.begin(), p_true.end());
-  des.p_resp.assign(p_resp.begin(), p_resp.end());
-  des.q0.assign(q0.begin(), q0.end());
-  des.q1.assign(q1.begin(), q1.end());
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.p_true);
+  truth.bind(p_resp, des.p_resp);
+  truth.bind(q0, des.q0);
+  truth.bind(q1, des.q1);
   des.cor_type = cor_type;
   des.resp_cor = resp_cor;
   des.cohort_size.assign(cohort_size.begin(), cohort_size.end());
@@ -64,6 +66,7 @@ List boin_etc_simulate_cpp(int n_trials, NumericVector p_true,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int subs = 0;
     int code = 0;

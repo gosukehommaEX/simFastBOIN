@@ -31,6 +31,11 @@ boin_et_resp_link <- function(p_true, p_resp, resp_cor) {
     (p_true[use0] - 1)
   q1[use1] <- (resp_cor * s[use1] + p_resp[use1] * p_true[use1]) / p_true[use1]
   bad <- q0 < -1e-12 | q0 > 1 + 1e-12 | q1 < -1e-12 | q1 > 1 + 1e-12
+  if (is.matrix(bad) && nrow(bad) > 1L && any(bad)) {
+    stop("'resp_cor' is not attainable for the DLT and response ",
+         "probabilities of ", sum(rowSums(bad) > 0), " of ", nrow(bad),
+         " scenarios", call. = FALSE)
+  }
   if (any(bad)) {
     stop("'resp_cor' is not attainable for the DLT and response ",
          "probabilities of dose level(s) ",

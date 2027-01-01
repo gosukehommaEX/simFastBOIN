@@ -289,9 +289,9 @@ sim_boin_mc <- function(target, target_resp, p_true, p_resp, n_cohort,
     max_n = sum(cohort_size_vec) + n_earlystop
   )
   bounds <- set$bounds
-  par_t <- boin_et_event_params(as.numeric(p_true), window, late_fraction,
+  par_t <- boin_et_event_params(scenario_rows(p_true), window, late_fraction,
                                 event_time, "p_true")
-  par_e <- boin_et_event_params(as.numeric(p_resp), resp_window,
+  par_e <- boin_et_event_params(scenario_rows(p_resp), resp_window,
                                 resp_late_fraction, event_time, "p_resp")
 
   if (!is.null(seed)) {
@@ -306,8 +306,8 @@ sim_boin_mc <- function(target, target_resp, p_true, p_resp, n_cohort,
     n_trials = as.integer(n_trials),
     rules = set$rules,
     design = list(
-      n_rows = n_rows, n_cols = n_cols, p_true = as.numeric(p_true),
-      p_resp = as.numeric(p_resp), eta1_mono = bounds$eta1,
+      n_rows = n_rows, n_cols = n_cols, p_true = scenario_rows(p_true),
+      p_resp = scenario_rows(p_resp), eta1_mono = bounds$eta1,
       eta1_comb = bounds$eta1_comb, resp_cor = as.numeric(resp_cor),
       cohort_size = cohort_size_vec, n_earlystop = as.integer(n_earlystop),
       backfill_extension = as.numeric(backfill_extension), backfill = backfill

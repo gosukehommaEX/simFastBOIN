@@ -47,6 +47,10 @@ A, so that its results do not fit the summaries, which assume one selected
 dose per trial; `vignette("simFastBOIN-combination")` describes its own
 summaries of the MTD contour.
 
+This vignette uses a few scenarios chosen by hand.
+`vignette("simFastBOIN-random-scenarios")` compares designs in the same way over
+thousands of scenarios generated at random.
+
 ## Designs that select the MTD
 
 Three scenarios of five doses, a target DLT rate of 0.30 and 30 patients in

@@ -71,8 +71,8 @@ pkboin12_settings <- function(target, target_resp, p_true, p_resp, pk_true,
 
   list(
     design = list(
-      p_true = as.numeric(p_true),
-      p_resp = as.numeric(p_resp),
+      p_true = scenario_rows(p_true),
+      p_resp = scenario_rows(p_resp),
       resp_cor = as.numeric(resp_cor),
       cohort_size = cohort_size_vec,
       start_dose = as.integer(start_dose),
@@ -97,7 +97,7 @@ pkboin12_settings <- function(target, target_resp, p_true, p_resp, pk_true,
       cutoff_eli_resp = as.numeric(cutoff_eli_resp)
     ),
     pk_part = list(
-      pk_true = as.numeric(pk_true),
+      pk_true = scenario_rows(pk_true),
       pk_cv = as.numeric(pk_cv),
       pk_effect = as.numeric(pk_effect),
       pk_target = as.numeric(pk_target),

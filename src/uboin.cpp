@@ -8,6 +8,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "uboin_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -42,6 +43,7 @@ simfastboin::UbDesign ub_design(NumericMatrix p_outcome, NumericVector utility,
 // [[Rcpp::export]]
 List uboin_simulate_cpp(int n_trials,
                         NumericMatrix p_outcome,
+                        NumericMatrix p_rows,
                         int n_cohort,
                         int cohort_size,
                         int start_dose,
@@ -59,6 +61,8 @@ List uboin_simulate_cpp(int n_trials,
 
   simfastboin::UbDesign des = ub_design(p_outcome, utility, prior_a, max_n,
                                         elim, toxic, futile);
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_rows, des.p_outcome);
   des.n_cohort = n_cohort;
   des.cohort_size = cohort_size;
   des.start_dose = start_dose - 1;
@@ -80,6 +84,7 @@ List uboin_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int used = 0;
     int second = 0;
     int code = 0;

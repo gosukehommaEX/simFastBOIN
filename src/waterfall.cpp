@@ -8,6 +8,7 @@
 #include <Rcpp.h>
 #include "engine_rng.h"
 #include "waterfall_core.h"
+#include "truth_rows.h"
 
 using namespace Rcpp;
 
@@ -21,7 +22,7 @@ IntegerVector waterfall_dims(int n_trials, int n_rows, int n_cols) {
 
 // [[Rcpp::export]]
 List waterfall_simulate_cpp(int n_trials,
-                            NumericVector p_true,
+                            NumericMatrix p_true,
                             int n_rows,
                             int n_cols,
                             IntegerVector n_cohort,
@@ -45,7 +46,8 @@ List waterfall_simulate_cpp(int n_trials,
   simfastboin::WaterfallDesign des;
   des.n_rows = n_rows;
   des.n_cols = n_cols;
-  des.p_true.assign(p_true.begin(), p_true.end());
+  simfastboin::TruthRows truth(n_trials);
+  truth.bind(p_true, des.p_true);
   des.n_cohort.assign(n_cohort.begin(), n_cohort.end());
   des.cohort_size = cohort_size;
   des.n_earlystop = n_earlystop;
@@ -74,6 +76,7 @@ List waterfall_simulate_cpp(int n_trials,
 
   for (int t = 0; t < n_trials; ++t) {
     rng.start_trial(t);
+    truth.load(t);
     int subtrials = 0;
     int enrolled = 0;
     int code = 0;

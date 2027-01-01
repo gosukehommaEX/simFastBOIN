@@ -31,5 +31,7 @@ boin_et_event_params <- function(p, window, late_fraction, event_time, name) {
       log(1 / (1 - 0.5))
     scale[use] <- window / (-log(1 - q))^(1 / shape[use])
   }
+  dim(shape) <- dim(p)
+  dim(scale) <- dim(p)
   list(shape = shape, scale = scale)
 }
