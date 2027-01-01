@@ -166,6 +166,12 @@ designs with the same seed and number of trials, as described in
   <dt>p_true</dt>
 <dd><p>Matrix of the DLT probabilities, one row per scenario.</p></dd>
 
+  <dt>true_values, correct, strata</dt>
+<dd><p>List of the true values given to the
+    design, a logical matrix that marks the correct doses, and the level of
+    the correct dose when the levels took turns (<code>balanced = TRUE</code>),
+    otherwise <code>NULL</code>; one row or element per scenario.</p></dd>
+
   <dt>overdose_cutoff, n_scenarios, n_trials, settings</dt>
 <dd><p>The settings;
     <code>settings</code> holds the arguments of the design.</p></dd>
@@ -196,12 +202,20 @@ designs with the same seed and number of trials, as described in
   scenario therefore gives the smallest standard error. More trials per
   scenario are needed to see how a quantity varies between scenarios, for
   example the percentage of correct selection in <code>by_scenario</code>. The
-  standard errors treat the scenarios as a random sample. They cover both
-  sources of variation, and are slightly too large when the correct doses
-  were spread evenly over the dose levels (<code>balanced = TRUE</code>).</p>
+  standard errors cover both sources of variation. For scenarios whose
+  correct doses were spread evenly over the dose levels
+  (<code>balanced = TRUE</code>), those of the averages over all scenarios are the
+  standard errors of a sample stratified by the level, since the number of
+  scenarios per level does not vary. Otherwise the scenarios count as a
+  random sample.</p>
 <p>Scenarios without a correct dose do not count for <code>pct_correct</code>. The
   percentages of the patients are ratios of the averages over all scenarios,
   not averages of the ratios.</p>
+<p>The correct doses of generated scenarios belong to the scenarios and not
+  to the design. In scenarios of <code><a href="random_tox_resp_scenarios.html">random_tox_resp_scenarios</a></code> the
+  OBD has the highest utility for the scores <code>psi00</code> and <code>psi11</code>
+  of that function, and is not found again when a design has other scores or
+  another <code>target_resp</code>.</p>
 <p>The correct MTD is the dose closest to the target, so in many random
   scenarios its DLT probability is above the target. With the default
   <code>overdose_cutoff</code>, selecting it is then both a correct selection and
@@ -244,7 +258,7 @@ designs with the same seed and number of trials, as described in
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  Scenarios Correct (%) Pts at correct (%) Overdose sel. (%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> All scenarios        5,000        51.4               37.7              35.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   standard error                  0.71               0.35              0.67</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   standard error                  0.70               0.30              0.66</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> MTD at dose 1        1,000        61.0               64.8              44.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> MTD at dose 2        1,000        51.4               43.3              41.8</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> MTD at dose 3        1,000        48.2               35.0              37.5</span>
@@ -252,7 +266,7 @@ designs with the same seed and number of trials, as described in
 <span class="r-out co"><span class="r-pr">#&gt;</span> MTD at dose 5        1,000        52.9               27.0              18.7</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  Pts at overdose (%) No selection (%) Patients</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> All scenarios                   33.3              4.7     27.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   standard error                0.46             0.30     0.08</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   standard error                0.39             0.28     0.06</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> MTD at dose 1                   66.5             20.8     21.4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> MTD at dose 2                   43.8              1.3     27.4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> MTD at dose 3                   33.2              1.0     28.7</span>
@@ -322,7 +336,7 @@ designs with the same seed and number of trials, as described in
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  Scenarios Correct (%) Pts at correct (%) Overdose sel. (%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> All scenarios        1,000        49.1               36.5               2.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   standard error                  1.58               0.89              0.51</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   standard error                  1.54               0.81              0.51</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> OBD at dose 1          200        67.0               54.6               3.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> OBD at dose 2          200        52.5               43.3               6.0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> OBD at dose 3          200        51.5               36.0               3.0</span>
@@ -330,7 +344,7 @@ designs with the same seed and number of trials, as described in
 <span class="r-out co"><span class="r-pr">#&gt;</span> OBD at dose 5          200        33.5               21.7               0.0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  Pts at overdose (%) No selection (%) Patients</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> All scenarios                    5.3              2.6     35.6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   standard error                0.40             0.50     0.08</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   standard error                0.38             0.50     0.08</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> OBD at dose 1                   10.1              2.0     35.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> OBD at dose 2                    8.1              3.5     35.7</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> OBD at dose 3                    5.2              1.5     35.9</span>

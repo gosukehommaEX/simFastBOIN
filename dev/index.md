@@ -1667,7 +1667,8 @@ See
 
 The results of a comparison depend on the scenarios that somebody has
 chosen. Averages over many random scenarios, in which every dose is the
-correct one equally often, do not have this weakness.
+correct one equally often, depend less on such a choice, although they
+still depend on how the scenarios are generated.
 
 ``` r
 
@@ -1698,18 +1699,20 @@ takes a list of scenarios.
 How the implementation is checked:
 
 - For every simulation function, the trials agree one by one with those
-  of one call per scenario.
+  of one call per scenario when both treat the same patients
+  (`paired = TRUE`).
 - The generated probabilities agree in distribution with separate
   programs in Python that follow the descriptions in the articles.
 - `inst/reproduce/reproduce_Liu2015.R` reproduces 16 of the 18 averages
-  of the BOIN design in Table 3 of Liu and Yuan (2015); the other two
-  belong to scenarios whose settings the article does not give
-  completely. `inst/reproduce/reproduce_Fu2025.R` reproduces all 282
-  averages of Tables 2 and A2 of Fu, Zhou and Lee (2025).
+  of the BOIN design in Table 3 of Liu and Yuan (2015). The article does
+  not give the means of its normal variates, which are chosen here to
+  match its average step sizes; the two values that differ belong to the
+  largest step size. `inst/reproduce/reproduce_Fu2025.R` reproduces all
+  282 averages of Tables 2 and A2 of Fu, Zhou and Lee (2025).
 - `inst/reproduce/reproduce_Takeda2025.R` does not reproduce the
   averages of Tables 3 and S8 of Takeda et al. (2025): 99 of the 108
-  values differ. The program for these scenarios has not been published.
-  The values of the fixed scenarios of the article are reproduced.
+  values differ. The values of the fixed scenarios of the article are
+  reproduced.
 
 See
 [`vignette("simFastBOIN-random-scenarios")`](https://gosukehommaex.github.io/simFastBOIN/dev/articles/simFastBOIN-random-scenarios.md).

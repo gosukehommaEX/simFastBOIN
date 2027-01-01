@@ -107,7 +107,7 @@ boin
 #> 
 #>                  Scenarios Correct (%) Pts at correct (%) Overdose sel. (%)
 #> All scenarios       10,000        52.3               37.7              36.1
-#>   standard error                  0.50               0.25              0.48
+#>   standard error                  0.50               0.22              0.47
 #> MTD at dose 1        2,000        59.7               65.7              43.3
 #> MTD at dose 2        2,000        53.3               44.0              40.6
 #> MTD at dose 3        2,000        48.6               34.7              40.8
@@ -115,7 +115,7 @@ boin
 #> MTD at dose 5        2,000        54.0               26.5              19.4
 #>                  Pts at overdose (%) No selection (%) Patients
 #> All scenarios                   33.3              5.0     27.1
-#>   standard error                0.32             0.22     0.06
+#>   standard error                0.27             0.20     0.05
 #> MTD at dose 1                   65.6             22.6     20.8
 #> MTD at dose 2                   42.7              1.4     27.2
 #> MTD at dose 3                   34.0              0.7     28.7
@@ -193,19 +193,19 @@ difference
 #> 
 #> All scenarios: PoP - BOIN (paired by scenario)
 #>                                  Design Reference Difference    SE
-#> Correct selection (%)             54.08     52.32       1.76 0.325
-#> Patients at the correct dose (%)  39.64     37.72       1.92 0.125
-#> Overdose selected (%)             38.12     36.14       1.98 0.265
-#> Patients at overdoses             10.03      9.03       0.99 0.042
-#> No selection (%)                   3.69      5.02      -1.33 0.147
-#> Patients                          29.24     27.12       2.12 0.045
+#> Correct selection (%)             54.08     52.32       1.76 0.323
+#> Patients at the correct dose (%)  39.64     37.72       1.92 0.118
+#> Overdose selected (%)             38.12     36.14       1.98 0.264
+#> Patients at overdoses             10.03      9.03       0.99 0.037
+#> No selection (%)                   3.69      5.02      -1.33 0.146
+#> Patients                          29.24     27.12       2.12 0.039
 #>                                          95% CI Correlation Efficiency
-#> Correct selection (%)              [1.12, 2.40]        0.79        4.7
-#> Patients at the correct dose (%)   [1.67, 2.16]        0.90        9.4
-#> Overdose selected (%)              [1.46, 2.50]        0.85        6.7
-#> Patients at overdoses              [0.91, 1.07]        0.91       10.0
-#> No selection (%)                 [-1.62, -1.04]        0.75        3.9
-#> Patients                           [2.03, 2.21]        0.59        2.2
+#> Correct selection (%)              [1.13, 2.39]        0.79        4.7
+#> Patients at the correct dose (%)   [1.69, 2.15]        0.87        7.4
+#> Overdose selected (%)              [1.46, 2.50]        0.85        6.5
+#> Patients at overdoses              [0.92, 1.07]        0.90        9.6
+#> No selection (%)                 [-1.62, -1.04]        0.71        3.3
+#> Patients                           [2.05, 2.20]        0.55        2.2
 ```
 
 Over all scenarios, PoP selects the MTD more often by 1.8 points, with a
@@ -248,9 +248,9 @@ target.
 follows the algorithm of Takeda, Zhu and Hirakawa (2025), for designs
 that select an optimal biological dose (OBD). The OBD is the dose with
 the highest utility, and all levels are the OBD equally often. Above the
-OBD the response probability stays constant in half of the scenarios. In
-the others it increases up to a dose drawn at random and decreases after
-it.
+OBD the response probability stays constant in about two thirds of the
+scenarios. In the others it increases up to a dose drawn at random and
+decreases after it.
 
 ``` r
 
@@ -379,16 +379,16 @@ over random scenarios in articles, within four standard errors plus the
 rounding.
 
 - **Liu and Yuan (2015), Table 3.** 16 of the 18 values of the BOIN
-  design agree. The others belong to the scenarios with the largest
-  steps, for which the article does not give all settings.
+  design agree. The article does not give the means of its normal
+  variates, which are chosen here to match its average step sizes; the
+  values that differ belong to the largest step size.
 - **Fu, Zhou and Lee (2025), Tables 2 and A2.** 282 of the 282 values of
   the PoP and BOIN designs agree.
 - **Takeda, Zhu and Hirakawa (2025), Tables 3 and S8.** Only 9 of the
   108 values agree, although the scenarios follow the algorithm of the
   article step by step and the values of its fixed scenarios are
-  reproduced. The program for the random scenarios has not been
-  published. The averages of this package should not be set beside those
-  of the article.
+  reproduced. The averages of this package should not be set beside
+  those of the article.
 
 The generated probabilities were also compared with separate programs in
 Python, which follow the descriptions in the articles, and the trials of

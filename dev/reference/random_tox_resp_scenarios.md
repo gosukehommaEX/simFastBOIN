@@ -72,10 +72,14 @@ random_tox_resp_scenarios(
 
 - plateau:
 
-  Numeric scalar. Probability that the response probability stays
-  constant above the OBD. Otherwise it increases up to a dose that is
-  drawn from the OBD and the higher doses, and decreases after it.
-  Defaults to 0.5.
+  Numeric scalar. Probability of drawing response probabilities that
+  stay constant above the OBD. Otherwise they increase up to a dose that
+  is drawn from the OBD and the higher doses, and decrease after it.
+  Defaults to 0.5, the value of the article. Drawn scenarios that do not
+  meet the conditions in the details are dropped, more often those of
+  the second kind, so that the share of constant ones among the
+  scenarios returned is larger, about two thirds with the default
+  settings.
 
 ## Value
 

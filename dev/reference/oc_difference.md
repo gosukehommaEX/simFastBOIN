@@ -160,7 +160,12 @@ differences in the single scenarios, so that `paired` is always `TRUE`,
 and `se_independent` is the standard error for designs that are
 simulated over different scenarios. With `paired = TRUE` in
 [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md),
-the designs treat the same simulated patients as well.
+the designs treat the same simulated patients as well. Scenarios without
+a correct dose for one of the two designs do not count for
+`pct_correct`, so that `value` can then differ from the result of
+[`oc_compare`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/oc_compare.md).
+The correlation is taken over the scenarios, within the levels of the
+correct dose when they took turns (`balanced = TRUE`).
 
 ## References
 

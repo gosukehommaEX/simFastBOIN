@@ -120,6 +120,13 @@ An object of class `random_oc`, a list with
 
   Matrix of the DLT probabilities, one row per scenario.
 
+- true_values, correct, strata:
+
+  List of the true values given to the design, a logical matrix that
+  marks the correct doses, and the level of the correct dose when the
+  levels took turns (`balanced = TRUE`), otherwise `NULL`; one row or
+  element per scenario.
+
 - overdose_cutoff, n_scenarios, n_trials, settings:
 
   The settings; `settings` holds the arguments of the design.
@@ -154,13 +161,23 @@ with the trials. For the same total number of trials, one trial in each
 scenario therefore gives the smallest standard error. More trials per
 scenario are needed to see how a quantity varies between scenarios, for
 example the percentage of correct selection in `by_scenario`. The
-standard errors treat the scenarios as a random sample. They cover both
-sources of variation, and are slightly too large when the correct doses
-were spread evenly over the dose levels (`balanced = TRUE`).
+standard errors cover both sources of variation. For scenarios whose
+correct doses were spread evenly over the dose levels
+(`balanced = TRUE`), those of the averages over all scenarios are the
+standard errors of a sample stratified by the level, since the number of
+scenarios per level does not vary. Otherwise the scenarios count as a
+random sample.
 
 Scenarios without a correct dose do not count for `pct_correct`. The
 percentages of the patients are ratios of the averages over all
 scenarios, not averages of the ratios.
+
+The correct doses of generated scenarios belong to the scenarios and not
+to the design. In scenarios of
+[`random_tox_resp_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/random_tox_resp_scenarios.md)
+the OBD has the highest utility for the scores `psi00` and `psi11` of
+that function, and is not found again when a design has other scores or
+another `target_resp`.
 
 The correct MTD is the dose closest to the target, so in many random
 scenarios its DLT probability is above the target. With the default
@@ -211,7 +228,7 @@ boin
 #> 
 #>                  Scenarios Correct (%) Pts at correct (%) Overdose sel. (%)
 #> All scenarios        5,000        51.4               37.7              35.0
-#>   standard error                  0.71               0.35              0.67
+#>   standard error                  0.70               0.30              0.66
 #> MTD at dose 1        1,000        61.0               64.8              44.5
 #> MTD at dose 2        1,000        51.4               43.3              41.8
 #> MTD at dose 3        1,000        48.2               35.0              37.5
@@ -219,7 +236,7 @@ boin
 #> MTD at dose 5        1,000        52.9               27.0              18.7
 #>                  Pts at overdose (%) No selection (%) Patients
 #> All scenarios                   33.3              4.7     27.3
-#>   standard error                0.46             0.30     0.08
+#>   standard error                0.39             0.28     0.06
 #> MTD at dose 1                   66.5             20.8     21.4
 #> MTD at dose 2                   43.8              1.3     27.4
 #> MTD at dose 3                   33.2              1.0     28.7
@@ -289,7 +306,7 @@ sim_random_scenarios(sim_boin12, scenarios, target = 0.30,
 #> 
 #>                  Scenarios Correct (%) Pts at correct (%) Overdose sel. (%)
 #> All scenarios        1,000        49.1               36.5               2.7
-#>   standard error                  1.58               0.89              0.51
+#>   standard error                  1.54               0.81              0.51
 #> OBD at dose 1          200        67.0               54.6               3.5
 #> OBD at dose 2          200        52.5               43.3               6.0
 #> OBD at dose 3          200        51.5               36.0               3.0
@@ -297,7 +314,7 @@ sim_random_scenarios(sim_boin12, scenarios, target = 0.30,
 #> OBD at dose 5          200        33.5               21.7               0.0
 #>                  Pts at overdose (%) No selection (%) Patients
 #> All scenarios                    5.3              2.6     35.6
-#>   standard error                0.40             0.50     0.08
+#>   standard error                0.38             0.50     0.08
 #> OBD at dose 1                   10.1              2.0     35.5
 #> OBD at dose 2                    8.1              3.5     35.7
 #> OBD at dose 3                    5.2              1.5     35.9

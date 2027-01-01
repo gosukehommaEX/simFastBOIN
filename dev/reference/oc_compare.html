@@ -144,7 +144,10 @@ own value, the same for all designs.</p></dd>
   <code>1e-12</code>.</p>
 <p>Results of <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code> give one row per design for
   all scenarios and one for each position of the correct dose, which is the
-  true OBD when one of the designs selects an OBD.</p>
+  true OBD when one of the designs selects an OBD. Scenarios without a
+  correct dose for a design do not count for its <code>pct_correct</code>, so that
+  this percentage can belong to fewer scenarios for a design selecting an
+  OBD than for one selecting an MTD; <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> then says so.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

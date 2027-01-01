@@ -48,7 +48,7 @@ print(x, digits = 2)
 #> 
 #>                  Scenarios Correct (%) Pts at correct (%) Overdose sel. (%)
 #> All scenarios        1,000       51.70              37.91             33.40
-#>   standard error                 1.581              0.779             1.492
+#>   standard error                 1.574              0.668             1.472
 #> MTD at dose 1          200       59.00              65.56             45.50
 #> MTD at dose 2          200       53.00              44.15             39.50
 #> MTD at dose 3          200       45.00              34.15             27.50
@@ -56,7 +56,7 @@ print(x, digits = 2)
 #> MTD at dose 5          200       56.00              28.64             22.50
 #>                  Pts at overdose (%) No selection (%) Patients
 #> All scenarios                  32.34             5.00    27.19
-#>   standard error               1.022            0.690    0.176
+#>   standard error               0.875            0.639    0.146
 #> MTD at dose 1                  66.69            21.50    21.21
 #> MTD at dose 2                  41.79             1.00    27.42
 #> MTD at dose 3                  27.95             2.00    28.34

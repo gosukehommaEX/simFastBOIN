@@ -98,7 +98,10 @@ Results of
 [`sim_random_scenarios`](https://gosukehommaex.github.io/simFastBOIN/dev/reference/sim_random_scenarios.md)
 give one row per design for all scenarios and one for each position of
 the correct dose, which is the true OBD when one of the designs selects
-an OBD.
+an OBD. Scenarios without a correct dose for a design do not count for
+its `pct_correct`, so that this percentage can belong to fewer scenarios
+for a design selecting an OBD than for one selecting an MTD;
+[`print()`](https://rdrr.io/r/base/print.html) then says so.
 
 ## See also
 

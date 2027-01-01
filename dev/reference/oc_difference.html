@@ -197,7 +197,11 @@ Carlo error only. Defaults to 0.95.</p></dd>
   <code>se_independent</code> is the standard error for designs that are simulated
   over different scenarios. With <code>paired = TRUE</code> in
   <code><a href="sim_random_scenarios.html">sim_random_scenarios</a></code>, the designs treat the same simulated
-  patients as well.</p>
+  patients as well. Scenarios without a correct dose for one of the two
+  designs do not count for <code>pct_correct</code>, so that <code>value</code> can then
+  differ from the result of <code><a href="oc_compare.html">oc_compare</a></code>. The correlation is
+  taken over the scenarios, within the levels of the correct dose when they
+  took turns (<code>balanced = TRUE</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
